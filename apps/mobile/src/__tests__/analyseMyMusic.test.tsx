@@ -57,7 +57,10 @@ const batch = (over: Partial<Batch> = {}): Batch => ({
   status: 'queued',
   ...over,
 });
-const NEXT = '2026-11-20T19:04:11.123456+00:00';
+// decide's next_allowed_at (microseconds, +00:00), always 30 days ahead: a cap that has already run out is dropped,
+// so a hard-coded date goes stale. The expected text uses the same formatter as the card (medium, local time zone).
+const NEXT = `${new Date(Date.now() + 30 * 86_400_000).toISOString().slice(0, 10)}T19:04:11.123456+00:00`;
+const NEXT_TEXT = `You can ask again on ${new Intl.DateTimeFormat('en', { dateStyle: 'medium' }).format(new Date(NEXT))}`;
 
 let client: QueryClient;
 const renderCard = (props: { onFindVoice?: () => void } = {}) => {
@@ -154,7 +157,7 @@ describe('analyseMyMusic: states', () => {
       batches: [batch({ ready: 0, status: 'done' })],
     });
     renderCard();
-    expect(await screen.findByTestId('vs-personal-cap')).toHaveTextContent('You can ask again on Nov 20, 2026');
+    expect(await screen.findByTestId('vs-personal-cap')).toHaveTextContent(NEXT_TEXT);
     expect(screen.queryByTestId('vs-personal-request')).toBeNull();
   });
 
@@ -265,7 +268,7 @@ describe('analyseMyMusic: the request', () => {
     m(decide.requestPersonalPool).mockRejectedValue(new decide.ApiError(429, { reason: 'cap', next_allowed_at: NEXT }));
     renderCard();
     fireEvent.press(await screen.findByTestId('vs-personal-request'));
-    expect(await screen.findByTestId('vs-personal-cap')).toHaveTextContent('You can ask again on Nov 20, 2026');
+    expect(await screen.findByTestId('vs-personal-cap')).toHaveTextContent(NEXT_TEXT);
     expect(screen.queryByTestId('vs-personal-request')).toBeNull();
   });
 
