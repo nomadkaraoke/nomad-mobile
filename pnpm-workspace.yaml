@@ -26,4 +26,4 @@ minimumReleaseAgeExclude:
   - expo-notifications@57.0.24
 nodeLinker: hoisted
 overrides:
-  expo: 57.0.33
+  expo: 57.0.34
