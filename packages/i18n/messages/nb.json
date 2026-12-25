@@ -154,7 +154,10 @@
     "discover": "Oppdag",
     "make": "Lag",
     "me": "Meg",
-    "tonight": "I kveld"
+    "tonight": "I kveld",
+    "makeBadge": "{count, plural, one {# sang trenger deg} other {# sanger trenger deg}}",
+    "tonightOnStage": "Du er på scenen",
+    "tonightUpNext": "Du står for tur"
   },
   "make": {
     "cost": "Koster 1 kreditt · Du har {credits}",
@@ -245,7 +248,8 @@
     "emptyBody": "Sanger du lager, dukker opp her.",
     "loadFailed": "Kunne ikke laste inn sangene dine.",
     "findSong": "Finn en sang",
-    "refreshFailed": "Kunne ikke oppdatere. Dra ned for å prøve igjen."
+    "refreshFailed": "Kunne ikke oppdatere. Dra ned for å prøve igjen.",
+    "loading": "Laster inn sangene dine…"
   },
   "tonight": {
     "title": "I kveld",

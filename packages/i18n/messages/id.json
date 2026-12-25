@@ -154,7 +154,10 @@
     "discover": "Jelajahi",
     "make": "Buat",
     "me": "Saya",
-    "tonight": "Malam Ini"
+    "tonight": "Malam Ini",
+    "makeBadge": "{count, plural, other {# lagu membutuhkan bantuanmu}}",
+    "tonightOnStage": "Kamu sedang di panggung",
+    "tonightUpNext": "Giliranmu berikutnya"
   },
   "make": {
     "cost": "Biaya 1 kredit · Anda memiliki {credits}",
@@ -245,7 +248,8 @@
     "emptyBody": "Lagu yang Anda buat akan muncul di sini.",
     "loadFailed": "Tidak bisa memuat lagu-lagumu.",
     "findSong": "Cari lagu",
-    "refreshFailed": "Gagal menyegarkan. Tarik ke bawah untuk mencoba lagi."
+    "refreshFailed": "Gagal menyegarkan. Tarik ke bawah untuk mencoba lagi.",
+    "loading": "Memuat lagumu…"
   },
   "tonight": {
     "title": "Malam Ini",

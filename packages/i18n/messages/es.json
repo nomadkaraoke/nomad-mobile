@@ -154,7 +154,10 @@
     "discover": "Descubrir",
     "make": "Crear",
     "me": "Perfil",
-    "tonight": "Esta noche"
+    "tonight": "Esta noche",
+    "makeBadge": "{count, plural, one {# canción te necesita} other {# canciones te necesitan}}",
+    "tonightOnStage": "Estás en el escenario",
+    "tonightUpNext": "Sigues tú"
   },
   "make": {
     "cost": "Cuesta 1 crédito · Tienes {credits}",
@@ -245,7 +248,8 @@
     "emptyBody": "Las canciones que crees aparecerán aquí.",
     "loadFailed": "No se pudieron cargar tus canciones.",
     "findSong": "Buscar una canción",
-    "refreshFailed": "No se pudo actualizar. Desliza hacia abajo para intentarlo de nuevo."
+    "refreshFailed": "No se pudo actualizar. Desliza hacia abajo para intentarlo de nuevo.",
+    "loading": "Cargando tus canciones…"
   },
   "tonight": {
     "title": "Esta noche",

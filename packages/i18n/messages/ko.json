@@ -154,7 +154,10 @@
     "discover": "둘러보기",
     "make": "만들기",
     "me": "마이페이지",
-    "tonight": "투나잇"
+    "tonight": "투나잇",
+    "makeBadge": "{count, plural, other {#곡이 회원님의 손길을 기다려요}}",
+    "tonightOnStage": "지금 무대에서 노래할 차례예요",
+    "tonightUpNext": "다음 차례예요"
   },
   "make": {
     "cost": "1 크레딧 소모 · 보유 크레딧: {credits}",
@@ -245,7 +248,8 @@
     "emptyBody": "만든 곡이 여기에 표시됩니다.",
     "loadFailed": "노래를 불러오지 못했습니다.",
     "findSong": "노래 찾기",
-    "refreshFailed": "새로고침할 수 없습니다. 화면을 아래로 당겨 다시 시도해 주세요."
+    "refreshFailed": "새로고침할 수 없습니다. 화면을 아래로 당겨 다시 시도해 주세요.",
+    "loading": "내 노래 불러오는 중…"
   },
   "tonight": {
     "title": "투나잇",

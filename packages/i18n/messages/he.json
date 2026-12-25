@@ -154,7 +154,10 @@
     "discover": "גילוי",
     "make": "הכנה",
     "me": "החשבון שלי",
-    "tonight": "הערב"
+    "tonight": "הערב",
+    "makeBadge": "{count, plural, one {שיר אחד מחכה לך} other {# שירים מחכים לך}}",
+    "tonightOnStage": "עכשיו תורך על הבמה",
+    "tonightUpNext": "התור שלך מיד מגיע"
   },
   "make": {
     "cost": "עלות: קרדיט אחד · נותרו לך {credits}",
@@ -245,7 +248,8 @@
     "emptyBody": "שירים שתכינו יופיעו כאן.",
     "loadFailed": "לא הצלחנו לטעון את השירים שלך.",
     "findSong": "חיפוש שיר",
-    "refreshFailed": "הרענון נכשל. משכו למטה כדי לנסות שוב."
+    "refreshFailed": "הרענון נכשל. משכו למטה כדי לנסות שוב.",
+    "loading": "טוען את השירים שלכם…"
   },
   "tonight": {
     "title": "הערב",

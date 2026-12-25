@@ -154,7 +154,10 @@
     "discover": "Objavovať",
     "make": "Vytvoriť",
     "me": "Profil",
-    "tonight": "Dnes večer"
+    "tonight": "Dnes večer",
+    "makeBadge": "{count, plural, one {# skladba ťa potrebuje} few {# skladby ťa potrebujú} other {# skladieb ťa potrebuje}}",
+    "tonightOnStage": "Si na pódiu",
+    "tonightUpNext": "Ideš na rad"
   },
   "make": {
     "cost": "Stojí 1 kredit · Máš {credits}",
@@ -245,7 +248,8 @@
     "emptyBody": "Tu sa zobrazia skladby, ktoré vytvoríš.",
     "loadFailed": "Nepodarilo sa načítať tvoje skladby.",
     "findSong": "Nájsť skladbu",
-    "refreshFailed": "Nepodarilo sa obnoviť. Potiahni nadol a skús to znova."
+    "refreshFailed": "Nepodarilo sa obnoviť. Potiahni nadol a skús to znova.",
+    "loading": "Načítavajú sa tvoje piesne…"
   },
   "tonight": {
     "title": "Dnes večer",

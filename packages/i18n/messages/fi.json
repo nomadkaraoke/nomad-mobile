@@ -154,7 +154,10 @@
     "discover": "Löydä uutta",
     "make": "Luo",
     "me": "Minä",
-    "tonight": "Tänä iltana"
+    "tonight": "Tänä iltana",
+    "makeBadge": "{count, plural, one {# kappale tarvitsee sinua} other {# kappaletta tarvitsee sinua}}",
+    "tonightOnStage": "Olet lavalla",
+    "tonightUpNext": "Olet seuraavana vuorossa"
   },
   "make": {
     "cost": "Hinta 1 krediitti · Sinulla on {credits}",
@@ -245,7 +248,8 @@
     "emptyBody": "Tekemäsi kappaleet näkyvät täällä.",
     "loadFailed": "Kappaleitasi ei voitu ladata.",
     "findSong": "Etsi kappale",
-    "refreshFailed": "Päivitys epäonnistui. Vedä alaspäin yrittääksesi uudelleen."
+    "refreshFailed": "Päivitys epäonnistui. Vedä alaspäin yrittääksesi uudelleen.",
+    "loading": "Ladataan laulujasi…"
   },
   "tonight": {
     "title": "Tänä iltana",

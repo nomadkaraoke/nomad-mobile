@@ -154,7 +154,10 @@
     "discover": "Otkrij",
     "make": "Izradi",
     "me": "Ja",
-    "tonight": "Večeras"
+    "tonight": "Večeras",
+    "makeBadge": "{count, plural, one {# pjesma te treba} few {# pjesme te trebaju} other {# pjesama te treba}}",
+    "tonightOnStage": "Na pozornici si",
+    "tonightUpNext": "Sljedeći si na redu"
   },
   "make": {
     "cost": "Cijena: 1 kredit · Imaš {credits}",
@@ -245,7 +248,8 @@
     "emptyBody": "Ovdje će se pojaviti pjesme koje izradiš.",
     "loadFailed": "Učitavanje tvojih pjesama nije uspjelo.",
     "findSong": "Pronađi pjesmu",
-    "refreshFailed": "Osvježavanje nije uspjelo. Povuci prema dolje za ponovni pokušaj."
+    "refreshFailed": "Osvježavanje nije uspjelo. Povuci prema dolje za ponovni pokušaj.",
+    "loading": "Učitavam tvoje pjesme…"
   },
   "tonight": {
     "title": "Večeras",

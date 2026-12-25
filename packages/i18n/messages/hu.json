@@ -154,7 +154,10 @@
     "discover": "Felfedezés",
     "make": "Készítés",
     "me": "Profilom",
-    "tonight": "Ma este"
+    "tonight": "Ma este",
+    "makeBadge": "{count, plural, one {# dal vár rád} other {# dal vár rád}}",
+    "tonightOnStage": "Színpadon vagy",
+    "tonightUpNext": "Te következel"
   },
   "make": {
     "cost": "Ára: 1 kredit · Egyenleged: {credits}",
@@ -245,7 +248,8 @@
     "emptyBody": "Az általad készített dalok itt fognak megjelenni.",
     "loadFailed": "Nem sikerült betölteni a dalaidat.",
     "findSong": "Keress egy dalt",
-    "refreshFailed": "Nem sikerült frissíteni. Húzd lefelé az újbóli próbálkozáshoz."
+    "refreshFailed": "Nem sikerült frissíteni. Húzd lefelé az újbóli próbálkozáshoz.",
+    "loading": "Dalaid betöltése…"
   },
   "tonight": {
     "title": "Ma este",

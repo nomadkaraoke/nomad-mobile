@@ -154,7 +154,10 @@
     "discover": "Udforsk",
     "make": "Lav",
     "me": "Mig",
-    "tonight": "I aften"
+    "tonight": "I aften",
+    "makeBadge": "{count, plural, one {# sang har brug for dig} other {# sange har brug for dig}}",
+    "tonightOnStage": "Du er på scenen",
+    "tonightUpNext": "Du er den næste"
   },
   "make": {
     "cost": "Koster 1 kredit · Du har {credits}",
@@ -245,7 +248,8 @@
     "emptyBody": "Sange, du laver, vises her.",
     "loadFailed": "Kunne ikke indlæse dine sange.",
     "findSong": "Find en sang",
-    "refreshFailed": "Kunne ikke opdatere. Træk ned for at prøve igen."
+    "refreshFailed": "Kunne ikke opdatere. Træk ned for at prøve igen.",
+    "loading": "Indlæser dine sange…"
   },
   "tonight": {
     "title": "I aften",

@@ -154,7 +154,10 @@
     "discover": "Scopri",
     "make": "Crea",
     "me": "Profilo",
-    "tonight": "Stasera"
+    "tonight": "Stasera",
+    "makeBadge": "{count, plural, one {# canzone ha bisogno di te} other {# canzoni hanno bisogno di te}}",
+    "tonightOnStage": "Sei sul palco",
+    "tonightUpNext": "Tocca quasi a te"
   },
   "make": {
     "cost": "Costo: 1 credito · Hai {credits}",
@@ -245,7 +248,8 @@
     "emptyBody": "I brani che crei appariranno qui.",
     "loadFailed": "Impossibile caricare i tuoi brani.",
     "findSong": "Cerca un brano",
-    "refreshFailed": "Impossibile aggiornare. Trascina verso il basso per riprovare."
+    "refreshFailed": "Impossibile aggiornare. Trascina verso il basso per riprovare.",
+    "loading": "Caricamento delle tue canzoni…"
   },
   "tonight": {
     "title": "Stasera",

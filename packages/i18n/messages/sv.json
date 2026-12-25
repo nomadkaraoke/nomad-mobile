@@ -154,7 +154,10 @@
     "discover": "Upptäck",
     "make": "Skapa",
     "me": "Jag",
-    "tonight": "I kväll"
+    "tonight": "I kväll",
+    "makeBadge": "{count, plural, one {# låt behöver dig} other {# låtar behöver dig}}",
+    "tonightOnStage": "Du är på scenen",
+    "tonightUpNext": "Du står på tur"
   },
   "make": {
     "cost": "Kostar 1 kredit · Du har {credits}",
@@ -245,7 +248,8 @@
     "emptyBody": "Låtar du skapar kommer att visas här.",
     "loadFailed": "Kunde inte läsa in dina låtar.",
     "findSong": "Hitta en låt",
-    "refreshFailed": "Kunde inte uppdatera. Dra nedåt för att försöka igen."
+    "refreshFailed": "Kunde inte uppdatera. Dra nedåt för att försöka igen.",
+    "loading": "Laddar dina låtar…"
   },
   "tonight": {
     "title": "I kväll",
