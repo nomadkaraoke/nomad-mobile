@@ -56,3 +56,11 @@ it('the leading glyph switches to the on-primary colour when selected, so it sta
   rerender(<Chip testID="g" label="Singable" leading="+" selected onPress={jest.fn()} />);
   expect(glyph()).toContain('text-primary-fg');
 });
+
+it('an unselected chip has an edge people can see (border-strong, 3:1); a selected one is pink', () => {
+  const { rerender } = render(<Chip testID="c" label="Any" selected={false} onPress={jest.fn()} />);
+  expect(screen.getByTestId('c').props.className).toContain('border-border-strong');
+  rerender(<Chip testID="c" label="Any" selected onPress={jest.fn()} />);
+  expect(screen.getByTestId('c').props.className).toContain('border-primary');
+  expect(screen.getByTestId('c').props.className).not.toContain('border-border-strong');
+});

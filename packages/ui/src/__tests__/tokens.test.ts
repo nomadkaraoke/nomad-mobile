@@ -60,9 +60,24 @@ describe('WCAG AA contrast', () => {
   it.each([
     ['border-strong on bg', colors.borderStrong, colors.bg, 3.6],
     ['border-strong on card', colors.borderStrong, colors.card, 3.27],
-  ])('%s is at least 3:1 (a field boundary)', (_pair, fg, bg, ratio) => {
+  ])('%s is at least 3:1 (a control edge: text field, code box, chip)', (_pair, fg, bg, ratio) => {
     expect(contrast(fg, bg)).toBeGreaterThanOrEqual(AA_BOUNDARY);
     expect(contrast(fg, bg)).toBeCloseTo(ratio, 1);
+  });
+
+  it('the hairline `border` is below 3:1 everywhere, so it is never the edge of a control', () => {
+    for (const bg of [colors.bg, colors.card, colors.surfaceRaised]) expect(contrast(colors.border, bg)).toBeLessThan(AA_BOUNDARY);
+  });
+});
+
+describe('control edges at rest use border-strong', () => {
+  // Chips and code boxes are `card` filled and sit on `bg`: the edge must reach 3:1 against both.
+  const src = (file: string) => readFileSync(join(__dirname, '..', file), 'utf8');
+  const borderClasses = (file: string) => [...src(file).matchAll(/\bborder-(border-strong|border|primary|danger)\b/g)].map((m) => m[0]);
+
+  it.each(['Chip.tsx', 'CodeField.tsx', 'TextField.tsx'])('%s never draws its edge with the hairline token', (file) => {
+    expect(borderClasses(file)).toContain('border-border-strong');
+    expect(borderClasses(file)).not.toContain('border-border');
   });
 
   it('surface-raised separates from the card under it more than the card does from the page', () => {
