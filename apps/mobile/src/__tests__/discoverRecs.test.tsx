@@ -452,11 +452,12 @@ describe('discoverRecs', () => {
     expect(getRecs).toHaveBeenCalledTimes(2);
   });
 
-  it('no picks and no filters shows a one-line state; Make any song is still there', async () => {
+  it('no picks and no filters says so and offers to add artists; Make any song is still there', async () => {
     await signIn();
     getRecs.mockResolvedValue(recs([]));
     open();
-    expect(await screen.findByTestId('discover-picks-none')).toBeTruthy();
+    expect(await screen.findByTestId('discover-picks-none')).toHaveTextContent(/No picks yet/);
+    expect(screen.getByTestId('discover-picks-add-artists')).toBeTruthy();
     expect(screen.queryByTestId('discover-picks-empty')).toBeNull();
     expect(screen.getByTestId('discover-improve-card')).toBeTruthy();
     expect(screen.getByTestId('discover-make-any')).toBeTruthy();

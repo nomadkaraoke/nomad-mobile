@@ -594,7 +594,7 @@ describe('the cloud resolve fallback', () => {
   it('nothing at all: the no-results line and the make bar', async () => {
     mockState = state({ query: 'zzzz', resultsQuery: 'zzzz', identification: NONE });
     await renderDiscover();
-    expect(screen.getByText('No songs found for “zzzz”.')).toBeTruthy();
+    expect(screen.getByTestId('discover-no-results')).toHaveTextContent(/No songs found for “\u2068zzzz\u2069”/);
     expect(screen.getByTestId('make-bar')).toBeTruthy();
   });
 });

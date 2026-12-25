@@ -18,7 +18,10 @@
   "find": {
     "searchPlaceholder": "Search songs or artists",
     "popularHeading": "Popular for karaoke",
-    "noResults": "No songs found for “{query}”.",
+    "noResults": "No songs found for “{query}”",
+    "noResultsLibrary": "Only {library} songs were searched.",
+    "searchAllLibraries": "Search all libraries",
+    "describeIt": "Describe it",
     "makeAnySong": "Can't find it? Make any song",
     "karaokeVersions": "{count, plural, =0 {No karaoke versions yet} one {# karaoke version} other {# karaoke versions}}"
   },
@@ -80,7 +83,10 @@
     "picksRetry": "Try again",
     "picksEmpty": "No picks match these filters",
     "picksClear": "Clear filters",
-    "picksNone": "No picks yet. Add artists and songs you love to get some.",
+    "picksEmptyLibrary": "Only {library} songs are showing.",
+    "picksAllLibraries": "Show all libraries",
+    "picksNoneTitle": "No picks yet",
+    "picksNoneBody": "Add artists and songs you love to get some.",
     "improveTitle": "Improve your picks",
     "improveArtists": "Add artists and songs you love",
     "menuTitle": "{title} · {artist}",

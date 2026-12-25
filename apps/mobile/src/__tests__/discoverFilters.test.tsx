@@ -227,4 +227,15 @@ describe('discoverFilters', () => {
     await waitFor(() => expect(useRecFilters.getState().filters).toEqual(DEFAULT_REC_FILTERS));
     expect(useLibraryFilter.getState().filter).toBe('any');
   });
+
+  it('empty picks with a venue library on lead with Show all libraries, which keeps the other filters', async () => {
+    await open();
+    act(() => useLibraryFilter.getState().set('karafun'));
+    getRecs.mockResolvedValue(response([]));
+    await apply('decade', ['1980s']);
+    expect(await screen.findByTestId('discover-picks-empty')).toHaveTextContent(/Only KaraFun songs are showing/);
+    fireEvent.press(screen.getByTestId('discover-picks-all-libraries'));
+    expect(useLibraryFilter.getState().filter).toBe('any');
+    expect(useRecFilters.getState().filters.decade).toEqual(['1980s']);
+  });
 });

@@ -41,12 +41,13 @@ import { useSongFeedback } from "../../discover/useSongFeedback";
 import { useStateToast } from "../../ui/useStateToast";
 import { MakeBar } from "../../find/components/MakeBar";
 import { MissingCard } from "../../find/components/MissingCard";
+import { NoResults } from "../../find/components/NoResults";
 import { OfflineBanner } from "../../find/components/OfflineBanner";
 import { SimilarList, SongGroupRow } from "../../find/components/SimilarList";
 import { SongCard } from "../../find/components/SongCard";
 import { VersionList } from "../../find/components/VersionList";
 import { WhichOne } from "../../find/components/WhichOne";
-import { LibraryFilterPicker, useLibraryFilter } from "../../find/library";
+import { LIBRARY_LABEL_KEY, LibraryFilterPicker, useLibraryFilter } from "../../find/library";
 import {
   describeOutcome,
   makeOfferWhere,
@@ -152,6 +153,7 @@ export default function DiscoverScreen() {
   const hasVoice = useVoiceStore((s) => s.profile !== null);
   const filters = hasVoice ? storedFilters : withoutVoiceFilters(storedFilters);
   const library = useLibraryFilter((s) => s.filter);
+  const libraryName = t(LIBRARY_LABEL_KEY[library]);
   const recs = useRecommendations(filters);
   const feedback = useSongFeedback();
   // "Hidden from your picks · Undo", for as long as useSongFeedback keeps the hidden song (5 s).
@@ -520,11 +522,12 @@ export default function DiscoverScreen() {
             onOpen={guard((g: SongGroup) => openSong(g.song_key))}
           />
         ) : noResultsAreReal ? (
-          <Text variant="muted">
-            {t("find.noResults", {
-              query: describing ? describe.submitted : search.query,
-            })}
-          </Text>
+          <NoResults
+            query={describing ? describe.submitted : search.query}
+            library={library === "any" ? null : libraryName}
+            onAllLibraries={() => useLibraryFilter.getState().set("any")}
+            onDescribe={() => setDescribe((d) => ({ ...d, open: true }))}
+          />
         ) : null;
     }
   };
@@ -668,9 +671,14 @@ export default function DiscoverScreen() {
                 onlySingable && recs.data?.voiceProfile ? (
                   <PicksState kind="singableEmpty" onClear={() => useRecFilters.getState().set({ singable: false })} />
                 ) : filtersActive ? (
-                  <PicksState kind="empty" onClear={clearFilters} />
+                  <PicksState
+                    kind="empty"
+                    onClear={clearFilters}
+                    library={library === "any" ? undefined : libraryName}
+                    onAllLibraries={library === "any" ? undefined : () => useLibraryFilter.getState().set("any")}
+                  />
                 ) : (
-                  <PicksState kind="none" />
+                  <PicksState kind="none" onAddArtists={() => router.push("/discover/quiz?step=3" as Href)} />
                 )
               }
               ListFooterComponent={
