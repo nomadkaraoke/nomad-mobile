@@ -1,0 +1,22 @@
+# iOS dev client, right after a launch: the dev launcher opens the last app (or DEV_CLIENT_DEFAULT_LAUNCHER_URL) by itself,
+# but shows its server list for the ~10 s that takes. Tapping a server meanwhile loads the app a SECOND time: the first
+# copy was torn down mid-render (App crashed: SIGSEGV / SIGABRT) or replaced seconds later, under the flow's feet
+# ("make-bar not found"). 7 of 553 launches failed that way in the 2026-12-19…25 nightlies, 0 of 53 without the tap.
+# So: only tap when the list is still there once the launcher has given up (two requests, 10 s timeout each).
+appId: com.nomadkaraoke.mobile
+---
+- runFlow:
+    when:
+      visible: "DEVELOPMENT SERVERS"
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          notVisible: "DEVELOPMENT SERVERS"
+          timeout: 25000
+          optional: true
+      - runFlow:
+          when:
+            visible: "DEVELOPMENT SERVERS"
+          commands:
+            - tapOn:
+                text: "http://.*:${typeof METRO_PORT !== 'undefined' && METRO_PORT ? METRO_PORT : '8081'}"
