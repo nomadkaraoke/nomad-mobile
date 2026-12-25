@@ -133,10 +133,7 @@
   "song": {
     "artistLabel": "Előadó",
     "titleLabel": "Dal címe",
-    "hasKaraoke": "Létezik hozzá karaoke verzió",
     "makeIt": "Készítsd el · 1 kredit",
-    "noKaraoke": "Nem található hozzá karaoke verzió",
-    "hasKaraokeHint": "Ettől függetlenül elkészítheted a sajátodat az általad választott hanganyagból.",
     "noKaraokeHint": "Készíts belőle saját karaoke videót, készen az éneklésre és megosztásra.",
     "offlineMissing": "Offline módban vagy, és ez a dal nem szerepel az erre a telefonra mentett dallistában.",
     "offlineNote": "Offline · az erre a telefonra mentett dallistából",
@@ -1056,7 +1053,6 @@
         "shortest": "Legrövidebb elöl",
         "fit": "Illik a hangomhoz"
       },
-      "apply": "Alkalmaz",
       "chipGenre": "Műfaj",
       "chipMore": "Továbbiak…",
       "chipSort": "Rendezés",
@@ -1079,12 +1075,10 @@
     },
     "hiddenToast": "Elrejtve az ajánlataid közül",
     "improveArtists": "Adj hozzá kedvenc előadóidat és dalaidat",
-    "improveTitle": "Tedd pontosabbá az ajánlataidat",
     "libraryInfo": "KaraFun / Karaoke Version katalógus",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Helyszín zenei könyvtára",
     "loved": "Kedvenc",
-    "menuLoveIt": "Mentés a Dalaim közé",
     "menuNotForMe": "Nem nekem való",
     "menuOpen": "További lehetőségek ehhez: {title}",
     "offlinePicks": "Offline: legutóbbi ajánlataid megjelenítése",
@@ -1092,7 +1086,6 @@
     "picksEmpty": "Nincs a szűrőknek megfelelő ajánlat",
     "picksError": "Jelenleg nem sikerült betölteni az ajánlataidat.",
     "picksLoading": "Ajánlataid betöltése…",
-    "picksNone": "Még nincsenek ajánlatok. Adj hozzá kedvenc előadókat és dalokat a kezdéshez.",
     "picksOffline": "Offline vagy, és nincsenek legutóbbi ajánlatok mentve ezen a telefonon.",
     "picksWarming": "Ajánlataid előkészítése…",
     "quizCardBody": "Válassz néhány műfajt és előadót, akiket szeretsz.",
@@ -1128,12 +1121,8 @@
     "signInForPicksBody": "Mondd el, mit szeretsz, és mi olyan karaoke dalokat választunk, amiket imádni fogsz énekelni.",
     "libraryAny": "Bármilyen",
     "libraryCommunity": "Közösségi",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Próbáld újra",
     "signInForPicksAction": "Bejelentkezés",
-    "menuSaved": "Mentve",
-    "menuAddToSetlist": "Hozzáadás a dallistához",
-    "menuMarkSung": "Megjelölés elénekeltként",
     "signInCardAction": "Kérem az ajánlásaimat",
     "signInCardBody": "Mondd el, mit szeretsz, és válogatunk neked dalokat.",
     "signInCardTitle": "Találj olyan dalokat, amelyeket imádsz majd énekelni",
@@ -1482,10 +1471,6 @@
       "truncated": "Ez a fájl hiányosnak tűnik, így előfordulhat, hogy az előzményeid egy része hiányzik. Ha teheted, töltsd le újra a Spotify e-mailjéből.",
       "waiting": "Várakozás a kapcsolatra"
     },
-    "improve": {
-      "connect": "Csatlakoztasd a zenéidet",
-      "stale": "Csatlakoztasd a Spotify-t a ListenBrainz-hez, hogy megérkezzenek az új meghallgatások"
-    },
     "intro": "Mondd el nekünk, mit hallgatsz valójában, és az ajánlataid sokkal jobbak lesznek. Mindegyik kiegészíti a többit.",
     "lastfm": {
       "intro": "Add meg a Last.fm-felhasználónevedet, és beolvassuk a scrobble-jeidet, hogy megtaláljuk az általad ismert dalokat.",
@@ -1713,7 +1698,6 @@
   },
   "fit": {
     "fits": "Illik a hangodhoz",
-    "improveVoice": "Keress a hangodhoz illő dalokat",
     "keysDown": "{n, plural, one {Próbáld meg # félhanggal lejjebb} other {Próbáld meg # félhanggal lejjebb}}",
     "keysUp": "{n, plural, one {Próbáld meg # félhanggal feljebb} other {Próbáld meg # félhanggal feljebb}}",
     "octaveDown": "Egy oktávval lejjebb illik hozzád",
@@ -1876,7 +1860,6 @@
         "too_low": "Túl mély"
       },
       "prefill": "A legmagasabb kitartott hangod {high}, a legmélyebb {low} volt",
-      "required": "Az első kettő megadása kötelező. A többit kihagyhatod, ha szeretnéd.",
       "sing": {
         "q": "Elénekelnéd karaokén?",
         "yes_other_key": "Igen, más hangnemben",

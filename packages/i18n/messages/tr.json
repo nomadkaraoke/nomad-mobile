@@ -133,10 +133,7 @@
   "song": {
     "artistLabel": "Sanatçı",
     "titleLabel": "Şarkı adı",
-    "hasKaraoke": "Karaoke sürümleri mevcut",
     "makeIt": "Oluştur · 1 kredi",
-    "noKaraoke": "Karaoke sürümü bulunamadı",
-    "hasKaraokeHint": "Yine de seçtiğin ses dosyasından kendi karaoke videonu yapabilirsin.",
     "noKaraokeHint": "Şarkı söylemeye ve paylaşmaya hazır, kendi karaoke videonu oluştur.",
     "offlineMissing": "Çevrimdışısın ve bu şarkı telefonuna kaydedilen şarkı listesinde bulunmuyor.",
     "offlineNote": "Çevrimdışı · Bu telefona kaydedilen şarkı listesinden",
@@ -1056,7 +1053,6 @@
         "shortest": "Önce en kısa",
         "fit": "Sesime uygun"
       },
-      "apply": "Uygula",
       "chipGenre": "Tür",
       "chipMore": "Daha fazla…",
       "chipSort": "Sırala",
@@ -1079,12 +1075,10 @@
     },
     "hiddenToast": "Seçimlerinden gizlendi",
     "improveArtists": "Sevdiğin sanatçıları ve şarkıları ekle",
-    "improveTitle": "Seçimlerini geliştir",
     "libraryInfo": "KaraFun / Karaoke Version kataloğu",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Mekân arşivi",
     "loved": "Sevilenler",
-    "menuLoveIt": "Şarkılarıma kaydet",
     "menuNotForMe": "Bana göre değil",
     "menuOpen": "{title} için daha fazla seçenek",
     "offlinePicks": "Çevrimdışı: son seçimlerin gösteriliyor",
@@ -1092,7 +1086,6 @@
     "picksEmpty": "Bu filtrelere uyan seçim bulunamadı",
     "picksError": "Seçimlerin şu anda yüklenemedi.",
     "picksLoading": "Seçimlerin yükleniyor…",
-    "picksNone": "Henüz bir seçimin yok. Öneri almak için sevdiğin sanatçıları ve şarkıları ekle.",
     "picksOffline": "Çevrimdışısın ve bu telefonda kayıtlı son seçimlerin bulunmuyor.",
     "picksWarming": "Seçimlerin hazırlanıyor…",
     "quizCardBody": "Sevdiğin birkaç tür ve sanatçı seç.",
@@ -1128,12 +1121,8 @@
     "signInForPicksBody": "Bize nelerden hoşlandığını söyle, sana söylemeyi çok seveceğin karaoke şarkıları seçelim.",
     "libraryAny": "Fark Etmez",
     "libraryCommunity": "Topluluk",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Tekrar dene",
     "signInForPicksAction": "Giriş yap",
-    "menuSaved": "Kaydedildi",
-    "menuAddToSetlist": "Çalma listesine ekle",
-    "menuMarkSung": "Söylendi olarak işaretle",
     "signInCardAction": "Önerilerimi getir",
     "signInCardBody": "Nelerden hoşlandığını anlat, senin için şarkılar seçelim.",
     "signInCardTitle": "Söylemeyi seveceğin şarkıları bul",
@@ -1482,10 +1471,6 @@
       "truncated": "Bu dosya eksik görünüyor, bu nedenle geçmişinin bir kısmı eksik olabilir. Mümkünse Spotify'ın e-postasından tekrar indir.",
       "waiting": "Bağlantı bekleniyor"
     },
-    "improve": {
-      "connect": "Müziğini bağla",
-      "stale": "Yeni dinlemelerin gelmesi için Spotify'ı ListenBrainz'e bağla"
-    },
     "intro": "Gerçekte ne dinlediğini bize söyle, sana özel seçimler çok daha iyi olsun. Bunların her biri diğerine katkı sağlar.",
     "lastfm": {
       "intro": "Bildiğin şarkıları bulabilmemiz için Last.fm kullanıcı adını gir, scrobble'larını okuyalım.",
@@ -1713,7 +1698,6 @@
   },
   "fit": {
     "fits": "Sesine uygun",
-    "improveVoice": "Sesine uygun şarkıları bul",
     "keysDown": "{n, plural, one {# yarım ses pesten dene} other {# yarım ses pesten dene}}",
     "keysUp": "{n, plural, one {# yarım ses tizden dene} other {# yarım ses tizden dene}}",
     "octaveDown": "Bir oktav pesten uygun",
@@ -1876,7 +1860,6 @@
         "too_low": "Çok pes"
       },
       "prefill": "Tuttuğun en yüksek nota {high}, en pes {low}",
-      "required": "İlk ikisi zorunlu. İstersen gerisini atlayabilirsin.",
       "sing": {
         "q": "Bunu karaokede söyler miydin?",
         "yes_other_key": "Evet, farklı bir tonda",

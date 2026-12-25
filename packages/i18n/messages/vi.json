@@ -133,10 +133,7 @@
   "song": {
     "artistLabel": "Nghệ sĩ",
     "titleLabel": "Tên bài hát",
-    "hasKaraoke": "Đã có bản karaoke",
     "makeIt": "Tạo ngay · 1 credit",
-    "noKaraoke": "Không tìm thấy bản karaoke",
-    "hasKaraokeHint": "Bạn vẫn có thể tự tạo bản riêng từ âm thanh bạn chọn.",
     "noKaraokeHint": "Tự tạo video karaoke cho bài này, sẵn sàng để hát và chia sẻ.",
     "offlineMissing": "Bạn đang ngoại tuyến và bài hát này không có trong danh sách đã lưu trên điện thoại này.",
     "offlineNote": "Ngoại tuyến · từ danh sách bài hát đã lưu trên điện thoại này",
@@ -1056,7 +1053,6 @@
         "shortest": "Ngắn nhất trước",
         "fit": "Hợp giọng tôi"
       },
-      "apply": "Áp dụng",
       "chipGenre": "Thể loại",
       "chipMore": "Thêm…",
       "chipSort": "Sắp xếp",
@@ -1079,12 +1075,10 @@
     },
     "hiddenToast": "Đã ẩn khỏi gợi ý dành cho bạn",
     "improveArtists": "Thêm nghệ sĩ và bài hát bạn yêu thích",
-    "improveTitle": "Cải thiện gợi ý cho bạn",
     "libraryInfo": "Danh mục KaraFun / Karaoke Version",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Thư viện quán",
     "loved": "Đã thích",
-    "menuLoveIt": "Lưu vào Bài hát của tôi",
     "menuNotForMe": "Không hợp với mình",
     "menuOpen": "Tùy chọn khác cho {title}",
     "offlinePicks": "Ngoại tuyến: đang hiển thị các gợi ý gần nhất của bạn",
@@ -1092,7 +1086,6 @@
     "picksEmpty": "Không có bài hát nào khớp với bộ lọc này",
     "picksError": "Hiện không thể tải các gợi ý cho bạn.",
     "picksLoading": "Đang tải gợi ý cho bạn…",
-    "picksNone": "Chưa có gợi ý nào. Hãy thêm nghệ sĩ và bài hát bạn yêu thích để nhận gợi ý nhé.",
     "picksOffline": "Bạn đang ngoại tuyến và chưa có gợi ý gần đây nào được lưu trên điện thoại này.",
     "picksWarming": "Đang chuẩn bị gợi ý cho bạn…",
     "quizCardBody": "Chọn một vài thể loại và nghệ sĩ bạn yêu thích.",
@@ -1128,12 +1121,8 @@
     "signInForPicksBody": "Hãy cho chúng tôi biết sở thích của bạn và chúng tôi sẽ gợi ý những bài karaoke bạn sẽ mê tít khi hát.",
     "libraryAny": "Bất kỳ",
     "libraryCommunity": "Cộng đồng",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Thử lại",
     "signInForPicksAction": "Đăng nhập",
-    "menuSaved": "Đã lưu",
-    "menuAddToSetlist": "Thêm vào danh sách bài hát",
-    "menuMarkSung": "Đánh dấu đã hát",
     "signInCardAction": "Xem gợi ý cho tôi",
     "signInCardBody": "Hãy cho chúng tôi biết sở thích của bạn và chúng tôi sẽ gợi ý bài hát cho bạn.",
     "signInCardTitle": "Tìm những bài hát bạn sẽ thích hát",
@@ -1482,10 +1471,6 @@
       "truncated": "Tệp này có vẻ chưa hoàn chỉnh, nên một phần lịch sử của bạn có thể bị thiếu. Nếu có thể, bạn hãy tải lại tệp từ email của Spotify.",
       "waiting": "Đang chờ kết nối"
     },
-    "improve": {
-      "connect": "Kết nối âm nhạc của bạn",
-      "stale": "Kết nối Spotify với ListenBrainz để cập nhật các bài nghe mới"
-    },
     "intro": "Hãy chia sẻ những gì bạn thực sự nghe để nhận được gợi ý chuẩn xác hơn nhiều. Mỗi nguồn kết nối đều sẽ bổ sung thêm cho nhau.",
     "lastfm": {
       "intro": "Nhập tên người dùng Last.fm của bạn và chúng tôi sẽ đọc các scrobble để tìm những bài hát bạn quen thuộc.",
@@ -1713,7 +1698,6 @@
   },
   "fit": {
     "fits": "Hợp với giọng của bạn",
-    "improveVoice": "Tìm các bài hát hợp với giọng của bạn",
     "keysDown": "{n, plural, other {Thử hạ # tông}}",
     "keysUp": "{n, plural, other {Thử tăng # tông}}",
     "octaveDown": "Hợp khi hạ một quãng tám",
@@ -1876,7 +1860,6 @@
         "too_low": "Quá thấp"
       },
       "prefill": "Nốt ngân cao nhất của bạn là {high}, thấp nhất là {low}",
-      "required": "Chỉ bắt buộc hai câu đầu tiên. Bạn có thể bỏ qua phần còn lại nếu muốn.",
       "sing": {
         "q": "Bạn có chọn bài này khi đi hát karaoke không?",
         "yes_other_key": "Có, nhưng đổi tông khác",

@@ -133,10 +133,7 @@
   "song": {
     "artistLabel": "Artist",
     "titleLabel": "Titlul melodiei",
-    "hasKaraoke": "Există versiuni karaoke",
     "makeIt": "Creează · 1 credit",
-    "noKaraoke": "Nu s-a găsit nicio versiune karaoke",
-    "hasKaraokeHint": "Poți totuși să-ți creezi propria versiune, din fișierul audio pe care îl alegi.",
     "noKaraokeHint": "Creează-ți propriul videoclip karaoke cu această piesă, gata de cântat și distribuit.",
     "offlineMissing": "Ești offline, iar această melodie nu se află în lista salvată pe acest telefon.",
     "offlineNote": "Offline · din lista de melodii salvată pe acest telefon",
@@ -1056,7 +1053,6 @@
         "shortest": "Cele mai scurte întâi",
         "fit": "Se potrivește cu vocea mea"
       },
-      "apply": "Aplică",
       "chipGenre": "Gen",
       "chipMore": "Mai multe…",
       "chipSort": "Sortează",
@@ -1079,12 +1075,10 @@
     },
     "hiddenToast": "Ascunsă din recomandările tale",
     "improveArtists": "Adaugă artiști și piese pe care le iubești",
-    "improveTitle": "Îmbunătățește-ți recomandările",
     "libraryInfo": "Catalogul KaraFun / Karaoke Version",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Catalogul localului",
     "loved": "Favorite",
-    "menuLoveIt": "Salvează în Piesele mele",
     "menuNotForMe": "Nu e pentru mine",
     "menuOpen": "Mai multe opțiuni pentru {title}",
     "offlinePicks": "Offline: se afișează ultimele tale recomandări",
@@ -1092,7 +1086,6 @@
     "picksEmpty": "Nicio recomandare nu se potrivește cu aceste filtre",
     "picksError": "Nu s-au putut încărca recomandările tale acum.",
     "picksLoading": "Se încarcă recomandările tale…",
-    "picksNone": "Nicio recomandare încă. Adaugă artiști și piese pe care le iubești pentru a primi sugestii.",
     "picksOffline": "Ești offline și nu există recomandări recente salvate pe acest telefon.",
     "picksWarming": "Pregătim recomandările tale…",
     "quizCardBody": "Alege câteva genuri și artiști pe care îi iubești.",
@@ -1128,12 +1121,8 @@
     "signInForPicksBody": "Spune-ne ce îți place și vom alege piese de karaoke pe care vei adora să le cânți.",
     "libraryAny": "Oricare",
     "libraryCommunity": "Comunitate",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Încearcă din nou",
     "signInForPicksAction": "Conectează-te",
-    "menuSaved": "Salvat",
-    "menuAddToSetlist": "Adaugă în setlist",
-    "menuMarkSung": "Marchează ca fiind cântată",
     "signInCardAction": "Vezi recomandările mele",
     "signInCardBody": "Spune-ne ce îți place și noi vom alege melodii pentru tine.",
     "signInCardTitle": "Găsește melodii pe care vei adora să le cânți",
@@ -1482,10 +1471,6 @@
       "truncated": "Acest fișier pare incomplet, așa că o parte din istoric ar putea lipsi. Dacă poți, descarcă-l din nou din e-mailul de la Spotify.",
       "waiting": "Se așteaptă conexiunea"
     },
-    "improve": {
-      "connect": "Conectează-ți muzica",
-      "stale": "Conectează Spotify la ListenBrainz pentru a primi noile ascultări"
-    },
     "intro": "Spune-ne ce asculți cu adevărat, iar recomandările tale vor fi mult mai bune. Fiecare sursă le completează pe celelalte.",
     "lastfm": {
       "intro": "Introdu numele tău de utilizator Last.fm și îți vom citi scrobble-urile pentru a găsi melodiile pe care le cunoști.",
@@ -1713,7 +1698,6 @@
   },
   "fit": {
     "fits": "Se potrivește cu vocea ta",
-    "improveVoice": "Găsește melodii care se potrivesc cu vocea ta",
     "keysDown": "{n, plural, one {Încearc-o cu # semiton mai jos} few {Încearc-o cu # semitonuri mai jos} other {Încearc-o cu # de semitonuri mai jos}}",
     "keysUp": "{n, plural, one {Încearc-o cu # semiton mai sus} few {Încearc-o cu # semitonuri mai sus} other {Încearc-o cu # de semitonuri mai sus}}",
     "octaveDown": "Se potrivește cu o octavă mai jos",
@@ -1876,7 +1860,6 @@
         "too_low": "Prea jos"
       },
       "prefill": "Cea mai înaltă notă susținută a fost {high}, cea mai joasă {low}",
-      "required": "Primele două sunt obligatorii. Treci peste restul dacă vrei.",
       "sing": {
         "q": "Ai cânta-o la karaoke?",
         "yes_other_key": "Da, într-o altă tonalitate",

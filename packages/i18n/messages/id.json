@@ -133,10 +133,7 @@
   "song": {
     "artistLabel": "Artis",
     "titleLabel": "Judul lagu",
-    "hasKaraoke": "Versi karaoke tersedia",
     "makeIt": "Buat · 1 kredit",
-    "noKaraoke": "Versi karaoke tidak ditemukan",
-    "hasKaraokeHint": "Kamu masih bisa membuatnya sendiri dari audio yang kamu pilih.",
     "noKaraokeHint": "Buat video karaokemu sendiri, siap dinyanyikan dan dibagikan.",
     "offlineMissing": "Anda sedang offline, dan lagu ini tidak ada di daftar lagu yang tersimpan di ponsel ini.",
     "offlineNote": "Offline · dari daftar lagu yang tersimpan di ponsel ini",
@@ -1056,7 +1053,6 @@
         "shortest": "Terpendek dulu",
         "fit": "Sesuai suara saya"
       },
-      "apply": "Terapkan",
       "chipGenre": "Genre",
       "chipMore": "Lainnya…",
       "chipSort": "Urutkan",
@@ -1079,12 +1075,10 @@
     },
     "hiddenToast": "Disembunyikan dari pilihan Anda",
     "improveArtists": "Tambahkan artis dan lagu favorit Anda",
-    "improveTitle": "Tingkatkan rekomendasi Anda",
     "libraryInfo": "Katalog KaraFun / Karaoke Version",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Katalog tempat",
     "loved": "Favorit",
-    "menuLoveIt": "Simpan ke Lagu Saya",
     "menuNotForMe": "Bukan untuk saya",
     "menuOpen": "Opsi lainnya untuk {title}",
     "offlinePicks": "Offline: menampilkan pilihan terakhir Anda",
@@ -1092,7 +1086,6 @@
     "picksEmpty": "Tidak ada pilihan yang cocok dengan filter ini",
     "picksError": "Tidak dapat memuat pilihan Anda saat ini.",
     "picksLoading": "Memuat pilihan Anda…",
-    "picksNone": "Belum ada pilihan. Tambahkan artis dan lagu favorit Anda untuk mendapatkannya.",
     "picksOffline": "Anda sedang offline, dan tidak ada pilihan terbaru yang tersimpan di ponsel ini.",
     "picksWarming": "Menyiapkan pilihan Anda…",
     "quizCardBody": "Pilih beberapa genre dan artis favorit Anda.",
@@ -1128,12 +1121,8 @@
     "signInForPicksBody": "Beri tahu kami apa yang Anda sukai dan kami akan memilihkan lagu karaoke yang pasti Anda suka nyanyikan.",
     "libraryAny": "Apa saja",
     "libraryCommunity": "Komunitas",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Coba lagi",
     "signInForPicksAction": "Masuk",
-    "menuSaved": "Tersimpan",
-    "menuAddToSetlist": "Tambah ke setlist",
-    "menuMarkSung": "Tandai sudah dinyanyikan",
     "signInCardAction": "Dapatkan rekomendasi saya",
     "signInCardBody": "Beri tahu kami lagu yang Anda suka, dan kami akan memilihkan lagu untuk Anda.",
     "signInCardTitle": "Temukan lagu yang akan Anda suka nyanyikan",
@@ -1482,10 +1471,6 @@
       "truncated": "File ini tampaknya tidak lengkap, sehingga sebagian riwayat Anda mungkin hilang. Jika bisa, unduh lagi dari email Spotify.",
       "waiting": "Menunggu koneksi"
     },
-    "improve": {
-      "connect": "Hubungkan musik Anda",
-      "stale": "Hubungkan Spotify ke ListenBrainz agar riwayat mendengarkan baru masuk"
-    },
     "intro": "Beri tahu kami apa yang benar-benar Anda dengarkan agar pilihan lagu Anda makin pas. Masing-masing saling melengkapi.",
     "lastfm": {
       "intro": "Masukkan nama pengguna Last.fm Anda dan kami akan membaca scrobble Anda untuk menemukan lagu yang Anda tahu.",
@@ -1713,7 +1698,6 @@
   },
   "fit": {
     "fits": "Sesuai suara Anda",
-    "improveVoice": "Temukan lagu yang sesuai dengan suara Anda",
     "keysDown": "{n, plural, other {Coba turunkan # nada}}",
     "keysUp": "{n, plural, other {Coba naikkan # nada}}",
     "octaveDown": "Pas turun satu oktaf",
@@ -1876,7 +1860,6 @@
         "too_low": "Terlalu rendah"
       },
       "prefill": "Nada tahan tertinggi Anda adalah {high}, terendah {low}",
-      "required": "Dua yang pertama wajib diisi. Lewati sisanya jika mau.",
       "sing": {
         "q": "Mau menyanyikannya saat karaoke?",
         "yes_other_key": "Ya, di nada dasar berbeda",

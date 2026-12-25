@@ -133,10 +133,7 @@
   "song": {
     "artistLabel": "Artist",
     "titleLabel": "Sangtittel",
-    "hasKaraoke": "Karaokeversjoner finnes",
     "makeIt": "Lag den · 1 kreditt",
-    "noKaraoke": "Ingen karaokeversjon funnet",
-    "hasKaraokeHint": "Du kan fortsatt lage din egen, basert på lyden du velger.",
     "noKaraokeHint": "Lag din egen karaokevideo av den, klar til å synges og deles.",
     "offlineMissing": "Du er frakoblet, og denne sangen finnes ikke i sanglisten som er lagret på denne telefonen.",
     "offlineNote": "Frakoblet · fra sanglisten som er lagret på denne telefonen",
@@ -1056,7 +1053,6 @@
         "shortest": "Korteste først",
         "fit": "Passer til stemmen min"
       },
-      "apply": "Bruk",
       "chipGenre": "Sjanger",
       "chipMore": "Mer…",
       "chipSort": "Sorter",
@@ -1079,12 +1075,10 @@
     },
     "hiddenToast": "Skjult fra anbefalingene dine",
     "improveArtists": "Legg til artister og sanger du elsker",
-    "improveTitle": "Forbedre anbefalingene dine",
     "libraryInfo": "KaraFun / Karaoke Version-katalog",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Lokalets sangutvalg",
     "loved": "Elsket",
-    "menuLoveIt": "Lagre i Mine sanger",
     "menuNotForMe": "Ikke noe for meg",
     "menuOpen": "Flere alternativer for {title}",
     "offlinePicks": "Frakoblet: viser dine siste anbefalinger",
@@ -1092,7 +1086,6 @@
     "picksEmpty": "Ingen anbefalinger passer til disse filtrene",
     "picksError": "Kunne ikke laste inn anbefalingene dine akkurat nå.",
     "picksLoading": "Laster inn anbefalingene dine…",
-    "picksNone": "Ingen anbefalinger ennå. Legg til artister og sanger du elsker for å få noen.",
     "picksOffline": "Du er frakoblet, og ingen nylige anbefalinger er lagret på denne telefonen.",
     "picksWarming": "Klargjør anbefalingene dine…",
     "quizCardBody": "Velg noen sjangre og artister du elsker.",
@@ -1128,12 +1121,8 @@
     "signInForPicksBody": "Fortell oss hva du liker, så finner vi karaokesanger du vil elske å synge.",
     "libraryAny": "Hvilken som helst",
     "libraryCommunity": "Community",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Prøv igjen",
     "signInForPicksAction": "Logg inn",
-    "menuSaved": "Lagret",
-    "menuAddToSetlist": "Legg til i spilleliste",
-    "menuMarkSung": "Marker som sunget",
     "signInCardAction": "Få mine anbefalinger",
     "signInCardBody": "Fortell oss hva du liker, så velger vi sanger for deg.",
     "signInCardTitle": "Finn sanger du vil elske å synge",
@@ -1482,10 +1471,6 @@
       "truncated": "Denne filen ser ufullstendig ut, så deler av historikken din kan mangle. Last den gjerne ned på nytt fra e-posten fra Spotify hvis du kan.",
       "waiting": "Venter på tilkobling"
     },
-    "improve": {
-      "connect": "Koble til musikken din",
-      "stale": "Koble Spotify til ListenBrainz slik at nye avspillinger registreres"
-    },
     "intro": "Fortell oss hva du faktisk lytter til, så blir forslagene dine mye bedre. Hver kilde bygger videre på de andre.",
     "lastfm": {
       "intro": "Skriv inn Last.fm-brukernavnet ditt, så leser vi scrobblingene dine for å finne sanger du kan.",
@@ -1713,7 +1698,6 @@
   },
   "fit": {
     "fits": "Passer til stemmen din",
-    "improveVoice": "Finn sanger som passer til stemmen din",
     "keysDown": "{n, plural, one {Prøv den # halvtone ned} other {Prøv den # halvtoner ned}}",
     "keysUp": "{n, plural, one {Prøv den # halvtone opp} other {Prøv den # halvtoner opp}}",
     "octaveDown": "Passer én oktav ned",
@@ -1876,7 +1860,6 @@
         "too_low": "For mørk"
       },
       "prefill": "Den høyeste holdte tonen din var {high}, laveste {low}",
-      "required": "De to første må fylles ut. Hopp over resten om du vil.",
       "sing": {
         "q": "Ville du sunget den på karaoke?",
         "yes_other_key": "Ja, i en annen toneart",

@@ -133,10 +133,7 @@
   "song": {
     "artistLabel": "Artista",
     "titleLabel": "Titolo della canzone",
-    "hasKaraoke": "Esistono versioni karaoke",
     "makeIt": "Crea · 1 credito",
-    "noKaraoke": "Nessuna versione karaoke trovata",
-    "hasKaraokeHint": "Puoi comunque creare la tua versione, a partire dall'audio che scegli.",
     "noKaraokeHint": "Crea il tuo video karaoke del brano, pronto da cantare e condividere.",
     "offlineMissing": "Sei offline e questo brano non è presente nell'elenco salvato su questo telefono.",
     "offlineNote": "Offline · dall'elenco dei brani salvato su questo telefono",
@@ -1056,7 +1053,6 @@
         "shortest": "Prima i più brevi",
         "fit": "Adatta alla mia voce"
       },
-      "apply": "Applica",
       "chipGenre": "Genere",
       "chipMore": "Altro…",
       "chipSort": "Ordina",
@@ -1079,12 +1075,10 @@
     },
     "hiddenToast": "Nascosto dai tuoi consigliati",
     "improveArtists": "Aggiungi artisti e brani che ami",
-    "improveTitle": "Migliora i tuoi consigliati",
     "libraryInfo": "Catalogo KaraFun / Karaoke Version",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Catalogo del locale",
     "loved": "Preferiti",
-    "menuLoveIt": "Salva nei Miei brani",
     "menuNotForMe": "Non fa per me",
     "menuOpen": "Altre opzioni per {title}",
     "offlinePicks": "Offline: visualizzazione degli ultimi brani scelti per te",
@@ -1092,7 +1086,6 @@
     "picksEmpty": "Nessun brano corrisponde a questi filtri",
     "picksError": "Impossibile caricare i tuoi brani consigliati in questo momento.",
     "picksLoading": "Caricamento dei tuoi brani consigliati…",
-    "picksNone": "Ancora nessun brano consigliato. Aggiungi artisti e brani che ami per iniziare.",
     "picksOffline": "Sei offline e non ci sono selezioni recenti salvate su questo telefono.",
     "picksWarming": "Stiamo preparando i tuoi brani consigliati…",
     "quizCardBody": "Scegli alcuni generi e artisti che ami.",
@@ -1128,12 +1121,8 @@
     "signInForPicksBody": "Dicci cosa ti piace e sceglieremo i brani karaoke che adorerai cantare.",
     "libraryAny": "Qualsiasi",
     "libraryCommunity": "Community",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Riprova",
     "signInForPicksAction": "Accedi",
-    "menuSaved": "Salvato",
-    "menuAddToSetlist": "Aggiungi alla scaletta",
-    "menuMarkSung": "Segna come cantata",
     "signInCardAction": "Scopri i miei brani",
     "signInCardBody": "Dicci cosa ti piace e sceglieremo i brani per te.",
     "signInCardTitle": "Trova brani che adorerai cantare",
@@ -1482,10 +1471,6 @@
       "truncated": "Questo file sembra incompleto, quindi parte della tua cronologia potrebbe mancare. Se puoi, scaricalo di nuovo dall'email di Spotify.",
       "waiting": "In attesa di connessione"
     },
-    "improve": {
-      "connect": "Connetti la tua musica",
-      "stale": "Connetti Spotify a ListenBrainz per ricevere i nuovi ascolti"
-    },
     "intro": "Dicci cosa ascolti davvero e i tuoi brani consigliati miglioreranno notevolmente. Ogni opzione si aggiunge alle altre.",
     "lastfm": {
       "intro": "Inserisci il tuo nome utente Last.fm e leggeremo i tuoi scrobble per trovare i brani che conosci.",
@@ -1713,7 +1698,6 @@
   },
   "fit": {
     "fits": "Adatta alla tua voce",
-    "improveVoice": "Trova brani adatti alla tua voce",
     "keysDown": "{n, plural, one {Provala # semitono sotto} other {Provala # semitoni sotto}}",
     "keysUp": "{n, plural, one {Provala # semitono sopra} other {Provala # semitoni sopra}}",
     "octaveDown": "Adatta un'ottava sotto",
@@ -1876,7 +1860,6 @@
         "too_low": "Troppo bassa"
       },
       "prefill": "La tua nota tenuta più alta è stata {high}, la più bassa {low}",
-      "required": "Le prime due sono obbligatorie. Salta il resto se preferisci.",
       "sing": {
         "q": "Lo canteresti al karaoke?",
         "yes_other_key": "Sì, in un'altra tonalità",

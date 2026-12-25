@@ -133,10 +133,7 @@
   "song": {
     "artistLabel": "Artiest",
     "titleLabel": "Titel van het nummer",
-    "hasKaraoke": "Karaokeversies beschikbaar",
     "makeIt": "Maken · 1 credit",
-    "noKaraoke": "Geen karaokeversie gevonden",
-    "hasKaraokeHint": "Je kunt nog steeds je eigen versie maken, op basis van de audio die je kiest.",
     "noKaraokeHint": "Maak er je eigen karaokevideo van, klaar om te zingen en te delen.",
     "offlineMissing": "Je bent offline en dit nummer staat niet in de nummerslijst die op deze telefoon is opgeslagen.",
     "offlineNote": "Offline · uit de nummerslijst die op deze telefoon is opgeslagen",
@@ -1056,7 +1053,6 @@
         "shortest": "Kortste eerst",
         "fit": "Past bij mijn stem"
       },
-      "apply": "Toepassen",
       "chipGenre": "Genre",
       "chipMore": "Meer…",
       "chipSort": "Sorteer",
@@ -1079,12 +1075,10 @@
     },
     "hiddenToast": "Verborgen uit je selectie",
     "improveArtists": "Voeg artiesten en nummers toe waar je van houdt",
-    "improveTitle": "Verbeter je selectie",
     "libraryInfo": "KaraFun / Karaoke Version-catalogus",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Locatiecatalogus",
     "loved": "Favoriet",
-    "menuLoveIt": "Opslaan in Mijn nummers",
     "menuNotForMe": "Niks voor mij",
     "menuOpen": "Meer opties voor {title}",
     "offlinePicks": "Offline: toont je laatste selecties",
@@ -1092,7 +1086,6 @@
     "picksEmpty": "Geen selecties die overeenkomen met deze filters",
     "picksError": "Kon je selecties nu niet laden.",
     "picksLoading": "Je selecties laden…",
-    "picksNone": "Nog geen selecties. Voeg artiesten en nummers toe waar je van houdt om aanbevelingen te krijgen.",
     "picksOffline": "Je bent offline en er zijn geen recente selecties op deze telefoon opgeslagen.",
     "picksWarming": "Je selecties klaarmaken…",
     "quizCardBody": "Kies een paar genres en artiesten waar je van houdt.",
@@ -1128,12 +1121,8 @@
     "signInForPicksBody": "Vertel ons wat je leuk vindt en we kiezen karaokenummers die je met plezier zingt.",
     "libraryAny": "Maakt niet uit",
     "libraryCommunity": "Community",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Probeer opnieuw",
     "signInForPicksAction": "Inloggen",
-    "menuSaved": "Opgeslagen",
-    "menuAddToSetlist": "Toevoegen aan setlist",
-    "menuMarkSung": "Markeren als gezongen",
     "signInCardAction": "Bekijk mijn suggesties",
     "signInCardBody": "Vertel ons wat je leuk vindt en wij kiezen nummers voor je uit.",
     "signInCardTitle": "Vind nummers die je geweldig vindt om te zingen",
@@ -1482,10 +1471,6 @@
       "truncated": "Dit bestand lijkt onvolledig, waardoor een deel van je geschiedenis mogelijk ontbreekt. Download het zo mogelijk opnieuw uit de e-mail van Spotify.",
       "waiting": "Wachten op verbinding"
     },
-    "improve": {
-      "connect": "Verbind je muziek",
-      "stale": "Verbind Spotify met ListenBrainz zodat nieuwe luisterbeurten binnenkomen"
-    },
     "intro": "Vertel ons waar je echt naar luistert, dan worden je suggesties veel beter. Elk hiervan bouwt voort op de rest.",
     "lastfm": {
       "intro": "Voer je Last.fm-gebruikersnaam in en we lezen je scrobbles om nummers te vinden die je kent.",
@@ -1713,7 +1698,6 @@
   },
   "fit": {
     "fits": "Past bij je stem",
-    "improveVoice": "Vind nummers die bij je stem passen",
     "keysDown": "{n, plural, one {Probeer het # halve toon lager} other {Probeer het # halve tonen lager}}",
     "keysUp": "{n, plural, one {Probeer het # halve toon hoger} other {Probeer het # halve tonen hoger}}",
     "octaveDown": "Past een octaaf lager",
@@ -1876,7 +1860,6 @@
         "too_low": "Te laag"
       },
       "prefill": "Je hoogste vastgehouden noot was {high}, laagste {low}",
-      "required": "De eerste twee zijn verplicht. Sla de rest over als je wilt.",
       "sing": {
         "q": "Zou je dit zingen bij karaoke?",
         "yes_other_key": "Ja, in een andere toonsoort",

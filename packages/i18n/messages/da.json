@@ -133,10 +133,7 @@
   "song": {
     "artistLabel": "Kunstner",
     "titleLabel": "Sangtitel",
-    "hasKaraoke": "Der findes karaoke-versioner",
     "makeIt": "Lav den · 1 kredit",
-    "noKaraoke": "Ingen karaoke-version fundet",
-    "hasKaraokeHint": "Du kan stadig lave din egen ud fra den lydfil, du vælger.",
     "noKaraokeHint": "Lav din egen karaokevideo af den, klar til at synge og dele.",
     "offlineMissing": "Du er offline, og denne sang findes ikke i sanglisten, der er gemt på denne telefon.",
     "offlineNote": "Offline · fra sanglisten gemt på denne telefon",
@@ -1056,7 +1053,6 @@
         "shortest": "Korteste først",
         "fit": "Passer til min stemme"
       },
-      "apply": "Anvend",
       "chipGenre": "Genre",
       "chipMore": "Mere…",
       "chipSort": "Sortér",
@@ -1079,12 +1075,10 @@
     },
     "hiddenToast": "Skjult fra dine anbefalinger",
     "improveArtists": "Tilføj kunstnere og sange, du elsker",
-    "improveTitle": "Gør dine anbefalinger bedre",
     "libraryInfo": "KaraFun / Karaoke Version-katalog",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Stedets sangkatalog",
     "loved": "Favoritter",
-    "menuLoveIt": "Gem i Mine sange",
     "menuNotForMe": "Ikke noget for mig",
     "menuOpen": "Flere muligheder for {title}",
     "offlinePicks": "Offline: viser dine seneste anbefalinger",
@@ -1092,7 +1086,6 @@
     "picksEmpty": "Ingen anbefalinger matcher disse filtre",
     "picksError": "Kunne ikke indlæse dine anbefalinger lige nu.",
     "picksLoading": "Indlæser dine anbefalinger…",
-    "picksNone": "Ingen anbefalinger endnu. Tilføj kunstnere og sange, du elsker, for at få nogen.",
     "picksOffline": "Du er offline, og der er ingen nylige anbefalinger gemt på denne telefon.",
     "picksWarming": "Gør dine anbefalinger klar…",
     "quizCardBody": "Vælg et par genrer og kunstnere, du elsker.",
@@ -1128,12 +1121,8 @@
     "signInForPicksBody": "Fortæl os, hvad du kan lide, så finder vi karaokesange, du vil elske at synge.",
     "libraryAny": "Hvilken som helst",
     "libraryCommunity": "Fællesskab",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Prøv igen",
     "signInForPicksAction": "Log ind",
-    "menuSaved": "Gemt",
-    "menuAddToSetlist": "Tilføj til setliste",
-    "menuMarkSung": "Markér som sunget",
     "signInCardAction": "Få mine sangforslag",
     "signInCardBody": "Fortæl os, hvad du kan lide, så finder vi sange til dig.",
     "signInCardTitle": "Find sange, du vil elske at synge",
@@ -1482,10 +1471,6 @@
       "truncated": "Denne fil ser ufuldstændig ud, så noget af din historik mangler muligvis. Hvis du kan, så download den igen fra e-mailen fra Spotify.",
       "waiting": "Venter på forbindelse"
     },
-    "improve": {
-      "connect": "Forbind din musik",
-      "stale": "Forbind Spotify til ListenBrainz, så nye afspilninger kommer med"
-    },
     "intro": "Fortæl os, hvad du virkelig lytter til, så bliver dine anbefalinger meget bedre. Hver kilde bygger oven på de andre.",
     "lastfm": {
       "intro": "Indtast dit Last.fm-brugernavn, så indlæser vi dine scrobbles for at finde sange, du kender.",
@@ -1713,7 +1698,6 @@
   },
   "fit": {
     "fits": "Passer til din stemme",
-    "improveVoice": "Find sange, der passer til din stemme",
     "keysDown": "{n, plural, one {Prøv den # halvtone ned} other {Prøv den # halvtoner ned}}",
     "keysUp": "{n, plural, one {Prøv den # halvtone op} other {Prøv den # halvtoner op}}",
     "octaveDown": "Passer en oktav lavere",
@@ -1876,7 +1860,6 @@
         "too_low": "For dyb"
       },
       "prefill": "Din højeste holdte tone var {high}, laveste {low}",
-      "required": "De to første er påkrævede. Spring resten over, hvis du vil.",
       "sing": {
         "q": "Ville du synge den til karaoke?",
         "yes_other_key": "Ja, i en anden toneart",

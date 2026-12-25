@@ -133,10 +133,7 @@
   "song": {
     "artistLabel": "Wykonawca",
     "titleLabel": "Tytuł piosenki",
-    "hasKaraoke": "Dostępne wersje karaoke",
     "makeIt": "Stwórz · 1 kredyt",
-    "noKaraoke": "Nie znaleziono wersji karaoke",
-    "hasKaraokeHint": "Nadal możesz stworzyć własną wersję z wybranego pliku audio.",
     "noKaraokeHint": "Stwórz własne wideo karaoke z tego utworu – gotowe do śpiewania i udostępniania.",
     "offlineMissing": "Jesteś offline, a tego utworu nie ma na liście zapisanej na tym telefonie.",
     "offlineNote": "Offline · z listy utworów zapisanej na tym telefonie",
@@ -1056,7 +1053,6 @@
         "shortest": "Najpierw najkrótsze",
         "fit": "Pasuje do mojego głosu"
       },
-      "apply": "Zastosuj",
       "chipGenre": "Gatunek",
       "chipMore": "Więcej…",
       "chipSort": "Sortuj",
@@ -1079,12 +1075,10 @@
     },
     "hiddenToast": "Ukryto z Twoich propozycji",
     "improveArtists": "Dodaj wykonawców i utwory, które uwielbiasz",
-    "improveTitle": "Ulepsz swoje propozycje",
     "libraryInfo": "Katalog KaraFun / Karaoke Version",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Katalog lokalu",
     "loved": "Uwielbiane",
-    "menuLoveIt": "Zapisz w Moich piosenkach",
     "menuNotForMe": "Nie dla mnie",
     "menuOpen": "Więcej opcji dla: {title}",
     "offlinePicks": "Tryb offline: wyświetlamy Twoje ostatnie propozycje",
@@ -1092,7 +1086,6 @@
     "picksEmpty": "Żadne propozycje nie pasują do tych filtrów",
     "picksError": "Nie udało się teraz załadować Twoich propozycji.",
     "picksLoading": "Ładowanie Twoich propozycji…",
-    "picksNone": "Brak propozycji. Dodaj wykonawców i utwory, które uwielbiasz, aby je otrzymać.",
     "picksOffline": "Jesteś offline, a na tym telefonie nie ma zapisanych ostatnich propozycji.",
     "picksWarming": "Przygotowujemy Twoje propozycje…",
     "quizCardBody": "Wybierz kilka gatunków i wykonawców, których uwielbiasz.",
@@ -1128,12 +1121,8 @@
     "signInForPicksBody": "Powiedz nam, co lubisz, a dobierzemy utwory karaoke, które pokochasz śpiewać.",
     "libraryAny": "Dowolne",
     "libraryCommunity": "Społecznościowe",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Spróbuj ponownie",
     "signInForPicksAction": "Zaloguj się",
-    "menuSaved": "Zapisano",
-    "menuAddToSetlist": "Dodaj do playlisty",
-    "menuMarkSung": "Oznacz jako zaśpiewane",
     "signInCardAction": "Pokaż moje propozycje",
     "signInCardBody": "Powiedz nam, co lubisz, a dobierzemy piosenki dla Ciebie.",
     "signInCardTitle": "Odkryj piosenki, które pokochasz śpiewać",
@@ -1482,10 +1471,6 @@
       "truncated": "Ten plik wygląda na niekompletny, więc może brakować części Twojej historii. Jeśli możesz, pobierz go ponownie z wiadomości e-mail od Spotify.",
       "waiting": "Oczekiwanie na połączenie"
     },
-    "improve": {
-      "connect": "Połącz swoją muzykę",
-      "stale": "Połącz Spotify z ListenBrainz, aby nowe odtworzenia trafiały na bieżąco"
-    },
     "intro": "Powiedz nam, czego naprawdę słuchasz, a Twoje propozycje staną się znacznie lepsze. Każde z tych źródeł uzupełnia pozostałe.",
     "lastfm": {
       "intro": "Wpisz swoją nazwę użytkownika Last.fm, a my odczytamy Twoje scrobble, aby znaleźć utwory, które znasz.",
@@ -1713,7 +1698,6 @@
   },
   "fit": {
     "fits": "Pasuje do Twojego głosu",
-    "improveVoice": "Znajdź piosenki pasujące do Twojego głosu",
     "keysDown": "{n, plural, one {Spróbuj # półton niżej} few {Spróbuj # półtony niżej} many {Spróbuj # półtonów niżej} other {Spróbuj # półtonu niżej}}",
     "keysUp": "{n, plural, one {Spróbuj # półton wyżej} few {Spróbuj # półtony wyżej} many {Spróbuj # półtonów wyżej} other {Spróbuj # półtonu wyżej}}",
     "octaveDown": "Pasuje oktawę niżej",
@@ -1876,7 +1860,6 @@
         "too_low": "Za nisko"
       },
       "prefill": "Twój najwyższy utrzymany dźwięk to {high}, najniższy {low}",
-      "required": "Pierwsze dwa są wymagane. Resztę możesz pominąć.",
       "sing": {
         "q": "Zaśpiewasz to na karaoke?",
         "yes_other_key": "Tak, w innej tonacji",

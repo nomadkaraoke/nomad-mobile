@@ -133,10 +133,7 @@
   "song": {
     "artistLabel": "アーティスト",
     "titleLabel": "曲名",
-    "hasKaraoke": "カラオケ音源あり",
     "makeIt": "作成する · 1クレジット",
-    "noKaraoke": "カラオケ音源が見つかりません",
-    "hasKaraokeHint": "お好みの音源から、自分だけのカラオケ動画を作成することもできます。",
     "noKaraokeHint": "自分だけのカラオケ動画を作成して、歌ったりシェアしたりしましょう。",
     "offlineMissing": "オフラインです。この曲はこの端末に保存された曲リストに含まれていません。",
     "offlineNote": "オフライン · この端末に保存された曲リストより",
@@ -1056,7 +1053,6 @@
         "shortest": "短い順",
         "fit": "声に合う順"
       },
-      "apply": "適用",
       "chipGenre": "ジャンル",
       "chipMore": "もっと見る…",
       "chipSort": "並べ替え",
@@ -1079,12 +1075,10 @@
     },
     "hiddenToast": "おすすめから非表示にしました",
     "improveArtists": "大好きなアーティストや曲を追加する",
-    "improveTitle": "おすすめの精度を上げる",
     "libraryInfo": "KaraFun / Karaoke Version カタログ",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "店舗ライブラリ",
     "loved": "お気に入り",
-    "menuLoveIt": "マイソングに保存",
     "menuNotForMe": "好みに合わない",
     "menuOpen": "「{title}」のその他のオプション",
     "offlinePicks": "オフライン: 前回のおすすめを表示中",
@@ -1092,7 +1086,6 @@
     "picksEmpty": "条件に一致するおすすめ曲がありません",
     "picksError": "おすすめ曲を読み込めませんでした。",
     "picksLoading": "おすすめ曲を読み込み中…",
-    "picksNone": "おすすめ曲がまだありません。大好きなアーティストや曲を追加してみましょう。",
     "picksOffline": "オフラインです。この端末には最近のおすすめが保存されていません。",
     "picksWarming": "おすすめ曲を準備中…",
     "quizCardBody": "大好きなジャンルやアーティストをいくつか選んでください。",
@@ -1128,12 +1121,8 @@
     "signInForPicksBody": "好みを教えていただければ、歌いたくなるカラオケ曲をお選びします。",
     "libraryAny": "どれでも",
     "libraryCommunity": "コミュニティ",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "もう一度試す",
     "signInForPicksAction": "サインイン",
-    "menuSaved": "保存済み",
-    "menuAddToSetlist": "セットリストに追加",
-    "menuMarkSung": "歌った曲として記録",
     "signInCardAction": "おすすめの曲を見る",
     "signInCardBody": "好みを教えていただければ、あなたにぴったりの曲をお選びします。",
     "signInCardTitle": "歌いたくなるお気に入りの曲を見つけよう",
@@ -1482,10 +1471,6 @@
       "truncated": "このファイルは不完全な可能性があるため、履歴の一部が不足している場合があります。可能であれば、Spotifyからのメールから再度ダウンロードしてください。",
       "waiting": "接続を待機中"
     },
-    "improve": {
-      "connect": "音楽サービスを連携",
-      "stale": "SpotifyをListenBrainzに連携して、新しい再生履歴を反映させましょう"
-    },
     "intro": "普段聴いている音楽を連携すると、おすすめの選曲精度が大幅にアップします。連携するサービスを増やすほど、さらに精度が上がります。",
     "lastfm": {
       "intro": "Last.fmのユーザー名を入力すると、Scrobble履歴を読み込んであなたが知っている曲を見つけます。",
@@ -1713,7 +1698,6 @@
   },
   "fit": {
     "fits": "あなたの声にぴったり",
-    "improveVoice": "あなたの声に合う曲を見つける",
     "keysDown": "{n, plural, other {#キー下げてみましょう}}",
     "keysUp": "{n, plural, other {#キー上げてみましょう}}",
     "octaveDown": "1オクターブ下げるとぴったり",
@@ -1876,7 +1860,6 @@
         "too_low": "低すぎた"
       },
       "prefill": "最も高くキープできた音は{high}、最も低い音は{low}でした",
-      "required": "最初の2問は必須です。残りはスキップしても構いません。",
       "sing": {
         "q": "カラオケで歌いたいですか？",
         "yes_other_key": "はい（キーを変えて）",

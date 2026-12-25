@@ -133,10 +133,7 @@
   "song": {
     "artistLabel": "Artist",
     "titleLabel": "Pamagat ng kanta",
-    "hasKaraoke": "May mga karaoke version",
     "makeIt": "Gawin ito · 1 credit",
-    "noKaraoke": "Walang nahanap na karaoke version",
-    "hasKaraokeHint": "Maaari ka pa ring gumawa ng sarili mo, mula sa audio na pipiliin mo.",
     "noKaraokeHint": "Gumawa ng sarili mong karaoke video nito, handa nang kantahin at i-share.",
     "offlineMissing": "Offline ka, at wala ang kantang ito sa listahan ng mga kanta na naka-save sa teleponong ito.",
     "offlineNote": "Offline · mula sa listahan ng mga kanta na naka-save sa teleponong ito",
@@ -1056,7 +1053,6 @@
         "shortest": "Pinakamaikli muna",
         "fit": "Bagay sa boses ko"
       },
-      "apply": "I-apply",
       "chipGenre": "Genre",
       "chipMore": "Higit pa…",
       "chipSort": "I-sort",
@@ -1079,12 +1075,10 @@
     },
     "hiddenToast": "Itinago mula sa iyong mga napili",
     "improveArtists": "Magdagdag ng mga artist at kantang gusto mo",
-    "improveTitle": "Pahusayin ang iyong mga napili",
     "libraryInfo": "Katalogo ng KaraFun / Karaoke Version",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Library ng venue",
     "loved": "Paborito",
-    "menuLoveIt": "I-save sa Aking mga kanta",
     "menuNotForMe": "Hindi para sa akin",
     "menuOpen": "Higit pang opsyon para sa {title}",
     "offlinePicks": "Offline: ipinapakita ang huli mong mga napili",
@@ -1092,7 +1086,6 @@
     "picksEmpty": "Walang mga napiling tumutugma sa mga filter na ito",
     "picksError": "Hindi mai-load ang iyong mga napili ngayon.",
     "picksLoading": "Inilo-load ang iyong mga napili…",
-    "picksNone": "Wala pang napili. Magdagdag ng mga artist at kantang gusto mo para magkaroon.",
     "picksOffline": "Offline ka, at walang kamakailang mga napiling naka-save sa teleponong ito.",
     "picksWarming": "Inihahanda ang iyong mga napili…",
     "quizCardBody": "Pumili ng ilang genre at artist na gusto mo.",
@@ -1128,12 +1121,8 @@
     "signInForPicksBody": "Sabihin sa amin kung ano ang gusto mo at pipili kami ng mga karaoke song na magugustuhan mong kantahin.",
     "libraryAny": "Kahit ano",
     "libraryCommunity": "Community",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Subukan muli",
     "signInForPicksAction": "Mag-sign in",
-    "menuSaved": "Nai-save na",
-    "menuAddToSetlist": "Idagdag sa setlist",
-    "menuMarkSung": "Markahan bilang nakanta na",
     "signInCardAction": "Kunin ang mga napiling kanta para sa akin",
     "signInCardBody": "Sabihin sa amin ang mga gusto mo at pipili kami ng mga kanta para sa iyo.",
     "signInCardTitle": "Maghanap ng mga kantang magugustuhan mong kantahin",
@@ -1482,10 +1471,6 @@
       "truncated": "Mukhang hindi kumpleto ang file na ito, kaya maaaring may kulang sa iyong history. Kung maaari, i-download itong muli mula sa email ng Spotify.",
       "waiting": "Naghihintay ng koneksyon"
     },
-    "improve": {
-      "connect": "Ikonekta ang iyong musika",
-      "stale": "Ikonekta ang Spotify sa ListenBrainz para pumasok ang mga bagong pinapakinggan"
-    },
     "intro": "Sabihin sa amin kung ano talaga ang pinapakinggan mo at mas gaganda pa ang iyong mga mapipiling kanta. Bawat isa rito ay nakadaragdag sa iba.",
     "lastfm": {
       "intro": "Ilagay ang iyong Last.fm username at babasahin namin ang iyong mga scrobble para maghanap ng mga kantang alam mo.",
@@ -1713,7 +1698,6 @@
   },
   "fit": {
     "fits": "Bagay sa boses mo",
-    "improveVoice": "Maghanap ng mga kantang bagay sa boses mo",
     "keysDown": "{n, plural, one {Subukan nang # key pababa} other {Subukan nang # keys pababa}}",
     "keysUp": "{n, plural, one {Subukan nang # key pataas} other {Subukan nang # keys pataas}}",
     "octaveDown": "Bagay nang isang octave pababa",
@@ -1876,7 +1860,6 @@
         "too_low": "Masyadong mababa"
       },
       "prefill": "Ang pinakamataas mong napatagal na nota ay {high}, pinakamababa {low}",
-      "required": "Kailangan ang unang dalawa. Pwede mong laktawan ang iba.",
       "sing": {
         "q": "Kakantahin mo ba ito sa karaoke?",
         "yes_other_key": "Oo, pero sa ibang key",

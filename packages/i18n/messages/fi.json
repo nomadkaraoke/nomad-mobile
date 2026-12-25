@@ -133,10 +133,7 @@
   "song": {
     "artistLabel": "Artisti",
     "titleLabel": "Kappaleen nimi",
-    "hasKaraoke": "Karaokeversioita löytyy",
     "makeIt": "Luo versio · 1 krediitti",
-    "noKaraoke": "Karaokeversiota ei löytynyt",
-    "hasKaraokeHint": "Voit silti tehdä omasi valitsemastasi ääniraidasta.",
     "noKaraokeHint": "Tee siitä oma karaokevideosi, valmiina laulettavaksi ja jaettavaksi.",
     "offlineMissing": "Olet offline-tilassa, eikä tätä kappaletta löydy tähän puhelimeen tallennetusta kappalelistasta.",
     "offlineNote": "Offline · tähän puhelimeen tallennetusta kappalelistasta",
@@ -1056,7 +1053,6 @@
         "shortest": "Lyhin ensin",
         "fit": "Sopii äänelleni"
       },
-      "apply": "Käytä",
       "chipGenre": "Genre",
       "chipMore": "Lisää…",
       "chipSort": "Lajittele",
@@ -1079,12 +1075,10 @@
     },
     "hiddenToast": "Piilotettu suosituksistasi",
     "improveArtists": "Lisää suosikkiartistejasi ja -kappaleitasi",
-    "improveTitle": "Paranna suosituksiasi",
     "libraryInfo": "KaraFun- / Karaoke Version -katalogi",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Karaokepaikan valikoima",
     "loved": "Suosikit",
-    "menuLoveIt": "Tallenna Omiin kappaleisiin",
     "menuNotForMe": "Ei minua varten",
     "menuOpen": "Lisää vaihtoehtoja kappaleelle {title}",
     "offlinePicks": "Offline-tila: näytetään viimeisimmät suosituksesi",
@@ -1092,7 +1086,6 @@
     "picksEmpty": "Yksikään suositus ei vastaa näitä suodattimia",
     "picksError": "Suosituksiasi ei voitu ladata juuri nyt.",
     "picksLoading": "Ladataan suosituksiasi…",
-    "picksNone": "Ei vielä suosituksia. Lisää suosikkiartistejasi ja -kappaleitasi saadaksesi suosituksia.",
     "picksOffline": "Olet offline-tilassa, eikä tähän puhelimeen ole tallennettu viimeaikaisia suosituksia.",
     "picksWarming": "Valmistellaan suosituksiasi…",
     "quizCardBody": "Valitse muutama suosikkigenresi ja -artistisi.",
@@ -1128,12 +1121,8 @@
     "signInForPicksBody": "Kerro meille musiikkimaustasi, niin suosittelemme karaokekappaleita, joita rakastat laulaa.",
     "libraryAny": "Mikä tahansa",
     "libraryCommunity": "Yhteisö",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Yritä uudelleen",
     "signInForPicksAction": "Kirjaudu sisään",
-    "menuSaved": "Tallennettu",
-    "menuAddToSetlist": "Lisää settilistaan",
-    "menuMarkSung": "Merkitse lauletuksi",
     "signInCardAction": "Hae suositukseni",
     "signInCardBody": "Kerro, mistä pidät, niin suosittelemme sinulle kappaleita.",
     "signInCardTitle": "Löydä kappaleita, joita rakastat laulaa",
@@ -1482,10 +1471,6 @@
       "truncated": "Tämä tiedosto näyttää puutteelliselta, joten osa historiastasi saattaa puuttua. Jos mahdollista, lataa se uudelleen Spotifyn sähköpostiviestistä.",
       "waiting": "Odotetaan yhteyttä"
     },
-    "improve": {
-      "connect": "Yhdistä musiikkisi",
-      "stale": "Yhdistä Spotify ListenBrainziin, jotta uudet kuuntelut päivittyvät"
-    },
     "intro": "Kerro meille, mitä oikeasti kuuntelet, niin suosituksesi paranevat huomattavasti. Jokainen näistä täydentää muita.",
     "lastfm": {
       "intro": "Syötä Last.fm-käyttäjänimesi, niin luemme scrobblauksesi löytääksemme kappaleet, jotka tunnet.",
@@ -1713,7 +1698,6 @@
   },
   "fit": {
     "fits": "Sopii äänellesi",
-    "improveVoice": "Löydä äänellesi sopivia kappaleita",
     "keysDown": "{n, plural, one {Kokeile # sävelaskel alempaa} other {Kokeile # sävelaskelta alempaa}}",
     "keysUp": "{n, plural, one {Kokeile # sävelaskel ylempää} other {Kokeile # sävelaskelta ylempää}}",
     "octaveDown": "Sopii oktaavia alempaa",
@@ -1876,7 +1860,6 @@
         "too_low": "Liian matala"
       },
       "prefill": "Korkein pitämäsi sävel oli {high}, matalin {low}",
-      "required": "Kaksi ensimmäistä vaaditaan. Voit ohittaa loput halutessasi.",
       "sing": {
         "q": "Laulaisitko tämän karaokessa?",
         "yes_other_key": "Kyllä, eri sävellajissa",

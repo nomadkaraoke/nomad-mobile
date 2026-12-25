@@ -133,10 +133,7 @@
   "song": {
     "artistLabel": "歌手",
     "titleLabel": "歌曲名称",
-    "hasKaraoke": "已有卡拉OK版本",
     "makeIt": "制作 · 1 点积分",
-    "noKaraoke": "未找到卡拉OK版本",
-    "hasKaraokeHint": "你仍然可以用自己挑选的音频来制作专属版本。",
     "noKaraokeHint": "为这首歌制作专属的卡拉OK视频，随时开唱与分享。",
     "offlineMissing": "您当前处于离线状态，且本设备保存的歌单中未包含这首歌曲。",
     "offlineNote": "离线 · 来自保存在本设备上的歌单",
@@ -1056,7 +1053,6 @@
         "shortest": "时长最短优先",
         "fit": "适合我的声线"
       },
-      "apply": "应用",
       "chipGenre": "类型",
       "chipMore": "更多…",
       "chipSort": "排序",
@@ -1079,12 +1075,10 @@
     },
     "hiddenToast": "已从你的精选中隐藏",
     "improveArtists": "添加你喜爱的歌手和歌曲",
-    "improveTitle": "优化你的精选推荐",
     "libraryInfo": "KaraFun / Karaoke Version 曲库",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "场地曲库",
     "loved": "特别喜爱",
-    "menuLoveIt": "保存到我的歌曲",
     "menuNotForMe": "不合口味",
     "menuOpen": "查看《{title}》的更多选项",
     "offlinePicks": "离线状态：显示上次的精选",
@@ -1092,7 +1086,6 @@
     "picksEmpty": "没有符合这些筛选条件的精选歌曲",
     "picksError": "目前无法加载你的精选歌曲。",
     "picksLoading": "正在加载你的精选歌曲…",
-    "picksNone": "暂无精选推荐。添加你喜爱的歌手和歌曲即可获取。",
     "picksOffline": "你处于离线状态，此手机上未保存最近的精选内容。",
     "picksWarming": "正在为你准备精选歌曲…",
     "quizCardBody": "挑选几个你喜爱的音乐流派和歌手。",
@@ -1128,12 +1121,8 @@
     "signInForPicksBody": "告诉我们你的喜好，我们会为你精选你会爱唱的卡拉OK歌曲。",
     "libraryAny": "任意",
     "libraryCommunity": "社区版",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "重试",
     "signInForPicksAction": "登录",
-    "menuSaved": "已保存",
-    "menuAddToSetlist": "添加到歌单",
-    "menuMarkSung": "标记为已唱",
     "signInCardAction": "获取我的专属推荐",
     "signInCardBody": "告诉我们你的喜好，我们将为你推荐歌曲。",
     "signInCardTitle": "发现你爱唱的歌曲",
@@ -1482,10 +1471,6 @@
       "truncated": "该文件似乎不完整，部分历史记录可能缺失。如果可以，请从 Spotify 的邮件中重新下载。",
       "waiting": "正在等待连接"
     },
-    "improve": {
-      "connect": "连接你的音乐服务",
-      "stale": "将 Spotify 连接至 ListenBrainz 以同步最新收听动态"
-    },
     "intro": "告诉我们你常听什么，精选推荐会更懂你。连接得越多，推荐越精准。",
     "lastfm": {
       "intro": "输入你的 Last.fm 用户名，我们将读取你的听歌记录以找到你会唱的歌。",
@@ -1713,7 +1698,6 @@
   },
   "fit": {
     "fits": "适合你的声线",
-    "improveVoice": "查找适合你声线的歌曲",
     "keysDown": "{n, plural, one {尝试降 # 个半音} other {尝试降 # 个半音}}",
     "keysUp": "{n, plural, one {尝试升 # 个半音} other {尝试升 # 个半音}}",
     "octaveDown": "降一个八度合适",
@@ -1876,7 +1860,6 @@
         "too_low": "太低了"
       },
       "prefill": "你唱出的最高长音为 {high}，最低为 {low}",
-      "required": "前两题为必填项。其余题目可直接跳过。",
       "sing": {
         "q": "去唱卡拉OK时你会点这首歌吗？",
         "yes_other_key": "会，但需要换个调",

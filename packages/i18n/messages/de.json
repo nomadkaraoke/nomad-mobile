@@ -133,10 +133,7 @@
   "song": {
     "artistLabel": "Künstler",
     "titleLabel": "Songtitel",
-    "hasKaraoke": "Karaoke-Versionen vorhanden",
     "makeIt": "Erstellen · 1 Guthaben",
-    "noKaraoke": "Keine Karaoke-Version gefunden",
-    "hasKaraokeHint": "Du kannst trotzdem dein eigenes erstellen – aus der Audiodatei, die du auswählst.",
     "noKaraokeHint": "Erstelle dein eigenes Karaoke-Video davon – bereit zum Mitsingen und Teilen.",
     "offlineMissing": "Du bist offline und dieser Song ist nicht in der auf diesem Smartphone gespeicherten Songliste enthalten.",
     "offlineNote": "Offline · aus der auf diesem Smartphone gespeicherten Songliste",
@@ -1056,7 +1053,6 @@
         "shortest": "Kürzeste zuerst",
         "fit": "Passt zu meiner Stimme"
       },
-      "apply": "Anwenden",
       "chipGenre": "Genre",
       "chipMore": "Mehr…",
       "chipSort": "Sortieren",
@@ -1079,12 +1075,10 @@
     },
     "hiddenToast": "Aus deinen Empfehlungen ausgeblendet",
     "improveArtists": "Füge Künstler und Songs hinzu, die du liebst",
-    "improveTitle": "Empfehlungen verbessern",
     "libraryInfo": "KaraFun / Karaoke Version Katalog",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Katalog der Location",
     "loved": "Favoriten",
-    "menuLoveIt": "In „Meine Songs“ speichern",
     "menuNotForMe": "Nicht mein Fall",
     "menuOpen": "Mehr Optionen für {title}",
     "offlinePicks": "Offline: deine letzten Empfehlungen werden angezeigt",
@@ -1092,7 +1086,6 @@
     "picksEmpty": "Keine Empfehlungen passen zu diesen Filtern",
     "picksError": "Deine Empfehlungen konnten gerade nicht geladen werden.",
     "picksLoading": "Deine Empfehlungen werden geladen…",
-    "picksNone": "Noch keine Empfehlungen. Füge Künstler und Songs hinzu, die du liebst, um welche zu erhalten.",
     "picksOffline": "Du bist offline und auf diesem Smartphone sind keine aktuellen Empfehlungen gespeichert.",
     "picksWarming": "Deine Empfehlungen werden vorbereitet…",
     "quizCardBody": "Wähle ein paar Genres und Künstler aus, die du liebst.",
@@ -1128,12 +1121,8 @@
     "signInForPicksBody": "Verrate uns, was du magst, und wir suchen Karaoke-Songs aus, die du mit Begeisterung singen wirst.",
     "libraryAny": "Egal",
     "libraryCommunity": "Community",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Erneut versuchen",
     "signInForPicksAction": "Anmelden",
-    "menuSaved": "Gespeichert",
-    "menuAddToSetlist": "Zur Setlist hinzufügen",
-    "menuMarkSung": "Als gesungen markieren",
     "signInCardAction": "Meine Empfehlungen holen",
     "signInCardBody": "Verrate uns, was dir gefällt, und wir suchen passende Songs für dich aus.",
     "signInCardTitle": "Finde Songs, die du lieben wirst zu singen",
@@ -1482,10 +1471,6 @@
       "truncated": "Diese Datei scheint unvollständig zu sein, daher fehlt möglicherweise ein Teil deines Verlaufs. Lade sie nach Möglichkeit noch einmal aus der E-Mail von Spotify herunter.",
       "waiting": "Warten auf Verbindung"
     },
-    "improve": {
-      "connect": "Verbinde deine Musik",
-      "stale": "Verbinde Spotify mit ListenBrainz, damit neue Songs erfasst werden"
-    },
     "intro": "Verrate uns, was du wirklich hörst, und deine Songauswahl wird deutlich besser. Jede Quelle ergänzt die anderen.",
     "lastfm": {
       "intro": "Gib deinen Last.fm-Benutzernamen ein und wir lesen deine Scrobbles aus, um Songs zu finden, die du kennst.",
@@ -1713,7 +1698,6 @@
   },
   "fit": {
     "fits": "Passt zu deiner Stimme",
-    "improveVoice": "Finde Songs, die zu deiner Stimme passen",
     "keysDown": "{n, plural, one {Versuche es # Halbton tiefer} other {Versuche es # Halbtöne tiefer}}",
     "keysUp": "{n, plural, one {Versuche es # Halbton höher} other {Versuche es # Halbtöne höher}}",
     "octaveDown": "Passt eine Oktave tiefer",
@@ -1876,7 +1860,6 @@
         "too_low": "Zu tief"
       },
       "prefill": "Dein höchster gehaltener Ton war {high}, der tiefste {low}",
-      "required": "Die ersten beiden sind Pflicht. Den Rest kannst du überspringen, wenn du möchtest.",
       "sing": {
         "q": "Würdest du ihn beim Karaoke singen?",
         "yes_other_key": "Ja, in einer anderen Tonart",

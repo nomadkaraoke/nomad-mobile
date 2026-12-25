@@ -133,10 +133,7 @@
   "song": {
     "artistLabel": "Artist",
     "titleLabel": "Låttitel",
-    "hasKaraoke": "Det finns karaokeversioner",
     "makeIt": "Skapa · 1 kredit",
-    "noKaraoke": "Hittade ingen karaokeversion",
-    "hasKaraokeHint": "Du kan fortfarande göra en egen, utifrån ljudet du väljer.",
     "noKaraokeHint": "Gör en egen karaokevideo av den, redo att sjungas till och delas.",
     "offlineMissing": "Du är offline och den här låten finns inte i låtlistan som sparats på den här telefonen.",
     "offlineNote": "Offline · från låtlistan som sparats på den här telefonen",
@@ -1056,7 +1053,6 @@
         "shortest": "Kortast först",
         "fit": "Passar min röst"
       },
-      "apply": "Tillämpa",
       "chipGenre": "Genre",
       "chipMore": "Mer…",
       "chipSort": "Sortera",
@@ -1079,12 +1075,10 @@
     },
     "hiddenToast": "Dold från dina låtförslag",
     "improveArtists": "Lägg till artister och låtar du älskar",
-    "improveTitle": "Förbättra dina förslag",
     "libraryInfo": "KaraFun / Karaoke Version-katalog",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Ställets låtbibliotek",
     "loved": "Favoriter",
-    "menuLoveIt": "Spara till Mina låtar",
     "menuNotForMe": "Inte för mig",
     "menuOpen": "Fler alternativ för {title}",
     "offlinePicks": "Offline: visar dina senaste låtförslag",
@@ -1092,7 +1086,6 @@
     "picksEmpty": "Inga låtförslag matchar dessa filter",
     "picksError": "Det gick inte att hämta dina låtförslag just nu.",
     "picksLoading": "Laddar dina förslag…",
-    "picksNone": "Inga låtförslag än. Lägg till artister och låtar du älskar för att få förslag.",
     "picksOffline": "Du är offline och inga tidigare förslag har sparats på den här telefonen.",
     "picksWarming": "Förbereder dina låtförslag…",
     "quizCardBody": "Välj några genrer och artister du älskar.",
@@ -1128,12 +1121,8 @@
     "signInForPicksBody": "Berätta vad du gillar så väljer vi karaokelåtar du kommer att älska att sjunga.",
     "libraryAny": "Vilken som helst",
     "libraryCommunity": "Community",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Försök igen",
     "signInForPicksAction": "Logga in",
-    "menuSaved": "Sparad",
-    "menuAddToSetlist": "Lägg till i setlist",
-    "menuMarkSung": "Markera som sjungen",
     "signInCardAction": "Hämta mina låtval",
     "signInCardBody": "Berätta vad du gillar så väljer vi ut låtar åt dig.",
     "signInCardTitle": "Hitta låtar du kommer älska att sjunga",
@@ -1482,10 +1471,6 @@
       "truncated": "Den här filen verkar ofullständig, så en del av din historik kan saknas. Ladda gärna ner den igen från Spotifys mejl om du kan.",
       "waiting": "Väntar på anslutning"
     },
-    "improve": {
-      "connect": "Anslut din musik",
-      "stale": "Anslut Spotify till ListenBrainz så att nya lyssningar kommer in"
-    },
     "intro": "Berätta vad du verkligen lyssnar på så blir dina låtförslag mycket bättre. Varje anslutning kompletterar de andra.",
     "lastfm": {
       "intro": "Ange ditt Last.fm-användarnamn så läser vi av dina scrobbles för att hitta låtar du kan.",
@@ -1713,7 +1698,6 @@
   },
   "fit": {
     "fits": "Passar din röst",
-    "improveVoice": "Hitta låtar som passar din röst",
     "keysDown": "{n, plural, one {Prova # halvton ner} other {Prova # halvtoner ner}}",
     "keysUp": "{n, plural, one {Prova # halvton upp} other {Prova # halvtoner upp}}",
     "octaveDown": "Passar en oktav ner",
@@ -1876,7 +1860,6 @@
         "too_low": "För låg"
       },
       "prefill": "Din högsta hållna ton var {high}, lägsta {low}",
-      "required": "De två första krävs. Hoppa över resten om du vill.",
       "sing": {
         "q": "Skulle du sjunga den på karaoke?",
         "yes_other_key": "Ja, i en annan tonart",

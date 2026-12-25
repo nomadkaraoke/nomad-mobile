@@ -133,10 +133,7 @@
   "song": {
     "artistLabel": "Artis",
     "titleLabel": "Tajuk lagu",
-    "hasKaraoke": "Versi karaoke sedia ada",
     "makeIt": "Buat · 1 kredit",
-    "noKaraoke": "Tiada versi karaoke ditemui",
-    "hasKaraokeHint": "Anda masih boleh cipta versi anda sendiri, daripada audio yang anda pilih.",
     "noKaraokeHint": "Cipta video karaoke anda sendiri untuk lagu ini, sedia untuk dinyanyikan dan dikongsi.",
     "offlineMissing": "Anda sedang berada di luar talian, dan lagu ini tiada dalam senarai lagu yang disimpan pada telefon ini.",
     "offlineNote": "Luar talian · daripada senarai lagu yang disimpan pada telefon ini",
@@ -1056,7 +1053,6 @@
         "shortest": "Paling pendek dahulu",
         "fit": "Sesuai dengan suara saya"
       },
-      "apply": "Guna",
       "chipGenre": "Genre",
       "chipMore": "Lagi…",
       "chipSort": "Susun",
@@ -1079,12 +1075,10 @@
     },
     "hiddenToast": "Disembunyikan daripada pilihan anda",
     "improveArtists": "Tambah artis dan lagu kegemaran anda",
-    "improveTitle": "Perkemaskan pilihan anda",
     "libraryInfo": "Katalog KaraFun / Karaoke Version",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Pustaka premis",
     "loved": "Digemari",
-    "menuLoveIt": "Simpan ke Lagu saya",
     "menuNotForMe": "Bukan untuk saya",
     "menuOpen": "Lagi pilihan untuk {title}",
     "offlinePicks": "Luar talian: memaparkan pilihan terakhir anda",
@@ -1092,7 +1086,6 @@
     "picksEmpty": "Tiada pilihan yang sepadan dengan penapis ini",
     "picksError": "Tidak dapat memuatkan pilihan anda sekarang.",
     "picksLoading": "Memuatkan pilihan anda…",
-    "picksNone": "Belum ada pilihan lagi. Tambahkan artis dan lagu kegemaran anda untuk mendapatkannya.",
     "picksOffline": "Anda berada di luar talian, dan tiada pilihan terkini disimpan pada telefon ini.",
     "picksWarming": "Menyediakan pilihan anda…",
     "quizCardBody": "Pilih beberapa genre dan artis yang anda minati.",
@@ -1128,12 +1121,8 @@
     "signInForPicksBody": "Beritahu kami minat anda dan kami akan pilih lagu karaoke yang anda pasti seronok nyanyikan.",
     "libraryAny": "Mana-mana",
     "libraryCommunity": "Komuniti",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Cuba lagi",
     "signInForPicksAction": "Log masuk",
-    "menuSaved": "Disimpan",
-    "menuAddToSetlist": "Tambah ke setlist",
-    "menuMarkSung": "Tandakan sebagai pernah dinyanyikan",
     "signInCardAction": "Dapatkan pilihan saya",
     "signInCardBody": "Beritahu kami lagu kegemaran anda dan kami akan pilihkan lagu khas untuk anda.",
     "signInCardTitle": "Cari lagu yang pasti anda gemar nyanyikan",
@@ -1482,10 +1471,6 @@
       "truncated": "Fail ini kelihatan tidak lengkap, jadi sebahagian daripada sejarah anda mungkin tiada. Jika boleh, muat turun semula daripada e-mel Spotify.",
       "waiting": "Menunggu sambungan"
     },
-    "improve": {
-      "connect": "Sambungkan muzik anda",
-      "stale": "Sambungkan Spotify ke ListenBrainz supaya lagu baharu yang didengari dapat masuk"
-    },
     "intro": "Beritahu kami apa yang sebenarnya anda dengar agar cadangan lagu anda menjadi lebih tepat. Setiap sumber ini saling melengkapi.",
     "lastfm": {
       "intro": "Masukkan nama pengguna Last.fm anda dan kami akan membaca scrobble anda untuk mencari lagu yang anda tahu.",
@@ -1713,7 +1698,6 @@
   },
   "fit": {
     "fits": "Sesuai dengan suara anda",
-    "improveVoice": "Cari lagu yang sesuai dengan suara anda",
     "keysDown": "{n, plural, other {Cuba turunkan # nada}}",
     "keysUp": "{n, plural, other {Cuba naikkan # nada}}",
     "octaveDown": "Sesuai jika turun satu oktaf",
@@ -1876,7 +1860,6 @@
         "too_low": "Terlalu rendah"
       },
       "prefill": "Nada tertahan tertinggi anda ialah {high}, terendah {low}",
-      "required": "Dua yang pertama wajib. Langkau selebihnya jika anda mahu.",
       "sing": {
         "q": "Adakah anda akan menyanyikannya semasa karaoke?",
         "yes_other_key": "Ya, dalam nada yang berbeza",

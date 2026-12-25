@@ -133,10 +133,7 @@
   "song": {
     "artistLabel": "Artista",
     "titleLabel": "Títol de la cançó",
-    "hasKaraoke": "Hi ha versions de karaoke",
     "makeIt": "Crea-la · 1 crèdit",
-    "noKaraoke": "No s'ha trobat cap versió de karaoke",
-    "hasKaraokeHint": "Encara pots crear el teu propi karaoke, a partir de l'àudio que triïs.",
     "noKaraokeHint": "Crea el teu propi vídeo de karaoke d'aquesta cançó, a punt per cantar i compartir.",
     "offlineMissing": "No tens connexió i aquesta cançó no és a la llista desada en aquest telèfon.",
     "offlineNote": "Sense connexió · de la llista de cançons desada en aquest telèfon",
@@ -1056,7 +1053,6 @@
         "shortest": "Primer les més curtes",
         "fit": "S'adapta a la meva veu"
       },
-      "apply": "Aplica",
       "chipGenre": "Gènere",
       "chipMore": "Més…",
       "chipSort": "Ordena",
@@ -1079,12 +1075,10 @@
     },
     "hiddenToast": "S'ha amagat de les teves seleccions",
     "improveArtists": "Afegeix artistes i cançons que t'encantin",
-    "improveTitle": "Millora les teves seleccions",
     "libraryInfo": "Catàleg de KaraFun / Karaoke Version",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Catàleg del local",
     "loved": "Preferides",
-    "menuLoveIt": "Desa a Les meves cançons",
     "menuNotForMe": "No és per a mi",
     "menuOpen": "Més opcions per a {title}",
     "offlinePicks": "Sense connexió: es mostren les teves últimes seleccions",
@@ -1092,7 +1086,6 @@
     "picksEmpty": "Cap selecció coincideix amb aquests filtres",
     "picksError": "No s'han pogut carregar les teves seleccions ara mateix.",
     "picksLoading": "Carregant les teves seleccions…",
-    "picksNone": "Encara no hi ha seleccions. Afegeix artistes i cançons que t'encantin per començar a rebre'n.",
     "picksOffline": "Estàs sense connexió i no hi ha seleccions recents desades en aquest telèfon.",
     "picksWarming": "Preparant les teves seleccions…",
     "quizCardBody": "Tria alguns gèneres i artistes que t'encantin.",
@@ -1128,12 +1121,8 @@
     "signInForPicksBody": "Explica'ns què t'agrada i triarem cançons de karaoke que t'encantarà cantar.",
     "libraryAny": "Qualsevol",
     "libraryCommunity": "Comunitat",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Torna-ho a provar",
     "signInForPicksAction": "Inicia la sessió",
-    "menuSaved": "Desat",
-    "menuAddToSetlist": "Afegeix al repertori",
-    "menuMarkSung": "Marca com a cantada",
     "signInCardAction": "Descobreix les meves recomanacions",
     "signInCardBody": "Digues-nos què t'agrada i triarem cançons per a tu.",
     "signInCardTitle": "Troba cançons que t'encantarà cantar",
@@ -1482,10 +1471,6 @@
       "truncated": "Aquest fitxer sembla incomplet, de manera que pot ser que falti part del teu historial. Si pots, torna'l a descarregar des del correu electrònic de Spotify.",
       "waiting": "Esperant la connexió"
     },
-    "improve": {
-      "connect": "Connecta la teva música",
-      "stale": "Connecta Spotify a ListenBrainz perquè arribin les noves escoltes"
-    },
     "intro": "Explica'ns què escoltes realment i les teves seleccions milloraran molt. Cadascuna d'aquestes opcions se suma a les altres.",
     "lastfm": {
       "intro": "Introdueix el teu nom d'usuari de Last.fm i llegirem els teus scrobbles per trobar cançons que coneguis.",
@@ -1713,7 +1698,6 @@
   },
   "fit": {
     "fits": "S'adapta a la teva veu",
-    "improveVoice": "Troba cançons que s'adaptin a la teva veu",
     "keysDown": "{n, plural, one {Prova-la # semitò més greu} other {Prova-la # semitons més greus}}",
     "keysUp": "{n, plural, one {Prova-la # semitò més agut} other {Prova-la # semitons més aguts}}",
     "octaveDown": "S'adapta una octava més greu",
@@ -1876,7 +1860,6 @@
         "too_low": "Massa greu"
       },
       "prefill": "La teva nota mantinguda més aguda ha estat {high}, la més greu {low}",
-      "required": "Les dues primeres són necessàries. Pots saltar-te la resta si vols.",
       "sing": {
         "q": "La cantaries al karaoke?",
         "yes_other_key": "Sí, en un altre to",

@@ -133,10 +133,7 @@
   "song": {
     "artistLabel": "Interpret",
     "titleLabel": "Názov piesne",
-    "hasKaraoke": "Existujú karaoke verzie",
     "makeIt": "Vytvoriť · 1 kredit",
-    "noKaraoke": "Nenašla sa žiadna karaoke verzia",
-    "hasKaraokeHint": "Stále si môžeš vytvoriť vlastnú verziu zo zvuku, ktorý si vyberieš.",
     "noKaraokeHint": "Vytvor si z nej vlastné karaoke video, pripravené na spievanie a zdieľanie.",
     "offlineMissing": "Si offline a táto skladba nie je v zozname skladieb uloženom v tomto telefóne.",
     "offlineNote": "Offline · zo zoznamu skladieb uloženého v tomto telefóne",
@@ -1056,7 +1053,6 @@
         "shortest": "Najkratšie najprv",
         "fit": "Sedí k môjmu hlasu"
       },
-      "apply": "Použiť",
       "chipGenre": "Žáner",
       "chipMore": "Viac…",
       "chipSort": "Zoradiť",
@@ -1079,12 +1075,10 @@
     },
     "hiddenToast": "Skryté z tvojich tipov",
     "improveArtists": "Pridaj interpretov a skladby, ktoré miluješ",
-    "improveTitle": "Vylepši si tipy na mieru",
     "libraryInfo": "Katalóg KaraFun / Karaoke Version",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Knižnica podniku",
     "loved": "Obľúbené",
-    "menuLoveIt": "Uložiť do Mojich piesní",
     "menuNotForMe": "Toto nie je pre mňa",
     "menuOpen": "Ďalšie možnosti pre {title}",
     "offlinePicks": "Offline: zobrazujú sa tvoje posledné tipy",
@@ -1092,7 +1086,6 @@
     "picksEmpty": "Týmto filtrom nezodpovedajú žiadne tipy",
     "picksError": "Tvoje tipy sa momentálne nepodarilo načítať.",
     "picksLoading": "Načítavajú sa tvoje tipy…",
-    "picksNone": "Zatiaľ žiadne tipy. Pridaj interpretov a skladby, ktoré miluješ, a získaj odporúčania.",
     "picksOffline": "Si offline a v tomto telefóne nie sú uložené žiadne nedávne tipy.",
     "picksWarming": "Pripravujeme tvoje tipy…",
     "quizCardBody": "Vyber niekoľko žánrov a interpretov, ktorých miluješ.",
@@ -1128,12 +1121,8 @@
     "signInForPicksBody": "Povedz nám, čo sa ti páči, a my ti vyberieme karaoke skladby, ktoré budeš spievať s radosťou.",
     "libraryAny": "Akékoľvek",
     "libraryCommunity": "Komunitné",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Skúsiť znova",
     "signInForPicksAction": "Prihlásiť sa",
-    "menuSaved": "Uložené",
-    "menuAddToSetlist": "Pridať do setlistu",
-    "menuMarkSung": "Označiť ako odspievané",
     "signInCardAction": "Získať odporúčania",
     "signInCardBody": "Povedz nám, čo sa ti páči, a my ti vyberieme piesne na mieru.",
     "signInCardTitle": "Nájdi piesne, ktoré budeš milovať spievať",
@@ -1482,10 +1471,6 @@
       "truncated": "Tento súbor vyzerá neúplný, takže časť tvojej histórie môže chýbať. Ak môžeš, stiahni ho znova z e-mailu od Spotify.",
       "waiting": "Čakám na pripojenie"
     },
-    "improve": {
-      "connect": "Pripoj svoju hudbu",
-      "stale": "Pripoj Spotify k službe ListenBrainz, aby pribúdali nové počúvania"
-    },
     "intro": "Povedz nám, čo naozaj počúvaš, a tvoj výber skladieb bude oveľa lepší. Každé prepojenie pomáha.",
     "lastfm": {
       "intro": "Zadaj svoje používateľské meno na Last.fm a my načítame tvoje scrobbly, aby sme našli skladby, ktoré poznáš.",
@@ -1713,7 +1698,6 @@
   },
   "fit": {
     "fits": "Sedí k tvojmu hlasu",
-    "improveVoice": "Nájdi skladby, ktoré sedia k tvojmu hlasu",
     "keysDown": "{n, plural, one {Skús to o # poltón nižšie} few {Skús to o # poltóny nižšie} other {Skús to o # poltónov nižšie}}",
     "keysUp": "{n, plural, one {Skús to o # poltón vyššie} few {Skús to o # poltóny vyššie} other {Skús to o # poltónov vyššie}}",
     "octaveDown": "Sedí o oktávu nižšie",
@@ -1876,7 +1860,6 @@
         "too_low": "Príliš nízko"
       },
       "prefill": "Tvoj najvyšší udržaný tón bol {high}, najnižší {low}",
-      "required": "Prvé dve otázky sú povinné. Ostatné môžeš pokojne preskočiť.",
       "sing": {
         "q": "Zaspieval/a by si si ju na karaoke?",
         "yes_other_key": "Áno, v inej tónine",

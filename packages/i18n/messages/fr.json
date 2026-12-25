@@ -133,10 +133,7 @@
   "song": {
     "artistLabel": "Artiste",
     "titleLabel": "Titre de la chanson",
-    "hasKaraoke": "Des versions karaoké existent",
     "makeIt": "Créer · 1 crédit",
-    "noKaraoke": "Aucune version karaoké trouvée",
-    "hasKaraokeHint": "Tu peux quand même créer ta propre version, à partir de l'audio de ton choix.",
     "noKaraokeHint": "Crée ta propre vidéo karaoké à partir de ce morceau, prête à chanter et à partager.",
     "offlineMissing": "Tu es hors ligne et cette chanson ne figure pas dans la liste enregistrée sur ce téléphone.",
     "offlineNote": "Hors ligne · depuis la liste de chansons enregistrée sur ce téléphone",
@@ -1056,7 +1053,6 @@
         "shortest": "Les plus courts d'abord",
         "fit": "Adapté à ma voix"
       },
-      "apply": "Appliquer",
       "chipGenre": "Genre",
       "chipMore": "Plus…",
       "chipSort": "Trier",
@@ -1079,12 +1075,10 @@
     },
     "hiddenToast": "Masqué de tes sélections",
     "improveArtists": "Ajoute des artistes et des morceaux que tu adores",
-    "improveTitle": "Affine tes sélections",
     "libraryInfo": "Catalogue KaraFun / Karaoke Version",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Catalogue du lieu",
     "loved": "Adoré",
-    "menuLoveIt": "Ajouter à Mes chansons",
     "menuNotForMe": "Pas pour moi",
     "menuOpen": "Plus d'options pour {title}",
     "offlinePicks": "Hors ligne : affichage de tes dernières sélections",
@@ -1092,7 +1086,6 @@
     "picksEmpty": "Aucune sélection ne correspond à ces filtres",
     "picksError": "Impossible de charger tes sélections pour le moment.",
     "picksLoading": "Chargement de tes sélections…",
-    "picksNone": "Pas encore de sélections. Ajoute des artistes et des morceaux que tu adores pour en avoir.",
     "picksOffline": "Tu es hors ligne et aucune sélection récente n'est enregistrée sur ce téléphone.",
     "picksWarming": "Préparation de tes sélections…",
     "quizCardBody": "Choisis quelques genres et artistes que tu adores.",
@@ -1128,12 +1121,8 @@
     "signInForPicksBody": "Dis-nous ce que tu aimes et nous choisirons des morceaux de karaoké que tu vas adorer chanter.",
     "libraryAny": "Peu importe",
     "libraryCommunity": "Communautaire",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Réessayer",
     "signInForPicksAction": "Se connecter",
-    "menuSaved": "Enregistré",
-    "menuAddToSetlist": "Ajouter à la setlist",
-    "menuMarkSung": "Marquer comme chantée",
     "signInCardAction": "Voir mes suggestions",
     "signInCardBody": "Dis-nous ce que tu aimes et nous choisirons des chansons pour toi.",
     "signInCardTitle": "Trouve des chansons que tu vas adorer chanter",
@@ -1482,10 +1471,6 @@
       "truncated": "Ce fichier semble incomplet, il se peut donc qu'une partie de ton historique soit manquante. Si possible, télécharge-le à nouveau depuis l'e-mail de Spotify.",
       "waiting": "En attente de connexion"
     },
-    "improve": {
-      "connect": "Connecter ta musique",
-      "stale": "Connecte Spotify à ListenBrainz pour recevoir tes nouvelles écoutes"
-    },
     "intro": "Dis-nous ce que tu écoutes vraiment et tes sélections deviendront bien meilleures. Chacune de ces options complète les autres.",
     "lastfm": {
       "intro": "Saisis ton nom d'utilisateur Last.fm et nous lirons tes scrobbles pour trouver les morceaux que tu connais.",
@@ -1713,7 +1698,6 @@
   },
   "fit": {
     "fits": "Adapté à ta voix",
-    "improveVoice": "Trouve des chansons adaptées à ta voix",
     "keysDown": "{n, plural, one {Essaie # demi-ton plus bas} other {Essaie # demi-tons plus bas}}",
     "keysUp": "{n, plural, one {Essaie # demi-ton plus haut} other {Essaie # demi-tons plus haut}}",
     "octaveDown": "Adapté une octave plus bas",
@@ -1876,7 +1860,6 @@
         "too_low": "Trop grave"
       },
       "prefill": "Ta note tenue la plus haute était {high}, la plus basse {low}",
-      "required": "Les deux premières questions sont obligatoires. Passe le reste si tu veux.",
       "sing": {
         "q": "Le chanterais-tu au karaoké ?",
         "yes_other_key": "Oui, dans une autre tonalité",

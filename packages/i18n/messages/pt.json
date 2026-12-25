@@ -133,10 +133,7 @@
   "song": {
     "artistLabel": "Artista",
     "titleLabel": "Título da música",
-    "hasKaraoke": "Existem versões de karaokê",
     "makeIt": "Criar · 1 crédito",
-    "noKaraoke": "Nenhuma versão de karaokê encontrada",
-    "hasKaraokeHint": "Você ainda pode criar a sua própria versão a partir do áudio que escolher.",
     "noKaraokeHint": "Crie seu próprio vídeo de karaokê desta música, pronto para cantar e compartilhar.",
     "offlineMissing": "Você está offline e esta música não está na lista salva neste celular.",
     "offlineNote": "Offline · da lista de músicas salva neste celular",
@@ -1056,7 +1053,6 @@
         "shortest": "Mais curtas primeiro",
         "fit": "Combina com a minha voz"
       },
-      "apply": "Aplicar",
       "chipGenre": "Gênero",
       "chipMore": "Mais…",
       "chipSort": "Ordenar",
@@ -1079,12 +1075,10 @@
     },
     "hiddenToast": "Ocultado das suas sugestões",
     "improveArtists": "Adicione artistas e músicas que você ama",
-    "improveTitle": "Melhore suas sugestões",
     "libraryInfo": "Catálogo do KaraFun / Karaoke Version",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Catálogo do local",
     "loved": "Favoritas",
-    "menuLoveIt": "Salvar em Minhas músicas",
     "menuNotForMe": "Não é para mim",
     "menuOpen": "Mais opções para {title}",
     "offlinePicks": "Offline: mostrando suas últimas sugestões",
@@ -1092,7 +1086,6 @@
     "picksEmpty": "Nenhuma sugestão corresponde a estes filtros",
     "picksError": "Não foi possível carregar suas sugestões agora.",
     "picksLoading": "Carregando suas sugestões…",
-    "picksNone": "Nenhuma sugestão ainda. Adicione artistas e músicas que você ama para receber sugestões.",
     "picksOffline": "Você está offline e não há sugestões recentes salvas neste celular.",
     "picksWarming": "Preparando suas sugestões…",
     "quizCardBody": "Escolha alguns gêneros e artistas que você ama.",
@@ -1128,12 +1121,8 @@
     "signInForPicksBody": "Conte o que você curte e escolheremos músicas de karaokê que você vai amar cantar.",
     "libraryAny": "Qualquer",
     "libraryCommunity": "Comunidade",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Tentar novamente",
     "signInForPicksAction": "Entrar",
-    "menuSaved": "Salvo",
-    "menuAddToSetlist": "Adicionar à setlist",
-    "menuMarkSung": "Marcar como cantada",
     "signInCardAction": "Ver minhas recomendações",
     "signInCardBody": "Conte pra gente o que você gosta e escolheremos músicas para você.",
     "signInCardTitle": "Encontre músicas que você vai adorar cantar",
@@ -1482,10 +1471,6 @@
       "truncated": "Este arquivo parece incompleto, então parte do seu histórico pode estar faltando. Se possível, baixe-o novamente a partir do e-mail do Spotify.",
       "waiting": "Aguardando conexão"
     },
-    "improve": {
-      "connect": "Conectar suas músicas",
-      "stale": "Conecte o Spotify ao ListenBrainz para que novas reproduções cheguem"
-    },
     "intro": "Diga-nos o que você realmente ouve e suas escolhas ficarão muito melhores. Cada uma dessas opções complementa as outras.",
     "lastfm": {
       "intro": "Digite seu nome de usuário do Last.fm e leremos seus scrobbles para encontrar músicas que você conhece.",
@@ -1713,7 +1698,6 @@
   },
   "fit": {
     "fits": "Combina com a sua voz",
-    "improveVoice": "Encontre músicas que combinam com a sua voz",
     "keysDown": "{n, plural, one {Tente # semitom abaixo} other {Tente # semitons abaixo}}",
     "keysUp": "{n, plural, one {Tente # semitom acima} other {Tente # semitons acima}}",
     "octaveDown": "Combina uma oitava abaixo",
@@ -1876,7 +1860,6 @@
         "too_low": "Muito baixo"
       },
       "prefill": "Sua nota mais aguda sustentada foi {high}, a mais grave {low}",
-      "required": "As duas primeiras são obrigatórias. Pule o restante se quiser.",
       "sing": {
         "q": "Você cantaria no karaokê?",
         "yes_other_key": "Sim, em outro tom",
