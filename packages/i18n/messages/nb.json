@@ -58,7 +58,11 @@
     "artistsRemoveA11y": "Fjern {artist}",
     "artistsRemoveGlyph": "×",
     "artistsSeeAll": "{count, plural, one {Se (#)} other {Se alle (#)}}",
-    "artistsSearch": "Finn en artist"
+    "artistsSearch": "Finn en artist",
+    "signedOutHistory": "En historikk over hva du har sunget og hvordan det gikk.",
+    "signedOutPicks": "Låtanbefalinger som passer din smak og din stemme.",
+    "signedOutSetlists": "Spillelister klare til din neste kveld ute.",
+    "signedOutTitle": "Ta vare på hver sang du synger"
   },
   "common": {
     "error": "Noe gikk galt.",
@@ -105,7 +109,21 @@
     "tooManyCodes": "For mange koder er forespurt. Prøv igjen om en liten stund",
     "resend": "Send en ny kode",
     "sheetTitleGeneric": "Logg inn på Nomad Karaoke",
-    "or": "eller"
+    "or": "eller",
+    "appleRelayToast": "Du skjulte e-postadressen din hos Apple, så dette er en ny konto. Den er ikke koblet til en eksisterende nomadkaraoke.com-konto.",
+    "reason": {
+      "creditsBody": "Samme konto og kreditter som på nomadkaraoke.com.",
+      "genericBody": "Samme konto som på nomadkaraoke.com.",
+      "makeTitle": "Logg inn for å lage karaokevideoer",
+      "meBody": "Historikken din, spillelistene dine og stemmen din på alle enheter.",
+      "meTitle": "Logg inn for å ta vare på sangene dine",
+      "picksBody": "Vi husker hva du liker og hva du har sunget.",
+      "tonightBody": "Ønsk sanger og få beskjed når det er din tur. Hver sang du synger, blir lagret for deg.",
+      "tonightTitle": "Logg inn for å bli med i kveld",
+      "creditsTitle": "Logg inn for å kjøpe kreditter",
+      "picksTitle": "Logg inn for å få anbefalingene dine"
+    },
+    "close": "Lukk"
   },
   "song": {
     "artistLabel": "Artist",
@@ -239,7 +257,9 @@
     "release": "Utgivelse:",
     "titleMatch": "Tittelsamsvar",
     "youtubeFallbackHint": "Fant du sangen på YouTube? Lim inn lenken, så lager vi karaokevideoen fra den.",
-    "categoryCount": "{label} ({count})"
+    "categoryCount": "{label} ({count})",
+    "pickDetails": "Detaljer",
+    "pickDetailsHide": "Skjul detaljer"
   },
   "makeTab": {
     "emptyTitle": "Ingenting er laget ennå",
@@ -249,7 +269,10 @@
     "loadFailed": "Kunne ikke laste inn sangene dine.",
     "findSong": "Finn en sang",
     "refreshFailed": "Kunne ikke oppdatere. Dra ned for å prøve igjen.",
-    "loading": "Laster inn sangene dine…"
+    "loading": "Laster inn sangene dine…",
+    "signedOutBody": "Velg en sang, så lager vi videoen med teksten på skjermen og vokalsporet fjernet.",
+    "signedOutFree": "Den første er gratis.",
+    "signedOutTitle": "Gjør om en hvilken som helst sang til en karaokevideo"
   },
   "tonight": {
     "title": "I kveld",
@@ -305,7 +328,7 @@
       "namePlaceholder": "Fornavnet ditt",
       "nameTitle": "Hva skal verten kalle deg?",
       "notStarted": "Kveldens økt har ikke startet ennå. Prøv igjen når verten åpner for sangønsker.",
-      "signIn": "Logg inn for å bli med på kveldens økt.",
+      "signIn": "Logg inn for å bli med i kveld.",
       "switchBody": "Du er allerede med i en annen kveld. Vil du forlate den og bli med på denne?",
       "switchConfirm": "Bytt til denne kvelden",
       "switchKeep": "Bli der jeg er",
@@ -793,7 +816,11 @@
     },
     "store": {
       "awaitingApproval": "Venter på godkjenning. Krediteringene dine vil vises så snart kjøpet er godkjent."
-    }
+    },
+    "eachSave": "{price} per stk. · Spar {percent} %",
+    "needForSong": "Du trenger {needed, plural, one {# kreditt} other {# kreditter}} for å lage {title}",
+    "needGeneric": "Du trenger {needed, plural, one {# kreditt} other {# kreditter}} for å lage en video",
+    "negativeBalance": "Saldoen din er {balance} fordi et kjøp ble refundert etter at kredittene ble brukt. Kjøp {needed} eller flere kreditter for å lage en ny video."
   },
   "duration": {
     "body": "Dette sporet er {duration} langt, så det koster totalt {total, plural, one {# kreditt} other {# kreditter}} ({extra} ekstra).",
@@ -834,7 +861,26 @@
     "keepTrying": "Prøv videre",
     "stalledBody": "Kilden til dette sporet kan være offline akkurat nå. Den kommer ofte tilbake snart: Vi kan fortsette å prøve i opptil én time, eller du kan velge en annen lydkilde på nettsiden.",
     "stalledBodyExtended": "Vi fortsatte å prøve, men kilden til dette sporet er fortsatt offline. Du kan prøve videre, eller velge en annen lydkilde på nettsiden.",
-    "stalledTitle": "Vi prøver fortsatt å få kontakt med lydkilden"
+    "stalledTitle": "Vi prøver fortsatt å få kontakt med lydkilden",
+    "canClose": "Du kan lukke appen. Vi varsler deg når den er klar.",
+    "canCloseNoPush": "Du kan lukke appen. Kom tilbake hit for å se når den er klar.",
+    "loading": "Laster inn sangen…",
+    "makingTitle": "Lager videoen din",
+    "mayAskLyrics": "Vi ber deg kanskje om å sjekke sangteksten før den er ferdig.",
+    "stepOf": "Trinn {step} av {total} · {label}",
+    "stepState": {
+      "current": "{label}, pågår",
+      "done": "{label}, fullført",
+      "todo": "{label}, ikke startet"
+    },
+    "stepsDone": {
+      "lyrics": "Synkroniserte sangteksten",
+      "video": "Lagde videoen",
+      "youtube": "Publiserte på YouTube",
+      "audio": "Hentet lyden",
+      "separated": "Skilte ut vokalen"
+    },
+    "starting": "Starter…"
   },
   "ready": {
     "archived": "Denne videoen er arkivert. Be om at den lages på nytt fra nettstedet.",
@@ -851,7 +897,9 @@
     "saved": "Lagret i Bilder",
     "share": "Del",
     "savedGallery": "Lagret i galleriet ditt",
-    "notReady": "Denne videoen er ikke klar ennå. Du finner den under {tab}-fanen når den er ferdig."
+    "notReady": "Denne videoen er ikke klar ennå. Du finner den under {tab}-fanen når den er ferdig.",
+    "giveToKj": "Gi denne lenken til din KJ.",
+    "heading": "Karaokevideoen din er klar"
   },
   "discover": {
     "describeLabel": "Beskriv sangen",
@@ -1041,7 +1089,10 @@
     "signInForPicksAction": "Logg inn",
     "menuSaved": "Lagret",
     "menuAddToSetlist": "Legg til i spilleliste",
-    "menuMarkSung": "Marker som sunget"
+    "menuMarkSung": "Marker som sunget",
+    "signInCardAction": "Få mine anbefalinger",
+    "signInCardBody": "Fortell oss hva du liker, så velger vi sanger for deg.",
+    "signInCardTitle": "Finn sanger du vil elske å synge"
   },
   "review": {
     "discard": "Forkast endringene mine",
@@ -1279,7 +1330,8 @@
     "skip": "Hopp over",
     "songSearchLabel": "Finn en sang",
     "songValue": "{title} · {artist}",
-    "suggestionsNone": "Ingen forslag akkurat nå. Søk etter en artist ovenfor, eller hopp over dette steget."
+    "suggestionsNone": "Ingen forslag akkurat nå. Søk etter en artist ovenfor, eller hopp over dette steget.",
+    "close": "Lukk"
   },
   "connect": {
     "appleExport": "Ikke noe Apple Music-abonnement? Importer lyttehistorikken din i stedet",
@@ -2180,6 +2232,9 @@
     "retryPartWay": "Noe gikk galt underveis. Prøv igjen – slettingen fortsetter der den slapp.",
     "row": "Slett konto",
     "signedOutBody": "Du har blitt logget ut. Hvis du nettopp slettet kontoen din, er den borte. Ellers kan du logge inn og prøve igjen.",
-    "title": "Slett kontoen din"
+    "title": "Slett kontoen din",
+    "askBody": "Dette kan ikke angres.",
+    "askBodyCredits": "{count, plural, one {Du mister # kreditt. Dette kan ikke angres.} other {Du mister # kreditter. Dette kan ikke angres.}}",
+    "askTitle": "Vil du slette kontoen din?"
   }
 }

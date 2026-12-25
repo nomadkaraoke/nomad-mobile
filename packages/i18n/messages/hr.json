@@ -58,7 +58,11 @@
     "artistsRemoveA11y": "Ukloni izvođača {artist}",
     "artistsRemoveGlyph": "×",
     "artistsSeeAll": "{count, plural, one {Prikaži sve (#)} few {Prikaži sve (#)} other {Prikaži sve (#)}}",
-    "artistsSearch": "Pronađi izvođača"
+    "artistsSearch": "Pronađi izvođača",
+    "signedOutHistory": "Povijest svega što si pjevao i kako je prošlo.",
+    "signedOutPicks": "Prijedlozi pjesama po tvom ukusu i za tvoj glas.",
+    "signedOutSetlists": "Popisi pjesama spremni za tvoj sljedeći izlazak.",
+    "signedOutTitle": "Sačuvaj svaku pjesmu koju pjevaš"
   },
   "common": {
     "error": "Nešto je pošlo po zlu.",
@@ -105,7 +109,21 @@
     "tooManyCodes": "Zatraženo je previše kôdova, pokušaj ponovno malo kasnije",
     "resend": "Pošalji novi kod",
     "sheetTitleGeneric": "Prijavi se u Nomad Karaoke",
-    "or": "ili"
+    "or": "ili",
+    "appleRelayToast": "Tvoja e-adresa je sakrivena putem Applea, pa je ovo novi račun. Nije povezan s postojećim računom na nomadkaraoke.com.",
+    "reason": {
+      "creditsBody": "Isti račun i krediti kao na nomadkaraoke.com.",
+      "genericBody": "Isti račun kao na nomadkaraoke.com.",
+      "makeTitle": "Prijavi se za izradu karaoke videa",
+      "meBody": "Tvoja povijest, popisi pjesama i tvoj glas na bilo kojem uređaju.",
+      "meTitle": "Prijavi se kako bi sačuvao svoje pjesme",
+      "picksBody": "Pamtit ćemo što voliš i što pjevaš.",
+      "tonightBody": "Zatraži pjesme i saznaj kad si na redu. Svaka pjesma koju otpjevaš bit će spremljena.",
+      "tonightTitle": "Prijavi se i pridruži se večeras",
+      "creditsTitle": "Prijavi se za kupnju kredita",
+      "picksTitle": "Prijavi se za svoje preporuke"
+    },
+    "close": "Zatvori"
   },
   "song": {
     "artistLabel": "Izvođač",
@@ -239,7 +257,9 @@
     "release": "Izdanje:",
     "titleMatch": "Podudaranje naslova",
     "youtubeFallbackHint": "Pronašao/la si pjesmu na YouTubeu? Zalijepi link i od toga ćemo napraviti karaoke video.",
-    "categoryCount": "{label} ({count})"
+    "categoryCount": "{label} ({count})",
+    "pickDetails": "Pojedinosti",
+    "pickDetailsHide": "Sakrij detalje"
   },
   "makeTab": {
     "emptyTitle": "Još ništa nije izrađeno",
@@ -249,7 +269,10 @@
     "loadFailed": "Učitavanje tvojih pjesama nije uspjelo.",
     "findSong": "Pronađi pjesmu",
     "refreshFailed": "Osvježavanje nije uspjelo. Povuci prema dolje za ponovni pokušaj.",
-    "loading": "Učitavam tvoje pjesme…"
+    "loading": "Učitavam tvoje pjesme…",
+    "signedOutBody": "Odaberi pjesmu i mi ćemo napraviti video s tekstom na ekranu i bez vodećeg vokala.",
+    "signedOutFree": "Tvoj prvi video je besplatan.",
+    "signedOutTitle": "Pretvori bilo koju pjesmu u karaoke video"
   },
   "tonight": {
     "title": "Večeras",
@@ -305,7 +328,7 @@
       "namePlaceholder": "Tvoje ime",
       "nameTitle": "Kako da te voditelj zove?",
       "notStarted": "Večerašnja večer još nije počela. Pokušaj ponovno čim voditelj otvori prijave.",
-      "signIn": "Prijavi se kako bi se pridružio večerašnjoj večeri.",
+      "signIn": "Prijavi se i pridruži se večeras.",
       "switchBody": "Već si u drugoj večeri. Želiš li je napustiti i pridružiti se ovoj?",
       "switchConfirm": "Prebaci se na ovu večer",
       "switchKeep": "Ostani gdje jesam",
@@ -793,7 +816,11 @@
     },
     "store": {
       "awaitingApproval": "Čeka se odobrenje. Tvoji će se krediti pojaviti čim kupnja bude odobrena."
-    }
+    },
+    "eachSave": "{price} po komadu · Uštedi {percent}%",
+    "needForSong": "Treba ti {needed, plural, one {# kredit} few {# kredita} other {# kredita}} za izradu pjesme {title}",
+    "needGeneric": "Treba ti {needed, plural, one {# kredit} few {# kredita} other {# kredita}} za izradu videa",
+    "negativeBalance": "Tvoje stanje je {balance} jer je kupnja vraćena nakon što su njezini krediti iskorišteni. Kupi {needed} ili više kredita za izradu novog videa."
   },
   "duration": {
     "body": "Ova pjesma traje {duration}, pa ukupno košta {total, plural, one {# kredit} few {# kredita} other {# kredita}} ({extra} više).",
@@ -834,7 +861,26 @@
     "keepTrying": "Nastavi pokušavati",
     "stalledBody": "Izvor ove pjesme trenutačno je možda nedostupan. Često ubrzo ponovno postane dostupan: možemo nastaviti pokušavati do sat vremena ili možeš odabrati drugi audiozapis na web-mjestu.",
     "stalledBodyExtended": "Nastavili smo pokušavati, ali izvor ove pjesme i dalje je nedostupan. Možeš nastaviti pokušavati ili odabrati drugi audiozapis na web-mjestu.",
-    "stalledTitle": "I dalje pokušavamo doći do izvora zvuka"
+    "stalledTitle": "I dalje pokušavamo doći do izvora zvuka",
+    "canClose": "Slobodno zatvori aplikaciju. Javit ćemo ti kad bude spremno.",
+    "canCloseNoPush": "Slobodno zatvori aplikaciju. Vrati se ovdje kasnije i provjeri je li gotovo.",
+    "loading": "Učitavanje pjesme…",
+    "makingTitle": "Izrada tvog videa",
+    "mayAskLyrics": "Možda ćemo te zamoliti da provjeriš tekst prije nego što završimo.",
+    "stepOf": "Korak {step} od {total} · {label}",
+    "stepState": {
+      "current": "{label}, u tijeku",
+      "done": "{label}, dovršeno",
+      "todo": "{label}, nije započeto"
+    },
+    "stepsDone": {
+      "lyrics": "Tekst je sinkroniziran",
+      "video": "Video je izrađen",
+      "youtube": "Objavljeno na YouTubeu",
+      "audio": "Zvuk je preuzet",
+      "separated": "Vokali su odvojeni"
+    },
+    "starting": "Pokretanje…"
   },
   "ready": {
     "archived": "Ovaj videozapis je arhiviran. Zatraži ponovnu izradu putem web-stranice.",
@@ -851,7 +897,9 @@
     "saved": "Spremljeno u Fotografije",
     "share": "Podijeli",
     "savedGallery": "Spremljeno u tvoju galeriju",
-    "notReady": "Ovaj videozapis još nije spreman. Pronaći ćeš ga na kartici {tab} kada bude gotov."
+    "notReady": "Ovaj videozapis još nije spreman. Pronaći ćeš ga na kartici {tab} kada bude gotov.",
+    "giveToKj": "Pošalji ovaj link svom KJ-u.",
+    "heading": "Tvoj karaoke video je spreman"
   },
   "discover": {
     "describeLabel": "Opiši pjesmu",
@@ -1041,7 +1089,10 @@
     "signInForPicksAction": "Prijavi se",
     "menuSaved": "Spremljeno",
     "menuAddToSetlist": "Dodaj na setlistu",
-    "menuMarkSung": "Označi kao otpjevano"
+    "menuMarkSung": "Označi kao otpjevano",
+    "signInCardAction": "Prikaži moje prijedloge",
+    "signInCardBody": "Reci nam što voliš i predložit ćemo ti pjesme.",
+    "signInCardTitle": "Pronađi pjesme koje ćeš voljeti pjevati"
   },
   "review": {
     "discard": "Odbaci moje izmjene",
@@ -1279,7 +1330,8 @@
     "skip": "Preskoči",
     "songSearchLabel": "Pronađi pjesmu",
     "songValue": "{title} · {artist}",
-    "suggestionsNone": "Trenutačno nema prijedloga. Pretraži izvođača iznad ili preskoči ovaj korak."
+    "suggestionsNone": "Trenutačno nema prijedloga. Pretraži izvođača iznad ili preskoči ovaj korak.",
+    "close": "Zatvori"
   },
   "connect": {
     "appleExport": "Nemaš pretplatu na Apple Music? Umjesto toga uvezi svoju povijest slušanja",
@@ -2180,6 +2232,9 @@
     "retryPartWay": "Nešto je pošlo po zlu tijekom postupka. Pokušaj ponovno — brisanje će se nastaviti tamo gdje je stalo.",
     "row": "Izbriši račun",
     "signedOutBody": "Odjava je uspjela. Ako je tvoj račun upravo obrisan, više ne postoji. U suprotnom se ponovno prijavi i pokušaj opet.",
-    "title": "Izbriši svoj račun"
+    "title": "Izbriši svoj račun",
+    "askBody": "Ova se radnja ne može poništiti.",
+    "askBodyCredits": "{count, plural, one {Izgubit ćeš # kredit. Ova se radnja ne može poništiti.} few {Izgubit ćeš # kredita. Ova se radnja ne može poništiti.} other {Izgubit ćeš # kredita. Ova se radnja ne može poništiti.}}",
+    "askTitle": "Želiš li izbrisati svoj račun?"
   }
 }

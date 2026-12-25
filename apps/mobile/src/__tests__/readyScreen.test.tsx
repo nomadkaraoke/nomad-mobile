@@ -27,6 +27,7 @@ jest.mock('@nomad/api-gen', () => ({
   listMyJobs: jest.fn(),
   getJob: jest.fn(),
   getMe: jest.fn(),
+  retryJob: jest.fn(),
 }));
 
 const download = File.downloadFileAsync as jest.Mock;
@@ -348,6 +349,29 @@ describe('an unfinished job', () => {
     open(ready({ status: 'failed', error_message: 'boom' } as never));
     expect(await screen.findByTestId('job-retry-r1')).toBeTruthy();
     expect(screen.getByText('Something went wrong making this one.')).toBeTruthy();
+  });
+
+  it('Try again on the job screen refetches the job, so it stops saying failed', async () => {
+    gen.retryJob.mockResolvedValue(undefined);
+    open(ready({ status: 'failed', error_message: 'boom' } as never));
+    const retry = await screen.findByTestId('job-retry-r1');
+    // The retry worked: gen now reports the job as running again. The screen doesn't poll a failed job.
+    gen.getJob.mockResolvedValue(ready({ status: 'separating_stage1', progress: 20 } as never));
+    await act(async () => fireEvent.press(retry));
+    expect(gen.retryJob).toHaveBeenCalledWith('r1');
+    expect(await screen.findByTestId('ready-not-ready')).toBeTruthy();
+    expect(screen.queryByTestId('job-retry-r1')).toBeNull();
+  });
+
+  it('Keep trying on a stalled download refetches the job too', async () => {
+    gen.retryJob.mockResolvedValue(undefined);
+    open(ready({ status: 'failed', error_details: { code: 'audio_download_stalled', stall_minutes: 20 } } as never));
+    const keep = await screen.findByTestId('job-keep-trying-r1');
+    gen.getJob.mockResolvedValue(ready({ status: 'downloading', progress: 5 } as never));
+    await act(async () => fireEvent.press(keep));
+    expect(gen.retryJob).toHaveBeenCalledWith('r1', { keepTrying: true });
+    expect(await screen.findByTestId('ready-not-ready')).toBeTruthy();
+    expect(screen.queryByTestId('job-keep-trying-r1')).toBeNull();
   });
 
   it('a job waiting on the cost confirm offers Confirm cost', async () => {

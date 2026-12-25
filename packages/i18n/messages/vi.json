@@ -58,7 +58,11 @@
     "artistsRemoveA11y": "Xóa {artist}",
     "artistsRemoveGlyph": "×",
     "artistsSeeAll": "{count, plural, other {Xem tất cả (#)}}",
-    "artistsSearch": "Tìm nghệ sĩ"
+    "artistsSearch": "Tìm nghệ sĩ",
+    "signedOutHistory": "Lịch sử những bài bạn đã hát và phần thể hiện của bạn.",
+    "signedOutPicks": "Gợi ý bài hát phù hợp với sở thích và chất giọng của bạn.",
+    "signedOutSetlists": "Danh sách bài hát sẵn sàng cho buổi đi chơi tiếp theo của bạn.",
+    "signedOutTitle": "Lưu lại mọi bài hát bạn từng hát"
   },
   "common": {
     "error": "Đã có lỗi xảy ra.",
@@ -105,7 +109,21 @@
     "tooManyCodes": "Đã yêu cầu quá nhiều mã, hãy thử lại sau một lát nhé",
     "resend": "Gửi mã mới",
     "sheetTitleGeneric": "Đăng nhập vào Nomad Karaoke",
-    "or": "hoặc"
+    "or": "hoặc",
+    "appleRelayToast": "Bạn đã ẩn email với Apple, vì vậy đây là tài khoản mới và chưa được liên kết với tài khoản nomadkaraoke.com hiện có.",
+    "reason": {
+      "creditsBody": "Dùng chung tài khoản và credit với nomadkaraoke.com.",
+      "genericBody": "Dùng chung tài khoản với nomadkaraoke.com.",
+      "makeTitle": "Đăng nhập để tạo video karaoke",
+      "meBody": "Lịch sử, danh sách bài hát và chất giọng của bạn, trên mọi thiết bị.",
+      "meTitle": "Đăng nhập để lưu lại các bài hát của bạn",
+      "picksBody": "Chúng tôi sẽ ghi nhớ sở thích và những bài bạn đã hát.",
+      "tonightBody": "Yêu cầu bài hát và nhận thông báo khi đến lượt. Mọi bài hát bạn thể hiện đều được lưu lại cho bạn.",
+      "tonightTitle": "Đăng nhập để tham gia tối nay",
+      "creditsTitle": "Đăng nhập để mua credit",
+      "picksTitle": "Đăng nhập để nhận gợi ý bài hát"
+    },
+    "close": "Đóng"
   },
   "song": {
     "artistLabel": "Nghệ sĩ",
@@ -239,7 +257,9 @@
     "release": "Phát hành:",
     "titleMatch": "Khớp tiêu đề",
     "youtubeFallbackHint": "Bạn tìm thấy bài hát trên YouTube? Hãy dán liên kết và chúng tôi sẽ tạo video karaoke từ đó.",
-    "categoryCount": "{label} ({count})"
+    "categoryCount": "{label} ({count})",
+    "pickDetails": "Chi tiết",
+    "pickDetailsHide": "Ẩn chi tiết"
   },
   "makeTab": {
     "emptyTitle": "Chưa có bài nào được tạo",
@@ -249,7 +269,10 @@
     "loadFailed": "Không thể tải các bài hát của bạn.",
     "findSong": "Tìm bài hát",
     "refreshFailed": "Không thể làm mới. Kéo xuống để thử lại.",
-    "loading": "Đang tải các bài hát của bạn…"
+    "loading": "Đang tải các bài hát của bạn…",
+    "signedOutBody": "Chọn một bài hát và chúng tôi sẽ tạo video với lời bài hát trên màn hình và tách bỏ giọng hát chính.",
+    "signedOutFree": "Video đầu tiên hoàn toàn miễn phí.",
+    "signedOutTitle": "Biến mọi bài hát thành video karaoke"
   },
   "tonight": {
     "title": "Tối nay",
@@ -305,7 +328,7 @@
       "namePlaceholder": "Tên của bạn",
       "nameTitle": "Host nên gọi bạn là gì?",
       "notStarted": "Buổi hát tối nay vẫn chưa bắt đầu. Hãy thử lại khi host mở nhận yêu cầu.",
-      "signIn": "Đăng nhập để tham gia buổi hát tối nay.",
+      "signIn": "Đăng nhập để tham gia tối nay.",
       "switchBody": "Bạn đang ở trong một buổi hát khác. Rời khỏi đó và tham gia buổi hát này?",
       "switchConfirm": "Chuyển sang buổi hát này",
       "switchKeep": "Ở lại buổi hát hiện tại",
@@ -793,7 +816,11 @@
     },
     "store": {
       "awaitingApproval": "Đang chờ phê duyệt. Số credit của bạn sẽ được cộng sau khi giao dịch mua được duyệt."
-    }
+    },
+    "eachSave": "{price}/credit · Tiết kiệm {percent}%",
+    "needForSong": "Bạn cần {needed, plural, one {# credit} other {# credit}} để tạo {title}",
+    "needGeneric": "Bạn cần {needed, plural, one {# credit} other {# credit}} để tạo video",
+    "negativeBalance": "Số dư của bạn là {balance} vì một giao dịch mua đã được hoàn tiền sau khi credit đã được sử dụng. Hãy mua từ {needed} credit trở lên để tạo video mới."
   },
   "duration": {
     "body": "Bản nhạc này dài {duration}, vì vậy tổng chi phí là {total, plural, one {# credit} other {# credit}} (thêm {extra}).",
@@ -834,7 +861,26 @@
     "keepTrying": "Tiếp tục thử lại",
     "stalledBody": "Nguồn của bản nhạc này có thể đang ngoại tuyến. Nguồn thường sẽ sớm hoạt động trở lại: chúng tôi có thể tiếp tục thử tối đa một giờ, hoặc bạn có thể chọn âm thanh khác trên trang web.",
     "stalledBodyExtended": "Chúng tôi đã tiếp tục thử nhưng nguồn của bản nhạc này vẫn đang ngoại tuyến. Bạn có thể tiếp tục thử lại, hoặc chọn âm thanh khác trên trang web.",
-    "stalledTitle": "Chúng tôi vẫn đang cố gắng kết nối với nguồn âm thanh"
+    "stalledTitle": "Chúng tôi vẫn đang cố gắng kết nối với nguồn âm thanh",
+    "canClose": "Bạn có thể đóng ứng dụng. Chúng tôi sẽ thông báo khi video sẵn sàng.",
+    "canCloseNoPush": "Bạn có thể đóng ứng dụng. Hãy quay lại đây để xem khi nào video sẵn sàng.",
+    "loading": "Đang tải bài hát này…",
+    "makingTitle": "Đang tạo video của bạn",
+    "mayAskLyrics": "Chúng tôi có thể nhờ bạn kiểm tra lời bài hát trước khi hoàn tất.",
+    "stepOf": "Bước {step}/{total} · {label}",
+    "stepState": {
+      "current": "{label}, đang xử lý",
+      "done": "{label}, đã xong",
+      "todo": "{label}, chưa bắt đầu"
+    },
+    "stepsDone": {
+      "lyrics": "Đã khớp lời bài hát",
+      "video": "Đã tạo video",
+      "youtube": "Đã đăng lên YouTube",
+      "audio": "Đã nhận âm thanh",
+      "separated": "Đã tách giọng hát"
+    },
+    "starting": "Đang bắt đầu…"
   },
   "ready": {
     "archived": "Video này đã được lưu trữ. Hãy yêu cầu tạo lại từ trang web.",
@@ -851,7 +897,9 @@
     "saved": "Đã lưu vào Ảnh",
     "share": "Chia sẻ",
     "savedGallery": "Đã lưu vào bộ sưu tập của bạn",
-    "notReady": "Video này vẫn chưa sẵn sàng. Bạn sẽ tìm thấy video ở tab {tab} khi hoàn tất."
+    "notReady": "Video này vẫn chưa sẵn sàng. Bạn sẽ tìm thấy video ở tab {tab} khi hoàn tất.",
+    "giveToKj": "Gửi liên kết này cho KJ của bạn.",
+    "heading": "Video karaoke của bạn đã sẵn sàng"
   },
   "discover": {
     "describeLabel": "Mô tả bài hát",
@@ -1041,7 +1089,10 @@
     "signInForPicksAction": "Đăng nhập",
     "menuSaved": "Đã lưu",
     "menuAddToSetlist": "Thêm vào danh sách bài hát",
-    "menuMarkSung": "Đánh dấu đã hát"
+    "menuMarkSung": "Đánh dấu đã hát",
+    "signInCardAction": "Xem gợi ý cho tôi",
+    "signInCardBody": "Hãy cho chúng tôi biết sở thích của bạn và chúng tôi sẽ gợi ý bài hát cho bạn.",
+    "signInCardTitle": "Tìm những bài hát bạn sẽ thích hát"
   },
   "review": {
     "discard": "Bỏ các chỉnh sửa của tôi",
@@ -1279,7 +1330,8 @@
     "skip": "Bỏ qua",
     "songSearchLabel": "Tìm bài hát",
     "songValue": "{title} · {artist}",
-    "suggestionsNone": "Hiện chưa có gợi ý nào. Hãy tìm kiếm nghệ sĩ ở trên, hoặc bỏ qua bước này."
+    "suggestionsNone": "Hiện chưa có gợi ý nào. Hãy tìm kiếm nghệ sĩ ở trên, hoặc bỏ qua bước này.",
+    "close": "Đóng"
   },
   "connect": {
     "appleExport": "Không có gói đăng ký Apple Music? Hãy nhập lịch sử nghe nhạc của bạn",
@@ -2180,6 +2232,9 @@
     "retryPartWay": "Đã xảy ra lỗi giữa chừng. Vui lòng thử lại — quá trình xóa sẽ tiếp tục từ điểm bị gián đoạn.",
     "row": "Xóa tài khoản",
     "signedOutBody": "Bạn đã được đăng xuất. Nếu bạn vừa xóa tài khoản thì tài khoản đã được xóa hoàn tất. Nếu không, vui lòng đăng nhập lại và thử lại.",
-    "title": "Xóa tài khoản của bạn"
+    "title": "Xóa tài khoản của bạn",
+    "askBody": "Hành động này không thể hoàn tác.",
+    "askBodyCredits": "{count, plural, one {Bạn sẽ mất # credit. Hành động này không thể hoàn tác.} other {Bạn sẽ mất # credit. Hành động này không thể hoàn tác.}}",
+    "askTitle": "Xóa tài khoản của bạn?"
   }
 }

@@ -58,7 +58,11 @@
     "artistsRemoveA11y": "Elimina {artist}",
     "artistsRemoveGlyph": "×",
     "artistsSeeAll": "{count, plural, one {Mostra'ls tots (#)} other {Mostra'ls tots (#)}}",
-    "artistsSearch": "Cerca un artista"
+    "artistsSearch": "Cerca un artista",
+    "signedOutHistory": "Un historial del que has cantat i de com ha anat.",
+    "signedOutPicks": "Cançons recomanades que s'adapten al teu gust i a la teva veu.",
+    "signedOutSetlists": "Repertoris a punt per a la teva propera sortida.",
+    "signedOutTitle": "Guarda cada cançó que cantis"
   },
   "common": {
     "error": "S'ha produït un error.",
@@ -105,7 +109,21 @@
     "signupLimited": "Hi ha massa comptes nous ara mateix. Torna-ho a provar d'aquí a una estona.",
     "tooManyCodes": "S'han demanat massa codis; torna-ho a provar d'aquí a una estona",
     "sheetTitleGeneric": "Inicia sessió a Nomad Karaoke",
-    "or": "o"
+    "or": "o",
+    "appleRelayToast": "Has ocultat el teu correu electrònic amb Apple, així que aquest és un compte nou. No està enllaçat a cap compte existent de nomadkaraoke.com.",
+    "reason": {
+      "creditsBody": "El mateix compte i els mateixos crèdits que a nomadkaraoke.com.",
+      "genericBody": "El mateix compte que a nomadkaraoke.com.",
+      "makeTitle": "Inicia sessió per crear vídeos de karaoke",
+      "meBody": "El teu historial, repertoris i veu, a qualsevol dispositiu.",
+      "meTitle": "Inicia sessió per guardar les teves cançons",
+      "picksBody": "Recordarem què t'agrada i què has cantat.",
+      "tonightBody": "Demana cançons i t'avisarem quan et toqui. Cada cançó que cantis es guarda per a tu.",
+      "tonightTitle": "Inicia sessió per participar-hi aquesta nit",
+      "creditsTitle": "Inicia sessió per comprar crèdits",
+      "picksTitle": "Inicia la sessió per veure les teves seleccions"
+    },
+    "close": "Tanca"
   },
   "song": {
     "artistLabel": "Artista",
@@ -239,7 +257,9 @@
     "filename": "Nom del fitxer:",
     "release": "Llançament:",
     "titleMatch": "Coincidència de títol",
-    "categoryCount": "{label} ({count})"
+    "categoryCount": "{label} ({count})",
+    "pickDetails": "Detalls",
+    "pickDetailsHide": "Amaga els detalls"
   },
   "makeTab": {
     "emptyTitle": "Encara no has creat res",
@@ -249,7 +269,10 @@
     "loadFailed": "No s'han pogut carregar les teves cançons.",
     "findSong": "Cerca una cançó",
     "refreshFailed": "No s'ha pogut actualitzar. Llisca cap avall per tornar-ho a intentar.",
-    "loading": "Carregant les teves cançons…"
+    "loading": "Carregant les teves cançons…",
+    "signedOutBody": "Tria una cançó i nosaltres creem el vídeo, amb la lletra en pantalla i sense la veu principal.",
+    "signedOutFree": "El primer és de franc.",
+    "signedOutTitle": "Converteix qualsevol cançó en un vídeo de karaoke"
   },
   "tonight": {
     "title": "Aquesta nit",
@@ -305,7 +328,7 @@
       "namePlaceholder": "El teu nom de pila",
       "nameTitle": "Com vols que et cridi l'amfitrió?",
       "notStarted": "La sessió d'aquesta nit encara no ha començat. Torna-ho a provar quan l'amfitrió obri les sol·licituds.",
-      "signIn": "Inicia sessió per unir-te a la sessió d'aquesta nit.",
+      "signIn": "Inicia sessió per participar-hi aquesta nit.",
       "switchBody": "Ja ets a una altra sessió. Vols sortir-ne i unir-te a aquesta?",
       "switchConfirm": "Canvia a aquesta sessió",
       "switchKeep": "Queda'm on soc",
@@ -793,7 +816,11 @@
     },
     "store": {
       "awaitingApproval": "Esperant l'aprovació. Els teus crèdits apareixeran un cop s'hagi aprovat la compra."
-    }
+    },
+    "eachSave": "{price} cadascun · Estalvia un {percent}%",
+    "needForSong": "Necessites {needed, plural, one {# crèdit} other {# crèdits}} per crear {title}",
+    "needGeneric": "Necessites {needed, plural, one {# crèdit} other {# crèdits}} per crear un vídeo",
+    "negativeBalance": "El teu saldo és de {balance} perquè s'ha reemborsat una compra després d'utilitzar-ne els crèdits. Compra {needed} o més crèdits per crear un vídeo nou."
   },
   "duration": {
     "body": "Aquesta pista dura {duration}, així que costa {total, plural, one {# crèdit} other {# crèdits}} en total ({extra} més).",
@@ -834,7 +861,26 @@
     "keepTrying": "Continua intentant-ho",
     "stalledBody": "És possible que la font d'aquesta pista estigui fora de línia ara mateix. Sovint torna a estar disponible aviat: podem continuar intentant-ho fins a una hora, o pots triar un altre àudio al lloc web.",
     "stalledBodyExtended": "Ho hem continuat intentant, però la font d'aquesta pista encara està fora de línia. Pots tornar-ho a intentar o triar un altre àudio al lloc web.",
-    "stalledTitle": "Encara estem intentant connectar amb la font d'àudio"
+    "stalledTitle": "Encara estem intentant connectar amb la font d'àudio",
+    "canClose": "Pots tancar l'aplicació. T'avisarem quan estigui a punt.",
+    "canCloseNoPush": "Pots tancar l'aplicació. Torna a comprovar-ho aquí per veure quan estigui a punt.",
+    "loading": "S'està carregant aquesta cançó…",
+    "makingTitle": "S'està creant el teu vídeo",
+    "mayAskLyrics": "És possible que et demanem que revisis la lletra abans d'acabar.",
+    "stepOf": "Pas {step} de {total} · {label}",
+    "stepState": {
+      "current": "{label}, en curs",
+      "done": "{label}, fet",
+      "todo": "{label}, no començat"
+    },
+    "stepsDone": {
+      "lyrics": "Lletra sincronitzada",
+      "video": "Vídeo creat",
+      "youtube": "Publicat a YouTube",
+      "audio": "Àudio obtingut",
+      "separated": "Veu separada"
+    },
+    "starting": "S'està iniciant…"
   },
   "ready": {
     "archived": "Aquest vídeo s'ha arxivat. Demana que es torni a crear des del lloc web.",
@@ -851,7 +897,9 @@
     "saved": "Desat a Fotos",
     "share": "Comparteix",
     "savedGallery": "S'ha desat a la teva galeria",
-    "notReady": "Aquest vídeo encara no està a punt. El trobaràs a la pestanya {tab} quan estigui acabat."
+    "notReady": "Aquest vídeo encara no està a punt. El trobaràs a la pestanya {tab} quan estigui acabat.",
+    "giveToKj": "Dona aquest enllaç al teu KJ.",
+    "heading": "El teu vídeo de karaoke està a punt"
   },
   "discover": {
     "describeLabel": "Descriu la cançó",
@@ -1041,7 +1089,10 @@
     "signInForPicksAction": "Inicia la sessió",
     "menuSaved": "Desat",
     "menuAddToSetlist": "Afegeix al repertori",
-    "menuMarkSung": "Marca com a cantada"
+    "menuMarkSung": "Marca com a cantada",
+    "signInCardAction": "Descobreix les meves recomanacions",
+    "signInCardBody": "Digues-nos què t'agrada i triarem cançons per a tu.",
+    "signInCardTitle": "Troba cançons que t'encantarà cantar"
   },
   "review": {
     "discard": "Descarta les meves edicions",
@@ -1279,7 +1330,8 @@
     "skip": "Omet",
     "songSearchLabel": "Cerca una cançó",
     "songValue": "{title} · {artist}",
-    "suggestionsNone": "Ara mateix no hi ha cap suggeriment. Cerca un artista a dalt o omet aquest pas."
+    "suggestionsNone": "Ara mateix no hi ha cap suggeriment. Cerca un artista a dalt o omet aquest pas.",
+    "close": "Tanca"
   },
   "connect": {
     "appleExport": "No tens cap subscripció a Apple Music? Importa el teu historial de reproducció",
@@ -2180,6 +2232,9 @@
     "retryPartWay": "S'ha produït un error a mig camí. Torna-ho a provar: el procés d'eliminació es reprendrà on s'havia quedat.",
     "row": "Elimina el compte",
     "signedOutBody": "S'ha tancat la teva sessió. Si acabes d'eliminar el teu compte, ja no existeix. Si no, inicia la sessió i torna-ho a provar.",
-    "title": "Elimina el teu compte"
+    "title": "Elimina el teu compte",
+    "askBody": "Això no es pot desfer.",
+    "askBodyCredits": "{count, plural, one {Perdràs # crèdit. Això no es pot desfer.} other {Perdràs # crèdits. Això no es pot desfer.}}",
+    "askTitle": "Vols eliminar el teu compte?"
   }
 }

@@ -1,5 +1,19 @@
 import { appStorage } from '../../storage';
-import { noteSignInFinished, resetQuizAutoOpen, shouldAutoOpenQuiz } from '../quizAutoOpen';
+import {
+  holdRelayNoteForQuiz,
+  markQuizAutoOpened,
+  noteSignInFinished,
+  resetQuizAutoOpen,
+  shouldAutoOpenQuiz as decide,
+  takeHeldRelayNote,
+} from '../quizAutoOpen';
+
+/** As Discover does when its timer fires: decide, then remember the account as the quiz opens. */
+const shouldAutoOpenQuiz = (email: string, hasProfile: boolean, now?: number) => {
+  const open = decide(email, hasProfile, now);
+  if (open) markQuizAutoOpened(email);
+  return open;
+};
 
 beforeEach(() => {
   resetQuizAutoOpen();
@@ -46,5 +60,38 @@ describe('quiz auto-open after signing in from the Discover card', () => {
   it('a stale sign-in does not open the quiz', () => {
     noteSignInFinished('/discover', 1_000);
     expect(shouldAutoOpenQuiz('a@example.com', false, 1_000 + 5 * 60 * 1000)).toBe(false);
+  });
+
+  it('an open that never happened (the timer was cancelled) is not remembered: the next card sign-in opens it', () => {
+    noteSignInFinished('/discover');
+    expect(decide('a@example.com', false)).toBe(true);
+    // Discover's timer was cancelled before it called markQuizAutoOpened.
+    noteSignInFinished('/discover');
+    expect(decide('a@example.com', false)).toBe(true);
+    markQuizAutoOpened('a@example.com');
+    noteSignInFinished('/discover');
+    expect(decide('a@example.com', false)).toBe(false);
+  });
+});
+
+describe("Apple's hidden-email note after a sign-in from the Discover card", () => {
+  it('is held for Discover to show, once', () => {
+    noteSignInFinished('/discover');
+    expect(holdRelayNoteForQuiz('/discover')).toBe(true);
+    expect(takeHeldRelayNote()).toBe(true);
+    expect(takeHeldRelayNote()).toBe(false);
+  });
+
+  it.each(['/make/new', '/me', '/discover/quiz', undefined])('is not held after a sign-in returning to %s', (returnTo) => {
+    noteSignInFinished(returnTo);
+    expect(holdRelayNoteForQuiz(returnTo)).toBe(false);
+    expect(takeHeldRelayNote()).toBe(false);
+  });
+
+  it('a note nobody showed is dropped by the next sign-in', () => {
+    noteSignInFinished('/discover');
+    holdRelayNoteForQuiz('/discover');
+    noteSignInFinished('/discover');
+    expect(takeHeldRelayNote()).toBe(false);
   });
 });

@@ -58,7 +58,11 @@
     "artistsRemoveA11y": "Elimină {artist}",
     "artistsRemoveGlyph": "×",
     "artistsSeeAll": "{count, plural, one {Vezi tot (#)} few {Vezi tot (#)} other {Vezi tot (#)}}",
-    "artistsSearch": "Găsește un artist"
+    "artistsSearch": "Găsește un artist",
+    "signedOutHistory": "Un istoric cu ce ai cântat și cum a fost.",
+    "signedOutPicks": "Melodii alese pe gustul și vocea ta.",
+    "signedOutSetlists": "Setlisturi gata pentru următoarea ta ieșire.",
+    "signedOutTitle": "Păstrează fiecare melodie pe care o cânți"
   },
   "common": {
     "error": "Ceva nu a funcționat.",
@@ -105,7 +109,21 @@
     "tooManyCodes": "Au fost solicitate prea multe coduri. Încearcă din nou puțin mai târziu.",
     "resend": "Trimite un cod nou",
     "sheetTitleGeneric": "Conectează-te la Nomad Karaoke",
-    "or": "sau"
+    "or": "sau",
+    "appleRelayToast": "Ți-ai ascuns adresa de e-mail cu Apple, așa că acesta este un cont nou. Nu este asociat cu un cont nomadkaraoke.com existent.",
+    "reason": {
+      "creditsBody": "Același cont și aceleași credite ca pe nomadkaraoke.com.",
+      "genericBody": "Același cont ca pe nomadkaraoke.com.",
+      "makeTitle": "Conectează-te pentru a crea videoclipuri de karaoke",
+      "meBody": "Istoricul, setlisturile și vocea ta, pe orice dispozitiv.",
+      "meTitle": "Conectează-te pentru a-ți păstra melodiile",
+      "picksBody": "Vom ține minte ce îți place și ce ai cântat.",
+      "tonightBody": "Cere melodii și află când îți vine rândul. Fiecare melodie pe care o cânți este salvată pentru tine.",
+      "tonightTitle": "Conectează-te pentru a participa în această seară",
+      "creditsTitle": "Conectează-te pentru a cumpăra credite",
+      "picksTitle": "Conectează-te pentru a primi recomandări"
+    },
+    "close": "Închide"
   },
   "song": {
     "artistLabel": "Artist",
@@ -239,7 +257,9 @@
     "release": "Lansare:",
     "titleMatch": "Potrivire titlu",
     "youtubeFallbackHint": "Ai găsit piesa pe YouTube? Lipește linkul și vom face videoclipul de karaoke din el.",
-    "categoryCount": "{label} ({count})"
+    "categoryCount": "{label} ({count})",
+    "pickDetails": "Detalii",
+    "pickDetailsHide": "Ascunde detaliile"
   },
   "makeTab": {
     "emptyTitle": "Nu ai creat nicio piesă încă",
@@ -249,7 +269,10 @@
     "loadFailed": "Nu s-au putut încărca piesele tale.",
     "findSong": "Găsește o piesă",
     "refreshFailed": "Nu s-a putut actualiza. Trage în jos pentru a încerca din nou.",
-    "loading": "Se încarcă piesele tale…"
+    "loading": "Se încarcă piesele tale…",
+    "signedOutBody": "Alege o melodie și noi creăm videoclipul, cu versurile pe ecran și vocea principală eliminată.",
+    "signedOutFree": "Prima este gratuită.",
+    "signedOutTitle": "Transformă orice melodie într-un videoclip de karaoke"
   },
   "tonight": {
     "title": "În această seară",
@@ -305,7 +328,7 @@
       "namePlaceholder": "Prenumele tău",
       "nameTitle": "Cum vrei să te strige gazda?",
       "notStarted": "Sesiunea din această seară nu a început încă. Încearcă din nou după ce gazda deschide solicitările.",
-      "signIn": "Autentifică-te pentru a participa la sesiunea din această seară.",
+      "signIn": "Conectează-te pentru a participa în această seară.",
       "switchBody": "Ești deja într-o altă sesiune. Vrei să ieși din ea și să te alături acesteia?",
       "switchConfirm": "Treci la această sesiune",
       "switchKeep": "Rămân unde sunt",
@@ -793,7 +816,11 @@
     },
     "store": {
       "awaitingApproval": "În așteptarea aprobării. Creditele tale vor apărea de îndată ce achiziția este aprobată."
-    }
+    },
+    "eachSave": "{price} fiecare · Economisești {percent}%",
+    "needForSong": "Ai nevoie de {needed, plural, one {# credit} few {# credite} other {# de credite}} pentru a crea {title}",
+    "needGeneric": "Ai nevoie de {needed, plural, one {# credit} few {# credite} other {# de credite}} pentru a crea un videoclip",
+    "negativeBalance": "Soldul tău este {balance} deoarece o achiziție a fost rambursată după ce creditele au fost folosite. Cumpără {needed} sau mai multe credite pentru a crea un videoclip nou."
   },
   "duration": {
     "body": "Această piesă are o durată de {duration}, așa că va costa {total, plural, one {# credit} few {# credite} other {# de credite}} în total (cu {extra} în plus).",
@@ -834,7 +861,26 @@
     "keepTrying": "Mai încearcă",
     "stalledBody": "Sursa acestei piese ar putea fi offline acum. De obicei își revine repede: putem continua să încercăm timp de până la o oră sau poți alege un alt fișier audio pe site.",
     "stalledBodyExtended": "Am tot încercat, dar sursa acestei piese este încă offline. Poți continua să încerci sau poți alege un alt fișier audio pe site.",
-    "stalledTitle": "Încă încercăm să accesăm sursa audio"
+    "stalledTitle": "Încă încercăm să accesăm sursa audio",
+    "canClose": "Poți închide aplicația. Te vom anunța când este gata.",
+    "canCloseNoPush": "Poți închide aplicația. Revino aici pentru a vedea când este gata.",
+    "loading": "Se încarcă această melodie…",
+    "makingTitle": "Îți creăm videoclipul",
+    "mayAskLyrics": "S-ar putea să te rugăm să verifici versurile înainte de finalizare.",
+    "stepOf": "Pasul {step} din {total} · {label}",
+    "stepState": {
+      "current": "{label}, în curs",
+      "done": "{label}, finalizat",
+      "todo": "{label}, neînceput"
+    },
+    "stepsDone": {
+      "lyrics": "Versurile au fost sincronizate",
+      "video": "Videoclipul a fost creat",
+      "youtube": "Publicat pe YouTube",
+      "audio": "Audio preluat",
+      "separated": "Vocea a fost separată"
+    },
+    "starting": "Se pornește…"
   },
   "ready": {
     "archived": "Acest videoclip a fost arhivat. Solicită recrearea lui de pe site.",
@@ -851,7 +897,9 @@
     "saved": "Salvat în Poze",
     "share": "Distribuie",
     "savedGallery": "Salvat în galeria ta",
-    "notReady": "Acest videoclip nu este gata încă. Îl vei găsi în fila {tab} când va fi gata."
+    "notReady": "Acest videoclip nu este gata încă. Îl vei găsi în fila {tab} când va fi gata.",
+    "giveToKj": "Trimite-i acest link KJ-ului tău.",
+    "heading": "Videoclipul tău de karaoke este gata"
   },
   "discover": {
     "describeLabel": "Descrie piesa",
@@ -1041,7 +1089,10 @@
     "signInForPicksAction": "Conectează-te",
     "menuSaved": "Salvat",
     "menuAddToSetlist": "Adaugă în setlist",
-    "menuMarkSung": "Marchează ca fiind cântată"
+    "menuMarkSung": "Marchează ca fiind cântată",
+    "signInCardAction": "Vezi recomandările mele",
+    "signInCardBody": "Spune-ne ce îți place și noi vom alege melodii pentru tine.",
+    "signInCardTitle": "Găsește melodii pe care vei adora să le cânți"
   },
   "review": {
     "discard": "Renunță la modificările mele",
@@ -1279,7 +1330,8 @@
     "skip": "Sari",
     "songSearchLabel": "Găsește o piesă",
     "songValue": "{title} · {artist}",
-    "suggestionsNone": "Nicio sugestie momentan. Caută un artist mai sus sau omite acest pas."
+    "suggestionsNone": "Nicio sugestie momentan. Caută un artist mai sus sau omite acest pas.",
+    "close": "Închide"
   },
   "connect": {
     "appleExport": "Nu ai abonament Apple Music? Importă în schimb istoricul de ascultare",
@@ -2180,6 +2232,9 @@
     "retryPartWay": "Ceva nu a funcționat pe parcurs. Te rugăm să încerci din nou — ștergerea va continua de unde a rămas.",
     "row": "Ștergere cont",
     "signedOutBody": "Ai fost deconectat. Dacă tocmai ți-ai șters contul, acesta nu mai există. Altfel, conectează-te și încearcă din nou.",
-    "title": "Șterge-ți contul"
+    "title": "Șterge-ți contul",
+    "askBody": "Această acțiune nu poate fi anulată.",
+    "askBodyCredits": "{count, plural, one {Vei pierde # credit. Această acțiune nu poate fi anulată.} few {Vei pierde # credite. Această acțiune nu poate fi anulată.} other {Vei pierde # de credite. Această acțiune nu poate fi anulată.}}",
+    "askTitle": "Vrei să-ți ștergi contul?"
   }
 }

@@ -58,7 +58,11 @@
     "artistsRemoveA11y": "Poista {artist}",
     "artistsRemoveGlyph": "×",
     "artistsSeeAll": "{count, plural, one {Näytä kaikki (#)} other {Näytä kaikki (#)}}",
-    "artistsSearch": "Etsi artisti"
+    "artistsSearch": "Etsi artisti",
+    "signedOutHistory": "Historia siitä, mitä olet laulanut ja miten se sujui.",
+    "signedOutPicks": "Makuusi ja ääneesi sopivat laulusuositukset.",
+    "signedOutSetlists": "Valmiit settilistat seuraavaa iltaasi varten.",
+    "signedOutTitle": "Pidä tallessa jokainen laulamasi kappale"
   },
   "common": {
     "error": "Jokin meni pieleen.",
@@ -105,7 +109,21 @@
     "tooManyCodes": "Liian monta koodipyyntöä, yritä hetken kuluttua uudelleen",
     "resend": "Lähetä uusi koodi",
     "sheetTitleGeneric": "Kirjaudu sisään Nomad Karaokeen",
-    "or": "tai"
+    "or": "tai",
+    "appleRelayToast": "Piilotit sähköpostiosoitteesi Applen kautta, joten tämä on uusi tili. Sitä ei ole yhdistetty olemassa olevaan nomadkaraoke.com-tiliin.",
+    "reason": {
+      "creditsBody": "Sama tili ja samat krediitit kuin nomadkaraoke.com-sivustolla.",
+      "genericBody": "Sama tili kuin nomadkaraoke.com-sivustolla.",
+      "makeTitle": "Kirjaudu sisään tehdäksesi karaokevideoita",
+      "meBody": "Historiasi, settilistasi ja äänesi millä tahansa laitteella.",
+      "meTitle": "Kirjaudu sisään pitääksesi kappaleesi tallessa",
+      "picksBody": "Muistamme, mistä pidät ja mitä olet laulanut.",
+      "tonightBody": "Toivo kappaleita ja saat ilmoituksen, kun on vuorosi. Jokainen laulamasi kappale tallennetaan tilillesi.",
+      "tonightTitle": "Kirjaudu sisään liittyäksesi mukaan tänä iltana",
+      "creditsTitle": "Kirjaudu sisään ostaaksesi krediittejä",
+      "picksTitle": "Kirjaudu sisään nähdäksesi suosituksesi"
+    },
+    "close": "Sulje"
   },
   "song": {
     "artistLabel": "Artisti",
@@ -239,7 +257,9 @@
     "release": "Julkaisu:",
     "titleMatch": "Nimi täsmää",
     "youtubeFallbackHint": "Löysitkö kappaleen YouTubesta? Liitä linkki, niin teemme karaokevideon siitä.",
-    "categoryCount": "{label} ({count})"
+    "categoryCount": "{label} ({count})",
+    "pickDetails": "Tiedot",
+    "pickDetailsHide": "Piilota tiedot"
   },
   "makeTab": {
     "emptyTitle": "Ei vielä luotuja kappaleita",
@@ -249,7 +269,10 @@
     "loadFailed": "Kappaleitasi ei voitu ladata.",
     "findSong": "Etsi kappale",
     "refreshFailed": "Päivitys epäonnistui. Vedä alaspäin yrittääksesi uudelleen.",
-    "loading": "Ladataan laulujasi…"
+    "loading": "Ladataan laulujasi…",
+    "signedOutBody": "Valitse kappale, niin me teemme videon: sanat näkyvät ruudulla ja päälaulu on poistettu.",
+    "signedOutFree": "Ensimmäinen on ilmainen.",
+    "signedOutTitle": "Muuta mikä tahansa kappale karaokevideoksi"
   },
   "tonight": {
     "title": "Tänä iltana",
@@ -305,7 +328,7 @@
       "namePlaceholder": "Etunimesi",
       "nameTitle": "Millä nimellä juontajan tulisi kutsua sinua?",
       "notStarted": "Tämän illan tapahtuma ei ole vielä alkanut. Yritä uudelleen, kun juontaja avaa toiveet.",
-      "signIn": "Kirjaudu sisään liittyäksesi tämän illan tapahtumaan.",
+      "signIn": "Kirjaudu sisään liittyäksesi mukaan tänä iltana.",
       "switchBody": "Olet jo toisessa illassa. Haluatko poistua siitä ja liittyä tähän?",
       "switchConfirm": "Vaihda tähän iltaan",
       "switchKeep": "Pysy nykyisessä",
@@ -793,7 +816,11 @@
     },
     "store": {
       "awaitingApproval": "Odottaa hyväksyntää. Krediittisi tulevat näkyviin, kun ostos on hyväksytty."
-    }
+    },
+    "eachSave": "{price} / kpl · Säästä {percent} %",
+    "needForSong": "Tarvitset {needed, plural, one {# krediitin} other {# krediittiä}} tehdäksesi kappaleen {title}",
+    "needGeneric": "Tarvitset {needed, plural, one {# krediitin} other {# krediittiä}} videon tekemiseen",
+    "negativeBalance": "Saldosi on {balance}, koska ostos hyvitettiin sen jälkeen, kun krediitit oli jo käytetty. Osta vähintään {needed} krediittiä tehdäksesi uuden videon."
   },
   "duration": {
     "body": "Tämä kappale on {duration} pitkä, joten se maksaa yhteensä {total, plural, one {# krediitin} other {# krediittiä}} ({extra} lisää).",
@@ -834,7 +861,26 @@
     "keepTrying": "Yritä uudelleen",
     "stalledBody": "Tämän kappaleen lähde saattaa olla juuri nyt offline-tilassa. Se palaa usein linjoille pian: voimme jatkaa yrittämistä jopa tunnin ajan, tai voit valita toisen ääniraidan verkkosivustolla.",
     "stalledBodyExtended": "Yritimme useaan kertaan, mutta kappaleen lähde on yhä offline-tilassa. Voit yrittää vielä uudelleen tai valita toisen ääniraidan verkkosivustolla.",
-    "stalledTitle": "Yritämme yhä saada yhteyttä äänilähteeseen"
+    "stalledTitle": "Yritämme yhä saada yhteyttä äänilähteeseen",
+    "canClose": "Voit sulkea sovelluksen. Ilmoitamme, kun se on valmis.",
+    "canCloseNoPush": "Voit sulkea sovelluksen. Näet täältä, milloin se on valmis.",
+    "loading": "Ladataan kappaletta…",
+    "makingTitle": "Luodaan videotasi",
+    "mayAskLyrics": "Saatamme pyytää sinua tarkistamaan sanoitukset ennen kuin video on valmis.",
+    "stepOf": "Vaihe {step}/{total} · {label}",
+    "stepState": {
+      "current": "{label}, käynnissä",
+      "done": "{label}, valmis",
+      "todo": "{label}, ei aloitettu"
+    },
+    "stepsDone": {
+      "lyrics": "Sanoitukset synkronoitu",
+      "video": "Video luotu",
+      "youtube": "Julkaistu YouTubeen",
+      "audio": "Ääni noudettu",
+      "separated": "Lauluäänet eroteltu"
+    },
+    "starting": "Aloitetaan…"
   },
   "ready": {
     "archived": "Tämä video on arkistoitu. Voit pyytää sen luomista uudelleen verkkosivustolta.",
@@ -851,7 +897,9 @@
     "saved": "Tallennettu Kuvat-sovellukseen",
     "share": "Jaa",
     "savedGallery": "Tallennettu galleriaasi",
-    "notReady": "Tämä video ei ole vielä valmis. Löydät sen {tab}-välilehdeltä, kun se valmistuu."
+    "notReady": "Tämä video ei ole vielä valmis. Löydät sen {tab}-välilehdeltä, kun se valmistuu.",
+    "giveToKj": "Anna tämä linkki KJ:llesi.",
+    "heading": "Karaokevideosi on valmis"
   },
   "discover": {
     "describeLabel": "Kuvaile kappaletta",
@@ -1041,7 +1089,10 @@
     "signInForPicksAction": "Kirjaudu sisään",
     "menuSaved": "Tallennettu",
     "menuAddToSetlist": "Lisää settilistaan",
-    "menuMarkSung": "Merkitse lauletuksi"
+    "menuMarkSung": "Merkitse lauletuksi",
+    "signInCardAction": "Hae suositukseni",
+    "signInCardBody": "Kerro, mistä pidät, niin suosittelemme sinulle kappaleita.",
+    "signInCardTitle": "Löydä kappaleita, joita rakastat laulaa"
   },
   "review": {
     "discard": "Hylkää muokkaukseni",
@@ -1279,7 +1330,8 @@
     "skip": "Ohita",
     "songSearchLabel": "Etsi kappale",
     "songValue": "{title} · {artist}",
-    "suggestionsNone": "Ei ehdotuksia juuri nyt. Etsi artistia yltä tai ohita tämä vaihe."
+    "suggestionsNone": "Ei ehdotuksia juuri nyt. Etsi artistia yltä tai ohita tämä vaihe.",
+    "close": "Sulje"
   },
   "connect": {
     "appleExport": "Eikö sinulla ole Apple Music -tilausta? Tuo sen sijaan kuunteluhistoriasi",
@@ -2180,6 +2232,9 @@
     "retryPartWay": "Jokin meni vikaan kesken kaiken. Yritä uudelleen – poisto jatkuu siitä, mihin se jäi.",
     "row": "Poista tili",
     "signedOutBody": "Sinut on kirjattu ulos. Jos juuri poistit tilisi, se on nyt poistettu. Muussa tapauksessa kirjaudu sisään ja yritä uudelleen.",
-    "title": "Poista tilisi"
+    "title": "Poista tilisi",
+    "askBody": "Tätä ei voi kumota.",
+    "askBodyCredits": "{count, plural, one {Menetät # krediitin. Tätä ei voi kumota.} other {Menetät # krediittiä. Tätä ei voi kumota.}}",
+    "askTitle": "Poistetaanko tilisi?"
   }
 }
