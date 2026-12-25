@@ -116,7 +116,7 @@ describe('setlist detail', () => {
       fireEvent.press(await screen.findByTestId('setlist-item-sung-0'));
       fireEvent.press(await screen.findByTestId('mark-when-ago'));
       fireEvent.press(screen.getByTestId('mark-save'));
-      expect(await screen.findByTestId('survey-save')).toBeTruthy();
+      expect(await screen.findByTestId('survey-feel-great')).toBeTruthy();
     } finally {
       Platform.OS = orig;
     }
