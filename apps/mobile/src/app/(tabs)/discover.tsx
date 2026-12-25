@@ -42,7 +42,7 @@ import { useStateToast } from "../../ui/useStateToast";
 import { MakeBar } from "../../find/components/MakeBar";
 import { MissingCard } from "../../find/components/MissingCard";
 import { OfflineBanner } from "../../find/components/OfflineBanner";
-import { SimilarList } from "../../find/components/SimilarList";
+import { SimilarList, SongGroupRow } from "../../find/components/SimilarList";
 import { SongCard } from "../../find/components/SongCard";
 import { VersionList } from "../../find/components/VersionList";
 import { WhichOne } from "../../find/components/WhichOne";
@@ -68,36 +68,6 @@ import { track } from "../../observability";
 import { useOfflineIndex } from "../../offline/offlineIndex";
 import { useVoiceStore } from "../../voice/voiceStore";
 import { useFlushVoiceOnDiscoverMount } from "../../voice/useVoiceProfile";
-
-/** A popular-list row (empty search box). */
-function SongRow({
-  song,
-  index,
-  onOpen,
-}: {
-  song: SongGroup;
-  index: number;
-  onOpen: (s: SongGroup) => void;
-}) {
-  const t = useTranslations("find");
-  return (
-    <Tappable
-      testID={`song-row-${index}`}
-      accessibilityRole="button"
-      onPress={() => onOpen(song)}
-      className="border-b border-border py-3"
-    >
-      <Text className="font-semibold">{song.title}</Text>
-      <Text variant="muted">{song.artist}</Text>
-      <Text
-        variant="muted"
-        className={song.version_count > 0 ? "text-gold" : ""}
-      >
-        {t("karaokeVersions", { count: song.version_count })}
-      </Text>
-    </Tappable>
-  );
-}
 
 /** `also`: the other song_keys the card merged with this one, so the song page lists the same versions. */
 const openSong = (songKey: string, also: string[] = []) => {
@@ -686,6 +656,7 @@ export default function DiscoverScreen() {
                 ) : (
                   <RecSongRow
                     song={it.song}
+                    sectionId={it.section.id}
                     idPart={`${sectionTestId(it.section.id)}-${it.index}`}
                     loved={feedback.loved.has(it.song.song_key)}
                     onOpen={() => openPick(it.section, it.song)}
@@ -734,9 +705,9 @@ export default function DiscoverScreen() {
                 data={fresh ? search.groups : []}
                 keyExtractor={(s) => s.song_key}
                 renderItem={(s, i) => (
-                  <SongRow
-                    song={s}
-                    index={i}
+                  <SongGroupRow
+                    group={s}
+                    testID={`song-row-${i}`}
                     onOpen={guard((g: SongGroup) => openSong(g.song_key))}
                   />
                 )}

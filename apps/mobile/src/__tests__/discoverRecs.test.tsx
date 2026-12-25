@@ -221,12 +221,13 @@ describe('discoverRecs', () => {
     const known = screen.getByTestId('rec-row-songs_you_know-0');
     expect(within(known).getByText('Starlight')).toBeTruthy();
     expect(within(known).getByText('Muse')).toBeTruthy();
-    expect(within(known).getByText('You know this')).toBeTruthy();
-    expect(within(known).getByTestId('library-badge-karafun')).toBeTruthy();
-    expect(within(known).getByTestId('library-badge-community')).toBeTruthy();
-    expect(within(screen.getByTestId('rec-row-because_the-20-killers-0')).getByText('Like \u2068The Killers\u2069')).toBeTruthy();
-    expect(within(screen.getByTestId('rec-row-crowd_pleasers-1')).getByText('Crowd pleaser')).toBeTruthy();
-    expect(within(screen.getByTestId('rec-row-make_it-0')).getByText('No karaoke version yet')).toBeTruthy();
+    // The section header already says why, so the row doesn't repeat it; flows still match it in the row's label.
+    expect(within(known).queryByText('You know this')).toBeNull();
+    expect(known.props.accessibilityLabel).toBe('Starlight, Muse, You know this, Community, KaraFun');
+    expect(within(known).getByTestId('library-badge-both')).toHaveTextContent('Community, KaraFun');
+    expect(screen.getByTestId('rec-row-because_the-20-killers-0').props.accessibilityLabel).toContain('Like \u2068The Killers\u2069');
+    expect(screen.getByTestId('rec-row-crowd_pleasers-1').props.accessibilityLabel).toContain('Crowd pleaser');
+    expect(screen.getByTestId('rec-row-make_it-0').props.accessibilityLabel).toContain('No karaoke version yet');
     expect(screen.getByTestId('discover-improve-card')).toBeTruthy();
     // With picks, the popular list makes way.
     expect(screen.queryByText('Lionel Richie')).toBeNull();
@@ -248,7 +249,17 @@ describe('discoverRecs', () => {
     expect(screen.getByText('Songs you keep coming back to')).toBeTruthy();
     const row = screen.getByTestId('rec-row-go_tos-0');
     expect(within(row).getByText('Uprising')).toBeTruthy();
-    expect(within(row).getByText('Your go-to')).toBeTruthy();
+    expect(row.props.accessibilityLabel).toContain('Your go-to');
+  });
+
+  it('a row shows its reason when the section header does not give it, and a long press opens the menu', async () => {
+    await signIn();
+    getRecs.mockResolvedValue(recs([section('all', 'all', [song('Muse', 'Uprising', { reason_type: 'known_artist', reason_artist: 'Muse' })])]));
+    open();
+    const row = await screen.findByTestId('rec-row-all-0');
+    expect(within(row).getByTestId('rec-reason-all-0')).toHaveTextContent('You like \u2068Muse\u2069');
+    fireEvent(row, 'longPress');
+    expect(await screen.findByTestId('song-menu-hide')).toBeTruthy();
   });
 
   it('tapping a picks row opens the song page', async () => {

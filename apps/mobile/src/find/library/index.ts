@@ -1,3 +1,3 @@
 export { useLibraryFilter } from './store';
 export { LibraryFilterPicker } from './LibraryFilterPicker';
-export { LibraryBadge } from './LibraryBadge';
+export { LibraryBadge, useLibraryMeta } from './LibraryBadge';

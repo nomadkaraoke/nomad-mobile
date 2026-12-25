@@ -1,6 +1,6 @@
 import type { FitBucket } from '@nomad/core';
 import { useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
+import { Text, type SongRowMeta } from '@nomad/ui';
 
 /** What the badge needs: core's `FitResult` or decide's `RecSong.fit` (its `octave` is a plain number). */
 export type BadgeFit = { bucket: FitBucket; transpose: number; octave: number };
@@ -24,6 +24,20 @@ export function fitCopy(fit: BadgeFit): Copy | null {
       return n === 0 ? { key: oct } : { key: `${oct}Keys${dir}`, n };
     }
   }
+}
+
+/** A fit as a song row's meta item (green, or gold for a stretch); null when there is nothing to say. */
+export function useFitMeta(): (fit: BadgeFit | null | undefined, testID: string) => SongRowMeta | null {
+  const t = useTranslations('fit');
+  return (fit, testID) => {
+    const copy = fit ? fitCopy(fit) : null;
+    if (!fit || !copy) return null;
+    return {
+      label: copy.n === undefined ? t(copy.key) : t(copy.key, { n: copy.n }),
+      tone: fit.bucket === 'stretch' ? 'caution' : 'fit',
+      testID,
+    };
+  };
 }
 
 /**
