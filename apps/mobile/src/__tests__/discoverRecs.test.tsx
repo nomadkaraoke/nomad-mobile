@@ -1,11 +1,14 @@
 // discoverRecs: the Discover tab's recommendations (Task E6, spec §8.1).
 import * as decide from '@nomad/api-decide';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
+import { router } from 'expo-router';
 import { renderRouter } from 'expo-router/testing-library';
 import { Modal, View } from 'react-native';
 
 import { useAuth } from '../auth/store';
+import { noteSignInFinished, resetQuizAutoOpen } from '../discover/quizAutoOpen';
 import { clearRecsSnapshot } from '../discover/recsSnapshot';
+import { appStorage } from '../storage';
 import { useLovedOverrides } from '../me/lovedOverrides';
 import { useMeOutbox } from '../me/meOutbox';
 import { useLibraryFilter } from '../find/library';
@@ -118,6 +121,8 @@ const warming = () => new decide.ApiError(503, 'warming_up');
 beforeEach(async () => {
   jest.clearAllMocks();
   resetSearchCacheForTests();
+  resetQuizAutoOpen();
+  appStorage.getAllKeys().filter((k) => k.startsWith('discover.quizAutoOpened')).forEach((k) => appStorage.remove(k));
   clearRecsSnapshot(); // each test starts with no last picks to show while loading
   await useAuth.getState().signOut();
   useLovedOverrides.getState().clear();
@@ -138,6 +143,9 @@ describe('discoverRecs', () => {
   it('signed out shows sign-in card and popular list', async () => {
     const app = open();
     expect(await screen.findByTestId('discover-signin-card')).toBeTruthy();
+    // The card leads with what you get, not with the ask.
+    expect(screen.getByText("Find songs you'll love singing")).toBeTruthy();
+    expect(screen.getByTestId('discover-signin')).toHaveTextContent('Get my picks');
     expect(await screen.findByText('Lionel Richie')).toBeTruthy();
     expect(screen.getByTestId('library-filter')).toBeTruthy();
     expect(getRecs).not.toHaveBeenCalled();
@@ -155,6 +163,49 @@ describe('discoverRecs', () => {
     expect(await screen.findByText('Lionel Richie')).toBeTruthy();
     expect(screen.queryByTestId('discover-signin-card')).toBeNull();
     expect(screen.getByTestId('discover-quiz-start')).toBeTruthy();
+  });
+
+  describe('quiz after signing in from the card', () => {
+    const quizRoutes = () => ({ ...routes(), 'discover/quiz': () => <View testID="quiz-stub" /> });
+
+    it('opens once when the account has no profile; closing it leaves the quiz card', async () => {
+      getRecs.mockResolvedValue(recs([], { has_profile: false }));
+      const app = renderRouter(quizRoutes(), { initialUrl: '/discover' });
+      await screen.findByTestId('discover-signin-card');
+      // What the sign-in sheet does as it finishes a sign-in opened by the card.
+      noteSignInFinished('/discover');
+      await signIn();
+      expect(await screen.findByTestId('quiz-stub', {}, { timeout: 3000 })).toBeTruthy();
+      expect(app.getPathname()).toBe('/discover/quiz');
+      act(() => router.back());
+      expect(await screen.findByTestId('discover-quiz-card')).toBeTruthy();
+      // Not again for this account, even after another sign-in from the card.
+      await act(() => useAuth.getState().signOut());
+      noteSignInFinished('/discover');
+      await signIn();
+      await screen.findByTestId('discover-quiz-card');
+      await act(async () => void jest.advanceTimersByTime(900));
+      expect(app.getPathname()).toBe('/discover');
+    });
+
+    it('never opens after a Make or Tonight sign-in, or when the account has a profile', async () => {
+      getRecs.mockResolvedValue(recs([], { has_profile: false }));
+      const app = renderRouter(quizRoutes(), { initialUrl: '/discover' });
+      await screen.findByTestId('discover-signin-card');
+      noteSignInFinished('/make/new');
+      await signIn();
+      await screen.findByTestId('discover-quiz-card');
+      await act(async () => void jest.advanceTimersByTime(900));
+      expect(app.getPathname()).toBe('/discover');
+
+      await act(() => useAuth.getState().signOut());
+      getRecs.mockResolvedValue(FULL);
+      noteSignInFinished('/discover');
+      await signIn();
+      await screen.findByTestId('rec-section-songs_you_know');
+      await act(async () => void jest.advanceTimersByTime(900));
+      expect(app.getPathname()).toBe('/discover');
+    });
   });
 
   it('signed in renders sections in order with reason chips and badges', async () => {

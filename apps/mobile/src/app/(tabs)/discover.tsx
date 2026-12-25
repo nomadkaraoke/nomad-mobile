@@ -25,6 +25,7 @@ import { useAuth } from "../../auth/store";
 import { ImproveCard } from "../../discover/components/ImproveCard";
 import { PicksState } from "../../discover/components/PicksState";
 import { QuizCard } from "../../discover/components/QuizCard";
+import { shouldAutoOpenQuiz } from "../../discover/quizAutoOpen";
 import { FilterBar } from "../../discover/components/FilterBar";
 import { RecSection, sectionTestId } from "../../discover/components/RecSection";
 import { RecSongRow } from "../../discover/components/RecSongRow";
@@ -140,6 +141,9 @@ type PicksItem =
   | { kind: "row"; section: RecSectionData; song: RecSong; index: number };
 
 /** What sits where the picks go: a card or state above the popular list, or the picks themselves. */
+/** Lets the sign-in sheet finish closing before the quiz modal opens over Discover. */
+const QUIZ_AUTO_OPEN_DELAY_MS = 600;
+
 type PicksMode = "signin" | "quiz" | "picks" | "loading" | "warming" | "error" | "offline";
 
 type Describe = {
@@ -240,6 +244,16 @@ export default function DiscoverScreen() {
       track("recs_viewed");
     }
   }, [tabFocused, picks]);
+  // Signed in from the card with no profile yet: the quiz opens once by itself (closing it leaves the quiz card).
+  const email = useAuth((s) => (s.state.status === "signedIn" ? s.state.session.email : null));
+  const hasProfile = recs.data?.hasProfile;
+  useEffect(() => {
+    if (!email || hasProfile === undefined || !tabFocused) return;
+    if (!shouldAutoOpenQuiz(email, hasProfile)) return;
+    // After the sign-in sheet has finished closing: iOS drops a modal presented while another is dismissing.
+    const timer = setTimeout(() => router.push("/discover/quiz" as Href), QUIZ_AUTO_OPEN_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [email, hasProfile, tabFocused]);
   // The bar stays up while a filtered load is pending or failed, so a filter that returns nothing can be undone.
   const showFilterBar =
     signedIn && (picks === "picks" || (activeFilterCount(filters) > 0 && picks !== "quiz" && picks !== "signin"));

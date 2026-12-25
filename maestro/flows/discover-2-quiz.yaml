@@ -1,4 +1,5 @@
-# Discover core 2 (Phase 3a spec §8.2, §9.2): the 4-step taste quiz from the Discover card → genres → decades and
+# Discover core 2 (Phase 3a spec §8.2, §9.2; Phase 7): the 4-step taste quiz, opened by itself after the first sign-in
+# from the Discover card, closed and reopened from the quiz card → genres → decades and
 # energy → artists (a suggestion tapped twice = love) → a song you love → Finish → personal picks in sections, with
 # the loved artist's songs among them. decide's local stack has no BigQuery: its smart suggestions
 # come from catalog.db there (popular fixture artists in the chosen genre/decade).
@@ -17,6 +18,7 @@ name: discover-2-quiz
       ACTION: decide-reset
       DECIDE_STACK: ${DECIDE_STACK}
 - runFlow: ../common/launch.yaml
+# discover-signin.yaml closes the quiz that this first sign-in opens by itself; the card starts it again.
 - runFlow:
     file: ../common/discover-signin.yaml
     env:

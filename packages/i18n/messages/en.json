@@ -210,7 +210,10 @@
     },
     "menuSaved": "Saved",
     "menuAddToSetlist": "Add to setlist",
-    "menuMarkSung": "Mark as sung"
+    "menuMarkSung": "Mark as sung",
+    "signInCardTitle": "Find songs you'll love singing",
+    "signInCardBody": "Tell us what you like and we'll pick songs for you.",
+    "signInCardAction": "Get my picks"
   },
   "song": {
     "artistLabel": "Artist",
@@ -286,7 +289,21 @@
     "network": "Couldn't connect. Check your connection and try again.",
     "resend": "Send a new code",
     "resent": "We sent a new code to {email}.",
-    "or": "or"
+    "or": "or",
+    "close": "Close",
+    "appleRelayToast": "You hid your email with Apple, so this is a new account. It is not linked to an existing nomadkaraoke.com account.",
+    "reason": {
+      "makeTitle": "Sign in to make karaoke videos",
+      "tonightTitle": "Sign in to join tonight",
+      "tonightBody": "Request songs and get told when you're up. Every song you sing is saved for you.",
+      "picksTitle": "Sign in to get your picks",
+      "picksBody": "We'll remember what you like and what you've sung.",
+      "meTitle": "Sign in to keep your songs",
+      "meBody": "Your history, setlists and voice, on any device.",
+      "creditsTitle": "Sign in to buy credits",
+      "creditsBody": "Same account and credits as nomadkaraoke.com.",
+      "genericBody": "Same account as nomadkaraoke.com."
+    }
   },
   "account": {
     "signIn": "Sign in",
@@ -347,7 +364,11 @@
     "appleMusicDisconnect": "Disconnect Apple Music",
     "appleMusicFailed": "Couldn't reach Apple Music. Check your connection and try again.",
     "appleMusicDenied": "Nomad Karaoke doesn't have access to Apple Music. Turn it on in Settings › Nomad Karaoke › Media & Apple Music, then try again.",
-    "appleMusicNoSubscription": "Apple Music didn't share your library. Connecting needs an Apple Music subscription."
+    "appleMusicNoSubscription": "Apple Music didn't share your library. Connecting needs an Apple Music subscription.",
+    "signedOutTitle": "Keep every song you sing",
+    "signedOutHistory": "A history of what you've sung and how it went.",
+    "signedOutSetlists": "Setlists ready for your next night out.",
+    "signedOutPicks": "Song picks that fit your taste and your voice."
   },
   "tonight": {
     "title": "Tonight",
@@ -849,7 +870,7 @@
     "join": {
       "title": "Join tonight",
       "loading": "Finding tonight's night…",
-      "signIn": "Sign in to join tonight's night.",
+      "signIn": "Sign in to join tonight.",
       "signInButton": "Sign in",
       "badCode": "That code isn't tonight's. Check the code on the host's screen and try again.",
       "notStarted": "Tonight's night hasn't started yet. Try again once the host opens requests.",
@@ -875,7 +896,10 @@
     "findSong": "Find a song",
     "loading": "Loading your songs…",
     "loadFailed": "Couldn't load your songs.",
-    "refreshFailed": "Couldn't refresh. Pull down to try again."
+    "refreshFailed": "Couldn't refresh. Pull down to try again.",
+    "signedOutTitle": "Turn any song into a karaoke video",
+    "signedOutBody": "Pick a song and we make the video, with the lyrics on screen and the lead vocals taken out.",
+    "signedOutFree": "Your first one's free."
   },
   "make": {
     "searching": "Finding the best audio…",
@@ -1279,7 +1303,8 @@
     "skip": "Skip",
     "next": "Next",
     "finish": "Finish",
-    "submitError": "Couldn't save your answers. Try again."
+    "submitError": "Couldn't save your answers. Try again.",
+    "close": "Close"
   },
   "connect": {
     "errors": {

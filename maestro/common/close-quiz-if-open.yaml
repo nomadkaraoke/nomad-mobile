@@ -1,0 +1,22 @@
+# A first sign-in from Discover's card opens the taste quiz by itself when the account has no music profile (Phase 7,
+# once per account). Flows that sign in there for another reason close it. The quiz opens only once Discover knows
+# whether the account has a profile, so this waits for either the quiz or the picks (an account with a profile),
+# then taps the quiz header's close button if it is up.
+appId: com.nomadkaraoke.mobile
+---
+- extendedWaitUntil:
+    visible:
+      id: "quiz-close|discover-picks"
+    timeout: 15000
+    optional: true
+- runFlow:
+    when:
+      visible:
+        id: "quiz-close"
+    commands:
+      - tapOn:
+          id: "quiz-close"
+      - extendedWaitUntil:
+          notVisible:
+            id: "quiz-close"
+          timeout: 10000

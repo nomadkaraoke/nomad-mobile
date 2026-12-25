@@ -67,6 +67,11 @@ it('Me: sign out returns to the signed-out state', async () => {
   await act(async () => fireEvent.press(await screen.findByTestId('me-signout')));
   expect(await screen.findByTestId('me-signin')).toBeTruthy();
   expect(screen.queryByTestId('me-credits')).toBeNull();
+  // Signed out, Me says what it holds; the offline list and language stay below.
+  expect(screen.getByText('Keep every song you sing')).toBeTruthy();
+  expect(screen.getByTestId('me-signed-out-line-2')).toHaveTextContent('Song picks that fit your taste and your voice.');
+  expect(screen.getByTestId('me-offline')).toBeTruthy();
+  expect(screen.getByTestId('me-language')).toBeTruthy();
 });
 
 it('Make tab (signed out) offers sign-in that returns to the Make tab', async () => {

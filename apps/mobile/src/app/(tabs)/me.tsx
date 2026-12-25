@@ -2,7 +2,7 @@ import { getOfflineIndexManifest } from '@nomad/api-decide';
 import { getMe } from '@nomad/api-gen';
 import { formatMegabytes } from '@nomad/core';
 import { isolate, LOCALE_NAMES, useTranslations } from '@nomad/i18n';
-import { Button, Screen, Text } from '@nomad/ui';
+import { Button, Screen, SignedOutPrompt, Text } from '@nomad/ui';
 import { useQuery } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { ActivityIndicator, Alert, View } from 'react-native';
@@ -123,10 +123,11 @@ export default function MeScreen() {
           />
         </>
       ) : (
-        <Button
-          testID="me-signin"
-          label={t('signIn')}
-          onPress={() => openSignIn('/me')}
+        <SignedOutPrompt
+          testID="me-signed-out"
+          title={t('signedOutTitle')}
+          body={[t('signedOutHistory'), t('signedOutSetlists'), t('signedOutPicks')]}
+          primary={{ testID: 'me-signin', label: t('signIn'), onPress: () => openSignIn('/me') }}
         />
       )}
       <OfflineSongList />
