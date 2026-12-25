@@ -66,6 +66,8 @@ Tonight 4.12 / Make Q2 compact pick card with Details · 5.13 delete account in 
 2.1 filter-aware no-results · 2.2 next setup step as one dismissible card above picks · 2.3 full row menu, "Not for me"
 last · 2.4 song page hierarchy and sticky primary · 2.5 one control row, search field without a doubled label ·
 2.6 compact shared `SongRow` · 2.7 chips show their value, clear-all · 2.9 Connect hub as a grouped list.
+2.12 voice session hierarchy and 2.10 the voice test's level meter and "See songs that fit you": the voice session now
+ships in the first release (Andrew, 2026-12-25, BACKLOG 4.3), so real users see these screens.
 
 ### P4. Tonight
 4.1 wording · 4.2 one-tap request with Sent toast and Undo · 4.3 compact search rows · 4.4 night home order and status
@@ -93,8 +95,7 @@ notifications.
 ## Deferred (to BACKLOG, each needs a decision or backend work)
 
 Welcome screen (1.10) · email "open mail app" and code-screen rework (1.7) · save actions while signed out (1.8) ·
-focused search with recents (2.8) · voice test level meter (2.10) · quiz one-tap love (2.11) · voice session hierarchy
-(2.12, waits for G1) · time estimates on jobs (3.3, needs gen data) · denser lyric rows (3.11) · "+ Add singer" (4.2,
+focused search with recents (2.8) · quiz one-tap love (2.11) · time estimates on jobs (3.3, needs gen data) · denser lyric rows (3.11) · "+ Add singer" (4.2,
 kjbox route) · time-sensitive pushes (4.8, entitlement and kjbox) · Live Activity · scanner redesign (4.13) · other-bar
 log rows (4.14) · tips sheet (4.15) · karaoke diary (5.6) · drag reorder (5.7) · music profile index (5.10) · rate while
 marking sung (5.14) · sheet drag-to-dismiss (6.7) · native tabs (SDK 58) · Dynamic Type pass at 200% (6.17).
