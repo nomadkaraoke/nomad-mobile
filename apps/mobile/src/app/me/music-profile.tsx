@@ -1,8 +1,8 @@
 import { GENRE_IDS } from '@nomad/core';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { BrandIcon, Button, Screen, Text } from '@nomad/ui';
+import { BrandIcon, Button, Screen, Tappable, Text } from '@nomad/ui';
 import { router, type Href } from 'expo-router';
-import { ActivityIndicator, Pressable, View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 
 import { useAuth } from '../../auth/store';
 import { ConnectedSources } from '../../discover/connect/ConnectedSources';
@@ -85,14 +85,14 @@ export default function MusicProfileScreen() {
         isEmpty={false}
         empty=""
         action={
-          <Pressable
+          <Tappable
             testID="connect-add-more"
             accessibilityRole="button"
             onPress={() => router.push('/discover/connect' as Href)}
             className="min-h-11 justify-center"
           >
             <Text className="text-primary">{tc('sources.addMore')}</Text>
-          </Pressable>
+          </Tappable>
         }
       >
         <ConnectedSources onReconnectApple={() => void apple.connect()} />

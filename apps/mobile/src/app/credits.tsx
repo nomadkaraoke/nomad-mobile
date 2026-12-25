@@ -1,12 +1,12 @@
 import { getCreditCatalog, getMe, type CreditCatalog, type CreditPackage, type WebLink } from '@nomad/api-gen';
 import { formatPrice } from '@nomad/core';
 import { useTranslations } from '@nomad/i18n';
-import { Button, colors, Screen, Text } from '@nomad/ui';
+import { Button, colors, Screen, Tappable, Text } from '@nomad/ui';
 import { useQuery } from '@tanstack/react-query';
 import { router, useLocalSearchParams, type Href } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
-import { ActivityIndicator, Platform, Pressable, View } from 'react-native';
+import { ActivityIndicator, Platform, View } from 'react-native';
 
 import { isInAppPath, openSignIn } from '../auth/signInUi';
 import { useAuth } from '../auth/store';
@@ -350,7 +350,7 @@ function PackageList({
               ? { label: t('each', { price: each }), cls: 'bg-gold/15 text-gold' }
               : null;
         return (
-          <Pressable
+          <Tappable
             key={p.id}
             testID={`credits-pkg-${p.id}`}
             accessibilityRole="radio"
@@ -368,7 +368,7 @@ function PackageList({
               ) : null}
             </View>
             <Text className="font-bold">{price}</Text>
-          </Pressable>
+          </Tappable>
         );
       })}
     </>

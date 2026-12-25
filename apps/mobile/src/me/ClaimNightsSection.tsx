@@ -1,7 +1,7 @@
 import { useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
+import { Tappable, Text } from '@nomad/ui';
 import { router, type Href } from 'expo-router';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { ClaimNightCard } from './ClaimNightCard';
 import { useClaimNightsView } from './useClaimNightsView';
@@ -40,14 +40,14 @@ export function ClaimNightsSection() {
         />
       ))}
       {v.listed > MAX || v.more > 0 ? (
-        <Pressable
+        <Tappable
           testID="me-claim-all"
           accessibilityRole="button"
           onPress={() => router.push('/me/past-nights' as Href)}
           className="min-h-11 justify-center px-1"
         >
           <Text className="font-semibold text-primary">{t('seeAll', { count: v.total })}</Text>
-        </Pressable>
+        </Tappable>
       ) : null}
     </View>
   );

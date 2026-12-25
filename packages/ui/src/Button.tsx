@@ -1,12 +1,14 @@
-import { ActivityIndicator, Pressable, Text } from 'react-native';
+import { ActivityIndicator, Text } from 'react-native';
 
+import { Tappable } from './Tappable';
 import { colors } from './tokens';
 
 export type ButtonProps = {
   label: string;
   onPress: () => void;
   testID: string;
-  variant?: 'primary' | 'secondary';
+  /** `danger` is for actions that destroy something (delete account); use it once per view at most. */
+  variant?: 'primary' | 'secondary' | 'danger';
   disabled?: boolean;
   loading?: boolean;
 };
@@ -15,13 +17,15 @@ const VARIANTS = {
   // Near-black on pink (tokens.primaryFg): 8:1, where gen web's white is 2.4:1.
   primary: { box: 'bg-primary', label: 'text-primary-fg font-bold', spinner: colors.primaryFg },
   secondary: { box: 'bg-card border border-border', label: 'text-text font-semibold', spinner: colors.text },
+  // Near-black on the lighter red: 6.9:1.
+  danger: { box: 'bg-danger', label: 'text-primary-fg font-bold', spinner: colors.primaryFg },
 } as const;
 
 export function Button({ label, onPress, testID, variant = 'primary', disabled, loading }: ButtonProps) {
   const inactive = Boolean(disabled || loading);
   const v = VARIANTS[variant];
   return (
-    <Pressable
+    <Tappable
       testID={testID}
       accessibilityRole="button"
       accessibilityLabel={label}
@@ -34,8 +38,10 @@ export function Button({ label, onPress, testID, variant = 'primary', disabled, 
         <ActivityIndicator testID={`${testID}-spinner`} color={v.spinner} />
       ) : (
         // Its own Text (not ./Text): that one sets text-text, which would fight the label colour.
-        <Text className={`text-center text-base ${v.label}`}>{label}</Text>
+        <Text maxFontSizeMultiplier={2} className={`text-center text-base ${v.label}`}>
+          {label}
+        </Text>
       )}
-    </Pressable>
+    </Tappable>
   );
 }

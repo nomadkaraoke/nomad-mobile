@@ -19,9 +19,9 @@ import {
   type SingerId,
   type VocalGap,
 } from '@nomad/review-core';
-import { colors, List, type ListHandle, StartText, type WaveformMarker } from '@nomad/ui';
+import { colors, List, type ListHandle, StartText, Tappable, type WaveformMarker } from '@nomad/ui';
 import { useCallback, useContext, useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import type { ReviewPlayer } from '../audio/useReviewPlayer';
 import { directionalIcon } from '../directionalIcon';
@@ -341,7 +341,7 @@ export function LyricsStep({ ref, ...props }: LyricsStepProps) {
           ListFooterComponent={<View testID="review-lines-footer" className="h-20" />}
         />
         {!follow ? (
-          <Pressable
+          <Tappable
             testID="review-player-follow"
             accessibilityRole="button"
             accessibilityLabel={t('player.followA11y')}
@@ -349,12 +349,12 @@ export function LyricsStep({ ref, ...props }: LyricsStepProps) {
             className="absolute bottom-3 min-h-11 justify-center self-center rounded-full bg-primary px-5"
           >
             <StartText className="font-bold text-primary-fg">{t('player.follow')}</StartText>
-          </Pressable>
+          </Tappable>
         ) : null}
       </View>
       <PlayerBar player={player} peaks={peaks} vocalsReady={vocalsReady} markers={markers} />
       <View className="bg-card px-3 pb-2 pt-1">
-        <Pressable
+        <Tappable
           testID="review-lyrics-next"
           accessibilityRole="button"
           accessibilityLabel={ctaLabel}
@@ -364,7 +364,7 @@ export function LyricsStep({ ref, ...props }: LyricsStepProps) {
         >
           <StartText className={blocked ? 'text-base font-semibold text-danger' : 'text-base font-bold text-primary-fg'}>{ctaLabel}</StartText>
           {blocked ? null : <Ionicons name={directionalIcon('arrow-forward')} size={18} color={colors.primaryFg} />}
-        </Pressable>
+        </Tappable>
       </View>
     </View>
   );

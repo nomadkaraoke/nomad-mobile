@@ -1,10 +1,10 @@
 import type { MeSong } from '@nomad/core';
 import { queryLibrary } from '@nomad/core';
 import { useTranslations } from '@nomad/i18n';
-import { List, Text } from '@nomad/ui';
+import { List, Tappable, Text } from '@nomad/ui';
 import { router, Stack, type Href } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { ActivityIndicator, Pressable, View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 
 import { useLibraryFilter } from '../../find/library';
 import { CollectionRow } from '../../me/CollectionRow';
@@ -30,9 +30,9 @@ export default function SongsScreen() {
   const empty = loading ? (
     <ActivityIndicator testID="me-songs-loading" />
   ) : error ? (
-    <Pressable testID="me-songs-error" accessibilityRole="button" onPress={refetch} className="min-h-11 px-4 py-3">
+    <Tappable testID="me-songs-error" accessibilityRole="button" onPress={refetch} className="min-h-11 px-4 py-3">
       <Text variant="error">{t('loadError')}</Text>
-    </Pressable>
+    </Tappable>
   ) : (
     <Text testID="me-songs-empty" variant="muted" className="px-4 py-3">
       {items.length === 0 ? t('empty') : t('emptyFiltered')}
@@ -44,9 +44,9 @@ export default function SongsScreen() {
       <Stack.Screen
         options={{
           headerRight: () => (
-            <Pressable testID="me-songs-add-past" accessibilityRole="button" accessibilityLabel={t('addPast')} onPress={() => router.push('/me/sung-before' as Href)} className="min-h-11 justify-center px-2">
+            <Tappable testID="me-songs-add-past" accessibilityRole="button" accessibilityLabel={t('addPast')} onPress={() => router.push('/me/sung-before' as Href)} className="min-h-11 justify-center px-2">
               <Text className="font-semibold text-primary">{t('addPast')}</Text>
-            </Pressable>
+            </Tappable>
           ),
         }}
       />

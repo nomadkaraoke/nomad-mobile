@@ -1,7 +1,7 @@
 import type { HistoryNight } from '@nomad/api-kjbox';
 import { isolate, useFormatter, useTranslations } from '@nomad/i18n';
-import { Button, Text } from '@nomad/ui';
-import { Pressable, View } from 'react-native';
+import { Button, Tappable, Text } from '@nomad/ui';
+import { View } from 'react-native';
 
 import { artistLabel } from '../tonight/log/logStore';
 import type { ClaimCardStatus, ClaimSaved } from './useClaimNightsView';
@@ -73,7 +73,7 @@ export function ClaimNightCard({ prefix, index: i, night, unticked, status, offl
           {night.songs.map((s, j) => {
             const checked = !unticked.has(s.entry_id);
             return (
-              <Pressable
+              <Tappable
                 key={s.entry_id}
                 testID={`${prefix}-song-${i}-${j}`}
                 accessibilityRole="checkbox"
@@ -95,7 +95,7 @@ export function ClaimNightCard({ prefix, index: i, night, unticked, status, offl
                     </Text>
                   ) : null}
                 </View>
-              </Pressable>
+              </Tappable>
             );
           })}
           {night.unmatched > 0 ? (

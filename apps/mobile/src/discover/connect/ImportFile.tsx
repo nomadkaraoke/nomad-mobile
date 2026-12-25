@@ -1,11 +1,11 @@
 import { ApiError, uploadExportToListenBrainz, type UploadFile } from '@nomad/api-decide';
 import { toUploadChunks, type ExportKind, type ExportSummary } from '@nomad/core';
 import { useTranslations } from '@nomad/i18n';
-import { Button, Screen, Text } from '@nomad/ui';
+import { Button, Screen, Tappable, Text } from '@nomad/ui';
 import { File } from 'expo-file-system';
 import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { useOffline } from '../../net/useOffline';
 import { importErrorKey } from './importErrors';
@@ -274,7 +274,7 @@ export function ImportFile({ uri, name }: { uri: string; name: string }) {
             lbTooBig ? (
               <LbTooBigLink />
             ) : (
-              <Pressable
+              <Tappable
                 testID="connect-lb-also"
                 accessibilityRole="checkbox"
                 accessibilityState={{ checked: lbAlso }}
@@ -283,7 +283,7 @@ export function ImportFile({ uri, name }: { uri: string; name: string }) {
               >
                 <View className={`size-6 rounded border border-primary ${lbAlso ? 'bg-primary' : 'bg-transparent'}`} />
                 <Text className="flex-1">{t('importFile.lbAlso')}</Text>
-              </Pressable>
+              </Tappable>
             )
           ) : null}
 
@@ -340,13 +340,13 @@ export function ImportFile({ uri, name }: { uri: string; name: string }) {
 function LbTooBigLink() {
   const t = useTranslations('connect');
   return (
-    <Pressable
+    <Tappable
       testID="connect-lb-too-big"
       accessibilityRole="link"
       onPress={() => void WebBrowser.openBrowserAsync(LB_IMPORT_PAGE)}
       className="min-h-11 justify-center"
     >
       <Text className="text-primary underline">{t('importFile.lbTooBig')}</Text>
-    </Pressable>
+    </Tappable>
   );
 }

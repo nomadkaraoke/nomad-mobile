@@ -1,10 +1,10 @@
 import { listSongHistory, type KaraokeLogEntry, type Survey } from '@nomad/api-decide';
 import { libraryKey as toLibraryKey } from '@nomad/core';
 import { isolate, useFormatter, useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
+import { Tappable, Text } from '@nomad/ui';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
-import { Alert, Pressable, View } from 'react-native';
+import { Alert, View } from 'react-native';
 
 import { useAuth } from '../auth/store';
 import { artistLabel, useLogStore, type LogEntry } from '../tonight/log/logStore';
@@ -133,12 +133,12 @@ export function SongHistory({ libraryKey }: { libraryKey: string }) {
             {bits.length ? <Text>{bits.join(' · ')}</Text> : null}
             {s?.notes ? <Text variant="muted">{s.notes}</Text> : null}
             <View className="flex-row gap-4">
-              <Pressable testID={`song-history-edit-${e.id}`} accessibilityRole="button" onPress={() => setEditing(e)} className="min-h-11 justify-center">
+              <Tappable testID={`song-history-edit-${e.id}`} accessibilityRole="button" onPress={() => setEditing(e)} className="min-h-11 justify-center">
                 <Text className="font-bold text-primary">{t('edit')}</Text>
-              </Pressable>
-              <Pressable testID={`song-history-remove-${e.id}`} accessibilityRole="button" onPress={() => remove(e)} className="min-h-11 justify-center">
+              </Tappable>
+              <Tappable testID={`song-history-remove-${e.id}`} accessibilityRole="button" onPress={() => remove(e)} className="min-h-11 justify-center">
                 <Text className="font-bold text-primary">{t('remove')}</Text>
-              </Pressable>
+              </Tappable>
             </View>
           </View>
         );

@@ -30,7 +30,7 @@ async function renderLoader(ui: React.ReactElement) {
 }
 
 function layout(testID: string, width: number) {
-  fireEvent(screen.getByTestId(testID), 'layout', { nativeEvent: { layout: { width, height: 40 } } });
+  fireEvent(screen.getByTestId(`${testID}-strip`), 'layout', { nativeEvent: { layout: { width, height: 40 } } });
 }
 
 /** Fill paths are the ones without a stroke style; one per icon. */
@@ -44,14 +44,14 @@ it('covers the width plus one three-icon pattern period', () => {
 });
 
 it('renders one icon (fill, border, dashes) per slot for its measured width', async () => {
-  await renderLoader(<NomadLoader testID="ldr" accessibilityLabel="Loading" height={44} />);
+  await renderLoader(<NomadLoader testID="ldr" label="Loading" height={44} />);
   layout('ldr', 534);
   expect(fills()).toHaveLength(13);
   expect(screen.getAllByTestId('skia-path')).toHaveLength(13 * 3);
 });
 
 it('uses the colourways in strip order: pink, yellow, navy, repeating', async () => {
-  await renderLoader(<NomadLoader testID="ldr" accessibilityLabel="Loading" />);
+  await renderLoader(<NomadLoader testID="ldr" label="Loading" />);
   layout('ldr', 200);
   const colors = fills().map((p) => p.props.color);
   expect(colors.slice(0, 4)).toEqual(['#E87FAF', '#FCE066', '#242E75', '#E87FAF']);
@@ -61,7 +61,7 @@ it('uses the colourways in strip order: pink, yellow, navy, repeating', async ()
 });
 
 it('places icons one period apart, scaled to the height', async () => {
-  await renderLoader(<NomadLoader testID="ldr" accessibilityLabel="Loading" height={44} />);
+  await renderLoader(<NomadLoader testID="ldr" label="Loading" height={44} />);
   layout('ldr', 100);
   const groups = screen.getAllByTestId('skia-group');
   const [move, size] = groups[2]!.props.transform; // groups[0] is the scrolling strip
@@ -70,7 +70,7 @@ it('places icons one period apart, scaled to the height', async () => {
 });
 
 it('scrolls one pattern period linearly forever at the given speed', async () => {
-  render(<NomadLoader testID="ldr" accessibilityLabel="Loading" height={44} speed={100} />);
+  render(<NomadLoader testID="ldr" label="Loading" height={44} speed={100} />);
   await act(async () => {});
   const distance = NOMAD_PATTERN_UNITS * 0.1; // 160.2 px
   const [to, config] = (withTiming as jest.Mock).mock.calls[0];
@@ -81,7 +81,7 @@ it('scrolls one pattern period linearly forever at the given speed', async () =>
 
 it('stays still with reduced motion, and starts when it is turned off', async () => {
   reduceMotion = true;
-  render(<NomadLoader testID="ldr" accessibilityLabel="Loading" />);
+  render(<NomadLoader testID="ldr" label="Loading" />);
   await act(async () => {});
   layout('ldr', 300);
   expect(withRepeat).not.toHaveBeenCalled();
@@ -94,26 +94,38 @@ it('stays still with reduced motion, and starts when it is turned off', async ()
 });
 
 it('does not start before the reduce-motion setting is known', async () => {
-  render(<NomadLoader testID="ldr" accessibilityLabel="Loading" />);
+  render(<NomadLoader testID="ldr" label="Loading" />);
   expect(withRepeat).not.toHaveBeenCalled();
   await act(async () => {});
   expect(withRepeat).toHaveBeenCalledTimes(1);
 });
 
 it('cancels the animation and the reduce-motion listener on unmount', async () => {
-  const { unmount } = render(<NomadLoader testID="ldr" accessibilityLabel="Loading" />);
+  const { unmount } = render(<NomadLoader testID="ldr" label="Loading" />);
   await act(async () => {});
   unmount();
   expect(cancelAnimation).toHaveBeenCalled();
   expect(remove).toHaveBeenCalled();
 });
 
-it('is an accessible, busy progress bar with the caller’s label', async () => {
-  await renderLoader(<NomadLoader testID="ldr" accessibilityLabel="Loading…" />);
+it('is an accessible, busy progress bar named by its label', async () => {
+  await renderLoader(<NomadLoader testID="ldr" label="Loading your songs…" />);
   const bar = screen.getByTestId('ldr');
   expect(bar.props).toMatchObject({ accessible: true, accessibilityRole: 'progressbar', accessibilityState: { busy: true } });
-  expect(screen.getByLabelText('Loading…')).toBe(bar);
-  expect(bar.props.style).toEqual(expect.arrayContaining([expect.objectContaining({ height: 40 })]));
+  expect(screen.getByLabelText('Loading your songs…')).toBe(bar);
+});
+
+it('shows the label in words under the strip', async () => {
+  await renderLoader(<NomadLoader testID="ldr" label="Loading your songs…" />);
+  expect(screen.getByTestId('ldr-label')).toHaveTextContent('Loading your songs…');
+});
+
+it('is a short centred strip by default, and never wider than its parent', async () => {
+  await renderLoader(<NomadLoader testID="ldr" label="Loading" />);
+  expect(screen.getByTestId('ldr').props.className).toContain('items-center');
+  expect(screen.getByTestId('ldr-strip').props.style).toEqual(
+    expect.arrayContaining([expect.objectContaining({ height: 28, width: 240, maxWidth: '100%' })]),
+  );
 });
 
 it('draws each dash as a round-capped bar', () => {

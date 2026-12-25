@@ -1,9 +1,9 @@
 import { LOCALE_NAMES, useTranslations, type Locale } from '@nomad/i18n';
-import { Button, NomadLoader, StartText } from '@nomad/ui';
+import { Button, NomadLoader, StartText, Tappable } from '@nomad/ui';
 import { createAudioPlayer } from 'expo-audio';
 import { useVideoPlayer, VideoView, type VideoPlayer } from 'expo-video';
 import { useEffect, useRef, useState } from 'react';
-import { Pressable, useWindowDimensions, View } from 'react-native';
+import { useWindowDimensions, View } from 'react-native';
 
 import { LOCKSTEP_INTERVAL_MS, lockstepCheck } from '../audio/lockstep';
 import { safePlay } from '../audio/playback';
@@ -49,15 +49,9 @@ export function PreviewPanel({ jobId, stemUri, translationLanguage, onBackToLyri
         <Button testID="review-preview-start" variant="secondary" label={t('start')} onPress={preview.start} />
       ) : null}
       {preview.state === 'generating' || preview.state === 'slow' ? (
-        <View testID="review-preview-generating" className="gap-3 rounded-xl border border-border bg-card p-4">
-          <NomadLoader
-            testID="review-preview-generating-loader"
-            height={28}
-            accessibilityLabel={preview.state === 'slow' ? t('slow') : t('generating')}
-          />
-          <StartText className="text-sm text-text" accessibilityLiveRegion="polite">
-            {preview.state === 'slow' ? t('slow') : t('generating')}
-          </StartText>
+        // The loader's words change from "generating" to "taking longer": a live region, so TalkBack reads the change.
+        <View testID="review-preview-generating" accessibilityLiveRegion="polite" className="rounded-xl border border-border bg-card p-4">
+          <NomadLoader testID="review-preview-generating-loader" label={preview.state === 'slow' ? t('slow') : t('generating')} />
         </View>
       ) : null}
       {preview.state === 'error' ? (
@@ -159,7 +153,7 @@ function PreviewPlayer({ uri, stemUri }: { uri: string; stemUri: string | null }
         <View className="flex-row items-center gap-2" accessibilityRole="radiogroup" accessibilityLabel={t('audio')}>
           <StartText className="text-sm text-muted">{t('audio')}</StartText>
           {(['song', 'instrumental'] as const).map((a) => (
-            <Pressable
+            <Tappable
               key={a}
               testID={`review-preview-audio-${a}`}
               accessibilityRole="radio"
@@ -169,7 +163,7 @@ function PreviewPlayer({ uri, stemUri }: { uri: string; stemUri: string | null }
               className={`min-h-11 justify-center rounded-full border px-4 ${audio === a ? 'border-primary' : 'border-border'}`}
             >
               <StartText className={`text-sm font-semibold ${audio === a ? 'text-primary' : 'text-text'}`}>{t(a)}</StartText>
-            </Pressable>
+            </Tappable>
           ))}
         </View>
       ) : null}

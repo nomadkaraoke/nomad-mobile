@@ -1,10 +1,10 @@
 import type { ResultOut } from '@nomad/api-decide';
 import { midiToName, type VoiceType } from '@nomad/core';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Button, colors, PianoStrip, StartText, Text } from '@nomad/ui';
+import { Button, colors, PianoStrip, StartText, Tappable, Text } from '@nomad/ui';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { StepLayout } from '../../voice/StepLayout';
 import { noteRange, useVoiceLabels } from '../../voice/voiceLabels';
@@ -30,10 +30,10 @@ const openSong = openSongFromResult;
 
 function SongRow({ testID, title, artist, onPress }: { testID: string; title: string; artist: string; onPress: () => void }) {
   return (
-    <Pressable testID={testID} accessibilityRole="button" onPress={onPress} className="min-h-11 justify-center rounded-xl border border-border bg-card px-3 py-2">
+    <Tappable testID={testID} accessibilityRole="button" onPress={onPress} className="min-h-11 justify-center rounded-xl border border-border bg-card px-3 py-2">
       <Text className="font-semibold">{isolate(title)}</Text>
       <Text variant="muted">{isolate(artist)}</Text>
-    </Pressable>
+    </Tappable>
   );
 }
 

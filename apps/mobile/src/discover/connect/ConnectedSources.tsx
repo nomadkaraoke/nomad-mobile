@@ -1,11 +1,11 @@
 import { removeSourceData, type SourceSummary } from '@nomad/api-decide';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { BrandIcon, Button, Text, type BrandId } from '@nomad/ui';
+import { BrandIcon, Button, Text, type BrandId, Tappable } from '@nomad/ui';
 import { useQueryClient } from '@tanstack/react-query';
 import { router, type Href } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, View } from 'react-native';
+import { ActivityIndicator, Alert, View } from 'react-native';
 
 import { useOffline } from '../../net/useOffline';
 import { SERVICES_KEY } from '../profile/useAppleMusic';
@@ -192,14 +192,14 @@ function SourceRow({
       </Text>
       {s.last_import_at ? <Text variant="muted">{t('lastImport', { days: daysSince(s.last_import_at) })}</Text> : null}
       {status === 'stale' ? (
-        <Pressable
+        <Tappable
           testID={`connected-stale-${s.source}`}
           accessibilityRole="link"
           onPress={() => void WebBrowser.openBrowserAsync(LB_MUSIC_SERVICES_URL)}
           className="min-h-11 justify-center"
         >
           <Text className="text-primary">{t('stale')}</Text>
-        </Pressable>
+        </Tappable>
       ) : null}
       <View className="flex-row gap-2">
         {status === 'needs_reconnect' ? (

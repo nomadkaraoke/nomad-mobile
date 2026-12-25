@@ -1,10 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { SessionSetup } from '@nomad/api-decide';
 import { useTranslations } from '@nomad/i18n';
-import { Button, colors, Text } from '@nomad/ui';
+import { Button, colors, Tappable, Text } from '@nomad/ui';
 import * as Device from 'expo-device';
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, AppState, Linking, Pressable, View } from 'react-native';
+import { ActivityIndicator, AppState, Linking, View } from 'react-native';
 
 import type { MicPermission, PitchSource } from '../../voice/pitchSource';
 import { StepLayout } from '../../voice/StepLayout';
@@ -262,7 +262,7 @@ export function SetupScreen({ draft, onDraft, source, floor, onFloor, mic, onMic
         ) : null}
       </View>
       <View className="gap-3 rounded-xl border border-border bg-card p-3">
-        <Pressable
+        <Tappable
           testID="vs-setup-background"
           accessibilityRole="button"
           accessibilityState={{ expanded: aboutOpen }}
@@ -274,7 +274,7 @@ export function SetupScreen({ draft, onDraft, source, floor, onFloor, mic, onMic
             <Text variant="muted">{t('backgroundHint')}</Text>
           </View>
           <Ionicons name={aboutOpen ? 'chevron-up' : 'chevron-down'} size={20} color={colors.muted} />
-        </Pressable>
+        </Tappable>
         {aboutOpen ? (
           <>
             <ChoiceGroup

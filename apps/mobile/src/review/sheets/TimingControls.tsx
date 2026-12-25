@@ -2,9 +2,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { formatClock } from '@nomad/core';
 import { useTranslations } from '@nomad/i18n';
 import type { LyricsSegment, ReviewDoc, Word } from '@nomad/review-core';
-import { Button, colors, StartText } from '@nomad/ui';
+import { Button, colors, StartText, Tappable } from '@nomad/ui';
 import { useContext } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import type { ReviewPlayer } from '../audio/useReviewPlayer';
 import { ReviewStoreContext, useReviewStore } from '../store';
@@ -69,7 +69,7 @@ type StepButtonProps = {
 export function StepButton({ testID, label, text, icon, op, replay }: StepButtonProps) {
   const { handlers, enabled } = useTimingStep(op, replay);
   return (
-    <Pressable
+    <Tappable
       testID={testID}
       accessibilityRole="button"
       accessibilityLabel={label}
@@ -83,7 +83,7 @@ export function StepButton({ testID, label, text, icon, op, replay }: StepButton
       ) : (
         <Ionicons name={icon ?? 'add'} size={20} color={colors.text} />
       )}
-    </Pressable>
+    </Tappable>
   );
 }
 

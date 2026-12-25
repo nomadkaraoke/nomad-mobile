@@ -1,7 +1,7 @@
 import { useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
+import { Tappable, Text } from '@nomad/ui';
 import type { ReactNode } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 export type ShelfProps = {
   testID: string;
@@ -23,9 +23,9 @@ export function Shelf({ testID, title, onSeeAll, empty, children }: ShelfProps) 
           {title}
         </Text>
         {onSeeAll ? (
-          <Pressable testID={`${testID}-all`} accessibilityRole="button" onPress={onSeeAll} className="min-h-11 justify-center px-1">
+          <Tappable testID={`${testID}-all`} accessibilityRole="button" onPress={onSeeAll} className="min-h-11 justify-center px-1">
             <Text className="font-semibold text-primary">{t('seeAll')}</Text>
-          </Pressable>
+          </Tappable>
         ) : null}
       </View>
       {empty ?? children}

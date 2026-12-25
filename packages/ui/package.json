@@ -6,6 +6,7 @@
   "types": "src/index.ts",
   "scripts": { "typecheck": "tsc --noEmit" },
   "peerDependencies": {
+    "@expo/vector-icons": "*",
     "@shopify/flash-list": "*",
     "@shopify/react-native-skia": "*",
     "react": "*",

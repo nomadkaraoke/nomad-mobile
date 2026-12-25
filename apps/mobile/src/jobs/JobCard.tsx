@@ -1,11 +1,11 @@
 import { retryJob, type JobSummary } from '@nomad/api-gen';
 import { jobPhase, jobStep } from '@nomad/core';
 import { useTranslations } from '@nomad/i18n';
-import { Button, Text } from '@nomad/ui';
+import { Button, Tappable, Text } from '@nomad/ui';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Image, Pressable, View } from 'react-native';
+import { Image, View } from 'react-native';
 
 import { openWebHandoff } from './openWebHandoff';
 import { youtubeId, youtubeThumbnail } from '../media/youtube';
@@ -52,7 +52,7 @@ export function JobCard({ job }: { job: JobSummary }) {
   if (kind === 'done') {
     const videoId = job.state_data?.youtube_url ? youtubeId(job.state_data.youtube_url) : null;
     return (
-      <Pressable
+      <Tappable
         testID={`job-card-${id}`}
         accessibilityRole="button"
         onPress={() => router.push({ pathname: '/job/[id]', params: { id } })}
@@ -70,7 +70,7 @@ export function JobCard({ job }: { job: JobSummary }) {
           />
         ) : null}
         <View className="flex-1">{heading}</View>
-      </Pressable>
+      </Tappable>
     );
   }
 
@@ -239,7 +239,7 @@ function Failed({ job }: { job: JobSummary }) {
         </Text>
       ) : null}
       {job.error_message ? (
-        <Pressable
+        <Tappable
           testID={`job-error-${id}`}
           accessibilityRole="button"
           accessibilityState={{ expanded: open }}
@@ -252,7 +252,7 @@ function Failed({ job }: { job: JobSummary }) {
               {job.error_message}
             </Text>
           ) : null}
-        </Pressable>
+        </Tappable>
       ) : null}
       <Button
         testID={`job-retry-${id}`}

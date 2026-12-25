@@ -1,6 +1,5 @@
 import { useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
-import { Pressable } from 'react-native';
+import { Tappable, Text } from '@nomad/ui';
 
 export type TonightMakeBarProps = { onMake: () => void };
 
@@ -8,7 +7,7 @@ export type TonightMakeBarProps = { onMake: () => void };
 export function MakeBar({ onMake }: TonightMakeBarProps) {
   const t = useTranslations('tonight.request');
   return (
-    <Pressable
+    <Tappable
       testID="tonight-make-bar"
       accessibilityRole="button"
       onPress={onMake}
@@ -18,6 +17,6 @@ export function MakeBar({ onMake }: TonightMakeBarProps) {
       <Text testID="tonight-make-bar-make" className="font-bold text-primary">
         {t('makeBarAction')}
       </Text>
-    </Pressable>
+    </Tappable>
   );
 }

@@ -38,8 +38,7 @@ export default function ReviewRoute() {
         </View>
       ) : (
         <View className="flex-1 items-center justify-center gap-3">
-          <NomadLoader testID="review-loading" accessibilityLabel={t('loading')} style={{ width: 240, alignSelf: 'center' }} />
-          <Text variant="muted">{t('loading')}</Text>
+          <NomadLoader testID="review-loading" label={t('loading')} />
         </View>
       )}
     </Screen>

@@ -1,7 +1,7 @@
 import type { SearchVersion } from '@nomad/api-kjbox';
 import { useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
-import { Pressable, View } from 'react-native';
+import { Tappable, Text } from '@nomad/ui';
+import { View } from 'react-native';
 
 type Obj = Record<string, unknown>;
 const obj = (v: unknown): Obj => (v && typeof v === 'object' ? (v as Obj) : {});
@@ -94,13 +94,13 @@ export function VersionRow({ version, testID, best, onPick, onInfo, onPreview }:
             {t('best')}
           </Text>
         ) : null}
-        <Pressable testID={`${testID}-brand`} accessibilityRole="button" hitSlop={6} onPress={onInfo} className="shrink">
+        <Tappable testID={`${testID}-brand`} accessibilityRole="button" hitSlop={6} onPress={onInfo} className="shrink">
           <Text className="font-semibold" numberOfLines={1}>
             {brand}
           </Text>
-        </Pressable>
+        </Tappable>
         {cls !== 'unknown' ? (
-          <Pressable testID={`${testID}-class`} accessibilityRole="button" hitSlop={6} onPress={onInfo}>
+          <Tappable testID={`${testID}-class`} accessibilityRole="button" hitSlop={6} onPress={onInfo}>
             <Text
               className={`overflow-hidden rounded-full px-2 py-0.5 text-xs font-bold ${
                 cls === 'community' ? 'bg-success/15 text-success' : 'bg-purple/20 text-purple'
@@ -108,11 +108,11 @@ export function VersionRow({ version, testID, best, onPick, onInfo, onPreview }:
             >
               {cls === 'community' ? t('community') : t('commercial')}
             </Text>
-          </Pressable>
+          </Tappable>
         ) : null}
-        <Pressable testID={`${testID}-format`} accessibilityRole="button" hitSlop={6} onPress={onInfo}>
+        <Tappable testID={`${testID}-format`} accessibilityRole="button" hitSlop={6} onPress={onInfo}>
           <Text className="overflow-hidden rounded-full border border-border px-2 py-0.5 text-xs">{versionFormat(version)}</Text>
-        </Pressable>
+        </Tappable>
       </View>
       <Text testID={`${testID}-availability`} variant="muted" className="text-xs">
         {availText}
@@ -120,16 +120,16 @@ export function VersionRow({ version, testID, best, onPick, onInfo, onPreview }:
       {onPreview || onPick ? (
         <View className="flex-row items-center justify-between gap-2">
           {onPreview ? (
-            <Pressable testID={`${testID}-preview`} accessibilityRole="button" hitSlop={8} onPress={onPreview}>
+            <Tappable testID={`${testID}-preview`} accessibilityRole="button" hitSlop={8} onPress={onPreview}>
               <Text className="text-sm font-semibold text-primary">{t('preview')}</Text>
-            </Pressable>
+            </Tappable>
           ) : (
             <View />
           )}
           {onPick ? (
-            <Pressable testID={`${testID}-pick`} accessibilityRole="button" hitSlop={8} onPress={onPick}>
+            <Tappable testID={`${testID}-pick`} accessibilityRole="button" hitSlop={8} onPress={onPick}>
               <Text className="text-sm font-semibold text-primary">{t('pick')}</Text>
-            </Pressable>
+            </Tappable>
           ) : null}
         </View>
       ) : null}

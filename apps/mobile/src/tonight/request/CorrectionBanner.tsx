@@ -1,7 +1,7 @@
 import type { ArtistTitle } from '@nomad/api-kjbox';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
-import { ActivityIndicator, Pressable, View } from 'react-native';
+import { Tappable, Text } from '@nomad/ui';
+import { ActivityIndicator, View } from 'react-native';
 
 import type { Correction } from './useKjboxSearch';
 
@@ -36,14 +36,14 @@ export function CorrectionBanner({ resolving, correction, undone, onUndo, onRedo
         <Text testID="tonight-correction-text">
           {undone ? t('usingTyped', { typed: isolate(correction.typed) }) : t('correctedTo', { song, typed: isolate(correction.typed) })}
         </Text>
-        <Pressable
+        <Tappable
           testID={undone ? 'tonight-correction-redo' : 'tonight-correction-undo'}
           accessibilityRole="button"
           hitSlop={8}
           onPress={undone ? onRedo : onUndo}
         >
           <Text className="text-sm font-semibold text-primary">{undone ? t('useCorrection') : t('undo')}</Text>
-        </Pressable>
+        </Tappable>
       </View>
     );
   }
@@ -53,7 +53,7 @@ export function CorrectionBanner({ resolving, correction, undone, onUndo, onRedo
       <Text className="font-semibold">{t('didYouMean')}</Text>
       <View className="flex-row flex-wrap gap-2">
         {alternatives.map((a, i) => (
-          <Pressable
+          <Tappable
             key={`${a.artist}-${a.title}-${i}`}
             testID={`tonight-alternative-${i}`}
             accessibilityRole="button"
@@ -61,7 +61,7 @@ export function CorrectionBanner({ resolving, correction, undone, onUndo, onRedo
             className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1.5"
           >
             <Text className="text-sm">{t('songByArtist', { title: isolate(a.title), artist: isolate(a.artist) })}</Text>
-          </Pressable>
+          </Tappable>
         ))}
       </View>
     </View>

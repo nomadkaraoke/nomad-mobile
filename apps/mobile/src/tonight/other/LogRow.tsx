@@ -1,9 +1,9 @@
 import type { JobSummary } from '@nomad/api-gen';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
+import { Tappable, Text } from '@nomad/ui';
 import * as Clipboard from 'expo-clipboard';
 import { useEffect, useState } from 'react';
-import { Pressable, Share, View } from 'react-native';
+import { Share, View } from 'react-native';
 
 import { artistLabel, useLogStore, type LogEntry, type LogState } from '../log/logStore';
 import { useNightStore } from '../nightStore';
@@ -20,9 +20,9 @@ export function setLogState(id: string, state: LogState): void {
 
 function Action({ testID, label, onPress, strong }: { testID: string; label: string; onPress: () => void; strong?: boolean }) {
   return (
-    <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={label} hitSlop={8} onPress={onPress} className="min-h-11 justify-center">
+    <Tappable testID={testID} accessibilityRole="button" accessibilityLabel={label} hitSlop={8} onPress={onPress} className="min-h-11 justify-center">
       <Text className={`text-sm font-semibold ${strong ? 'text-primary' : 'text-muted'}`}>{label}</Text>
-    </Pressable>
+    </Tappable>
   );
 }
 

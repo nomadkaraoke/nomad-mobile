@@ -1,7 +1,7 @@
 import type { SongRef } from '@nomad/api-decide';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
-import { Pressable, View } from 'react-native';
+import { Tappable, Text } from '@nomad/ui';
+import { View } from 'react-native';
 
 import type { Announce } from '../outcome';
 
@@ -20,7 +20,7 @@ export function SongCard({ song, announce, onOpen, onUndo, onNotIt }: SongCardPr
   const t = useTranslations('discover');
   const value = isolate(t('songValue', { title: song.title, artist: song.artist }));
   return (
-    <Pressable
+    <Tappable
       testID="song-card"
       accessibilityRole="button"
       onPress={onOpen}
@@ -39,19 +39,19 @@ export function SongCard({ song, announce, onOpen, onUndo, onNotIt }: SongCardPr
       {announce || onNotIt ? (
         <View className="flex-row flex-wrap gap-4 pt-1">
           {announce ? (
-            <Pressable testID="song-card-undo" accessibilityRole="button" onPress={onUndo} hitSlop={8}>
+            <Tappable testID="song-card-undo" accessibilityRole="button" onPress={onUndo} hitSlop={8}>
               <Text className="text-sm font-semibold text-primary">
                 {announce.kind === 'cosmetic' ? t('keepTyped') : t('undo')}
               </Text>
-            </Pressable>
+            </Tappable>
           ) : null}
           {onNotIt ? (
-            <Pressable testID="song-card-not-it" accessibilityRole="button" onPress={onNotIt} hitSlop={8}>
+            <Tappable testID="song-card-not-it" accessibilityRole="button" onPress={onNotIt} hitSlop={8}>
               <Text className="text-sm font-semibold text-primary">{t('notIt')}</Text>
-            </Pressable>
+            </Tappable>
           ) : null}
         </View>
       ) : null}
-    </Pressable>
+    </Tappable>
   );
 }

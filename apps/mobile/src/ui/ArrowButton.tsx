@@ -1,12 +1,11 @@
-import { Text } from '@nomad/ui';
-import { Pressable } from 'react-native';
+import { Tappable, Text } from '@nomad/ui';
 
 export type ArrowButtonProps = { testID: string; glyph: '▲' | '▼'; label: string; disabled: boolean; onPress: () => void };
 
 /** A 44pt bordered ▲/▼ move button; the glyph is hidden from screen readers, the label carries the meaning. */
 export function ArrowButton({ testID, glyph, label, disabled, onPress }: ArrowButtonProps) {
   return (
-    <Pressable
+    <Tappable
       testID={testID}
       accessibilityRole="button"
       accessibilityLabel={label}
@@ -18,6 +17,6 @@ export function ArrowButton({ testID, glyph, label, disabled, onPress }: ArrowBu
       <Text importantForAccessibility="no" accessibilityElementsHidden className="text-lg">
         {glyph}
       </Text>
-    </Pressable>
+    </Tappable>
   );
 }

@@ -1,10 +1,10 @@
 import type { KaraokeLogEntry } from '@nomad/api-decide';
 import { getMyStats, type MeResult } from '@nomad/api-kjbox';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
+import { Tappable, Text } from '@nomad/ui';
 import { skipToken, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useMemo, useRef } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { useLogMirror } from '../../me/useLogMirror';
 import { useNightStore } from '../nightStore';
@@ -99,7 +99,7 @@ export function IdeasPanel({ onPick }: IdeasPanelProps) {
   if (mySongs.length === 0 && crowdSongs.length === 0) return null;
 
   const row = (testID: string, s: { artist: string; title: string }, meta: string) => (
-    <Pressable
+    <Tappable
       key={testID}
       testID={testID}
       accessibilityRole="button"
@@ -109,7 +109,7 @@ export function IdeasPanel({ onPick }: IdeasPanelProps) {
     >
       <Text className="flex-1">{t('song', { title: isolate(s.title), artist: isolate(artistLabel(s.artist, tOther('unknownArtist'))) })}</Text>
       <Text variant="muted">{meta}</Text>
-    </Pressable>
+    </Tappable>
   );
 
   return (

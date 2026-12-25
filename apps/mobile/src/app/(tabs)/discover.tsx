@@ -7,7 +7,7 @@ import {
 } from "@nomad/api-decide";
 import { activeFilterCount, withoutVoiceFilters } from "@nomad/core";
 import { useTranslations } from "@nomad/i18n";
-import { Button, List, Screen, Text, TextField, type ListHandle } from "@nomad/ui";
+import { Button, List, Screen, Tappable, Text, TextField, type ListHandle } from "@nomad/ui";
 import { router, useIsFocused, type Href } from "expo-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -16,7 +16,6 @@ import {
   AppState,
   Keyboard,
   KeyboardAvoidingView,
-  Pressable,
   ScrollView,
   View,
 } from "react-native";
@@ -38,6 +37,7 @@ import { SongMenuSheet } from "../../discover/components/SongMenuSheet";
 import { useRecFilters } from "../../discover/filtersStore";
 import { useRecommendations } from "../../discover/useRecommendations";
 import { useSongFeedback } from "../../discover/useSongFeedback";
+import { useStateToast } from "../../ui/useStateToast";
 import { MakeBar } from "../../find/components/MakeBar";
 import { MissingCard } from "../../find/components/MissingCard";
 import { OfflineBanner } from "../../find/components/OfflineBanner";
@@ -80,7 +80,7 @@ function SongRow({
 }) {
   const t = useTranslations("find");
   return (
-    <Pressable
+    <Tappable
       testID={`song-row-${index}`}
       accessibilityRole="button"
       onPress={() => onOpen(song)}
@@ -94,7 +94,7 @@ function SongRow({
       >
         {t("karaokeVersions", { count: song.version_count })}
       </Text>
-    </Pressable>
+    </Tappable>
   );
 }
 
@@ -180,6 +180,17 @@ export default function DiscoverScreen() {
   const library = useLibraryFilter((s) => s.filter);
   const recs = useRecommendations(filters);
   const feedback = useSongFeedback();
+  // "Hidden from your picks · Undo", for as long as useSongFeedback keeps the hidden song (5 s).
+  const hiddenSong = feedback.hidden;
+  useStateToast(hiddenSong?.song_key ?? null, {
+    message: t("discover.hiddenToast"),
+    testID: "discover-hidden-toast",
+    action: {
+      label: t("discover.undo"),
+      testID: "discover-hidden-undo",
+      onPress: () => hiddenSong && feedback.undoHide(hiddenSong),
+    },
+  });
   const [menuSong, setMenuSong] = useState<RecSong | null>(null);
   const [setlistSong, setSetlistSong] = useState<RecSong | null>(null);
   const [sungSong, setSungSong] = useState<RecSong | null>(null);
@@ -598,7 +609,7 @@ export default function DiscoverScreen() {
             />
           </View>
         ) : (
-          <Pressable
+          <Tappable
             testID="describe-link"
             accessibilityRole="button"
             hitSlop={8}
@@ -607,7 +618,7 @@ export default function DiscoverScreen() {
             <Text className="text-sm text-primary">
               {t("discover.describeLink")}
             </Text>
-          </Pressable>
+          </Tappable>
         )}
       </View>
       <LibraryFilterPicker />
@@ -791,24 +802,6 @@ export default function DiscoverScreen() {
       />
       <AddToSetlistSheet song={setlistSong} onClose={() => setSetlistSong(null)} />
       <MarkSungSheet song={sungSong} onClose={() => setSungSong(null)} />
-      {feedback.hidden ? (
-        <View
-          testID="discover-hidden-toast"
-          accessibilityLiveRegion="polite"
-          className="absolute bottom-4 start-4 end-4 flex-row items-center gap-3 rounded-xl border border-border bg-card p-3"
-        >
-          <Text className="flex-1">{t("discover.hiddenToast")}</Text>
-          <Pressable
-            testID="discover-hidden-undo"
-            accessibilityRole="button"
-            hitSlop={8}
-            onPress={() => feedback.hidden && feedback.undoHide(feedback.hidden)}
-            className="min-h-11 justify-center"
-          >
-            <Text className="font-bold text-primary">{t("discover.undo")}</Text>
-          </Pressable>
-        </View>
-      ) : null}
     </Screen>
   );
 }

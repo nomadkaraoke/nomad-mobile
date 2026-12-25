@@ -1,10 +1,10 @@
 import type { RecSong } from '@nomad/api-decide';
 import { isGoTo, queryLibrary, type MeSong } from '@nomad/core';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Button, Text } from '@nomad/ui';
+import { Button, Tappable, Text } from '@nomad/ui';
 import { router, type Href } from 'expo-router';
 import { useMemo } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { artistLabel } from '../tonight/log/logStore';
 import { FitBadge, type BadgeFit } from '../voice/FitBadge';
@@ -66,7 +66,7 @@ export function GoTosShelf({ items, pending }: { items: MeSong[]; pending: Reado
       }
     >
       {goTos.map((s, i) => (
-        <Pressable
+        <Tappable
           key={s.key}
           testID={`me-goto-${i}`}
           accessibilityRole="button"
@@ -82,7 +82,7 @@ export function GoTosShelf({ items, pending }: { items: MeSong[]; pending: Reado
             </Text>
           </View>
           <FitBadge fit={s.fit} testID={`me-goto-fit-${i}`} />
-        </Pressable>
+        </Tappable>
       ))}
     </Shelf>
   );

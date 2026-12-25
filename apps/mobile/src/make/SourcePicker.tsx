@@ -8,9 +8,9 @@ import {
   type SearchConfidence,
 } from '@nomad/core';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
+import { Tappable, Text } from '@nomad/ui';
 import { useState } from 'react';
-import { Platform, Pressable, View } from 'react-native';
+import { Platform, View } from 'react-native';
 
 import {
   availability,
@@ -104,7 +104,7 @@ export function PickCard(props: {
   const r = props.result;
   const warnings = pickWarnings(props.confidence, t);
   return (
-    <Pressable
+    <Tappable
       testID="make-pick"
       accessibilityRole="radio"
       accessibilityState={{ selected: props.selected, disabled: !!props.disabled }}
@@ -136,7 +136,7 @@ export function PickCard(props: {
           {`⚠ ${w}`}
         </Text>
       ))}
-    </Pressable>
+    </Tappable>
   );
 }
 
@@ -177,21 +177,21 @@ export function SourceGroups(props: {
                 {t('categoryCount', { label: t(`category.${key}`), count: rows.length })}
               </Text>
               {hidden > 0 && !props.expandAll ? (
-                <Pressable
+                <Tappable
                   testID={`make-category-more-${key}`}
                   accessibilityRole="button"
                   onPress={() => toggle(group.category)}
                   className="min-h-11 justify-center"
                 >
                   <Text className="text-primary">{open ? t('showLess') : t('moreCount', { count: hidden })}</Text>
-                </Pressable>
+                </Tappable>
               ) : null}
             </View>
             {shown.map((r) => {
               const selected = r.index === props.selectedIndex;
               const text = sourceRowText(r, t);
               return (
-                <Pressable
+                <Tappable
                   key={r.index}
                   testID={`make-source-${r.index}`}
                   accessibilityRole="radio"
@@ -207,7 +207,7 @@ export function SourceGroups(props: {
                   <Tags result={r} searchTitle={props.searchTitle} showMatch={showMatch} />
                   <Metadata result={r} />
                   <Filename result={r} />
-                </Pressable>
+                </Tappable>
               );
             })}
           </View>

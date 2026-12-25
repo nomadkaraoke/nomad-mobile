@@ -1,7 +1,7 @@
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Sheet, Text, TextField } from '@nomad/ui';
+import { Sheet, Tappable, Text, TextField } from '@nomad/ui';
 import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 
 import { LibraryFilterPicker, useLibraryFilter } from '../find/library';
 import { MIN_QUERY_CHARS, useSearch } from '../find/useSearch';
@@ -70,7 +70,7 @@ export function SetlistSearchSheet({ visible, onClose, onPick }: { visible: bool
         <ScrollView keyboardShouldPersistTaps="handled">
           <View className="gap-2">
             {rows.map((s, i) => (
-              <Pressable
+              <Tappable
                 key={s.song_key}
                 testID={`setlist-search-row-${i}`}
                 accessibilityRole="button"
@@ -81,17 +81,17 @@ export function SetlistSearchSheet({ visible, onClose, onPick }: { visible: bool
                   {t('songValue', { title: isolate(s.title), artist: isolate(s.artist) })}
                 </Text>
                 {added[s.song_key] ? <Text className="text-xs font-bold text-primary">{t('added')}</Text> : null}
-              </Pressable>
+              </Tappable>
             ))}
             {q.length > 0 ? (
-              <Pressable
+              <Tappable
                 testID="setlist-search-typed"
                 accessibilityRole="button"
                 onPress={() => pick(`t:${q}`, { artist: typed.artist || UNKNOWN_ARTIST, title: typed.title, song_key: null })}
                 className="min-h-11 justify-center rounded-xl border border-dashed border-border p-3"
               >
                 <Text>{t('addTyped', { query: isolate(q) })}</Text>
-              </Pressable>
+              </Tappable>
             ) : null}
           </View>
         </ScrollView>

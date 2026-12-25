@@ -1,14 +1,14 @@
 import type { NightOpen } from '@nomad/api-kjbox';
 import { useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
-import { Linking, Pressable, View } from 'react-native';
+import { Tappable, Text } from '@nomad/ui';
+import { Linking, View } from 'react-native';
 
 const BUILT_IN = new Set(['chargers', 'lyricsScreen', 'duets', 'moreSongs', 'tipsHelp', 'wifi', 'water', 'photos']);
 const SOCIALS = ['instagram', 'facebook', 'tiktok', 'youtube', 'x', 'website'] as const;
 
 function LinkButton({ testID, label, url }: { testID: string; label: string; url: string }) {
   return (
-    <Pressable
+    <Tappable
       testID={testID}
       accessibilityRole="link"
       accessibilityLabel={label}
@@ -16,7 +16,7 @@ function LinkButton({ testID, label, url }: { testID: string; label: string; url
       className="min-h-11 justify-center rounded-md border border-border px-3"
     >
       <Text>{label}</Text>
-    </Pressable>
+    </Tappable>
   );
 }
 

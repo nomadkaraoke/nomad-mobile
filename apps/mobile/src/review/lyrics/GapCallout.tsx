@@ -1,8 +1,8 @@
 import { formatClock } from '@nomad/core';
 import { useTranslations } from '@nomad/i18n';
 import type { OpenVocalGap } from '@nomad/review-core';
-import { StartText } from '@nomad/ui';
-import { Pressable, View } from 'react-native';
+import { StartText, Tappable } from '@nomad/ui';
+import { View } from 'react-native';
 
 type Props = {
   /** Position among the open gaps (testIDs). */
@@ -26,17 +26,17 @@ export function GapCallout({ k, open, onPlay, onInsert, onSync }: Props) {
     <View className="mx-3 my-1 gap-2 rounded-xl border border-dashed border-orange bg-orange/10 p-3">
       <StartText className="text-sm font-semibold text-orange">{title}</StartText>
       <View className="flex-row gap-2">
-        <Pressable testID={`review-gap-${k}-play`} accessibilityRole="button" accessibilityLabel={t('play')} onPress={() => onPlay(k)} className={button}>
+        <Tappable testID={`review-gap-${k}-play`} accessibilityRole="button" accessibilityLabel={t('play')} onPress={() => onPlay(k)} className={button}>
           <StartText className="text-sm text-text">{t('play')}</StartText>
-        </Pressable>
+        </Tappable>
         {open.pending ? (
-          <Pressable testID={`review-gap-${k}-sync`} accessibilityRole="button" accessibilityLabel={t('sync')} onPress={() => onSync(k)} className={button}>
+          <Tappable testID={`review-gap-${k}-sync`} accessibilityRole="button" accessibilityLabel={t('sync')} onPress={() => onSync(k)} className={button}>
             <StartText className="text-sm text-text">{t('sync')}</StartText>
-          </Pressable>
+          </Tappable>
         ) : (
-          <Pressable testID={`review-gap-${k}-insert`} accessibilityRole="button" accessibilityLabel={t('insert')} onPress={() => onInsert(k)} className={button}>
+          <Tappable testID={`review-gap-${k}-insert`} accessibilityRole="button" accessibilityLabel={t('insert')} onPress={() => onInsert(k)} className={button}>
             <StartText className="text-sm text-text">{t('insert')}</StartText>
-          </Pressable>
+          </Tappable>
         )}
       </View>
     </View>

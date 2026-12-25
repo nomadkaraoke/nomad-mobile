@@ -1,8 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslations } from '@nomad/i18n';
-import { colors, StartText } from '@nomad/ui';
+import { colors, StartText, Tappable } from '@nomad/ui';
 import { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import type { IconName } from '../IconButton';
 
@@ -61,7 +61,7 @@ export function LineToolbar({ index, canSplit, canMerge, onTool }: Props) {
           const on = tool === 'more' && more;
           const label = toolbarLabel(t(tool));
           return (
-            <Pressable
+            <Tappable
               key={tool}
               testID={`review-tool-${tool}`}
               accessibilityRole="button"
@@ -82,7 +82,7 @@ export function LineToolbar({ index, canSplit, canMerge, onTool }: Props) {
               >
                 {label.text}
               </StartText>
-            </Pressable>
+            </Tappable>
           );
         })}
       </View>
@@ -91,7 +91,7 @@ export function LineToolbar({ index, canSplit, canMerge, onTool }: Props) {
           {MORE.map((tool) => {
             const on = enabled(tool);
             return (
-              <Pressable
+              <Tappable
                 key={tool}
                 testID={`review-tool-${tool}`}
                 accessibilityRole="button"
@@ -102,7 +102,7 @@ export function LineToolbar({ index, canSplit, canMerge, onTool }: Props) {
                 className={`min-h-11 justify-center rounded-lg border border-border bg-bg px-3 ${on ? '' : 'opacity-40'}`}
               >
                 <StartText className={`text-base ${tool === 'delete' ? 'text-danger' : 'text-text'}`}>{t(tool)}</StartText>
-              </Pressable>
+              </Tappable>
             );
           })}
         </View>

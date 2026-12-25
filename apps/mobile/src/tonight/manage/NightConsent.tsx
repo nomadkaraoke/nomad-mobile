@@ -1,8 +1,8 @@
 import { getNight, type MeResult, type Night } from '@nomad/api-kjbox';
 import { useTranslations } from '@nomad/i18n';
-import { Text, TextField } from '@nomad/ui';
+import { Tappable, Text, TextField } from '@nomad/ui';
 import { useQuery, type QueryClient } from '@tanstack/react-query';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { appStorage } from '../../storage';
 import type { NomadNight } from '../nightStore';
@@ -89,7 +89,7 @@ export function NightConsentQuestion({ value, onChange }: { value: NightConsent;
   const pill = (v: 'yes' | 'no', label: string) => {
     const on = value.consent === v;
     return (
-      <Pressable
+      <Tappable
         testID={`tonight-confirm-consent-${v}`}
         accessibilityRole="radio"
         accessibilityState={{ selected: on }}
@@ -97,7 +97,7 @@ export function NightConsentQuestion({ value, onChange }: { value: NightConsent;
         className={`min-h-11 justify-center rounded-md border px-3 ${on ? 'border-primary bg-primary/10' : 'border-border'}`}
       >
         <Text className="font-semibold">{label}</Text>
-      </Pressable>
+      </Tappable>
     );
   };
   return (

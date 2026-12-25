@@ -1,8 +1,8 @@
 import { VOICE_TYPES, type Register, type VoiceType } from '@nomad/core';
 import { useTranslations } from '@nomad/i18n';
-import { Button, Chip, StartText, Text } from '@nomad/ui';
+import { Button, Chip, StartText, Tappable, Text } from '@nomad/ui';
 import { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { StepLayout } from './StepLayout';
 import { noteRange, useVoiceLabels } from './voiceLabels';
@@ -40,7 +40,7 @@ export function SelfReportStep({ onSave, onTakeTest }: SelfReportStepProps) {
           const selected = choice === v.type;
           const name = labels.typeName(v.type);
           return (
-            <Pressable
+            <Tappable
               key={v.type}
               testID={`voice-self-${v.type}`}
               accessibilityRole="radio"
@@ -53,7 +53,7 @@ export function SelfReportStep({ onSave, onTakeTest }: SelfReportStepProps) {
             >
               <StartText className={`text-base font-bold ${selected ? 'text-primary-fg' : 'text-text'}`}>{name}</StartText>
               <StartText className={`text-sm ${selected ? 'text-primary-fg' : 'text-muted'}`}>{noteRange(v.lo, v.hi)}</StartText>
-            </Pressable>
+            </Tappable>
           );
         })}
       </View>

@@ -1,7 +1,7 @@
 import type { Song } from '@nomad/api-kjbox';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
-import { Pressable, View } from 'react-native';
+import { Tappable, Text } from '@nomad/ui';
+import { View } from 'react-native';
 
 import { ConsentToggle } from '../manage/ConsentToggle';
 import { isLive, isOnStage, isOwnRequest, songKey, songParts, splitWait } from './model';
@@ -31,7 +31,7 @@ export type SongRowProps = SongRowActions & {
 
 function RowButton({ testID, label, onPress, tone = 'default' }: { testID: string; label: string; onPress: () => void; tone?: 'default' | 'primary' }) {
   return (
-    <Pressable
+    <Tappable
       testID={testID}
       accessibilityRole="button"
       accessibilityLabel={label}
@@ -39,7 +39,7 @@ function RowButton({ testID, label, onPress, tone = 'default' }: { testID: strin
       className={`min-h-11 justify-center rounded-md px-3 ${tone === 'primary' ? 'bg-primary' : 'border border-border'}`}
     >
       <Text className={tone === 'primary' ? 'font-bold text-primary-fg' : 'font-semibold'}>{label}</Text>
-    </Pressable>
+    </Tappable>
   );
 }
 

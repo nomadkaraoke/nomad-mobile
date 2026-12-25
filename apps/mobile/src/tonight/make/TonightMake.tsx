@@ -2,11 +2,11 @@ import { getMe as getGenMe, type AudioResult } from '@nomad/api-gen';
 import { getMe, getNight, KjboxError, makeValidateUrl, submitRequest, type MeResult, type Night } from '@nomad/api-kjbox';
 import { getSearchConfidence } from '@nomad/core';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Button, NomadLoader, Screen, Text, TextField } from '@nomad/ui';
+import { Button, NomadLoader, Screen, Tappable, Text, TextField } from '@nomad/ui';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Pressable, View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 
 import { openSignIn } from '../../auth/signInUi';
 import { useAuth } from '../../auth/store';
@@ -603,8 +603,7 @@ function MakeSearch({ night, userKey, friend, wanted }: TonightMakeProps & { nig
 
       {search.isPending || search.isIdle ? (
         <View testID="tonight-make-searching" className="items-center gap-2 py-8">
-          <NomadLoader testID="tonight-make-searching-loader" accessibilityLabel={tMake('searching')} style={{ width: 240, alignSelf: 'center' }} />
-          <Text>{tMake('searching')}</Text>
+          <NomadLoader testID="tonight-make-searching-loader" label={tMake('searching')} />
           <Text variant="muted">{tMake('searchingHint')}</Text>
         </View>
       ) : searchErr ? (
@@ -641,7 +640,7 @@ function MakeSearch({ night, userKey, friend, wanted }: TonightMakeProps & { nig
                 onPress={() => choose(best.index)}
               />
               {others.length > 0 ? (
-                <Pressable
+                <Tappable
                   testID="make-other-sources"
                   accessibilityRole="button"
                   onPress={() => setShowOthers((v) => !v)}
@@ -650,7 +649,7 @@ function MakeSearch({ night, userKey, friend, wanted }: TonightMakeProps & { nig
                   <Text className="text-primary">
                     {showOthers ? tMake('hideOtherSources') : tMake('seeOtherSources', { count: others.length })}
                   </Text>
-                </Pressable>
+                </Tappable>
               ) : null}
             </>
           ) : results.length > 0 ? (
@@ -668,14 +667,14 @@ function MakeSearch({ night, userKey, friend, wanted }: TonightMakeProps & { nig
           ) : null}
           {linkFirst ? null : (
             <>
-              <Pressable
+              <Tappable
                 testID="youtube-toggle"
                 accessibilityRole="button"
                 onPress={() => setYoutubeOpen((v) => !v)}
                 className="min-h-11 justify-center self-start"
               >
                 <Text className="text-primary">{tMake('youtubeFallbackToggle')}</Text>
-              </Pressable>
+              </Tappable>
               {youtubeOpen ? linkBox : null}
             </>
           )}

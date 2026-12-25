@@ -1,5 +1,5 @@
 import { useTranslations } from '@nomad/i18n';
-import { Button, NomadLoader, Text } from '@nomad/ui';
+import { Button, SkeletonRows, Text } from '@nomad/ui';
 import { View } from 'react-native';
 
 export type PicksStateKind = 'loading' | 'warming' | 'error' | 'empty' | 'none' | 'offline' | 'singableEmpty';
@@ -22,8 +22,9 @@ export function PicksState({
   switch (kind) {
     case 'loading':
       return (
-        <View className="items-center py-2">
-          <NomadLoader testID="discover-picks-loading" accessibilityLabel={t('picksLoading')} />
+        // Picks are song rows: placeholders in their shape, so the page doesn't jump when they arrive.
+        <View className="py-2">
+          <SkeletonRows testID="discover-picks-loading" label={t('picksLoading')} count={5} />
         </View>
       );
     case 'warming':

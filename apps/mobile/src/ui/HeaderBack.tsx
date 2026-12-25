@@ -1,8 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslations } from '@nomad/i18n';
-import { colors } from '@nomad/ui';
+import { colors, Tappable } from '@nomad/ui';
 import { router, type Href } from 'expo-router';
-import { I18nManager, Pressable } from 'react-native';
+import { I18nManager } from 'react-native';
 
 /**
  * A header back button for a screen that can be the first in its stack: the Connect hub always is (the root stack
@@ -14,7 +14,7 @@ export function HeaderBack({ fallback, testID }: { fallback: Href; testID: strin
   // The shared "Back" label (connect.back) wherever this is used.
   const t = useTranslations('connect');
   return (
-    <Pressable
+    <Tappable
       testID={testID}
       accessibilityRole="button"
       accessibilityLabel={t('back')}
@@ -23,7 +23,7 @@ export function HeaderBack({ fallback, testID }: { fallback: Href; testID: strin
       className="min-h-11 min-w-11 items-center justify-center"
     >
       <Ionicons name={I18nManager.isRTL ? 'chevron-forward' : 'chevron-back'} size={26} color={colors.primary} />
-    </Pressable>
+    </Tappable>
   );
 }
 

@@ -1,11 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { SearchSong, SearchVersion } from '@nomad/api-kjbox';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Button, colors, Text } from '@nomad/ui';
+import { Button, colors, Tappable, Text } from '@nomad/ui';
 import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ActivityIndicator, AppState, Linking, Pressable, View } from 'react-native';
+import { ActivityIndicator, AppState, Linking, View } from 'react-native';
 
 import { openYouTubeUrl } from '../../media/youtube';
 import { safePlay } from '../../review/audio/playback';
@@ -51,7 +51,7 @@ function Controls({ clock, onToggle }: { clock: Clock; onToggle: () => void }) {
   const pct = clock.duration > 0 ? Math.min(100, Math.max(0, (clock.current / clock.duration) * 100)) : 0;
   return (
     <View className="flex-row items-center gap-3">
-      <Pressable
+      <Tappable
         testID="tonight-preview-toggle"
         accessibilityRole="button"
         accessibilityLabel={clock.playing ? t('pause') : t('play')}
@@ -59,7 +59,7 @@ function Controls({ clock, onToggle }: { clock: Clock; onToggle: () => void }) {
         className="h-11 w-11 items-center justify-center rounded-full bg-primary"
       >
         <Ionicons name={clock.playing ? 'pause' : 'play'} size={22} color={colors.primaryFg} />
-      </Pressable>
+      </Tappable>
       <View
         testID="tonight-preview-progress"
         accessibilityRole="progressbar"

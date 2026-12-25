@@ -1,7 +1,7 @@
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Button, Text } from '@nomad/ui';
-import { router, type Href } from 'expo-router';
-import { Pressable, View } from 'react-native';
+import { Button, Tappable, Text } from '@nomad/ui';
+import { router, useIsFocused, type Href } from 'expo-router';
+import { View } from 'react-native';
 
 import { openSignIn } from '../auth/signInUi';
 import { useAuth } from '../auth/store';
@@ -9,6 +9,7 @@ import { EMPTY_DRAFT, identifiedIntent, typedIntent, useMakeIntent } from '../ma
 import { artistLabel } from '../tonight/log/logStore';
 import { useGetMadeLocal } from './getMadeLocal';
 import { openSongHref } from './songHref';
+import { useStateToast } from '../ui/useStateToast';
 import type { GetMadeRow as Row, RequestLimit } from './useGetMade';
 
 /** "Make it": decide's identified song when it has a song_key, else the typed artist/title (a `u:` song). */
@@ -38,7 +39,7 @@ type Props = {
 function DismissButton({ testID, onPress }: { testID: string; onPress(): void }) {
   const t = useTranslations('me.getMade');
   return (
-    <Pressable
+    <Tappable
       testID={testID}
       accessibilityRole="button"
       accessibilityLabel={t('dismiss')}
@@ -49,7 +50,7 @@ function DismissButton({ testID, onPress }: { testID: string; onPress(): void })
       <Text importantForAccessibility="no" className="text-lg text-muted">
         {'×'}
       </Text>
-    </Pressable>
+    </Tappable>
   );
 }
 
@@ -92,7 +93,7 @@ export function GetMadeRow({ row, index: i, offline, makeDisabled, onRequest, on
   return (
     <View testID={`getmade-row-${i}`} className="gap-2 rounded-xl border border-border bg-card p-3">
       <View className="flex-row items-start gap-2">
-        <Pressable
+        <Tappable
           testID={`getmade-open-${i}`}
           accessibilityRole="button"
           onPress={() => openSongHref({ key: row.key, song_key: row.song_key ?? null, artist: row.artist, title: row.title })}
@@ -104,7 +105,7 @@ export function GetMadeRow({ row, index: i, offline, makeDisabled, onRequest, on
           <Text variant="muted" numberOfLines={1}>
             {isolate(artistLabel(row.artist, tu('unknownArtist')))}
           </Text>
-        </Pressable>
+        </Tappable>
         <DismissButton testID={`getmade-dismiss-${i}`} onPress={() => onDismiss(row.key)} />
       </View>
       <RowMeta row={row} prefix="getmade" i={i} />
@@ -145,7 +146,7 @@ export function GetMadeShelfRow({ row, index: i, onDismiss }: { row: Row; index:
   return (
     <View testID={`me-getmade-${i}`} className="gap-1 rounded-xl border border-border bg-card px-3 py-2">
       <View className="flex-row items-center gap-2">
-        <Pressable
+        <Tappable
           testID={`me-getmade-open-${i}`}
           accessibilityRole="button"
           onPress={() => router.push('/me/get-made' as Href)}
@@ -157,7 +158,7 @@ export function GetMadeShelfRow({ row, index: i, onDismiss }: { row: Row; index:
           <Text variant="muted" numberOfLines={1}>
             {isolate(artistLabel(row.artist, tu('unknownArtist')))}
           </Text>
-        </Pressable>
+        </Tappable>
         <DismissButton testID={`me-getmade-dismiss-${i}`} onPress={() => onDismiss(row.key)} />
       </View>
       <RowMeta row={row} prefix="me-getmade" i={i} />
@@ -176,21 +177,16 @@ export function GetMadeLimitLine({ prefix, limit }: { prefix: 'getmade' | 'me-ge
   );
 }
 
-/** "Hidden · Undo" for the last dismissed row (5 s), on the shelf and the screen. */
+/** "Hidden · Undo" for the last dismissed row (5 s), from the shelf and the screen, on the app's toast. */
 export function GetMadeUndoToast({ prefix, onUndo }: { prefix: 'getmade' | 'me-getmade'; onUndo(key: string): void }) {
   const t = useTranslations('me.getMade');
-  const toast = useGetMadeLocal((s) => s.toast);
-  if (!toast) return null;
-  return (
-    <View
-      testID={`${prefix}-toast`}
-      accessibilityLiveRegion="polite"
-      className="flex-row items-center gap-3 rounded-xl border border-border bg-card p-3"
-    >
-      <Text className="flex-1">{t('hiddenToast')}</Text>
-      <Pressable testID={`${prefix}-undo`} accessibilityRole="button" hitSlop={8} onPress={() => onUndo(toast)} className="min-h-11 justify-center">
-        <Text className="font-bold text-primary">{t('undo')}</Text>
-      </Pressable>
-    </View>
-  );
+  const dismissed = useGetMadeLocal((s) => s.toast);
+  // The Me shelf stays mounted under the Get this made screen: only the one in front shows the toast.
+  const focused = useIsFocused();
+  useStateToast(focused ? dismissed : null, {
+    message: t('hiddenToast'),
+    testID: `${prefix}-toast`,
+    action: { label: t('undo'), testID: `${prefix}-undo`, onPress: () => dismissed && onUndo(dismissed) },
+  });
+  return null;
 }

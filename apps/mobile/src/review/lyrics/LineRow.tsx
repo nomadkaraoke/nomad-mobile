@@ -2,8 +2,8 @@ import { formatClock } from '@nomad/core';
 import { useTranslations } from '@nomad/i18n';
 import { lineDirection, type LyricsSegment, type SingerId, type Word } from '@nomad/review-core';
 import { memo } from 'react';
-import { StartText } from '@nomad/ui';
-import { I18nManager, Pressable, View } from 'react-native';
+import { StartText, Tappable } from '@nomad/ui';
+import { I18nManager, View } from 'react-native';
 
 import { LineToolbar, type LineTool } from './LineToolbar';
 import { WordPill, wordMarks, type WordFill } from './WordPill';
@@ -57,7 +57,7 @@ function LineRowInner({
   const singer: SingerId = segment.singer ?? 1;
 
   return (
-    <Pressable
+    <Tappable
       testID={`review-line-${index}`}
       accessibilityLabel={t('a11y', { n: index + 1, text: segment.text })}
       accessibilityHint={t('hint')}
@@ -83,7 +83,7 @@ function LineRowInner({
           ))}
         </View>
         {isDuet ? (
-          <Pressable
+          <Tappable
             testID={`review-line-${index}-singer`}
             accessibilityRole="button"
             accessibilityLabel={t('singerA11y', { singer: t(SINGER_KEY[singer]) })}
@@ -92,13 +92,13 @@ function LineRowInner({
             className={`mt-1 min-w-9 items-center rounded-full px-2 py-1 ${singer === 2 ? 'bg-gold' : singer === 0 ? 'bg-purple' : 'bg-primary'}`}
           >
             <StartText className="text-sm font-bold text-primary-fg">{t(SINGER_KEY[singer])}</StartText>
-          </Pressable>
+          </Tappable>
         ) : null}
       </View>
       {selected ? (
         <LineToolbar index={index} canSplit={segment.words.length > 1} canMerge={!isLast} onTool={onTool} />
       ) : null}
-    </Pressable>
+    </Tappable>
   );
 }
 

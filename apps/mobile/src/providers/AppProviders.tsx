@@ -1,4 +1,5 @@
 import { installIntlPolyfills, IntlProvider } from '@nomad/i18n';
+import { ToastHost } from '@nomad/ui';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useEffect, useState, type ReactNode } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -105,6 +106,8 @@ export function AppProviders({ children }: { children: ReactNode }) {
           <VoiceSync />
           <PushRegistration />
           {children}
+          {/* The app's one toast, drawn over the navigator (above the tab bar while the tabs show). */}
+          <ToastHost />
         </QueryClientProvider>
       </IntlProvider>
     </GestureHandlerRootView>

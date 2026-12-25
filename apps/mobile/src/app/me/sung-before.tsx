@@ -1,9 +1,9 @@
 import { libraryKey, normalize } from '@nomad/core';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Button, List, Text, TextField } from '@nomad/ui';
+import { Button, List, Tappable, Text, TextField } from '@nomad/ui';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { loadRecsSnapshot } from '../../discover/recsSnapshot';
 import { useSearch } from '../../find/useSearch';
@@ -109,7 +109,7 @@ export default function SungBeforeScreen() {
           const already = sungKeys.has(c.key);
           const checked = already || !!picked[c.key];
           return (
-            <Pressable
+            <Tappable
               testID={`sung-before-row-${i}`}
               accessibilityRole="checkbox"
               accessibilityState={{ checked, disabled: already }}
@@ -123,7 +123,7 @@ export default function SungBeforeScreen() {
               <Text className="flex-1" numberOfLines={2}>
                 {t('songValue', { title: isolate(c.title), artist: isolate(artistLabel(c.artist, tu('unknownArtist'))) })}
               </Text>
-            </Pressable>
+            </Tappable>
           );
         }}
       />

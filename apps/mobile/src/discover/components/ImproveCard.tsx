@@ -1,7 +1,7 @@
 import { useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
+import { Tappable, Text } from '@nomad/ui';
 import { router, type Href } from 'expo-router';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { useServicesSummary } from '../connect/queries';
 import { useVoiceStore } from '../../voice/voiceStore';
@@ -20,51 +20,51 @@ export function ImproveCard({ onAddArtists }: { onAddArtists: () => void }) {
   return (
     <View testID="discover-improve-card" className="my-4 gap-2 rounded-xl border border-border bg-card p-3">
       <Text className="font-semibold">{t('improveTitle')}</Text>
-      <Pressable
+      <Tappable
         testID="discover-improve-artists"
         accessibilityRole="button"
         onPress={onAddArtists}
         className="min-h-11 justify-center"
       >
         <Text className="text-primary">{t('improveArtists')}</Text>
-      </Pressable>
-      <Pressable
+      </Tappable>
+      <Tappable
         testID="discover-improve-connect"
         accessibilityRole="button"
         onPress={() => router.push('/discover/connect' as Href)}
         className="min-h-11 justify-center"
       >
         <Text className="text-primary">{tc('connect')}</Text>
-      </Pressable>
+      </Tappable>
       {stale ? (
-        <Pressable
+        <Tappable
           testID="discover-improve-stale"
           accessibilityRole="button"
           onPress={() => router.push('/discover/connect/listenbrainz' as Href)}
           className="min-h-11 justify-center"
         >
           <Text variant="muted">{tc('stale')}</Text>
-        </Pressable>
+        </Tappable>
       ) : null}
       {hasVoice ? null : (
-        <Pressable
+        <Tappable
           testID="discover-improve-voice"
           accessibilityRole="button"
           onPress={() => router.push('/discover/voice' as Href)}
           className="min-h-11 justify-center"
         >
           <Text className="text-primary">{tf('improveVoice')}</Text>
-        </Pressable>
+        </Tappable>
       )}
       {sessionEnabled ? (
-        <Pressable
+        <Tappable
           testID="vs-entry-discover"
           accessibilityRole="button"
           onPress={() => router.push('/discover/voice-session' as Href)}
           className="min-h-11 justify-center"
         >
           <Text className="text-primary">{tvs('entry')}</Text>
-        </Pressable>
+        </Tappable>
       ) : null}
     </View>
   );

@@ -1,7 +1,7 @@
 import type { RotationEntry } from '@nomad/api-kjbox';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
-import { Pressable, View } from 'react-native';
+import { Tappable, Text } from '@nomad/ui';
+import { View } from 'react-native';
 
 import { splitWait } from './model';
 
@@ -46,7 +46,7 @@ export function RotationRow({ entry, elapsedS, onPreview }: { entry: RotationEnt
         {label ? <Text variant="muted">{label}</Text> : null}
       </View>
       {entry.previewable ? (
-        <Pressable
+        <Tappable
           testID={`tonight-rotation-preview-${entry.entry_id}`}
           accessibilityRole="button"
           accessibilityLabel={t('rotation.preview', { song: isolate(entry.song_artist) })}
@@ -54,7 +54,7 @@ export function RotationRow({ entry, elapsedS, onPreview }: { entry: RotationEnt
           className="min-h-11 min-w-11 items-center justify-center rounded-md border border-border"
         >
           <Text>{'▶'}</Text>
-        </Pressable>
+        </Tappable>
       ) : null}
     </View>
   );

@@ -1,9 +1,9 @@
 import { KjboxError, setSongConsent, updateMe, type Song } from '@nomad/api-kjbox';
 import { useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
+import { Tappable, Text } from '@nomad/ui';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { songKey } from '../nomad/model';
 import { recordNightOptOut } from './NightConsent';
@@ -148,7 +148,7 @@ function ConsentButton({ song, m }: { song: Song; m: ManageContextValue }) {
   const ok = shown === 'yes';
   return (
     <View className="gap-2">
-      <Pressable
+      <Tappable
         testID={`tonight-song-consent-${key}`}
         accessibilityRole="switch"
         accessibilityState={{ checked: ok }}
@@ -157,12 +157,12 @@ function ConsentButton({ song, m }: { song: Song; m: ManageContextValue }) {
         className={`min-h-11 justify-center self-start rounded-md border px-3 ${ok ? 'border-success' : 'border-border'}`}
       >
         <Text className={ok ? 'font-semibold text-success' : 'font-semibold'}>{ok ? t('yes') : t('no')}</Text>
-      </Pressable>
+      </Tappable>
       {asking ? (
         <View testID={`tonight-consent-scope-${key}`} className="gap-2 rounded-lg border border-border p-3">
           <Text>{t('scopeQuestion')}</Text>
           <View className="flex-row flex-wrap gap-2">
-            <Pressable
+            <Tappable
               testID={`tonight-consent-scope-one-${key}`}
               accessibilityRole="button"
               onPress={() => {
@@ -172,15 +172,15 @@ function ConsentButton({ song, m }: { song: Song; m: ManageContextValue }) {
               className="min-h-11 justify-center rounded-md border border-border px-3"
             >
               <Text className="font-semibold">{t('scopeOne')}</Text>
-            </Pressable>
-            <Pressable
+            </Tappable>
+            <Tappable
               testID={`tonight-consent-scope-all-${key}`}
               accessibilityRole="button"
               onPress={() => void nothingTonight()}
               className="min-h-11 justify-center rounded-md border border-border px-3"
             >
               <Text className="font-semibold">{t('scopeAll')}</Text>
-            </Pressable>
+            </Tappable>
           </View>
         </View>
       ) : null}
