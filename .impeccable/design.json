@@ -347,7 +347,7 @@
     {
       "name": "Song Row",
       "kind": "custom",
-      "description": "A song everywhere: art, title, artist, at most two facts, menu. Green is voice fit only.",
+      "description": "A song everywhere: art, title, artist, at most two facts, menu. Green is voice fit only; library pills are neutral.",
       "html": "<div class=\"ds-row\"><div class=\"ds-row-art\">ST</div><div class=\"ds-row-text\"><div class=\"ds-row-title\">Starlight</div><div class=\"ds-row-artist\">Muse</div><div class=\"ds-row-meta\"><span class=\"ds-row-fit\">Fits your voice</span> · Community</div></div><button class=\"ds-row-menu\" aria-label=\"More options for Starlight\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\"><circle cx=\"4\" cy=\"10\" r=\"1.6\" fill=\"#a3a3a3\"/><circle cx=\"10\" cy=\"10\" r=\"1.6\" fill=\"#a3a3a3\"/><circle cx=\"16\" cy=\"10\" r=\"1.6\" fill=\"#a3a3a3\"/></svg></button></div>",
       "css": ".ds-row{font-family:system-ui,-apple-system,Roboto,sans-serif;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0;border-bottom:1px solid #2a2a2a;background:#0f0f0f;}.ds-row:active{background:#2e2e2e;}.ds-row-art{width:48px;height:48px;border-radius:6px;background:linear-gradient(135deg,#a78bfa,#ff7acc80);display:flex;align-items:center;justify-content:center;color:#e5e5e5;font-weight:800;font-size:18px;}.ds-row-text{flex:1;}.ds-row-title{color:#e5e5e5;font-size:16px;line-height:24px;font-weight:600;}.ds-row-artist{color:#a3a3a3;font-size:14px;line-height:20px;}.ds-row-meta{color:#a3a3a3;font-size:12px;line-height:16px;font-weight:600;}.ds-row-fit{color:#22c55e;}.ds-row-menu{width:44px;height:44px;background:none;border:none;cursor:pointer;}.ds-row-menu:active{opacity:.6;}.ds-row-menu:focus-visible{outline:2px solid #e5e5e5;}"
     },
@@ -383,8 +383,8 @@
         "section": "colors"
       },
       {
-        "name": "The Green Row Rule",
-        "body": "On a `SongRow`, green means the song fits the singer's voice and nothing else; gold means the fit is a stretch; libraries and reasons are neutral. Outside rows green also marks your turn and completed things, so do not add a fourth meaning.",
+        "name": "The Colour Meaning Rule",
+        "body": "Green is a positive state (the song fits the singer's voice, your turn, confirmed or saved) and never names a library or a source. Library and source pills (Community, KaraFun, Commercial, Original, Cover band) are neutral. Pink is the one primary action in a view, the selected state and text links. Red is destructive actions and errors. Gold is \"needs you\" and caution.",
         "section": "colors"
       },
       {
@@ -407,7 +407,7 @@
       "Don't surface the stack, the backend's state or internal names in copy (\"queued\", \"synced\", field names). No reliability copy in Tonight.",
       "Don't write marketing voice (Elevate, Supercharge, Unleash, Seamless) or hint text that repeats the button beside it.",
       "Don't nest cards in cards (separate with spacing, a hairline or type weight) or put emoji in headings, buttons or navigation (use Ionicons, and only where an icon adds clarity).",
-      "Don't use white text on pink, pink headings, a second pink button, or green on a song row for anything but voice fit.",
+      "Don't use white text on pink, pink headings, a second pink button, or green (or purple) for a library or source pill: green is a positive state only.",
       "Don't import `Pressable`, FlashList or Skia in app code, show a toast any other way, or use left / right."
     ]
   },

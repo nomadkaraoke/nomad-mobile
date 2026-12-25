@@ -87,7 +87,7 @@ Contrast ratios are WCAG 2.x, against `bg` / `card` / `surface-raised`.
 | `primary` | #ff7acc | Primary button, selected chip, focused field border, links, active tab, back chevron | 8.1 / 7.4 / 5.8 |
 | `primary-fg` | #0f0f0f | Text on `primary` (8.1:1) and on `danger` (6.9:1). Never white on pink (2.4:1) | |
 | `gold` | #ffdf6b | "Needs you" and caution: Make tab badge, job cards, a voice fit that is a stretch, the comfort band on the keyboard, review issues | 14.6 / 13.3 / 10.4 |
-| `success` | #22c55e | Good voice fit, "your turn" (takeover, status tile, Tonight tab dot), and done / confirmed | 8.4 / 7.6 / 6.0 |
+| `success` | #22c55e | A positive state: good voice fit, "your turn" (takeover, status tile, Tonight tab dot), and done / confirmed / saved. Never a library or a source | 8.4 / 7.6 / 6.0 |
 | `danger` | #f87171 | Error text, error field border, the `danger` button, destructive list rows | 6.9 / 6.3 / 4.9 |
 | `purple` | #a78bfa | Art tile gradient start, live pitch line, review: singer chip and word highlight | 7.0 / 6.4 / 5.0 |
 | `orange` | #fb923c | Review only: words not matched to reference lyrics, vocal-gap callouts | 8.5 / 7.7 / 6.0 |
@@ -101,9 +101,15 @@ Tints are the same colours at 10 to 20% over `card` with a 40% border (`bg-gold/
 **The One Pink Rule.** One `primary` button per view. Other actions are `secondary`. Pink otherwise means
 selected or a text link. Headings are never pink.
 
-**The Green Row Rule.** On a `SongRow`, green means the song fits the singer's voice and nothing else; gold
-means the fit is a stretch; libraries and reasons are neutral. Outside rows green also marks your turn and
-completed things, so do not add a fourth meaning.
+**The Colour Meaning Rule.** Each colour has one job, in rows and everywhere else:
+
+- **Green** is a positive state: the song fits the singer's voice, it is your turn, or something is confirmed,
+  saved or done. It never names a library or a source.
+- **Library and source pills are neutral** (`bg-surface-raised`, `caption` text): Community, KaraFun and
+  Commercial in Discover, Original and Cover band in Tonight.
+- **Pink** is the one primary action in a view, the selected state, and text links.
+- **Red** is destructive actions and errors.
+- **Gold** is "needs you" and caution (a voice fit that is a stretch).
 
 **The Red Rule.** `Button variant="danger"` only for actions that destroy something, at most once per view,
 behind a confirm. A failed load is neutral (`ErrorState`); red text is for the short failure line beside a
@@ -255,6 +261,6 @@ translated.
   button beside it.
 - **Don't** nest cards in cards (separate with spacing, a hairline or type weight) or put emoji in headings,
   buttons or navigation (use Ionicons, and only where an icon adds clarity).
-- **Don't** use white text on pink, pink headings, a second pink button, or green on a song row for anything
-  but voice fit.
+- **Don't** use white text on pink, pink headings, a second pink button, or green (or purple) for a library or
+  source pill: green is a positive state only.
 - **Don't** import `Pressable`, FlashList or Skia in app code, show a toast any other way, or use left / right.

@@ -147,7 +147,8 @@ export function VersionFacts({ version, testID, onInfo, showFormat }: VersionFac
         <Text
           testID={`${testID}-class`}
           variant="caption"
-          className={`overflow-hidden rounded-full px-2 py-0.5 ${cls === 'community' ? 'bg-success/15 text-success' : 'bg-purple/20 text-purple'}`}
+          // Neutral, like every library and source pill: green is kept for a positive state (fit, your turn, confirmed).
+          className="overflow-hidden rounded-full bg-surface-raised px-2 py-0.5"
         >
           {pill}
         </Text>

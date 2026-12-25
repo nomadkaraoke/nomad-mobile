@@ -245,6 +245,11 @@ describe('compact rows (web v0.143) with a one-tap Request (web v0.145, no confi
     expect(screen.getByTestId('tonight-result-artist-1')).toHaveTextContent('Adele');
     expect(screen.getByTestId('tonight-version-0-0-class')).toHaveTextContent('Original');
     expect(screen.getByTestId('tonight-version-1-0-class')).toHaveTextContent('Cover band');
+    // Both pills are the neutral badge: green and purple are not library colours.
+    for (const id of ['tonight-version-0-0-class', 'tonight-version-1-0-class']) {
+      expect(screen.getByTestId(id).props.className).toContain('bg-surface-raised');
+      expect(screen.getByTestId(id).props.className).not.toMatch(/success|purple/);
+    }
     expect(screen.getByTestId('tonight-version-0-0-brand')).toHaveTextContent('Brand 1');
     expect(screen.getByTestId('tonight-version-0-0-preview')).toBeTruthy();
     expect(screen.getByTestId('tonight-result-versions-0')).toHaveTextContent('Choose from 3 versions');
