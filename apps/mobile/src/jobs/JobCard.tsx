@@ -2,12 +2,13 @@ import { retryJob, type JobSummary } from '@nomad/api-gen';
 import { jobPhase } from '@nomad/core';
 import { useTranslations } from '@nomad/i18n';
 import { Button, Tappable, Text } from '@nomad/ui';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { Image, View } from 'react-native';
 
 import { CompactProgress } from './JobProgress';
+import { creditShortage, DEFAULT_COST } from '../credits/balance';
 import { openWebHandoff } from './openWebHandoff';
 import { youtubeId, youtubeThumbnail } from '../media/youtube';
 
@@ -139,6 +140,27 @@ function WorkingCard({ job, heading }: { job: JobSummary; heading: ReactNode }) 
   );
 }
 
+/**
+ * Trying a failed job again costs its credit again (it was refunded). When gen answers 402 (not enough credits,
+ * or a balance below zero), go to the credits screen, which says what is needed and why; returns whether it did.
+ * Afterwards the person is back on this card to try again.
+ */
+function sendToCreditsOn402(e: unknown, job: JobSummary, queryClient: QueryClient): boolean {
+  const shortage = creditShortage(e);
+  if (!shortage) return false;
+  // The credits screen reads the balance; make sure it is the one gen just judged.
+  void queryClient.invalidateQueries({ queryKey: ['me'] });
+  router.push({
+    pathname: '/credits',
+    params: {
+      returnTo: '/(tabs)/make',
+      need: String(shortage.required ?? DEFAULT_COST),
+      ...(job.title ? { title: job.title } : {}),
+    },
+  });
+  return true;
+}
+
 type WebHandoffActionProps = { id: string; label: string; testID: string; variant?: 'primary' | 'secondary' };
 
 /** Opens the job on the website (signed-in handoff) for the needs-you steps the app doesn't do natively. */
@@ -168,6 +190,7 @@ function StalledDownload({ job }: { job: JobSummary }) {
   const id = job.job_id;
   const keepTrying = useMutation({
     mutationFn: () => retryJob(id, { keepTrying: true }),
+    onError: (e) => void sendToCreditsOn402(e, job, queryClient),
     onSettled: () => queryClient.invalidateQueries({ queryKey: ['jobs'] }),
   });
   return (
@@ -187,7 +210,7 @@ function StalledDownload({ job }: { job: JobSummary }) {
         loading={keepTrying.isPending}
         onPress={() => keepTrying.mutate()}
       />
-      {keepTrying.isError ? (
+      {keepTrying.isError && !creditShortage(keepTrying.error) ? (
         <Text variant="error" testID={`job-keep-trying-error-${id}`}>
           {t('retryFailed')}
         </Text>
@@ -205,6 +228,7 @@ function Failed({ job }: { job: JobSummary }) {
   const [open, setOpen] = useState(false);
   const retry = useMutation({
     mutationFn: () => retryJob(id),
+    onError: (e) => void sendToCreditsOn402(e, job, queryClient),
     onSettled: () => queryClient.invalidateQueries({ queryKey: ['jobs'] }),
   });
   return (
@@ -238,7 +262,7 @@ function Failed({ job }: { job: JobSummary }) {
         loading={retry.isPending}
         onPress={() => retry.mutate()}
       />
-      {retry.isError ? (
+      {retry.isError && !creditShortage(retry.error) ? (
         <Text variant="error" testID={`job-retry-error-${id}`}>
           {t('retryFailed')}
         </Text>

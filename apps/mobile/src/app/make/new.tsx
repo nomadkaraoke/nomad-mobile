@@ -10,7 +10,7 @@ import {
 } from '@nomad/api-gen';
 import { getSearchConfidence } from '@nomad/core';
 import { useTranslations } from '@nomad/i18n';
-import { Button, NomadLoader, Screen, Tappable, Text, TextField } from '@nomad/ui';
+import { Button, NomadLoader, Tappable, Text, TextField } from '@nomad/ui';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -18,7 +18,8 @@ import { ActivityIndicator, View } from 'react-native';
 
 import { openSignIn } from '../../auth/signInUi';
 import { useAuth } from '../../auth/store';
-import { displayCredits } from '../../credits/balance';
+import { DEFAULT_COST, displayCredits } from '../../credits/balance';
+import { NegativeBalanceNote } from '../../credits/NegativeBalanceNote';
 import { isFreshIntent, useMakeIntent } from '../../make/intentStore';
 import { CommunityExists, DidYouMean, MatchNotice } from '../../make/JudgeNotices';
 import { PickCard, SourceGroups } from '../../make/SourcePicker';
@@ -26,6 +27,7 @@ import { useAudioSearch } from '../../make/useAudioSearch';
 import { useMatchJudge } from '../../make/useMatchJudge';
 import { requestPushAsk } from '../../notifications/push';
 import { track } from '../../observability';
+import { FooterScreen } from '../../ui/FooterScreen';
 
 // Only a basic shape check: gen downloads from many sites, and `validateUrl` asks gen before creating.
 const LINK = /^https?:\/\/\S+$/i;
@@ -152,6 +154,10 @@ export default function MakeScreen() {
       ? { kind: 'source', sessionId: search.data.sessionId, index: selectedIndex }
       : null;
 
+  // Known only once the balance has loaded; until then gen's own 402 is the check.
+  const balance = me.data?.credits;
+  const short = balance !== undefined && balance < DEFAULT_COST;
+
   const created = useRef(false);
   useEffect(
     () => () => {
@@ -193,6 +199,11 @@ export default function MakeScreen() {
   // Review Focus 3: a ref (inFlight, above), not just `disabled`, so two taps in one frame still create one job.
   const submit = async () => {
     if (!target || !song || locked || inFlight.current) return;
+    // Not enough credits (or a balance below zero, which gen refuses): credits first, as a 402 would send them.
+    if (short) {
+      goToCredits();
+      return;
+    }
     inFlight.current = true;
     if (target.kind === 'url') {
       // Like gen's "Use this URL": ask gen first, so an unsupported link fails here, not after paying.
@@ -248,11 +259,11 @@ export default function MakeScreen() {
 
   if (!intent) {
     return (
-      <Screen testID="make-screen" underHeader>
+      <FooterScreen testID="make-screen">
         <Text testID="make-no-intent">{t('noIntent')}</Text>
         {/* dismissTo pops back to the tabs (replace would stack a second (tabs)); with no history it opens Discover. */}
         <Button testID="make-discover" label={t('findSong')} onPress={() => router.dismissTo('/discover')} />
-      </Screen>
+      </FooterScreen>
     );
   }
 
@@ -284,8 +295,50 @@ export default function MakeScreen() {
     </View>
   );
 
+  // The cost and the paid action stay in reach whatever is open above (other sources, the link box).
+  const showFooter = signedIn && search.isSuccess;
+  const footer = showFooter ? (
+    <>
+      {locked ? (
+        // Why the button is disabled, next to the button.
+        <View testID="match-gate-checking" className="flex-row items-center gap-2">
+          <ActivityIndicator size="small" />
+          <Text variant="muted">{t('matchChecking')}</Text>
+        </View>
+      ) : null}
+      {failure === 'youtube_blocked' ? (
+        <Text testID="error-youtube-blocked" variant="error">
+          {t('youtubeBlocked')}
+        </Text>
+      ) : failure === 'failed' ? (
+        <Text testID="make-error" variant="error">
+          {t('createFailed')}
+        </Text>
+      ) : null}
+      <View testID="make-cost" className="gap-0.5">
+        <Text variant="label">{balance !== undefined ? t('cost', { credits: displayCredits(balance) }) : t('costOnly')}</Text>
+        {balance !== undefined && balance < 0 ? (
+          <NegativeBalanceNote testID="make-negative-balance" balance={balance} />
+        ) : (
+          <Text variant="muted">{t('publicNote')}</Text>
+        )}
+      </View>
+      {short ? (
+        <Button testID="make-get-credits" label={t('getCredits')} onPress={goToCredits} />
+      ) : (
+        <Button
+          testID="make-submit"
+          label={t('submit')}
+          onPress={() => void submit()}
+          disabled={!target || locked || create.isPending || checkingLink}
+          loading={create.isPending || checkingLink}
+        />
+      )}
+    </>
+  ) : null;
+
   return (
-    <Screen testID="make-screen" underHeader scroll>
+    <FooterScreen testID="make-screen" footer={footer}>
       <View className="gap-1">
         <Text testID="make-song-title" variant="title">
           {song?.title ?? intent.title}
@@ -312,7 +365,10 @@ export default function MakeScreen() {
           <Text variant="muted">{t('searchingHint')}</Text>
         </View>
       ) : isApiError(search.error, 402) ? (
-        <Button testID="make-get-credits" label={t('getCredits')} onPress={goToCredits} />
+        <>
+          {balance !== undefined ? <NegativeBalanceNote testID="make-negative-balance" balance={balance} /> : null}
+          <Button testID="make-get-credits" label={t('getCredits')} onPress={goToCredits} />
+        </>
       ) : search.isError ? (
         <View className="items-start gap-2">
           <Text variant="error">{t('searchFailed')}</Text>
@@ -321,12 +377,6 @@ export default function MakeScreen() {
       ) : (
         <>
           {searchedAgain ? <Text variant="muted">{t('searchExpired')}</Text> : null}
-          {locked ? (
-            <View testID="match-gate-checking" className="flex-row items-center gap-2">
-              <ActivityIndicator size="small" />
-              <Text variant="muted">{t('matchChecking')}</Text>
-            </View>
-          ) : null}
           {noResults ? <Text testID="make-no-results">{t('noResults')}</Text> : null}
           {linkFirst ? linkBox : null}
           {best && confidence ? (
@@ -390,28 +440,8 @@ export default function MakeScreen() {
             </>
           )}
 
-          <View testID="make-cost" className="gap-1 rounded-xl border border-border bg-card p-3">
-            <Text>{me.data ? t('cost', { credits: displayCredits(me.data.credits) }) : t('costOnly')}</Text>
-            <Text variant="muted">{t('publicNote')}</Text>
-          </View>
-          {failure === 'youtube_blocked' ? (
-            <Text testID="error-youtube-blocked" variant="error">
-              {t('youtubeBlocked')}
-            </Text>
-          ) : failure === 'failed' ? (
-            <Text testID="make-error" variant="error">
-              {t('createFailed')}
-            </Text>
-          ) : null}
-          <Button
-            testID="make-submit"
-            label={t('submit')}
-            onPress={() => void submit()}
-            disabled={!target || locked || create.isPending || checkingLink}
-            loading={create.isPending || checkingLink}
-          />
         </>
       )}
-    </Screen>
+    </FooterScreen>
   );
 }

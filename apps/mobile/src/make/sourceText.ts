@@ -57,7 +57,23 @@ function details(r: AudioResult, t: MakeT): string[] {
   return out;
 }
 
-/** The pick card's reason line, e.g. "Studio album · Black Holes and Revelations · 2006 · lossless · reliable download". */
+/**
+ * The pick card's one plain line: what it is, how good and how reliable ("Studio album · lossless · reliable
+ * download"). No album name, year or length: those are behind the card's Details.
+ */
+export function pickSummary(r: AudioResult, t: MakeT): string {
+  const out = [t(`reason.${kindKey(r)}`)];
+  if (r.is_lossless) out.push(t(r.quality_data?.bit_depth === 24 ? 'reason.hiResLossless' : 'reason.lossless'));
+  else if (!isYoutube(r) && !isSpotify(r)) out.push(t('reason.lossy'));
+  if (r.seeders != null) {
+    out.push(t(r.seeders >= 50 ? 'reason.reliable' : r.seeders >= 10 ? 'reason.slower' : 'reason.lowAvailability'));
+  } else if (r.view_count != null && !isSpotify(r)) {
+    out.push(t('reason.views', { views: formatCount(r.view_count) }));
+  }
+  return out.join(' · ');
+}
+
+/** The full reason line (behind the pick card's Details), e.g. "Studio album · Black Holes and Revelations · 2006 · lossless · reliable download". */
 export function pickReason(r: AudioResult, t: MakeT): string {
   // A torrent's or Spotify result's title is the release (album) name; a YouTube title is the video itself.
   // Isolated: a Latin album name inside an RTL sentence otherwise swaps places with its neighbours.

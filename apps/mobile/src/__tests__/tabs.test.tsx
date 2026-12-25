@@ -61,6 +61,13 @@ it('Me (signed in): credits from gen, Buy credits, language, email and sign out'
   expect(app.getPathname()).toBe('/credits');
 });
 
+it('Me shows a balance below zero as it is (a refund after the credits were used)', async () => {
+  await useAuth.getState().signInWithSession(session());
+  gen.getMe.mockResolvedValue({ email: 'me@example.com', credits: -1 });
+  renderRouter(makeRoutes(), { initialUrl: '/me' });
+  expect(await screen.findByTestId('me-credits')).toHaveTextContent('-1 credit');
+});
+
 it('Me: sign out returns to the signed-out state', async () => {
   await useAuth.getState().signInWithSession(session());
   renderRouter(makeRoutes(), { initialUrl: '/me' });

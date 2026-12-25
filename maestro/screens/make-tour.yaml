@@ -99,6 +99,14 @@ name: screens-make-tour
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: ${TOUR_SHOTS}/make-13-pick
+# The pick card's file and release details sit behind Details; the cost and Make it stay pinned below.
+- tapOn:
+    id: "make-pick-details"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ${TOUR_SHOTS}/make-13b-pick-details
+- tapOn:
+    id: "make-pick-details"
 - runFlow: ../common/make-submit.yaml
 - extendedWaitUntil:
     visible:
@@ -115,10 +123,7 @@ name: screens-make-tour
     timeout: 5000
     optional: true
 - takeScreenshot: ${TOUR_SHOTS}/make-15-job-steps
-- runFlow:
-    file: ../common/header-back.yaml
-    env:
-      LOCALE: ${LOCALE}
+- runFlow: ../common/header-back.yaml
 - extendedWaitUntil:
     visible:
       id: "make-list"

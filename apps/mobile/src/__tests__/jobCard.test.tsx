@@ -1,6 +1,7 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import * as Notifications from 'expo-notifications';
 import * as WebBrowser from 'expo-web-browser';
+import { router } from 'expo-router';
 import { renderRouter } from 'expo-router/testing-library';
 
 import { useAuth } from '../auth/store';
@@ -214,6 +215,43 @@ it('failed: a retry error is shown on the card', async () => {
   openTab();
   await act(async () => fireEvent.press(await screen.findByTestId('job-retry-f')));
   expect(await screen.findByTestId('job-retry-error-f')).toBeTruthy();
+});
+
+describe('Try again on a failed job without the credits for it', () => {
+  it.each([
+    ['negative_credit_balance', { error: 'negative_credit_balance', credits_available: -1, credits_required: 1 }, '1'],
+    ['insufficient_credits', { error: 'insufficient_credits', credits_available: 0, credits_required: 2 }, '2'],
+    ["today's 402", 'Insufficient credits', '1'],
+  ])('%s: goes to the credits screen with the song and its cost, not "try once more"', async (_name, body, need) => {
+    show(job({ job_id: 'f', status: 'failed', title: 'Starlight', credit_refunded: true }));
+    gen.retryJob.mockRejectedValue(apiError(402, body));
+    const app = openTab();
+    await act(async () => fireEvent.press(await screen.findByTestId('job-retry-f')));
+    expect(await screen.findByTestId('credits-stub')).toBeTruthy();
+    expect(app.getPathname()).toBe('/credits');
+    expect(app.getSearchParams()).toMatchObject({ returnTo: '/(tabs)/make', need, title: 'Starlight' });
+    act(() => router.back());
+    await screen.findByTestId('job-retry-f');
+    expect(screen.queryByTestId('job-retry-error-f')).toBeNull();
+  });
+
+  it('Keep trying on a stalled download does the same', async () => {
+    show(job({ job_id: 's', status: 'failed', title: 'Starlight', error_details: { code: 'audio_download_stalled' } } as never));
+    gen.retryJob.mockRejectedValue(apiError(402, { error: 'negative_credit_balance', credits_available: -1, credits_required: 1 }));
+    const app = openTab();
+    await act(async () => fireEvent.press(await screen.findByTestId('job-keep-trying-s')));
+    expect(await screen.findByTestId('credits-stub')).toBeTruthy();
+    expect(app.getSearchParams()).toMatchObject({ returnTo: '/(tabs)/make', need: '1' });
+  });
+
+  it('any other failure still says to try once more', async () => {
+    show(job({ job_id: 'f', status: 'failed' }));
+    gen.retryJob.mockRejectedValue(apiError(500, 'boom'));
+    const app = openTab();
+    await act(async () => fireEvent.press(await screen.findByTestId('job-retry-f')));
+    expect(await screen.findByTestId('job-retry-error-f')).toBeTruthy();
+    expect(app.getPathname()).toBe('/make');
+  });
 });
 
 it('failed: says the credit was refunded only when credit_refunded is set', async () => {
