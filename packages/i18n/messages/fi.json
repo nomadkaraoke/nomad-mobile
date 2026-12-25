@@ -423,7 +423,6 @@
         "hint": "Kappale lisätään ystäväsi nimellä. Voit silti perua sen tai siirtää sitä puhelimellasi.",
         "nameLabel": "Ystäväsi nimi",
         "next": "Valitse hänen kappaleensa",
-        "open": "🎤 Kappale ystävälle",
         "title": "Kappale kaverille"
       },
       "name": {
@@ -447,10 +446,10 @@
         "question": "Saako juontaja julkaista kuvia ja videoita laulamisestasi tänä iltana?",
         "instagramPlaceholder": "@nimesi",
         "no": "📷 Älä julkaise",
-        "yes": "📷 Saa julkaista"
+        "yes": "📷 Saa julkaista",
+        "done": "Valmis"
       },
       "phone": {
-        "add": "📱 Tekstiviesti, kun vuoroni lähestyy",
         "change": "Vaihda numeroa",
         "example": "Esimerkiksi: {example}",
         "hint": "Valinnainen. Lähetämme tekstiviestin, kun vuorosi on pian.",
@@ -495,7 +494,6 @@
         "loadFailed": "Tippausvaihtoehtoja ei voitu ladata. Yritä uudelleen.",
         "methodsHint": "Napauta sitten haluamaasi maksutapaa. Sovelluksesi avautuu valmiiksi täytetyllä summalla.",
         "off": "Tippaus ei ole käytössä tänä iltana.",
-        "open": "💜 Tippaa juontajaa",
         "pending": "Lähetetty juontajalle",
         "perk": "Tippaa vähintään {amount}, niin juontaja siirtää seuraavaa kappalettasi hieman eteenpäin.",
         "plain": "${amount}",
@@ -511,7 +509,10 @@
         "methodCard": "Kortti",
         "methodPage": "Tippaa kortilla, Venmolla, Cash Appilla tai muilla tavoilla"
       },
-      "close": "Sulje"
+      "close": "Sulje",
+      "options": {
+        "title": "Sinun iltasi"
+      }
     },
     "night": {
       "alert": {
@@ -521,13 +522,13 @@
         "song": "{title} – {artist}",
         "upNext": "Olet seuraavana vuorossa: {song}. Valmistaudu!",
         "upNextNoSong": "Olet seuraavana vuorossa. Valmistaudu!",
-        "ok": "OK"
+        "ok": "OK",
+        "takeoverHint": "Suuntaa lavalle.",
+        "takeoverTitle": "On sinun vuorosi!"
       },
       "closed": "Juontaja on toistaiseksi keskeyttänyt toiveet.",
       "freshness": {
         "minutes": "{count, plural, one {Päivitetty 1 min sitten} other {Päivitetty # min sitten}}",
-        "now": "Päivitetty juuri nyt",
-        "seconds": "Päivitetty {count} s sitten",
         "refresh": "Päivitä"
       },
       "loadFailed": "Tämän illan tapahtumaa ei voitu ladata. Yritä uudelleen.",
@@ -595,7 +596,9 @@
         "label": "Seuraava laulusi",
         "labelOf": "Seuraava laulusi (yhteensä {count})",
         "pending": "Odotetaan vetäjää…",
-        "queued": "Jonossa"
+        "queued": "Jonossa",
+        "place": "Sija {position}",
+        "waitAbout": "noin {wait}"
       },
       "unlinked": {
         "message": "Toivoitko kappaleita myös verkkosivulta? Avaa verkkosivu tallentaaksesi ne tilillesi.",
@@ -695,25 +698,9 @@
     },
     "request": {
       "askHost": "Kysy juontajalta: hän saattaa pystyä hankkimaan sen sinulle.",
-      "autoBest": "Valitse paras versio automaattisesti",
       "confirm": {
-        "back": "Valitse toinen kappale",
         "backToTonight": "Takaisin Tänä iltana -näkymään",
-        "missing": "Valitse ensin kappale.",
-        "nightEnded": "Tämä ilta on päättynyt, eikä sille voi enää lähettää pyyntöjä. Palaa Tänä iltana -osioon liittyäksesi parhaillaan käynnissä olevaan iltaan.",
-        "searched": "Hait: ”{query}”",
-        "send": "Kyllä, lähetä",
-        "sendChange": "Kyllä, vaihda kappaleeni",
-        "sourceAuto": "Valitsemme parhaan version puolestasi.",
-        "sourceCloud": "Pilvikirjastostamme. Erittäin luotettava.",
-        "sourceLocal": "Juontajan laitteella. Varmasti saatavilla.",
-        "sourceMake": "Teemme tästä kappaleesta karaokevideon. Paikkasi säilyy laululistan hännillä, kunnes se on valmis, yleensä noin 30 minuutissa.",
-        "sourceOnline": "YouTubesta. Toimii melkein aina.",
-        "changeHint": "Tämä korvaa laulun {song}. Säilytät paikkasi jonossa.",
-        "changeTitle": "Vaihda tähän lauluun?",
-        "forFriend": "Kaverille {name}",
-        "retry": "Yritä uudelleen",
-        "title": "Onko tämä oikea laulu?"
+        "nightEnded": "Tämä ilta on päättynyt, eikä sille voi enää lähettää pyyntöjä. Palaa Tänä iltana -osioon liittyäksesi parhaillaan käynnissä olevaan iltaan."
       },
       "correctedTo": "✓ Korjattu muotoon {song}. Kirjoitit ”{typed}”.",
       "emptyMake": "Tee siitä karaokeversio",
@@ -732,24 +719,17 @@
         "communityHow": "Kuulostaa aidolta kappaleelta: samat soittimet, samat taustalaulut, sama energia.",
         "fileSize": "Tiedostokoko: {size}",
         "format": "Muoto: {format}",
-        "sourceCloud": "Erittäin luotettava, pilvikirjastostamme · {size}",
-        "sourceCloudNoSize": "Erittäin luotettava, pilvikirjastostamme",
-        "sourceLocal": "Varmasti saatavilla. Toimii myös offline-tilassa.",
-        "sourceYouTube": "Toimii melkein aina. YouTube-lataukset epäonnistuvat toisinaan.",
         "starNote": "Tämä tekijä tunnetaan tasaisen korkealaatuisista taustoista.",
         "best": "Paras",
         "close": "Sulje",
-        "commercial": "Kaupallinen",
-        "commercialTitle": "Kaupallinen tausta",
         "commercialWhat": "Ammattilaisten karaoketuotanto: cover-bändi nauhoittaa taustan uudelleen ja yritys lisää sanat.",
-        "community": "Yhteisö",
-        "communityTitle": "Yhteisötausta",
         "communityWhat": "Laulun alkuperäinen äänite, josta laulu on poistettu tekoälyllä ja harrastajatuottaja on lisännyt karaokesanat.",
         "libraryFile": "Kirjastotiedosto {id}",
-        "pick": "Valitse tämä versio →",
-        "preview": "▶ Esikatselu",
         "techTitle": "Tekniset tiedot",
-        "unknownBrand": "Tuntematon tuottaja"
+        "unknownBrand": "Tuntematon tuottaja",
+        "coverBand": "Cover-bändi",
+        "original": "Alkuperäinen",
+        "previewSong": "Esikatsele {song}"
       },
       "versionsToggle": "{count, plural, one {Valitse # versiosta →} other {Valitse # versiosta →}}",
       "checkingSpelling": "Tarkistetaan oikeinkirjoitusta…",
@@ -761,14 +741,22 @@
       "makeBarPrompt": "Etkö löydä kappalettasi?",
       "noKaraokeYet": "🎵 Ei vielä karaokeversiota",
       "placeholder": "Kirjoita esittäjä tai laulun nimi…",
-      "requestCta": "Pyydä tätä laulua →",
       "retry": "Yritä uudelleen",
       "searching": "Haetaan…",
       "showMore": "Näytä vielä {count}",
       "similarHeading": "Muita samannimisiä kappaleita",
       "title": "Pyydä kappaletta",
       "undo": "Kumoa",
-      "useCorrection": "Käytä korjausta"
+      "useCorrection": "Käytä korjausta",
+      "artistVersions": "{artist} · {count, plural, one {# versio} other {# versiota}}",
+      "duetPrompt": "Laulatko jonkun kanssa?",
+      "requestSong": "Toivo kappaletta {song}",
+      "sent": "Lähetetty: {title}",
+      "sentFriend": "Lähetetty henkilölle {name}: {title}",
+      "swap": "Vaihda",
+      "swapSong": "Vaihda kappaleeseen {song}",
+      "swapped": "Vaihdettu kappaleeseen: {title}",
+      "request": "Pyydä"
     },
     "scan": {
       "allow": "Salli kamera",
@@ -804,7 +792,6 @@
       "skip": "Ei nyt",
       "song": "{title} – {artist}",
       "title": "Miten se meni?",
-      "save": "Tallenna",
       "reason": {
         "awkward_music": "Kankea tausta",
         "crowd_quiet": "Hiljainen yleisö",
@@ -823,7 +810,8 @@
         "singalong": "Yhteislaulu",
         "warm_up": "Lämmittely"
       },
-      "vibesLabel": "Millainen fiilis oli?"
+      "vibesLabel": "Millainen fiilis oli?",
+      "done": "Valmis"
     }
   },
   "credits": {

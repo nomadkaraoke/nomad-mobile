@@ -423,7 +423,6 @@
         "hint": "Şarkı arkadaşının adıyla listeye girer. Yine de telefonundan iptal edebilir veya sırasını değiştirebilirsin.",
         "nameLabel": "Arkadaşının adı",
         "next": "Arkadaşının şarkısını seç",
-        "open": "🎤 Bir arkadaş için şarkı",
         "title": "Bir arkadaşın için şarkı"
       },
       "name": {
@@ -447,10 +446,10 @@
         "question": "Sunucunun bu gece şarkı söylerken çekilen fotoğraflarını ve videolarını paylaşmasında bir sakınca var mı?",
         "instagramPlaceholder": "@adin",
         "no": "📷 Paylaşma",
-        "yes": "📷 Paylaşılabilir"
+        "yes": "📷 Paylaşılabilir",
+        "done": "Bitti"
       },
       "phone": {
-        "add": "📱 Sıram gelince bana SMS gönder",
         "change": "Numarayı değiştir",
         "example": "Örneğin: {example}",
         "hint": "İsteğe bağlı. Sıran yaklaşınca SMS göndereceğiz.",
@@ -495,7 +494,6 @@
         "loadFailed": "Bahşiş seçenekleri yüklenemedi. Tekrar dene.",
         "methodsHint": "Ardından nasıl ödemek istediğine dokun. Uygulaman, tutar doldurulmuş olarak açılır.",
         "off": "Bahşişler bu gece açık değil.",
-        "open": "💜 Sunucuya bahşiş ver",
         "pending": "Sunucuya iletildi",
         "perk": "{amount} veya daha fazla bahşiş ver, sunucu bir sonraki şarkını biraz öne alsın.",
         "plain": "${amount}",
@@ -511,7 +509,10 @@
         "methodCard": "Kart",
         "methodPage": "Kart, Venmo, Cash App ve daha fazlasıyla bahşiş ver"
       },
-      "close": "Kapat"
+      "close": "Kapat",
+      "options": {
+        "title": "Senin gecen"
+      }
     },
     "night": {
       "alert": {
@@ -521,13 +522,13 @@
         "song": "{artist} - {title}",
         "upNext": "Sırada sen varsın: {song}. Hazırlan!",
         "upNextNoSong": "Sırada sen varsın. Hazırlan!",
-        "ok": "Tamam"
+        "ok": "Tamam",
+        "takeoverHint": "Sahneye geç.",
+        "takeoverTitle": "Sıra sende!"
       },
       "closed": "Sunucu şimdilik istekleri duraklattı.",
       "freshness": {
         "minutes": "{count, plural, one {1 dk. önce güncellendi} other {# dk. önce güncellendi}}",
-        "now": "Az önce güncellendi",
-        "seconds": "{count} sn. önce güncellendi",
         "refresh": "Yenile"
       },
       "loadFailed": "Bu geceki etkinlik yüklenemedi. Lütfen tekrar dene.",
@@ -595,7 +596,9 @@
         "label": "Sıradaki şarkın",
         "labelOf": "Sıradaki şarkın (toplam {count})",
         "pending": "Sunucu bekleniyor…",
-        "queued": "Sırada"
+        "queued": "Sırada",
+        "place": "#{position}",
+        "waitAbout": "yaklaşık {wait}"
       },
       "unlinked": {
         "message": "Web sayfasından da şarkı istedin mi? Şarkıları hesabına kaydetmek için web sayfasını aç.",
@@ -695,25 +698,9 @@
     },
     "request": {
       "askHost": "Sunucuya danış: senin için bulabilir.",
-      "autoBest": "En iyi versiyonu otomatik seç",
       "confirm": {
-        "back": "Farklı bir şarkı seç",
         "backToTonight": "Bu Gece'ye geri dön",
-        "missing": "Önce bir şarkı seç.",
-        "nightEnded": "Bu gece sona erdi, bu yüzden artık istek gönderilemez. Şu anda devam eden geceye katılmak için Bu Gece'ye geri dön.",
-        "searched": "Aradığın: “{query}”",
-        "send": "Evet, gönder",
-        "sendChange": "Evet, şarkımı değiştir",
-        "sourceAuto": "Senin için en iyi versiyonu seçeceğiz.",
-        "sourceCloud": "Bulut kütüphanemizden. Çok güvenilirdir.",
-        "sourceLocal": "Sunucunun cihazında. Kesinlikle mevcut.",
-        "sourceMake": "Bu şarkının bir karaoke videosunu hazırlayacağız. Genellikle yaklaşık 30 dakika sürer; hazır olana kadar sıranın en altında yerin korunur.",
-        "sourceOnline": "YouTube üzerinden. Neredeyse her zaman çalışır.",
-        "changeHint": "Bu, {song} şarkısının yerini alır. Sıradaki yerini korursun.",
-        "changeTitle": "Bu şarkıyla değiştirilsin mi?",
-        "forFriend": "{name} için",
-        "retry": "Tekrar dene",
-        "title": "Doğru şarkı bu mu?"
+        "nightEnded": "Bu gece sona erdi, bu yüzden artık istek gönderilemez. Şu anda devam eden geceye katılmak için Bu Gece'ye geri dön."
       },
       "correctedTo": "✓ {song} olarak düzeltildi. Yazdığın: “{typed}”.",
       "emptyMake": "Bunun bir karaoke versiyonunu hazırla",
@@ -732,24 +719,17 @@
         "communityHow": "Gerçek şarkı gibi duyulur: aynı enstrümanlar, aynı geri vokaller, aynı enerji.",
         "fileSize": "Dosya boyutu: {size}",
         "format": "Biçim: {format}",
-        "sourceCloud": "Çok güvenilir, bulut kütüphanemizden · {size}",
-        "sourceCloudNoSize": "Çok güvenilir, bulut kütüphanemizden",
-        "sourceLocal": "Kesinlikle mevcut. Çevrimdışı bile çalışır.",
-        "sourceYouTube": "Neredeyse her zaman çalışır. YouTube indirmeleri nadiren başarısız olabilir.",
         "starNote": "Bu yapımcı, güvenilir ve yüksek kaliteli parçalarıyla bilinir.",
         "best": "En İyi",
         "close": "Kapat",
-        "commercial": "Ticari",
-        "commercialTitle": "Ticari parça",
         "commercialWhat": "Profesyonel bir karaoke yapımı: bir cover grubu altyapıyı yeniden kaydeder ve bir şirket sözleri ekler.",
-        "community": "Topluluk",
-        "communityTitle": "Topluluk parçası",
         "communityWhat": "Şarkının orijinal kaydı, yapay zeka ile ana vokal çıkarılmış ve hobi olarak yapan bir yapımcı tarafından karaoke sözleri eklenmiş.",
         "libraryFile": "Kütüphane dosyası {id}",
-        "pick": "Bu versiyonu seç →",
-        "preview": "▶ Önizleme",
         "techTitle": "Teknik detaylar",
-        "unknownBrand": "Bilinmeyen yapımcı"
+        "unknownBrand": "Bilinmeyen yapımcı",
+        "coverBand": "Cover grubu",
+        "original": "Orijinal",
+        "previewSong": "{song} önizlemesi"
       },
       "versionsToggle": "{count, plural, one {# versiyon arasından seç →} other {# versiyon arasından seç →}}",
       "checkingSpelling": "Yazım kontrol ediliyor…",
@@ -761,14 +741,22 @@
       "makeBarPrompt": "Şarkını bulamadın mı?",
       "noKaraokeYet": "🎵 Henüz karaoke versiyonu yok",
       "placeholder": "Bir sanatçı veya şarkı adı yaz…",
-      "requestCta": "Bu şarkıyı iste →",
       "retry": "Tekrar dene",
       "searching": "Aranıyor…",
       "showMore": "{count} tane daha göster",
       "similarHeading": "Benzer isimdeki diğer şarkılar",
       "title": "Şarkı iste",
       "undo": "Geri al",
-      "useCorrection": "Düzeltmeyi kullan"
+      "useCorrection": "Düzeltmeyi kullan",
+      "artistVersions": "{artist} · {count, plural, one {# versiyon} other {# versiyon}}",
+      "duetPrompt": "Biriyle birlikte mi söylüyorsun?",
+      "requestSong": "{song} parçasını iste",
+      "sent": "Gönderildi: {title}",
+      "sentFriend": "{name} için gönderildi: {title}",
+      "swap": "Değiştir",
+      "swapSong": "{song} ile değiştir",
+      "swapped": "Değiştirildi: {title}",
+      "request": "İstek"
     },
     "scan": {
       "allow": "Kameraya izin ver",
@@ -804,7 +792,6 @@
       "skip": "Şimdi değil",
       "song": "{artist} - {title}",
       "title": "Nasıl geçti?",
-      "save": "Kaydet",
       "reason": {
         "awkward_music": "Garip müzik",
         "crowd_quiet": "Sessiz kitle",
@@ -823,7 +810,8 @@
         "singalong": "Hep bir ağızdan",
         "warm_up": "Isınma"
       },
-      "vibesLabel": "Ortamın havası nasıldı?"
+      "vibesLabel": "Ortamın havası nasıldı?",
+      "done": "Bitti"
     }
   },
   "credits": {

@@ -423,7 +423,6 @@
         "hint": "Pjesma se prijavljuje pod imenom tvog prijatelja. Svejedno je možeš otkazati ili premjestiti sa svog telefona.",
         "nameLabel": "Ime tvog prijatelja",
         "next": "Odaberi pjesmu za njega",
-        "open": "🎤 Pjesma za prijatelja",
         "title": "Pjesma za prijatelja"
       },
       "name": {
@@ -447,10 +446,10 @@
         "question": "Je li u redu da voditelj objavljuje fotografije i videozapise tvog nastupa večeras?",
         "instagramPlaceholder": "@tvojeime",
         "no": "📷 Ne objavljuj",
-        "yes": "📷 Može objava"
+        "yes": "📷 Može objava",
+        "done": "Gotovo"
       },
       "phone": {
-        "add": "📱 Pošalji mi SMS kad sam na redu",
         "change": "Promijeni broj",
         "example": "Na primjer: {example}",
         "hint": "Neobavezno. Poslat ćemo ti SMS kad uskoro budeš na redu.",
@@ -495,7 +494,6 @@
         "loadFailed": "Nismo uspjeli učitati opcije za napojnicu. Pokušaj ponovno.",
         "methodsHint": "Zatim dodirni kako želiš platiti. Tvoja aplikacija otvorit će se s već upisanim iznosom.",
         "off": "Napojnice večeras nisu uključene.",
-        "open": "💜 Ostavi napojnicu voditelju",
         "pending": "Poslano voditelju",
         "perk": "Ostavi napojnicu od {amount} ili više i voditelj će tvoju sljedeću pjesmu pomaknuti malo naprijed.",
         "plain": "${amount}",
@@ -511,7 +509,10 @@
         "methodCard": "Kartica",
         "methodPage": "Ostavi napojnicu karticom, putem Venma, Cash Appa i više"
       },
-      "close": "Zatvori"
+      "close": "Zatvori",
+      "options": {
+        "title": "Tvoja večer"
+      }
     },
     "night": {
       "alert": {
@@ -521,13 +522,13 @@
         "song": "{title} – {artist}",
         "upNext": "Ti si sljedeći: {song}. Pripremi se!",
         "upNextNoSong": "Ti si sljedeći. Pripremi se!",
-        "ok": "OK"
+        "ok": "OK",
+        "takeoverHint": "Kreni prema pozornici.",
+        "takeoverTitle": "Na redu si!"
       },
       "closed": "Voditelj je zasad pauzirao prijave.",
       "freshness": {
         "minutes": "{count, plural, one {Ažurirano prije 1 min} few {Ažurirano prije # min} other {Ažurirano prije # min}}",
-        "now": "Upravo ažurirano",
-        "seconds": "Ažurirano prije {count} s",
         "refresh": "Osvježi"
       },
       "loadFailed": "Nismo uspjeli učitati večerašnju večer. Pokušaj ponovno.",
@@ -595,7 +596,9 @@
         "label": "Tvoja sljedeća pjesma",
         "labelOf": "Tvoja sljedeća pjesma (od {count})",
         "pending": "Čekam voditelja…",
-        "queued": "U redu čekanja"
+        "queued": "U redu čekanja",
+        "place": "#{position}.",
+        "waitAbout": "oko {wait}"
       },
       "unlinked": {
         "message": "Naručio si pjesme i preko web-stranice? Otvori web-stranicu kako bi ih spremio na svoj račun.",
@@ -695,25 +698,9 @@
     },
     "request": {
       "askHost": "Pitaj voditelja: možda je može nabaviti za tebe.",
-      "autoBest": "Automatski odaberi najbolju verziju",
       "confirm": {
-        "back": "Odaberi drugu pjesmu",
         "backToTonight": "Natrag na Večeras",
-        "missing": "Prvo odaberi pjesmu.",
-        "nightEnded": "Ova je večer završila pa se više ništa ne može poslati. Vrati se na Večeras kako bi se pridružio večeri koja je upravo u tijeku.",
-        "searched": "Tražio si: „{query}”",
-        "send": "Da, pošalji",
-        "sendChange": "Da, zamijeni moju pjesmu",
-        "sourceAuto": "Odabrat ćemo najbolju verziju za tebe.",
-        "sourceCloud": "Iz naše biblioteke u oblaku. Vrlo pouzdano.",
-        "sourceLocal": "Na računalu voditelja. Sigurno dostupno.",
-        "sourceMake": "Izradit ćemo karaoke videozapis ove pjesme. Tvoje mjesto se čuva na dnu redoslijeda dok ne bude spremna, obično za oko 30 minuta.",
-        "sourceOnline": "S YouTubea. Gotovo uvijek radi.",
-        "changeHint": "Ovo zamjenjuje {song}. Zadržavaš svoje mjesto u redu.",
-        "changeTitle": "Želiš li zamijeniti za ovu pjesmu?",
-        "forFriend": "Za: {name}",
-        "retry": "Pokušaj ponovno",
-        "title": "Je li ovo prava pjesma?"
+        "nightEnded": "Ova je večer završila pa se više ništa ne može poslati. Vrati se na Večeras kako bi se pridružio večeri koja je upravo u tijeku."
       },
       "correctedTo": "✓ Ispravljeno u {song}. Upisao si „{typed}”.",
       "emptyMake": "Izradi karaoke verziju ove pjesme",
@@ -732,24 +719,17 @@
         "communityHow": "Zvuči kao prava pjesma: isti instrumenti, isti prateći vokali, ista energija.",
         "fileSize": "Veličina datoteke: {size}",
         "format": "Format: {format}",
-        "sourceCloud": "Vrlo pouzdano, iz naše biblioteke u oblaku · {size}",
-        "sourceCloudNoSize": "Vrlo pouzdano, iz naše biblioteke u oblaku",
-        "sourceLocal": "Sigurno dostupno. Radi čak i bez interneta.",
-        "sourceYouTube": "Gotovo uvijek radi. Preuzimanja s YouTubea povremeno mogu zakazati.",
         "starNote": "Ovaj je producent poznat po pouzdano visokokvalitetnim matricama.",
         "best": "Najbolje",
         "close": "Zatvori",
-        "commercial": "Komercijalna",
-        "commercialTitle": "Komercijalna matrica",
         "commercialWhat": "Profesionalna karaoke produkcija: cover bend ponovno snima matricu, a tvrtka dodaje tekst.",
-        "community": "Community",
-        "communityTitle": "Community matrica",
         "communityWhat": "Originalna snimka pjesme, s glavnim vokalom uklonjenim pomoću AI-ja i karaoke tekstom koji je dodao producent iz hobija.",
         "libraryFile": "Datoteka iz biblioteke {id}",
-        "pick": "Odaberi ovu verziju →",
-        "preview": "▶ Pregled",
         "techTitle": "Tehnički detalji",
-        "unknownBrand": "Nepoznati producent"
+        "unknownBrand": "Nepoznati producent",
+        "coverBand": "Cover bend",
+        "original": "Original",
+        "previewSong": "Pregledaj {song}"
       },
       "versionsToggle": "{count, plural, one {Odaberi između # verzije →} few {Odaberi između # verzije →} other {Odaberi između # verzija →}}",
       "checkingSpelling": "Provjeravam pravopis…",
@@ -761,14 +741,22 @@
       "makeBarPrompt": "Ne vidiš svoju pjesmu?",
       "noKaraokeYet": "🎵 Još nema karaoke verzije",
       "placeholder": "Upiši izvođača ili naziv pjesme…",
-      "requestCta": "Naruči ovu pjesmu →",
       "retry": "Pokušaj ponovno",
       "searching": "Pretražujem…",
       "showMore": "Prikaži još {count}",
       "similarHeading": "Druge pjesme sličnog naziva",
       "title": "Zatraži pjesmu",
       "undo": "Poništi",
-      "useCorrection": "Koristi ispravak"
+      "useCorrection": "Koristi ispravak",
+      "artistVersions": "{artist} · {count, plural, one {# verzija} few {# verzije} other {# verzija}}",
+      "duetPrompt": "Pjevaš s nekim?",
+      "requestSong": "Zatraži {song}",
+      "sent": "Poslano: {title}",
+      "sentFriend": "Poslano za {name}: {title}",
+      "swap": "Zamijeni",
+      "swapSong": "Zamijeni za {song}",
+      "swapped": "Zamijenjeno za: {title}",
+      "request": "Naruči"
     },
     "scan": {
       "allow": "Dopusti kameru",
@@ -804,7 +792,6 @@
       "skip": "Ne sada",
       "song": "{title} – {artist}",
       "title": "Kako je prošlo?",
-      "save": "Spremi",
       "reason": {
         "awkward_music": "Čudna glazba",
         "crowd_quiet": "Tiha publika",
@@ -823,7 +810,8 @@
         "singalong": "Zajedničko pjevanje",
         "warm_up": "Zagrijavanje"
       },
-      "vibesLabel": "Kakva je bila atmosfera?"
+      "vibesLabel": "Kakva je bila atmosfera?",
+      "done": "Gotovo"
     }
   },
   "credits": {

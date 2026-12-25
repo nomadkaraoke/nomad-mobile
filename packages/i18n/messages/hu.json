@@ -423,7 +423,6 @@
         "hint": "A dal a barátod neve alatt fog szerepelni. Továbbra is törölheted vagy áthelyezheted a saját telefonodról.",
         "nameLabel": "A barátod neve",
         "next": "Dal kiválasztása számára",
-        "open": "🎤 Dal egy barátnak",
         "title": "Dal egy barátnak"
       },
       "name": {
@@ -447,10 +446,10 @@
         "question": "A műsorvezető közzétehet rólad fotókat és videókat a mai éneklésedről?",
         "instagramPlaceholder": "@neved",
         "no": "📷 Ne tegyétek ki",
-        "yes": "📷 Mehet a poszt"
+        "yes": "📷 Mehet a poszt",
+        "done": "Kész"
       },
       "phone": {
-        "add": "📱 Értesíts SMS-ben, ha én jövök",
         "change": "Telefonszám módosítása",
         "example": "Például: {example}",
         "hint": "Nem kötelező. SMS-t küldünk, amikor már majdnem te következel.",
@@ -495,7 +494,6 @@
         "loadFailed": "Nem sikerült betölteni a borravaló-lehetőségeket. Próbáld újra.",
         "methodsHint": "Ezután koppints a választott fizetési módra. Az alkalmazásod a beírt összeggel nyílik meg.",
         "off": "A borravaló funkció ma este nincs bekapcsolva.",
-        "open": "💜 Borravaló a műsorvezetőnek",
         "pending": "Elküldve a műsorvezetőnek",
         "perk": "Adj legalább {amount} borravalót, és a műsorvezető előrébb hozza a következő dalodat.",
         "plain": "${amount}",
@@ -511,7 +509,10 @@
         "methodCard": "Kártya",
         "methodPage": "Borravaló kártyával, Venmóval, Cash App-pel és egyéb módokon"
       },
-      "close": "Bezárás"
+      "close": "Bezárás",
+      "options": {
+        "title": "Az estéd"
+      }
     },
     "night": {
       "alert": {
@@ -521,13 +522,13 @@
         "song": "{artist} – {title}",
         "upNext": "Te jössz következőként: {song}. Készülj fel!",
         "upNextNoSong": "Te jössz következőként. Készülj fel!",
-        "ok": "OK"
+        "ok": "OK",
+        "takeoverHint": "Irány a színpad!",
+        "takeoverTitle": "Te következel!"
       },
       "closed": "A műsorvezető egyelőre szünetelteti a kéréseket.",
       "freshness": {
         "minutes": "{count, plural, one {1 perce frissítve} other {# perce frissítve}}",
-        "now": "Épp most frissítve",
-        "seconds": "{count} mp-e frissítve",
         "refresh": "Frissítés"
       },
       "loadFailed": "Nem sikerült betölteni a mai estet. Kérlek, próbáld újra.",
@@ -595,7 +596,9 @@
         "label": "A következő dalod",
         "labelOf": "A következő dalod ({count} dalból)",
         "pending": "Várakozás a házigazdára…",
-        "queued": "A sorban"
+        "queued": "A sorban",
+        "place": "#{position}",
+        "waitAbout": "kb. {wait}"
       },
       "unlinked": {
         "message": "A weboldalon is kértél dalokat? Nyisd meg a weboldalt, hogy hozzáadd őket a fiókodhoz.",
@@ -695,25 +698,9 @@
     },
     "request": {
       "askHost": "Kérdezd meg a műsorvezetőt: lehet, hogy be tudja szerezni neked.",
-      "autoBest": "A legjobb verzió automatikus kiválasztása",
       "confirm": {
-        "back": "Másik dal választása",
         "backToTonight": "Vissza a Mai esthez",
-        "missing": "Először válassz egy dalt.",
-        "nightEnded": "Ez az este véget ért, így már nem lehet többet beküldeni. Térj vissza a Ma este felületre, hogy csatlakozz a most zajló estéhez.",
-        "searched": "Keresésed: „{query}”",
-        "send": "Igen, küldés",
-        "sendChange": "Igen, dal cseréje",
-        "sourceAuto": "Kiválasztjuk a számodra legjobb verziót.",
-        "sourceCloud": "A felhőalapú gyűjteményünkből. Nagyon megbízható.",
-        "sourceLocal": "A műsorvezető gépén található. Biztosan elérhető.",
-        "sourceMake": "Készítünk egy karaoke videót erről a dalról. A helyed a sor végén megmarad, amíg el nem készül, ami általában körülbelül 30 perc.",
-        "sourceOnline": "A YouTube-ról. Szinte mindig működik.",
-        "changeHint": "Ezzel lecseréled ezt: {song}. A helyed a sorban megmarad.",
-        "changeTitle": "Lecseréled erre a dalra?",
-        "forFriend": "Neki: {name}",
-        "retry": "Próbáld újra",
-        "title": "Ez a megfelelő dal?"
+        "nightEnded": "Ez az este véget ért, így már nem lehet többet beküldeni. Térj vissza a Ma este felületre, hogy csatlakozz a most zajló estéhez."
       },
       "correctedTo": "✓ Javítva erre: {song}. Ezt írtad be: „{typed}”.",
       "emptyMake": "Karaoke verzió készítése belőle",
@@ -732,24 +719,17 @@
         "communityHow": "Úgy szól, mint az eredeti dal: ugyanazok a hangszerek, ugyanaz a háttérvokál, ugyanaz az energia.",
         "fileSize": "Fájlméret: {size}",
         "format": "Formátum: {format}",
-        "sourceCloud": "Nagyon megbízható, a felhőalapú gyűjteményünkből · {size}",
-        "sourceCloudNoSize": "Nagyon megbízható, a felhőalapú gyűjteményünkből",
-        "sourceLocal": "Biztosan elérhető. Még offline is működik.",
-        "sourceYouTube": "Szinte mindig működik. A YouTube-letöltések ritkán meghiúsulhatnak.",
         "starNote": "Ez a készítő megbízhatóan jó minőségű számairól ismert.",
         "best": "Legjobb",
         "close": "Bezárás",
-        "commercial": "Kereskedelmi",
-        "commercialTitle": "Kereskedelmi dal",
         "commercialWhat": "Egy profi karaoke produkció: egy zenekar újra rögzíti a zenei alapot, egy cég pedig hozzáadja a dalszöveget.",
-        "community": "Közösségi",
-        "communityTitle": "Közösségi dal",
         "communityWhat": "A dal eredeti felvétele, amiből az énekhangot mesterséges intelligencia távolította el, a karaoke szöveget pedig egy hobbi producer adta hozzá.",
         "libraryFile": "Könyvtári fájl {id}",
-        "pick": "Válaszd ezt a verziót →",
-        "preview": "▶ Előnézet",
         "techTitle": "Technikai részletek",
-        "unknownBrand": "Ismeretlen producer"
+        "unknownBrand": "Ismeretlen producer",
+        "coverBand": "Coverzenekar",
+        "original": "Eredeti",
+        "previewSong": "{song} előnézete"
       },
       "versionsToggle": "{count, plural, one {Válassz # verzió közül →} other {Válassz # verzió közül →}}",
       "checkingSpelling": "Helyesírás ellenőrzése…",
@@ -761,14 +741,22 @@
       "makeBarPrompt": "Nem találod a dalodat?",
       "noKaraokeYet": "🎵 Még nincs karaoke verziója",
       "placeholder": "Írj be egy előadót vagy dalcímet…",
-      "requestCta": "Kérd ezt a dalt →",
       "retry": "Próbáld újra",
       "searching": "Keresés…",
       "showMore": "Még {count} megjelenítése",
       "similarHeading": "További dalok hasonló címmel",
       "title": "Kérj egy dalt",
       "undo": "Visszavonás",
-      "useCorrection": "Javítás használata"
+      "useCorrection": "Javítás használata",
+      "artistVersions": "{artist} · {count, plural, one {# verzió} other {# verzió}}",
+      "duetPrompt": "Énekelsz valakivel?",
+      "requestSong": "{song} kérése",
+      "sent": "Elküldve: {title}",
+      "sentFriend": "Elküldve {name} részére: {title}",
+      "swap": "Csere",
+      "swapSong": "Csere erre: {song}",
+      "swapped": "Kicserélve erre: {title}",
+      "request": "Kérés"
     },
     "scan": {
       "allow": "Kamera engedélyezése",
@@ -804,7 +792,6 @@
       "skip": "Most ne",
       "song": "{artist} – {title}",
       "title": "Hogy sikerült?",
-      "save": "Mentés",
       "reason": {
         "awkward_music": "Kellemetlen zene",
         "crowd_quiet": "Csendes közönség",
@@ -823,7 +810,8 @@
         "singalong": "Közös éneklés",
         "warm_up": "Bemelegítés"
       },
-      "vibesLabel": "Milyen volt a hangulat?"
+      "vibesLabel": "Milyen volt a hangulat?",
+      "done": "Kész"
     }
   },
   "credits": {
