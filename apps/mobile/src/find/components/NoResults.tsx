@@ -7,7 +7,8 @@ export type NoResultsProps = {
   library: string | null;
   /** Sets the library to Any; the query stays, so the search runs again by itself. */
   onAllLibraries: () => void;
-  onDescribe: () => void;
+  /** Absent while the describe box is already open above: its own button is then the screen's primary. */
+  onDescribe?: () => void;
 };
 
 /**
@@ -17,7 +18,7 @@ export type NoResultsProps = {
  */
 export function NoResults({ query, library, onAllLibraries, onDescribe }: NoResultsProps) {
   const t = useTranslations('find');
-  const describe = { testID: 'no-results-describe', label: t('describeIt'), onPress: onDescribe };
+  const describe = onDescribe ? { testID: 'no-results-describe', label: t('describeIt'), onPress: onDescribe } : undefined;
   const all = { testID: 'no-results-all-libraries', label: t('searchAllLibraries'), onPress: onAllLibraries };
   return (
     <EmptyState
@@ -25,8 +26,8 @@ export function NoResults({ query, library, onAllLibraries, onDescribe }: NoResu
       layout="inline"
       title={t('noResults', { query: isolate(query) })}
       body={library ? t('noResultsLibrary', { library }) : undefined}
-      action={library ? all : describe}
-      secondaryAction={library ? describe : undefined}
+      action={describe ? (library ? all : describe) : undefined}
+      secondaryAction={library ? (describe ?? all) : undefined}
     />
   );
 }

@@ -17,6 +17,7 @@
   },
   "find": {
     "searchPlaceholder": "Search songs or artists",
+    "clearSearch": "Clear search",
     "popularHeading": "Popular for karaoke",
     "noResults": "No songs found for “{query}”",
     "noResultsLibrary": "Only {library} songs were searched.",
@@ -123,13 +124,16 @@
     },
     "filter": {
       "chipCount": "{label} ({count})",
+      "chipLibrary": "Library: {value}",
+      "chipValueMore": "{value} +{count}",
+      "chipLabelValue": "{label}: {value}",
+      "showSongs": "Show songs",
       "chipSort": "Sort",
       "chipGenre": "Genre",
       "chipDecade": "Decade",
       "chipMood": "Mood",
       "chipEnergy": "Energy",
       "chipMore": "More…",
-      "apply": "Apply",
       "clear": "Clear",
       "sort": {
         "best": "Best for you",

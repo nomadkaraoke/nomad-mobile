@@ -22,7 +22,11 @@ export function useDraft<T>(value: T, visible: boolean) {
   return [draft, setDraft] as const;
 }
 
-/** The shared frame: `filter-sheet-<name>`, scrolling options, and Clear / Apply (`filter-clear-<name>`, `filter-apply-<name>`). */
+/**
+ * The shared frame: `filter-sheet-<name>` and scrolling options. A sheet where several can be on ends with Clear and
+ * Show songs (`filter-clear-<name>`, `filter-apply-<name>`); a single-choice one has no buttons (leave `onApply`
+ * out), because picking an option applies it.
+ */
 export function FilterSheet({
   name,
   title,
@@ -36,9 +40,9 @@ export function FilterSheet({
   title: string;
   visible: boolean;
   onClose: () => void;
-  onApply: () => void;
+  onApply?: () => void;
   /** Resets the draft (not the applied filters). */
-  onClear: () => void;
+  onClear?: () => void;
   children: ReactNode;
 }) {
   const t = useTranslations('discover.filter');
@@ -48,14 +52,16 @@ export function FilterSheet({
       <ScrollView className="shrink" keyboardShouldPersistTaps="handled">
         {children}
       </ScrollView>
-      <View className="flex-row gap-3 pt-3">
-        <View className="flex-1">
-          <Button testID={`filter-clear-${name}`} label={t('clear')} variant="secondary" onPress={onClear} />
+      {onApply && onClear ? (
+        <View className="flex-row gap-3 pt-3">
+          <View className="flex-1">
+            <Button testID={`filter-clear-${name}`} label={t('clear')} variant="secondary" onPress={onClear} />
+          </View>
+          <View className="flex-1">
+            <Button testID={`filter-apply-${name}`} label={t('showSongs')} onPress={onApply} />
+          </View>
         </View>
-        <View className="flex-1">
-          <Button testID={`filter-apply-${name}`} label={t('apply')} onPress={onApply} />
-        </View>
-      </View>
+      ) : null}
     </Sheet>
   );
 }

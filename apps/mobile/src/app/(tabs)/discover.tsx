@@ -47,7 +47,7 @@ import { SimilarList, SongGroupRow } from "../../find/components/SimilarList";
 import { SongCard } from "../../find/components/SongCard";
 import { VersionList } from "../../find/components/VersionList";
 import { WhichOne } from "../../find/components/WhichOne";
-import { LIBRARY_LABEL_KEY, LibraryFilterPicker, useLibraryFilter } from "../../find/library";
+import { LIBRARY_LABEL_KEY, useLibraryFilter } from "../../find/library";
 import {
   describeOutcome,
   makeOfferWhere,
@@ -246,6 +246,7 @@ export default function DiscoverScreen() {
     choice: Choice;
   }>({ key: "", choice: NO_CHOICE });
   const [describe, setDescribe] = useState<Describe>(DESCRIBE_CLOSED);
+  const [searchFocused, setSearchFocused] = useState(false);
   const describing = describe.result !== null && describe.submitted !== "";
   const answerSource = describing ? "describe" : "search";
   const answerQuery = describing ? describe.submitted : search.query;
@@ -359,6 +360,11 @@ export default function DiscoverScreen() {
         unreachable: false,
       }));
     }
+  };
+
+  const closeDescribe = () => {
+    describeRequest.current += 1;
+    setDescribe(DESCRIBE_CLOSED);
   };
 
   const clearFilters = () => {
@@ -526,7 +532,7 @@ export default function DiscoverScreen() {
             query={describing ? describe.submitted : search.query}
             library={library === "any" ? null : libraryName}
             onAllLibraries={() => useLibraryFilter.getState().set("any")}
-            onDescribe={() => setDescribe((d) => ({ ...d, open: true }))}
+            onDescribe={describe.open ? undefined : () => setDescribe((d) => ({ ...d, open: true }))}
           />
         ) : null;
     }
@@ -566,18 +572,20 @@ export default function DiscoverScreen() {
           onDownload={() => void offlineIndex.download()}
         />
       ) : null}
-      <View className="gap-1">
+      <View className="gap-2">
         <TextField
+          variant="search"
           testID="discover-search-input"
           label={t("find.searchPlaceholder")}
           placeholder={t("find.searchPlaceholder")}
+          clearLabel={t("find.clearSearch")}
           value={query}
           onChangeText={onQuery}
+          onFocusChange={setSearchFocused}
           autoCapitalize="none"
-          returnKeyType="search"
         />
         {describe.open ? (
-          <View className="gap-2 pt-2">
+          <View className="gap-2">
             <TextField
               testID="describe-input"
               label={t("discover.describeLabel")}
@@ -587,28 +595,48 @@ export default function DiscoverScreen() {
               returnKeyType="search"
               onSubmitEditing={submitDescribe}
             />
-            <Button
-              testID="describe-submit"
-              label={t("discover.describeSubmit")}
-              onPress={submitDescribe}
-              loading={describe.loading}
-              disabled={describe.text.trim() === ""}
-            />
+            <View className="flex-row items-center gap-4">
+              <View className="flex-1">
+                <Button
+                  testID="describe-submit"
+                  label={t("discover.describeSubmit")}
+                  onPress={submitDescribe}
+                  loading={describe.loading}
+                  disabled={describe.text.trim() === ""}
+                />
+              </View>
+              <Tappable
+                testID="describe-cancel"
+                accessibilityRole="button"
+                onPress={closeDescribe}
+                className="min-h-11 justify-center"
+              >
+                <Text variant="label">{t("common.cancel")}</Text>
+              </Tappable>
+            </View>
           </View>
-        ) : (
+        ) : searchFocused && query === "" ? (
+          // Only while the empty field is in use: the other way in is the no-results state.
           <Tappable
             testID="describe-link"
             accessibilityRole="button"
-            hitSlop={8}
             onPress={() => setDescribe((d) => ({ ...d, open: true }))}
+            className="min-h-11 justify-center"
           >
-            <Text className="text-sm text-primary">
+            <Text variant="label" className="text-primary">
               {t("discover.describeLink")}
             </Text>
           </Tappable>
-        )}
+        ) : null}
       </View>
-      <LibraryFilterPicker />
+      <FilterBar
+        filters={filters}
+        onChange={(patch) => useRecFilters.getState().set(patch)}
+        library={library}
+        onLibrary={(next) => useLibraryFilter.getState().set(next)}
+        picks={popular && !describing && showFilterBar}
+        onClearAll={clearFilters}
+      />
       {describe.loading ? (
         <Text variant="muted" testID="discover-figuring-out">
           {t("discover.figuringOut")}
@@ -634,9 +662,6 @@ export default function DiscoverScreen() {
         behavior="padding"
         keyboardVerticalOffset={insets.top}
       >
-        {popular && !describing && showFilterBar ? (
-          <FilterBar filters={filters} onChange={(patch) => useRecFilters.getState().set(patch)} />
-        ) : null}
         {popular && !describing && picks === "picks" ? (
           <View className="flex-1">
             {recs.offlineSnapshot ? (

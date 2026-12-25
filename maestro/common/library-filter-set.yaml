@@ -1,0 +1,16 @@
+# Sets Discover's venue library through its chip and sheet (a tap on a row applies it and closes the sheet).
+# Env: VALUE = any | community | karafun.
+appId: com.nomadkaraoke.mobile
+---
+- tapOn:
+    id: "library-filter"
+- extendedWaitUntil:
+    visible:
+      id: "library-filter-${VALUE}"
+    timeout: 5000
+- tapOn:
+    id: "library-filter-${VALUE}"
+- extendedWaitUntil:
+    notVisible:
+      id: "filter-sheet-library-panel"
+    timeout: 5000

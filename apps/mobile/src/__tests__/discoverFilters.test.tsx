@@ -85,13 +85,19 @@ const open = async () => {
   await screen.findByTestId('rec-section-crowd_pleasers');
 };
 const pick = (sheet: string, opt: string) => fireEvent.press(screen.getByTestId(`filter-opt-${sheet}-${opt}`));
+/** Single-choice sheets: picking an option applies it, so they have no button. */
+const INSTANT = ['sort', 'energy'];
 /** Open a chip's sheet, press the options, apply; resolves once the refetch has been issued. */
 async function apply(chip: string, options: string[]) {
   const calls = getRecs.mock.calls.length;
   fireEvent.press(screen.getByTestId(`filter-chip-${chip}`));
   expect(await screen.findByTestId(`filter-sheet-${chip}`)).toBeTruthy();
   options.forEach((o) => pick(chip, o));
-  fireEvent.press(screen.getByTestId(`filter-apply-${chip}`));
+  if (INSTANT.includes(chip)) expect(screen.queryByTestId(`filter-apply-${chip}`)).toBeNull();
+  else {
+    expect(screen.getByTestId(`filter-apply-${chip}`)).toHaveTextContent('Show songs');
+    fireEvent.press(screen.getByTestId(`filter-apply-${chip}`));
+  }
   await waitFor(() => expect(getRecs.mock.calls.length).toBeGreaterThan(calls));
 }
 
@@ -101,11 +107,50 @@ describe('discoverFilters', () => {
     for (const c of ['sort', 'genre', 'decade', 'mood', 'energy', 'more']) expect(screen.getByTestId(`filter-chip-${c}`)).toBeTruthy();
   });
 
-  it('genre: pick rock, apply -> genre=[rock], and the chip shows the count', async () => {
+  it('genre: pick rock, apply -> genre=[rock], and the chip shows the value', async () => {
     await open();
+    expect(screen.queryByTestId('filter-clear-all')).toBeNull();
     await apply('genre', ['rock']);
     expect(lastQuery()).toEqual({ genre: ['rock'] });
-    expect(screen.getByTestId('filter-chip-genre').props.accessibilityLabel).toBe('Genre (1)');
+    expect(screen.getByTestId('filter-chip-genre')).toHaveTextContent('Rock');
+    expect(screen.getByTestId('filter-chip-genre').props.accessibilityLabel).toBe('Genre: Rock');
+  });
+
+  it('chips name the first value and count the rest; sort and energy show their choice', async () => {
+    await open();
+    await apply('genre', ['rock', 'pop', 'jazz']);
+    // In the sheet's order, whatever order they were tapped in.
+    expect(screen.getByTestId('filter-chip-genre')).toHaveTextContent('Pop +2');
+    await apply('decade', ['1980s']);
+    expect(screen.getByTestId('filter-chip-decade')).toHaveTextContent('1980s');
+    await apply('sort', ['newest']);
+    expect(screen.getByTestId('filter-chip-sort')).toHaveTextContent('Newest first');
+    await apply('energy', ['high']);
+    expect(screen.getByTestId('filter-chip-energy')).toHaveTextContent('Big energy');
+    expect(screen.getByTestId('filter-chip-mood')).toHaveTextContent('Mood');
+  });
+
+  it('the leading clear chip appears once anything is on and resets the filters, the sort and the library', async () => {
+    await open();
+    await apply('sort', ['az']);
+    act(() => useLibraryFilter.getState().set('karafun'));
+    fireEvent.press(await screen.findByTestId('filter-clear-all'));
+    await waitFor(() => expect(useRecFilters.getState().filters).toEqual(DEFAULT_REC_FILTERS));
+    expect(useLibraryFilter.getState().filter).toBe('any');
+    await waitFor(() => expect(screen.queryByTestId('filter-clear-all')).toBeNull());
+  });
+
+  it('the library is the first chip: it shows its value and its sheet applies on tap', async () => {
+    await open();
+    expect(screen.getByTestId('library-filter')).toHaveTextContent('Library: Any');
+    fireEvent.press(screen.getByTestId('library-filter'));
+    expect(await screen.findByTestId('library-filter-info')).toBeTruthy();
+    expect(screen.getByTestId('library-filter-any').props.accessibilityState).toEqual({ selected: true, checked: true });
+    fireEvent.press(screen.getByTestId('library-filter-karafun'));
+    expect(useLibraryFilter.getState().filter).toBe('karafun');
+    await waitFor(() => expect(lastQuery()).toEqual({ library: 'karafun' }));
+    expect(screen.getByTestId('library-filter')).toHaveTextContent('Library: KaraFun');
+    expect(screen.getByTestId('library-filter').props.accessibilityState.selected).toBe(true);
   });
 
   it('nothing changes until Apply, and closing the sheet drops the draft', async () => {

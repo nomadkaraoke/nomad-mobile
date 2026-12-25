@@ -43,17 +43,28 @@ onFlowComplete:
     timeout: 5000
 - takeScreenshot: ${TOUR_SHOTS}/tour-02-picks
 - tapOn:
-    id: "library-filter-karafun"
+    id: "library-filter"
 - extendedWaitUntil:
     visible:
       id: "library-filter-info"
     timeout: 5000
 - waitForAnimationToEnd:
     timeout: 5000
-- takeScreenshot: ${TOUR_SHOTS}/tour-03-karafun
+- takeScreenshot: ${TOUR_SHOTS}/tour-03a-sheet-library
 - tapOn:
-    id: "library-filter-any"
-# Every filter sheet (closed with its X).
+    id: "library-filter-karafun"
+- extendedWaitUntil:
+    notVisible:
+      id: "filter-sheet-library-panel"
+    timeout: 5000
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: ${TOUR_SHOTS}/tour-03-karafun
+- runFlow:
+    file: ../common/library-filter-set.yaml
+    env:
+      VALUE: any
+# Every filter sheet (closed with its X). The later chips start past the edge of the row.
 - tapOn:
     id: "filter-chip-sort"
 - extendedWaitUntil:
@@ -72,6 +83,11 @@ onFlowComplete:
 - takeScreenshot: ${TOUR_SHOTS}/tour-05-sheet-genre
 - tapOn:
     id: "filter-sheet-genre-close"
+- runFlow:
+    file: ../common/filter-chip-show.yaml
+    env:
+      CHIP: decade
+      LOCALE: ${LOCALE}
 - tapOn:
     id: "filter-chip-decade"
 - extendedWaitUntil:
@@ -81,11 +97,10 @@ onFlowComplete:
 - takeScreenshot: ${TOUR_SHOTS}/tour-06-sheet-decade
 - tapOn:
     id: "filter-sheet-decade-close"
-# Mood, Energy and More sit past the edge (Singable leads the row since Phase 3c): one swipe of the chip row
-# before Mood, another before More.
 - runFlow:
-    file: ../common/filter-bar-scroll.yaml
+    file: ../common/filter-chip-show.yaml
     env:
+      CHIP: mood
       LOCALE: ${LOCALE}
 - tapOn:
     id: "filter-chip-mood"
@@ -96,6 +111,11 @@ onFlowComplete:
 - takeScreenshot: ${TOUR_SHOTS}/tour-07-sheet-mood
 - tapOn:
     id: "filter-sheet-mood-close"
+- runFlow:
+    file: ../common/filter-chip-show.yaml
+    env:
+      CHIP: energy
+      LOCALE: ${LOCALE}
 - tapOn:
     id: "filter-chip-energy"
 - extendedWaitUntil:
@@ -106,8 +126,9 @@ onFlowComplete:
 - tapOn:
     id: "filter-sheet-energy-close"
 - runFlow:
-    file: ../common/filter-bar-scroll.yaml
+    file: ../common/filter-chip-show.yaml
     env:
+      CHIP: more
       LOCALE: ${LOCALE}
 - tapOn:
     id: "filter-chip-more"

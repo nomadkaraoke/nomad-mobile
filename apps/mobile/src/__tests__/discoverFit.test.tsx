@@ -220,9 +220,8 @@ describe('the "Fits my voice" sort', () => {
     withVoice();
     await open();
     fireEvent.press(screen.getByTestId('filter-chip-sort'));
-    fireEvent.press(await screen.findByTestId('filter-opt-sort-fit'));
     const calls = getRecs.mock.calls.length;
-    fireEvent.press(screen.getByTestId('filter-apply-sort'));
+    fireEvent.press(await screen.findByTestId('filter-opt-sort-fit'));
     await waitFor(() => expect(getRecs.mock.calls.length).toBeGreaterThan(calls));
     expect(lastQuery()).toEqual({ sort: 'fit' });
   });
