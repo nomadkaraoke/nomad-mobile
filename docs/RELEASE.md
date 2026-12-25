@@ -13,17 +13,17 @@ none of that belongs here.
 Every account is owned by the company's admin mailbox (Google SSO where offered). Secrets live in GCP
 Secret Manager (project `nomadkaraoke`); none is in this repo.
 
-| Service | Plan | Identifiers (public) | Status (2026-10-25) |
+| Service | Plan | Identifiers (public) | Status (2026-12-25) |
 |---|---|---|---|
 | Expo / EAS | Free | account `nomadkaraoke`, project "Nomad Karaoke", slug `nomad-karaoke`, project id `c6092d15-ad6e-4e3d-bfc2-befc2e239af2` (in `app.config.ts`: `extra.eas.projectId`, `updates.url`) | Done |
 | Sentry | Developer (free) | org `nomadkaraoke`, project `mobile` (React Native), DSN `https://fc42e40b65756724b9992bea21bbbe7d@o4507654072631296.ingest.us.sentry.io/4512318495457280` | Done. "Prevent Storing of IP Addresses" on; data scrubbers on |
 | PostHog | Free, US cloud | project "Nomad Karaoke app", key `phc_nonjuPuxanDJJDiv5Mw9DojJAhGteb42DWiQxVmSjWPE`, host `https://us.i.posthog.com` | Done. Session replay, autocapture, web vitals and heatmaps off; "Discard client IP data" on |
-| RevenueCat | Free | public SDK keys: iOS `appl_DWuzBOczZnmeAxFCBpuyEFByAGA`, Android `goog_iIeISSotmtDWCILZSHxRNKPwJlp` | App Store and Play Store apps created. Play credentials valid and Google real-time developer notifications connected. The 4 Play credit products exist as consumables. The app reads no offering or entitlement (`getProducts` + `purchaseStoreProduct`; gen grants from the webhook), so none is attached. App Store in-app purchase key and products still to add |
-| Apple Developer Program | Paid | team `55B76HN73D` | Conversion from an Individual to an Organization (Nomad Karaoke LLC) requested; pending with Apple |
-| App Store Connect | n/a | app id `6829908363`, bundle `com.nomadkaraoke.mobile`, SKU `nomad-karaoke-ios` | App record created 2026-11-02. TestFlight internal group "Nomad internal" has 1.0.0 (2). Not submitted for review. Waiting for the Organization conversion: seller name, bank and tax details, Small Business Program, in-app products, Sign in with Apple key |
+| RevenueCat | Free | public SDK keys: iOS `appl_DWuzBOczZnmeAxFCBpuyEFByAGA`, Android `goog_iIeISSotmtDWCILZSHxRNKPwJlp` | App Store and Play Store apps created. Play credentials valid and Google real-time developer notifications connected. The 4 Play credit products exist as consumables. The app reads no offering or entitlement (`getProducts` + `purchaseStoreProduct`; gen grants from the webhook), so none is attached. The 4 App Store products exist too, the App Store in-app purchase key is valid, and App Store Server Notifications (production and sandbox) point at RevenueCat (2026-12-25). A real sandbox purchase is still to do |
+| Apple Developer Program | Paid | team `55B76HN73D` | Organization (Nomad Karaoke LLC) since 2026-12-09. Paid Apps Agreement, bank and tax active |
+| App Store Connect | n/a | app id `6829908363`, bundle `com.nomadkaraoke.mobile`, SKU `nomad-karaoke-ios` | App record created 2026-11-02. TestFlight internal group "Nomad internal" has 1.0.0 (2). Not submitted for review. Consumables `nomad_credits_1/3/5/10` are Ready to Submit (US $9.99 / $23.99 / $34.99 / $59.99, other countries by Apple's conversion); attach them to the first version submitted. Their review screenshot is `docs/screenshots/phase6/ios/purchase-1-packs.png`: **retake it after Phase 7's credits screen changes**. Mainland China is excluded for the app and the products. The Sign in with Apple key for gen is in Secret Manager (`apple-siwa-key-p8`, `apple-siwa-key-id`) |
 | Google Play Console | One-off fee | organization account "Nomad Karaoke LLC"; app "Nomad Karaoke", package `com.nomadkaraoke.mobile` | App created, internal testing release 1.0.0 (4) rolled out (2026-10-31). Real-time developer notifications go to Pub/Sub `projects/nomadkaraoke/topics/Play-Store-Notifications` (all one-time products), which RevenueCat consumes; Play's publish grant is IaC in gen (`infrastructure/modules/play_rtdn.py`). One-time products `nomad_credits_1/3/5/10` active (2026-11-03): US $9.99 / $23.99 / $34.99 / $59.99, other countries by Play's conversion, license testing on for the internal testers. Their first real test purchase is still to do |
 
-Store credential still to set up: the App Store in-app purchase key in RevenueCat.
+All store credentials are set up (2026-12-25).
 
 ## Build profiles (`apps/mobile/eas.json`)
 

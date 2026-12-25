@@ -126,6 +126,8 @@ fi
 
 status=0
 "$ROOT/scripts/e2e-local.sh" --platform "$platform" --flows "$flows" || status=$?
+# Before a retry on a self-hosted lane: the emulator may have died with the run (android-emulator.sh ensure).
+ensure_device() { [[ -z "${E2E_EMULATOR_RESTART:-}" ]] || "$ROOT/scripts/ci/android-emulator.sh" ensure "$app" || true; }
 # One retry of the failed flows (CI runners are slower than a Mac, so timing-sensitive flows can flake). The retry's
 # reports are junit-retry-<n>.xml; scripts/ci/e2e-report.mjs counts a flow that passed on retry as flaky, not failed,
 # and the shard passes when every failed flow passed on retry.
@@ -150,6 +152,7 @@ if [[ "$status" != 0 && "${E2E_RETRY:-1}" == 1 ]]; then
   fi
   if [[ -n "$failed" ]]; then
     echo "Retrying the failed flows once: $failed"
+    ensure_device
     status=0
     MAESTRO_TEST_ARGS="--format junit --output $out/junit-retry-{run}.xml --debug-output $out/debug-retry-{run} --flatten-debug-output" \
       "$ROOT/scripts/e2e-local.sh" --platform "$platform" --flows "$failed" || status=$?
@@ -169,6 +172,7 @@ if [[ "$status" != 0 && "${E2E_RETRY:-1}" == 1 ]]; then
       console.log([...names].join(","));' "$out")"
     if [[ -n "$infra" ]]; then
       echo "Retrying flows that failed on the device, not the app, once more: $infra"
+      ensure_device
       MAESTRO_TEST_ARGS="--format junit --output $out/junit-retry2-{run}.xml --debug-output $out/debug-retry2-{run} --flatten-debug-output" \
         "$ROOT/scripts/e2e-local.sh" --platform "$platform" --flows "$infra" && {
           # Passed now: the shard passes if nothing else failed in the first retry.
