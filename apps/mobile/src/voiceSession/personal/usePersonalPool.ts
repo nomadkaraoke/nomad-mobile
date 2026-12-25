@@ -1,7 +1,7 @@
 // "Analyse my music" (Phase 3d Part F): decide's personal pool (`GET /api/voice/personal-pool`) and the request
 // (`POST`). Read again whenever Me comes back into focus and after a request; no timers and no push (Phase 6). Only
 // asked when decide's voice flags say the session is open to this user.
-import { getPersonalPool, personalPoolRefusal, requestPersonalPool, type PersonalPoolOut } from '@nomad/api-decide';
+import { getPersonalPool, personalPoolRefusal, requestPersonalPool, type PersonalPool } from '@nomad/api-decide';
 import { useQuery } from '@tanstack/react-query';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
@@ -14,7 +14,7 @@ export const PERSONAL_POOL_KEY = ['voiceSession', 'personalPool'] as const;
 /** What the last request said, shown under the card until the next one. */
 export type PersonalPoolProblem =
   | { kind: 'cap'; nextAllowedAt: string | null }
-  | { kind: 'paused' }
+  | { kind: 'paused'; resetsAt: string | null }
   | { kind: 'nothingToAdd' }
   | { kind: 'failed' };
 
@@ -32,12 +32,16 @@ export type PersonalPoolView =
       capUntil: string | null;
       /** No batch yet: the pitch line. */
       firstTime: boolean;
-      /** The request button shows (no batch in progress, cap not used up). */
+      /** The request button shows (no batch in progress, cap not used up, budget not paused). */
       canRequest: boolean;
+      /** This month's preparation budget is used up (decide v0.39; older decide never says so). */
+      paused: boolean;
+      /** When the budget opens again (ISO), if decide said. */
+      pausedUntil: string | null;
     };
 
 /** The card's lines from decide's pool (the newest batch, `batches[0]`, sets the state). */
-export function personalPoolView(pool: PersonalPoolOut | undefined): PersonalPoolView {
+export function personalPoolView(pool: PersonalPool | undefined): PersonalPoolView {
   if (!pool?.eligible) return { kind: 'hidden' };
   const newest = pool.batches[0];
   const inProgress = !!newest && newest.status !== 'done';
@@ -48,7 +52,10 @@ export function personalPoolView(pool: PersonalPoolOut | undefined): PersonalPoo
     ready: newest?.ready ?? 0,
     capUntil: pool.next_allowed_at ?? null,
     firstTime: !newest,
-    canRequest: !inProgress && !pool.next_allowed_at,
+    canRequest: !inProgress && !pool.next_allowed_at && !pool.budget_paused,
+    // Read loosely: a pool cached or mocked without the v0.39 fields is simply not paused.
+    paused: pool.budget_paused === true,
+    pausedUntil: pool.budget_paused === true ? (pool.budget_resets_at ?? null) : null,
   };
 }
 
@@ -59,7 +66,7 @@ export function usePersonalPool() {
   const email = useAuth((s) => (s.state.status === 'signedIn' ? s.state.session.email : null));
   // Closed to this user (decide's session flag, admins only until G1): don't ask, it would 403 on every Me focus.
   const open = useVoiceFlags().data?.session_enabled === true;
-  const query = useQuery<PersonalPoolOut>({
+  const query = useQuery<PersonalPool>({
     queryKey: [...PERSONAL_POOL_KEY, email],
     enabled: !!email && open,
     queryFn: getPersonalPool,
@@ -90,7 +97,7 @@ export function usePersonalPool() {
     } catch (e) {
       const r = personalPoolRefusal(e);
       if (r?.reason === 'cap') next = { problem: { kind: 'cap', nextAllowedAt: r.nextAllowedAt }, hide: false };
-      else if (r?.reason === 'budget_paused') next = { problem: { kind: 'paused' }, hide: false };
+      else if (r?.reason === 'budget_paused') next = { problem: { kind: 'paused', resetsAt: r.budgetResetsAt }, hide: false };
       else if (r?.reason === 'nothing_to_add') next = { problem: { kind: 'nothingToAdd' }, hide: false };
       // decide says the user can't use the pool after all (not eligible, or the session gate closed): hide the card.
       else if (r?.reason === 'not_eligible' || r?.reason === 'voice_session_disabled') next = { problem: null, hide: true };

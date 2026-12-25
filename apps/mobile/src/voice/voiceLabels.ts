@@ -19,9 +19,18 @@ const isVoiceType = (v: string | null | undefined): v is VoiceType => v != null 
 /** "A2–E4": note names aren't translated; isolated so the range reads low to high inside RTL text. */
 export const noteRange = (low: number, high: number) => isolate(`${midiToName(low)}–${midiToName(high)}`);
 
+/** What `session` reads of a voice session's result (the live result, or one from the history). */
+export type SessionLabelSource = {
+  voice_type: string;
+  between: string | null;
+  confidence_label?: 'low' | 'medium' | 'high' | null;
+  evidence_attempts?: number | null;
+};
+
 /** Voice-type wording, always hedged: "Likely Baritone", "Between Baritone and Tenor", "Likely a lower voice". */
 export function useVoiceLabels() {
   const t = useTranslations('voice');
+  const tr = useTranslations('voiceSession.result');
   const typeName = (v: VoiceType) => t(TYPE_KEY[v]);
   const likely = (p: Pick<LocalVoiceProfile, 'voiceType' | 'voiceTypeBetween' | 'register'>): string => {
     if (p.voiceType && p.voiceTypeBetween && p.voiceTypeBetween !== p.voiceType) {
@@ -35,9 +44,20 @@ export function useVoiceLabels() {
     typeName,
     registerName: (r: Register) => t(REGISTER_KEY[r]),
     likely,
-    /** A session result's type ("Likely Baritone", "Between Baritone and Tenor"); a type this app doesn't know reads generically. */
-    session(r: { voice_type: string; between: string | null }): string {
-      if (!isVoiceType(r.voice_type)) return t('typeUnknown');
+    /**
+     * A session result's type, hedged the way the result screen hedges it: at low confidence "Probably Baritone, but
+     * we need more songs to be sure" (`short`: "Probably Baritone", for a line that also carries the confidence);
+     * with no evidence at all, that we can't tell yet; otherwise "Likely Baritone" / "Between Baritone and Tenor".
+     * A type this app doesn't know reads generically.
+     */
+    session(r: SessionLabelSource, opts: { short?: boolean } = {}): string {
+      if (!isVoiceType(r.voice_type)) {
+        return r.evidence_attempts === 0 && !opts.short ? tr('noEvidence') : t('typeUnknown');
+      }
+      if (r.confidence_label === 'low') {
+        const type = typeName(r.voice_type);
+        return opts.short ? t('probablyShort', { type }) : tr('probably', { type });
+      }
       return likely({ voiceType: r.voice_type, voiceTypeBetween: isVoiceType(r.between) ? r.between : null, register: null });
     },
   };

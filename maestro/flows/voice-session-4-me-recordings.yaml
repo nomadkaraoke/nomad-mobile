@@ -44,7 +44,7 @@ tags:
     timeout: 20000
 - assertVisible:
     id: "vs-rec-session-0-result"
-    text: "Likely Baritone · Low confidence"
+    text: "Probably Baritone · Low confidence"
 - assertVisible:
     id: "vs-rec-0-1-state"
     text: "Counted"

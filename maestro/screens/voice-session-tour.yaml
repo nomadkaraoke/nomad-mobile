@@ -96,6 +96,16 @@ name: screens-voice-session-tour
     commands:
       - tapOn:
           id: "vs-q-position-comfortable"
+# The optional questions sit under "Add more detail" (closed for each new song).
+- scrollUntilVisible:
+    element:
+      id: "vs-quiz-more"
+    direction: DOWN
+    timeout: 10000
+    centerElement: true
+- tapOn:
+    id: "vs-quiz-more"
+- takeScreenshot: ${TOUR_SHOTS}/vs-06b-quiz-detail
 - scrollUntilVisible:
     element:
       id: "vs-q-version-not_great"

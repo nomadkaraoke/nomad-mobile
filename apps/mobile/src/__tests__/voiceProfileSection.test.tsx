@@ -109,7 +109,9 @@ describe('VoiceProfileSection: both results', () => {
     expect(mic).toHaveTextContent(/2026/);
     const s = screen.getByTestId('voice-card-session');
     expect(s).toHaveTextContent(/From your voice session/);
-    expect(s).toHaveTextContent(/Between Baritone and Tenor/);
+    // Hedged like the session's own result screen: a low-confidence type is a "probably", never "Likely".
+    expect(s).toHaveTextContent(/Probably Baritone, but we need more songs to be sure/);
+    expect(s).not.toHaveTextContent(/Likely Baritone|Between Baritone/);
     expect(s).toHaveTextContent(/Low confidence/);
     expect(s).toHaveTextContent(/D3.*C4/); // comfort 50–60
     expect(s).toHaveTextContent(/4 songs/);

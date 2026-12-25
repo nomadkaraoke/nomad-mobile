@@ -48,6 +48,8 @@ const POOL: Pool = {
   cap: 20,
   used: 0,
   batches: [],
+  budget_paused: false,
+  budget_resets_at: null,
 };
 const batch = (over: Partial<Batch> = {}): Batch => ({
   batch_id: 'b1',
@@ -272,11 +274,41 @@ describe('analyseMyMusic: the request', () => {
     expect(screen.queryByTestId('vs-personal-request')).toBeNull();
   });
 
-  it('503 budget_paused: "Busy right now"', async () => {
+  it('503 budget_paused with no date: this month is used up, ask again next month; the button goes', async () => {
     m(decide.requestPersonalPool).mockRejectedValue(new decide.ApiError(503, { reason: 'budget_paused' }));
     renderCard();
     fireEvent.press(await screen.findByTestId('vs-personal-request'));
-    expect(await screen.findByTestId('vs-personal-paused')).toHaveTextContent('Busy right now, try again tomorrow');
+    expect(await screen.findByTestId('vs-personal-paused')).toHaveTextContent(
+      "We've prepared as many songs as we can this month. You can ask again next month.",
+    );
+    expect(screen.queryByTestId('vs-personal-request')).toBeNull();
+  });
+
+  it('503 budget_paused with budget_resets_at: says the date', async () => {
+    m(decide.requestPersonalPool).mockRejectedValue(
+      new decide.ApiError(503, { reason: 'budget_paused', budget_resets_at: '2027-01-01T12:00:00+00:00' }),
+    );
+    renderCard();
+    fireEvent.press(await screen.findByTestId('vs-personal-request'));
+    expect(await screen.findByTestId('vs-personal-paused')).toHaveTextContent(
+      "We've prepared as many songs as we can this month. You can ask again on Jan 1, 2027.",
+    );
+  });
+
+  it('the pool says the budget is paused: the date, and no request button', async () => {
+    m(decide.getPersonalPool).mockResolvedValue({ ...POOL, budget_paused: true, budget_resets_at: '2027-01-01T12:00:00+00:00' });
+    renderCard();
+    expect(await screen.findByTestId('vs-personal-paused')).toHaveTextContent(
+      "We've prepared as many songs as we can this month. You can ask again on Jan 1, 2027.",
+    );
+    expect(screen.queryByTestId('vs-personal-request')).toBeNull();
+  });
+
+  it('a pool from an older decide (no budget fields) is not paused', async () => {
+    m(decide.getPersonalPool).mockResolvedValue({ ...POOL, budget_paused: undefined, budget_resets_at: undefined });
+    renderCard();
+    expect(await screen.findByTestId('vs-personal-request')).toBeTruthy();
+    expect(screen.queryByTestId('vs-personal-paused')).toBeNull();
   });
 
   it('409 nothing_to_add: says so', async () => {
