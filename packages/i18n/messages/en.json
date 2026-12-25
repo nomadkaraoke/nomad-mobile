@@ -2279,7 +2279,7 @@
         "hint": "When the lyrics need a quick check from you."
       },
       "problems": {
-        "label": "Problems",
+        "label": "Video problems",
         "hint": "When something goes wrong with a video."
       },
       "night": {
@@ -2287,7 +2287,11 @@
         "hint": "When you're up next and when it's your turn to sing."
       },
       "error": "Couldn't save that change. Check your connection and try again.",
-      "loadFailed": "Couldn't load your notification settings. Check your connection and try again."
+      "loadFailed": "Couldn't load your notification settings. Check your connection and try again.",
+      "groups": {
+        "videos": "Your videos",
+        "nights": "Nomad nights"
+      }
     },
     "title": "Settings",
     "groups": {
