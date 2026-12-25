@@ -14,7 +14,7 @@ export function versionClass(v: SearchVersion): 'community' | 'commercial' | 'un
   return 'unknown';
 }
 
-/** How sure we are it plays (A.23): on the box, our cloud mirror, or a YouTube download. */
+/** Where it plays from (on the box, our cloud mirror, or a YouTube download). Never shown to singers: only the file size is. */
 export function availability(v: SearchVersion): { tier: 'sure' | 'high' | 'likely'; bytes?: number } {
   if (v.source === 'local') return { tier: 'sure' };
   const divebar = obj(obj(v.kn).divebar);
@@ -70,22 +70,13 @@ export type VersionRowProps = {
   onPreview?: () => void;
 };
 
-/** One version: Best, the producer, Community/Commercial + format pills (→ info sheet), availability, ▶, pick. */
+/** One version: Best, the producer, Original / Cover band + format pills (→ info sheet), ▶, pick. Never how reliable its source is. */
 export function VersionRow({ version, testID, best, onPick, onInfo, onPreview }: VersionRowProps) {
   const t = useTranslations('tonight.request.version');
   const cls = versionClass(version);
   const local = obj(version.local);
   const name = brandName(version);
   const brand = name ?? (str(local.disc_id) ? t('libraryFile', { id: str(local.disc_id) }) : t('unknownBrand'));
-  const avail = availability(version);
-  const availText =
-    avail.tier === 'sure'
-      ? t('sourceLocal')
-      : avail.tier === 'high'
-        ? avail.bytes
-          ? t('sourceCloud', { size: humanSize(avail.bytes) })
-          : t('sourceCloudNoSize')
-        : t('sourceYouTube');
   return (
     <View testID={testID} className="gap-1.5 rounded-lg bg-card px-3 py-2">
       <View className="flex-row flex-wrap items-center gap-1.5">
@@ -106,7 +97,7 @@ export function VersionRow({ version, testID, best, onPick, onInfo, onPreview }:
                 cls === 'community' ? 'bg-success/15 text-success' : 'bg-purple/20 text-purple'
               }`}
             >
-              {cls === 'community' ? t('community') : t('commercial')}
+              {cls === 'community' ? t('original') : t('coverBand')}
             </Text>
           </Tappable>
         ) : null}
@@ -114,9 +105,6 @@ export function VersionRow({ version, testID, best, onPick, onInfo, onPreview }:
           <Text className="overflow-hidden rounded-full border border-border px-2 py-0.5 text-xs">{versionFormat(version)}</Text>
         </Tappable>
       </View>
-      <Text testID={`${testID}-availability`} variant="muted" className="text-xs">
-        {availText}
-      </Text>
       {onPreview || onPick ? (
         <View className="flex-row items-center justify-between gap-2">
           {onPreview ? (

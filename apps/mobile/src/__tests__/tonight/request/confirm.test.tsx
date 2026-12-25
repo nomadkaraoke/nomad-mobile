@@ -94,7 +94,8 @@ describe('confirm shows searched breadcrumb except for make (A.19, E5-R3)', () =
 
   it('source line follows the version', () => {
     card(local());
-    expect(screen.getByTestId('tonight-confirm-source').props.children).toBe("On the host's machine. Definitely available.");
+    // Singers never see where a version plays from or how reliable that is (Andrew, 2026-10-29).
+    expect(screen.queryByTestId('tonight-confirm-source')).toBeNull();
   });
 });
 

@@ -4,8 +4,6 @@ import { Button, Text } from '@nomad/ui';
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
-import { availability } from './VersionRow';
-
 /** Which source line the confirm shows (sing.js confirm source copy). */
 export type ConfirmSource = SearchVersion | 'auto' | 'make';
 
@@ -36,7 +34,7 @@ export function ConfirmCard({ title, artist, source, searched, replacing, friend
       ? t('sourceMake')
       : source === 'auto'
         ? t('sourceAuto')
-        : { sure: t('sourceLocal'), high: t('sourceCloud'), likely: t('sourceOnline') }[availability(source).tier];
+        : null;
   const isMake = source === 'make';
   return (
     <View testID="tonight-confirm" className="gap-4">
@@ -59,9 +57,11 @@ export function ConfirmCard({ title, artist, source, searched, replacing, friend
           {artist}
         </Text>
       </View>
-      <Text testID="tonight-confirm-source" variant="muted">
-        {sourceLine}
-      </Text>
+      {sourceLine ? (
+        <Text testID="tonight-confirm-source" variant="muted">
+          {sourceLine}
+        </Text>
+      ) : null}
       {searched && !isMake ? (
         <Text testID="tonight-confirm-searched" variant="muted" className="text-xs">
           {t('searched', { query: isolate(searched) })}
