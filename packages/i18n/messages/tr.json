@@ -2,7 +2,6 @@
   "account": {
     "signIn": "Giriş yap",
     "signOut": "Çıkış yap",
-    "signedInAs": "{email} olarak giriş yapıldı",
     "language": "Dil",
     "credits": "{credits, plural, one {# kredi} other {# kredi}}",
     "title": "Ben",
@@ -146,8 +145,6 @@
       "nomadNight": "Nomad gecesi",
       "otherVenue": "Başka bir bar",
       "pageTitle": "Şarkı geçmişi",
-      "removeBody": "Artık söylenmiş olarak sayılmayacak.",
-      "removeTitle": "Bu kayıt silinsin mi?",
       "times": "×{count}",
       "title": "Geçmişin",
       "edit": "Düzenle",
@@ -1152,7 +1149,8 @@
     "picksNoneBody": "Öneri almak için sevdiğin sanatçıları ve şarkıları ekle.",
     "picksNoneTitle": "Henüz öneri yok",
     "shareLink": "Bağlantıyı paylaş",
-    "copyLink": "Bağlantıyı kopyala"
+    "copyLink": "Bağlantıyı kopyala",
+    "menuMake": "Oluştur"
   },
   "review": {
     "discard": "Düzenlemelerimi sil",
@@ -2072,14 +2070,12 @@
     "setlists": {
       "add": "Şarkı ekle",
       "addNew": "Oluştur ve ekle",
-      "addNewPlaceholder": "Yeni çalma listesi adı",
       "addToTitle": "Çalma listesine ekle",
       "addTyped": "\"{query}\" adlı şarkıyı yeni şarkı olarak ekle",
       "count": "{count, plural, =0 {Şarkı yok} one {# şarkı} other {# şarkı}}",
       "deleteBody": "{name} silinecek. Bu işlem geri alınamaz.",
       "deleteTitle": "Bu çalma listesi silinsin mi?",
       "detailTitle": "Çalma Listesi",
-      "editOrder": "Sıralamayı düzenle",
       "empty": "Henüz çalma listesi yok. Bir gece için şarkılarını planlamak üzere hemen bir tane oluştur.",
       "full": "Bu çalma listesi dolu (500 şarkı).",
       "itemsEmpty": "Henüz şarkı yok. Biraz ekle.",
@@ -2088,7 +2084,6 @@
       "new": "Yeni çalma listesi",
       "newTitle": "Yeni çalma listesi",
       "notFound": "Bu çalma listesi artık mevcut değil.",
-      "number": "{number}",
       "rename": "Yeniden adlandır",
       "renameTitle": "Çalma listesini yeniden adlandır",
       "saveOrder": "Sıralamayı kaydet",
@@ -2101,14 +2096,16 @@
       "delete": "Sil",
       "done": "Bitti",
       "down": "{song} şarkısını aşağı taşı",
-      "make": "Oluştur",
       "nameSave": "Kaydet",
-      "remove": "Kaldır",
       "searchLabel": "Bir şarkı bul",
       "searchPlaceholder": "Şarkı ara",
       "songValue": "{artist} - {title}",
-      "sung": "Söylendi olarak işaretle",
-      "up": "{song} şarkısını yukarı taşı"
+      "up": "{song} şarkısını yukarı taşı",
+      "deleteSetlist": "Repertuvarı sil",
+      "menuLabel": "Bu repertuvarı yeniden adlandır veya sil",
+      "position": "{number}. {song}",
+      "removeFrom": "Repertuvardan kaldır",
+      "edit": "Düzenle"
     },
     "allSongs": "Tüm şarkıların",
     "home": {
@@ -2141,7 +2138,15 @@
       "profileTitle": "Müzik profilin",
       "voiceHint": "Sesine uygun şarkıları bul",
       "voiceRange": "Ses aralığı {range}",
-      "known": "{count, plural, one {# bilinen şarkı} other {# bilinen şarkı}}"
+      "known": "{count, plural, one {# bilinen şarkı} other {# bilinen şarkı}}",
+      "mostSungValue": "{song} ({count}×)",
+      "profilePrompt": "Sana uygun öneriler almak için profilini tamamla",
+      "statNights": "{count, plural, one {gece} other {gece}}",
+      "statPerformances": "{count, plural, one {performans} other {performans}}",
+      "statSongs": "{count, plural, one {şarkı} other {şarkı}}",
+      "statVenues": "{count, plural, one {mekân} other {mekân}}",
+      "topArtistLabel": "En çok söylediğin sanatçı",
+      "mostSungLabel": "En çok söylenen"
     },
     "songs": {
       "addPast": "Söylediğim şarkıları ekle",
@@ -2171,13 +2176,19 @@
       "timesSung": "{count}×",
       "vibeLabel": "Mod",
       "crowdPleaser": "Herkesin sevdiği",
-      "feelLabel": "Puanın",
+      "feelLabel": "Nasıl geçti?",
       "loadError": "Şarkıların yüklenemedi.",
       "moodLabel": "Ruh Hali",
       "saved": "Kaydedildi",
       "searchPlaceholder": "Şarkı veya sanatçı",
       "sortLabel": "Sırala",
-      "timesSungLabel": "{count, plural, one {# kez söylendi} other {# kez söylendi}}"
+      "timesSungLabel": "{count, plural, one {# kez söylendi} other {# kez söylendi}}",
+      "filtersCount": "Filtreler ({count})",
+      "showSongs": "{count, plural, =0 {Eşleşen şarkı yok} one {# şarkıyı göster} other {# şarkıyı göster}}",
+      "sortChip": "Sıralama: {value}",
+      "clearFilters": "Temizle",
+      "filters": "Filtreler",
+      "menuOpen": "{title} için daha fazla seçenek"
     },
     "getMade": {
       "boardVotes": "{count, plural, one {Panoda # oy} other {Panoda # oy}}",
@@ -2221,6 +2232,14 @@
       "unmatched": "{count, plural, one {# şarkı daha eşleştirilemedi} other {# şarkı daha eşleştirilemedi}}",
       "songValue": "{title} · {artist}",
       "rateLimited": "Aynı anda çok fazla istek yapıldı. Birkaç dakika sonra tekrar dene."
+    },
+    "toast": {
+      "addedTo": "{name} listesine eklendi",
+      "removed": "Kaldırıldı",
+      "removedFrom": "{name} listesinden kaldırıldı",
+      "unsaved": "Kaydedilenlerden çıkarıldı",
+      "saved": "Kaydedildi",
+      "undo": "Geri al"
     }
   },
   "push": {
@@ -2243,9 +2262,7 @@
   },
   "settings": {
     "account": {
-      "notifications": "Bildirimler",
-      "row": "Hesap ve bildirimler",
-      "title": "Hesap ve bildirimler"
+      "notifications": "Bildirimler"
     },
     "notifications": {
       "askBody": "Videon hazır olduğunda veya senin bakman gerektiğinde haberdar olmak için bildirimleri aç.",
@@ -2258,7 +2275,7 @@
       },
       "problems": {
         "hint": "Bir videoyla ilgili bir sorun çıktığında.",
-        "label": "Sorunlar"
+        "label": "Video sorunları"
       },
       "ready": {
         "hint": "Karaoke videon izlenmeye hazır olduğunda.",
@@ -2270,8 +2287,23 @@
       },
       "title": "Bildirimler",
       "openSettings": "Ayarlar'ı Aç",
-      "loadFailed": "Bildirim ayarların yüklenemedi. Bağlantını kontrol et ve tekrar dene."
-    }
+      "loadFailed": "Bildirim ayarların yüklenemedi. Bağlantını kontrol et ve tekrar dene.",
+      "groups": {
+        "nights": "Nomad geceleri",
+        "videos": "Videoların"
+      }
+    },
+    "groups": {
+      "app": "Uygulama",
+      "help": "Yardım ve yasal konular",
+      "account": "Hesap"
+    },
+    "help": "Yardım",
+    "helpHint": "E-posta: {email}",
+    "languageHint": "Telefonunun dilini kullanır",
+    "version": "Sürüm {version}",
+    "email": "E-posta",
+    "title": "Ayarlar"
   },
   "deleteAccount": {
     "appleFailed": "Apple ile doğrulanamadı. Lütfen tekrar dene.",

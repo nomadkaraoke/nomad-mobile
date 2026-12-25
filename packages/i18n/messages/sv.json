@@ -2,7 +2,6 @@
   "account": {
     "signIn": "Logga in",
     "signOut": "Logga ut",
-    "signedInAs": "Inloggad som {email}",
     "language": "Språk",
     "credits": "{credits, plural, one {# kredit} other {# krediter}}",
     "title": "Jag",
@@ -146,8 +145,6 @@
       "nomadNight": "Nomad-kväll",
       "otherVenue": "Annan bar",
       "pageTitle": "Låthistorik",
-      "removeBody": "Den kommer inte längre räknas som sjungen.",
-      "removeTitle": "Ta bort den här posten?",
       "times": "×{count}",
       "title": "Din historik",
       "edit": "Redigera",
@@ -1152,7 +1149,8 @@
     "picksNoneBody": "Lägg till artister och låtar du gillar för att få förslag.",
     "picksNoneTitle": "Inga förslag ännu",
     "shareLink": "Dela länk",
-    "copyLink": "Kopiera länk"
+    "copyLink": "Kopiera länk",
+    "menuMake": "Skapa"
   },
   "review": {
     "discard": "Ignorera mina ändringar",
@@ -2072,14 +2070,12 @@
     "setlists": {
       "add": "Lägg till låtar",
       "addNew": "Skapa och lägg till",
-      "addNewPlaceholder": "Namn på ny setlist",
       "addToTitle": "Lägg till i setlist",
       "addTyped": "Lägg till \"{query}\" som en ny låt",
       "count": "{count, plural, =0 {Inga låtar} one {# låt} other {# låtar}}",
       "deleteBody": "{name} kommer att raderas. Detta kan inte ångras.",
       "deleteTitle": "Ta bort denna setlist?",
       "detailTitle": "Setlist",
-      "editOrder": "Ändra ordning",
       "empty": "Inga setlists än. Skapa en för att planera dina låtar för kvällen.",
       "full": "Den setlisten är full (500 låtar).",
       "itemsEmpty": "Inga låtar än. Lägg till några.",
@@ -2088,7 +2084,6 @@
       "new": "Ny setlist",
       "newTitle": "Ny setlist",
       "notFound": "Den här setlisten finns inte kvar längre.",
-      "number": "{number}",
       "rename": "Byt namn",
       "renameTitle": "Byt namn på setlist",
       "saveOrder": "Spara ordning",
@@ -2101,14 +2096,16 @@
       "delete": "Ta bort",
       "done": "Klar",
       "down": "Flytta ner {song}",
-      "make": "Skapa",
       "nameSave": "Spara",
-      "remove": "Ta bort",
       "searchLabel": "Hitta en låt",
       "searchPlaceholder": "Sök efter låtar",
       "songValue": "{title} med {artist}",
-      "sung": "Markera som sjungen",
-      "up": "Flytta upp {song}"
+      "up": "Flytta upp {song}",
+      "deleteSetlist": "Radera spellista",
+      "menuLabel": "Byt namn på eller radera denna spellista",
+      "position": "{number}. {song}",
+      "removeFrom": "Ta bort från spellista",
+      "edit": "Redigera"
     },
     "allSongs": "Alla dina låtar",
     "home": {
@@ -2141,7 +2138,15 @@
       "profileTitle": "Din musikprofil",
       "voiceHint": "Hitta låtar som passar din röst",
       "voiceRange": "Omfång {range}",
-      "known": "{count, plural, one {# låt du kan} other {# låtar du kan}}"
+      "known": "{count, plural, one {# låt du kan} other {# låtar du kan}}",
+      "mostSungValue": "{song} ({count}×)",
+      "profilePrompt": "Fyll i din profil för att få tips som passar dig",
+      "statNights": "{count, plural, one {kväll} other {kvällar}}",
+      "statPerformances": "{count, plural, one {framträdande} other {framträdanden}}",
+      "statSongs": "{count, plural, one {låt} other {låtar}}",
+      "statVenues": "{count, plural, one {ställe} other {ställen}}",
+      "topArtistLabel": "Toppartist",
+      "mostSungLabel": "Mest sjungna"
     },
     "songs": {
       "addPast": "Lägg till låtar jag har sjungit",
@@ -2171,13 +2176,19 @@
       "timesSung": "{count}×",
       "vibeLabel": "Känsla",
       "crowdPleaser": "Publikfavorit",
-      "feelLabel": "Ditt betyg",
+      "feelLabel": "Hur det kändes",
       "loadError": "Kunde inte läsa in dina låtar.",
       "moodLabel": "Stämning",
       "saved": "Sparad",
       "searchPlaceholder": "Låt eller artist",
       "sortLabel": "Sortera",
-      "timesSungLabel": "{count, plural, one {Sjungen # gång} other {Sjungen # gånger}}"
+      "timesSungLabel": "{count, plural, one {Sjungen # gång} other {Sjungen # gånger}}",
+      "filtersCount": "Filter ({count})",
+      "showSongs": "{count, plural, =0 {Inga matchande låtar} one {Visa # låt} other {Visa # låtar}}",
+      "sortChip": "Sortera: {value}",
+      "clearFilters": "Rensa",
+      "filters": "Filter",
+      "menuOpen": "Fler alternativ för {title}"
     },
     "getMade": {
       "boardVotes": "{count, plural, one {# röst på önskelistan} other {# röster på önskelistan}}",
@@ -2221,6 +2232,14 @@
       "unmatched": "{count, plural, one {# låt till kunde inte matchas} other {# fler låtar kunde inte matchas}}",
       "songValue": "{title} · {artist}",
       "rateLimited": "För många på en gång. Försök igen om några minuter."
+    },
+    "toast": {
+      "addedTo": "Lades till i {name}",
+      "removed": "Borttagen",
+      "removedFrom": "Borttagen från {name}",
+      "unsaved": "Inte längre sparad",
+      "saved": "Sparad",
+      "undo": "Ångra"
     }
   },
   "push": {
@@ -2243,9 +2262,7 @@
   },
   "settings": {
     "account": {
-      "notifications": "Aviseringar",
-      "row": "Konto och aviseringar",
-      "title": "Konto och aviseringar"
+      "notifications": "Aviseringar"
     },
     "notifications": {
       "askBody": "Slå på aviseringar för att få veta när din video är klar eller behöver din uppmärksamhet.",
@@ -2258,7 +2275,7 @@
       },
       "problems": {
         "hint": "När något går fel med en video.",
-        "label": "Problem"
+        "label": "Videoproblem"
       },
       "ready": {
         "hint": "När din karaokevideo är klar att titta på.",
@@ -2270,8 +2287,23 @@
       },
       "title": "Aviseringar",
       "openSettings": "Öppna Inställningar",
-      "loadFailed": "Det gick inte att läsa in dina aviseringsinställningar. Kontrollera din anslutning och försök igen."
-    }
+      "loadFailed": "Det gick inte att läsa in dina aviseringsinställningar. Kontrollera din anslutning och försök igen.",
+      "groups": {
+        "nights": "Nomad-kvällar",
+        "videos": "Dina videor"
+      }
+    },
+    "groups": {
+      "app": "App",
+      "help": "Hjälp och juridisk information",
+      "account": "Konto"
+    },
+    "help": "Hjälp",
+    "helpHint": "Mejla {email}",
+    "languageHint": "Följer telefonens språk",
+    "version": "Version {version}",
+    "email": "E-post",
+    "title": "Inställningar"
   },
   "deleteAccount": {
     "appleFailed": "Kunde inte bekräfta med Apple. Försök igen.",

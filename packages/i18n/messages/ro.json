@@ -2,7 +2,6 @@
   "account": {
     "signIn": "Conectează-te",
     "signOut": "Deconectează-te",
-    "signedInAs": "Autentificat ca {email}",
     "language": "Limbă",
     "credits": "{credits, plural, one {# credit} few {# credite} other {# de credite}}",
     "title": "Eu",
@@ -146,8 +145,6 @@
       "nomadNight": "Seară Nomad",
       "otherVenue": "Alt bar",
       "pageTitle": "Istoricul piesei",
-      "removeBody": "Nu va mai fi considerată cântată.",
-      "removeTitle": "Ștergi această înregistrare?",
       "times": "×{count}",
       "title": "Istoricul tău",
       "edit": "Editează",
@@ -1152,7 +1149,8 @@
     "picksNoneBody": "Adaugă artiști și melodii care îți plac pentru a primi recomandări.",
     "picksNoneTitle": "Nicio recomandare încă",
     "shareLink": "Distribuie linkul",
-    "copyLink": "Copiază linkul"
+    "copyLink": "Copiază linkul",
+    "menuMake": "Creează"
   },
   "review": {
     "discard": "Renunță la modificările mele",
@@ -2072,14 +2070,12 @@
     "setlists": {
       "add": "Adaugă melodii",
       "addNew": "Creează și adaugă",
-      "addNewPlaceholder": "Numele noului setlist",
       "addToTitle": "Adaugă în setlist",
       "addTyped": "Adaugă „{query}” ca melodie nouă",
       "count": "{count, plural, =0 {Nicio melodie} one {# melodie} few {# melodii} other {# de melodii}}",
       "deleteBody": "{name} va fi șters. Această acțiune nu poate fi anulată.",
       "deleteTitle": "Ștergi acest setlist?",
       "detailTitle": "Setlist",
-      "editOrder": "Modifică ordinea",
       "empty": "Niciun setlist încă. Creează unul pentru a-ți planifica melodiile pentru o seară.",
       "full": "Acest setlist este plin (500 de melodii).",
       "itemsEmpty": "Nicio melodie încă. Adaugă câteva.",
@@ -2088,7 +2084,6 @@
       "new": "Setlist nou",
       "newTitle": "Setlist nou",
       "notFound": "Acest setlist nu mai este disponibil.",
-      "number": "{number}",
       "rename": "Redenumește",
       "renameTitle": "Redenumește setlistul",
       "saveOrder": "Salvează ordinea",
@@ -2101,14 +2096,16 @@
       "delete": "Șterge",
       "done": "Gata",
       "down": "Mută {song} mai jos",
-      "make": "Creează",
       "nameSave": "Salvează",
-      "remove": "Elimină",
       "searchLabel": "Găsește o piesă",
       "searchPlaceholder": "Caută piese",
       "songValue": "{title} de {artist}",
-      "sung": "Marchează ca fiind cântată",
-      "up": "Mută {song} mai sus"
+      "up": "Mută {song} mai sus",
+      "deleteSetlist": "Șterge setlistul",
+      "menuLabel": "Redenumește sau șterge acest setlist",
+      "position": "{number}. {song}",
+      "removeFrom": "Elimină din setlist",
+      "edit": "Editează"
     },
     "allSongs": "Toate melodiile tale",
     "home": {
@@ -2141,7 +2138,15 @@
       "profileTitle": "Profilul tău muzical",
       "voiceHint": "Găsește melodii care se potrivesc cu vocea ta",
       "voiceRange": "Întindere vocală {range}",
-      "known": "{count, plural, one {# melodie știută} few {# melodii știute} other {# de melodii știute}}"
+      "known": "{count, plural, one {# melodie știută} few {# melodii știute} other {# de melodii știute}}",
+      "mostSungValue": "{song} ({count}×)",
+      "profilePrompt": "Completează-ți profilul pentru a primi recomandări pe gustul tău",
+      "statNights": "{count, plural, one {seară} few {# seri} other {# de seri}}",
+      "statPerformances": "{count, plural, one {interpretare} few {# interpretări} other {# de interpretări}}",
+      "statSongs": "{count, plural, one {melodie} few {# melodii} other {# de melodii}}",
+      "statVenues": "{count, plural, one {local} few {# localuri} other {# de localuri}}",
+      "topArtistLabel": "Artistul preferat",
+      "mostSungLabel": "Cele mai cântate"
     },
     "songs": {
       "addPast": "Adaugă melodii cântate anterior",
@@ -2171,13 +2176,19 @@
       "timesSung": "{count}×",
       "vibeLabel": "Vibe",
       "crowdPleaser": "Pe placul publicului",
-      "feelLabel": "Evaluarea ta",
+      "feelLabel": "Cum a fost",
       "loadError": "Nu s-au putut încărca piesele tale.",
       "moodLabel": "Stare",
       "saved": "Salvat",
       "searchPlaceholder": "Melodie sau artist",
       "sortLabel": "Sortează",
-      "timesSungLabel": "{count, plural, one {Cântată o dată} few {Cântată de # ori} other {Cântată de # de ori}}"
+      "timesSungLabel": "{count, plural, one {Cântată o dată} few {Cântată de # ori} other {Cântată de # de ori}}",
+      "filtersCount": "Filtre ({count})",
+      "showSongs": "{count, plural, =0 {Nicio melodie găsită} one {Afișează # melodie} few {Afișează # melodii} other {Afișează # de melodii}}",
+      "sortChip": "Sortare: {value}",
+      "clearFilters": "Resetează",
+      "filters": "Filtre",
+      "menuOpen": "Mai multe opțiuni pentru {title}"
     },
     "getMade": {
       "boardVotes": "{count, plural, one {# vot pe panou} few {# voturi pe panou} other {# de voturi pe panou}}",
@@ -2221,6 +2232,14 @@
       "unmatched": "{count, plural, one {Încă # piesă nu a putut fi asociată} few {Încă # piese nu au putut fi asociate} other {Încă # de piese nu au putut fi asociate}}",
       "songValue": "{title} · {artist}",
       "rateLimited": "Prea multe deodată. Încearcă din nou în câteva minute."
+    },
+    "toast": {
+      "addedTo": "Adăugată în {name}",
+      "removed": "Eliminată",
+      "removedFrom": "Eliminată din {name}",
+      "unsaved": "Nu mai este salvată",
+      "saved": "Salvat",
+      "undo": "Anulează"
     }
   },
   "push": {
@@ -2243,9 +2262,7 @@
   },
   "settings": {
     "account": {
-      "notifications": "Notificări",
-      "row": "Cont și notificări",
-      "title": "Cont și notificări"
+      "notifications": "Notificări"
     },
     "notifications": {
       "askBody": "Activează notificările pentru a afla când videoclipul tău este gata sau necesită atenția ta.",
@@ -2258,7 +2275,7 @@
       },
       "problems": {
         "hint": "Când apare o problemă la un videoclip.",
-        "label": "Probleme"
+        "label": "Probleme video"
       },
       "ready": {
         "hint": "Când videoclipul tău de karaoke este gata de vizionat.",
@@ -2270,8 +2287,23 @@
       },
       "title": "Notificări",
       "openSettings": "Deschide Setări",
-      "loadFailed": "Nu ți-am putut încărca setările de notificare. Verifică conexiunea și încearcă din nou."
-    }
+      "loadFailed": "Nu ți-am putut încărca setările de notificare. Verifică conexiunea și încearcă din nou.",
+      "groups": {
+        "nights": "Seri Nomad",
+        "videos": "Videoclipurile tale"
+      }
+    },
+    "groups": {
+      "app": "Aplicație",
+      "help": "Ajutor și aspecte legale",
+      "account": "Cont"
+    },
+    "help": "Ajutor",
+    "helpHint": "Scrie-ne la {email}",
+    "languageHint": "Preia limba telefonului tău",
+    "version": "Versiunea {version}",
+    "email": "Email",
+    "title": "Setări"
   },
   "deleteAccount": {
     "appleFailed": "Nu s-a putut confirma cu Apple. Te rugăm să încerci din nou.",

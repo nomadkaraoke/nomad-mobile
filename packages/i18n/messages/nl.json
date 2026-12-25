@@ -2,7 +2,6 @@
   "account": {
     "signIn": "Inloggen",
     "signOut": "Uitloggen",
-    "signedInAs": "Ingelogd als {email}",
     "language": "Taal",
     "credits": "{credits, plural, one {# credit} other {# credits}}",
     "title": "Account",
@@ -146,8 +145,6 @@
       "nomadNight": "Nomad-avond",
       "otherVenue": "Andere bar",
       "pageTitle": "Nummergeschiedenis",
-      "removeBody": "Het telt niet meer mee als gezongen.",
-      "removeTitle": "Dit item verwijderen?",
       "times": "×{count}",
       "title": "Je geschiedenis",
       "edit": "Bewerken",
@@ -1152,7 +1149,8 @@
     "picksNoneBody": "Voeg je favoriete artiesten en nummers toe om aanbevelingen te krijgen.",
     "picksNoneTitle": "Nog geen aanbevelingen",
     "shareLink": "Link delen",
-    "copyLink": "Link kopiëren"
+    "copyLink": "Link kopiëren",
+    "menuMake": "Maken"
   },
   "review": {
     "discard": "Mijn bewerkingen wissen",
@@ -2072,14 +2070,12 @@
     "setlists": {
       "add": "Nummers toevoegen",
       "addNew": "Aanmaken en toevoegen",
-      "addNewPlaceholder": "Naam van nieuwe setlist",
       "addToTitle": "Toevoegen aan setlist",
       "addTyped": "Voeg \"{query}\" toe als nieuw nummer",
       "count": "{count, plural, =0 {Geen nummers} one {# nummer} other {# nummers}}",
       "deleteBody": "{name} wordt verwijderd. Dit kan niet ongedaan worden gemaakt.",
       "deleteTitle": "Deze setlist verwijderen?",
       "detailTitle": "Setlist",
-      "editOrder": "Volgorde bewerken",
       "empty": "Nog geen setlists. Maak er een aan om je nummers voor een avondje te plannen.",
       "full": "Die setlist is vol (500 nummers).",
       "itemsEmpty": "Nog geen nummers. Voeg er een paar toe.",
@@ -2088,7 +2084,6 @@
       "new": "Nieuwe setlist",
       "newTitle": "Nieuwe setlist",
       "notFound": "Deze setlist bestaat niet meer.",
-      "number": "{number}",
       "rename": "Naam wijzigen",
       "renameTitle": "Naam van setlist wijzigen",
       "saveOrder": "Volgorde opslaan",
@@ -2101,14 +2096,16 @@
       "delete": "Verwijderen",
       "done": "Gereed",
       "down": "Verplaats {song} omlaag",
-      "make": "Maken",
       "nameSave": "Opslaan",
-      "remove": "Verwijderen",
       "searchLabel": "Zoek een nummer",
       "searchPlaceholder": "Nummers zoeken",
       "songValue": "{title} van {artist}",
-      "sung": "Markeren als gezongen",
-      "up": "Verplaats {song} omhoog"
+      "up": "Verplaats {song} omhoog",
+      "deleteSetlist": "Setlist verwijderen",
+      "menuLabel": "Deze setlist hernoemen of verwijderen",
+      "position": "{number}. {song}",
+      "removeFrom": "Verwijderen uit setlist",
+      "edit": "Bewerken"
     },
     "allSongs": "Al je nummers",
     "home": {
@@ -2141,7 +2138,15 @@
       "profileTitle": "Je muziekprofiel",
       "voiceHint": "Vind nummers die bij je stem passen",
       "voiceRange": "Bereik {range}",
-      "known": "{count, plural, one {# nummer bekend} other {# nummers bekend}}"
+      "known": "{count, plural, one {# nummer bekend} other {# nummers bekend}}",
+      "mostSungValue": "{song} ({count}×)",
+      "profilePrompt": "Maak je profiel compleet om suggesties te krijgen die bij je passen",
+      "statNights": "{count, plural, one {avond} other {avonden}}",
+      "statPerformances": "{count, plural, one {optreden} other {optredens}}",
+      "statSongs": "{count, plural, one {nummer} other {nummers}}",
+      "statVenues": "{count, plural, one {locatie} other {locaties}}",
+      "topArtistLabel": "Topartiest",
+      "mostSungLabel": "Meest gezongen"
     },
     "songs": {
       "addPast": "Nummers toevoegen die ik heb gezongen",
@@ -2171,13 +2176,19 @@
       "timesSung": "{count}×",
       "vibeLabel": "Vibe",
       "crowdPleaser": "Publieksfavoriet",
-      "feelLabel": "Je beoordeling",
+      "feelLabel": "Hoe het ging",
       "loadError": "Kon je nummers niet laden.",
       "moodLabel": "Stemming",
       "saved": "Opgeslagen",
       "searchPlaceholder": "Nummer of artiest",
       "sortLabel": "Sorteer",
-      "timesSungLabel": "{count, plural, one {# keer gezongen} other {# keer gezongen}}"
+      "timesSungLabel": "{count, plural, one {# keer gezongen} other {# keer gezongen}}",
+      "filtersCount": "Filters ({count})",
+      "showSongs": "{count, plural, =0 {Geen nummers gevonden} one {Toon # nummer} other {Toon # nummers}}",
+      "sortChip": "Sorteren: {value}",
+      "clearFilters": "Wissen",
+      "filters": "Filters",
+      "menuOpen": "Meer opties voor {title}"
     },
     "getMade": {
       "boardVotes": "{count, plural, one {# stem op het bord} other {# stemmen op het bord}}",
@@ -2221,6 +2232,14 @@
       "unmatched": "{count, plural, one {Nog # nummer kon niet worden gekoppeld} other {Nog # nummers konden niet worden gekoppeld}}",
       "songValue": "{title} · {artist}",
       "rateLimited": "Te veel tegelijk. Probeer het over een paar minuten opnieuw."
+    },
+    "toast": {
+      "addedTo": "Toegevoegd aan {name}",
+      "removed": "Verwijderd",
+      "removedFrom": "Verwijderd uit {name}",
+      "unsaved": "Niet meer opgeslagen",
+      "saved": "Opgeslagen",
+      "undo": "Ongedaan maken"
     }
   },
   "push": {
@@ -2243,9 +2262,7 @@
   },
   "settings": {
     "account": {
-      "notifications": "Meldingen",
-      "row": "Account en meldingen",
-      "title": "Account en meldingen"
+      "notifications": "Meldingen"
     },
     "notifications": {
       "askBody": "Schakel meldingen in om een seintje te krijgen wanneer je video klaar is of je hulp nodig heeft.",
@@ -2258,7 +2275,7 @@
       },
       "problems": {
         "hint": "Wanneer er iets misgaat met een video.",
-        "label": "Problemen"
+        "label": "Videoproblemen"
       },
       "ready": {
         "hint": "Wanneer je karaokevideo klaar is om te bekijken.",
@@ -2270,8 +2287,23 @@
       },
       "title": "Meldingen",
       "openSettings": "Instellingen openen",
-      "loadFailed": "Kan je meldingsinstellingen niet laden. Controleer je verbinding en probeer het opnieuw."
-    }
+      "loadFailed": "Kan je meldingsinstellingen niet laden. Controleer je verbinding en probeer het opnieuw.",
+      "groups": {
+        "nights": "Nomad-avonden",
+        "videos": "Je video's"
+      }
+    },
+    "groups": {
+      "app": "App",
+      "help": "Hulp en juridische info",
+      "account": "Account"
+    },
+    "help": "Hulp",
+    "helpHint": "E-mail {email}",
+    "languageHint": "Volgt de taal van je telefoon",
+    "version": "Versie {version}",
+    "email": "E-mail",
+    "title": "Instellingen"
   },
   "deleteAccount": {
     "appleFailed": "Kon niet bevestigen via Apple. Probeer het opnieuw.",

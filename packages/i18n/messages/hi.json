@@ -2,7 +2,6 @@
   "account": {
     "signIn": "साइन इन करो",
     "signOut": "साइन आउट करो",
-    "signedInAs": "{email} के रूप में साइन इन किया गया",
     "language": "भाषा",
     "credits": "{credits, plural, one {# क्रेडिट} other {# क्रेडिट}}",
     "title": "मेरी प्रोफ़ाइल",
@@ -146,8 +145,6 @@
       "nomadNight": "Nomad नाइट",
       "otherVenue": "कोई दूसरा बार",
       "pageTitle": "गाने की हिस्ट्री",
-      "removeBody": "इसे अब गाया हुआ नहीं माना जाएगा।",
-      "removeTitle": "क्या इस रिकॉर्ड को हटाना चाहते हो?",
       "times": "×{count}",
       "title": "तुम्हारी हिस्ट्री",
       "edit": "एडिट करो",
@@ -1152,7 +1149,8 @@
     "picksNoneBody": "सुझाव पाने के लिए अपने पसंदीदा कलाकारों और गानों को जोड़ो।",
     "picksNoneTitle": "अभी कोई सुझाव नहीं है",
     "shareLink": "लिंक शेयर करो",
-    "copyLink": "लिंक कॉपी करो"
+    "copyLink": "लिंक कॉपी करो",
+    "menuMake": "इसे बनाओ"
   },
   "review": {
     "discard": "मेरे बदलाव हटाएं",
@@ -2072,14 +2070,12 @@
     "setlists": {
       "add": "गाने जोड़ो",
       "addNew": "बनाओ और जोड़ो",
-      "addNewPlaceholder": "नई सेटलिस्ट का नाम",
       "addToTitle": "सेटलिस्ट में जोड़ो",
       "addTyped": "\"{query}\" को नए गाने के रूप में जोड़ो",
       "count": "{count, plural, =0 {कोई गाना नहीं} one {# गाना} other {# गाने}}",
       "deleteBody": "{name} को हटा दिया जाएगा। इसे पहले जैसा नहीं किया जा सकता।",
       "deleteTitle": "क्या इस सेटलिस्ट को हटाना चाहते हो?",
       "detailTitle": "सेटलिस्ट",
-      "editOrder": "क्रम बदलो",
       "empty": "अभी कोई सेटलिस्ट नहीं है। किसी शाम के लिए अपने गानों की योजना बनाने के लिए एक सेटलिस्ट बनाओ।",
       "full": "वह सेटलिस्ट भर चुकी है (500 गाने)।",
       "itemsEmpty": "अभी कोई गाना नहीं है। कुछ गाने जोड़ो।",
@@ -2088,7 +2084,6 @@
       "new": "नई सेटलिस्ट",
       "newTitle": "नई सेटलिस्ट",
       "notFound": "यह सेटलिस्ट अब यहाँ नहीं है।",
-      "number": "{number}",
       "rename": "नाम बदलो",
       "renameTitle": "सेटलिस्ट का नाम बदलो",
       "saveOrder": "क्रम सहेजो",
@@ -2101,14 +2096,16 @@
       "delete": "डिलीट करो",
       "done": "हो गया",
       "down": "{song} को नीचे ले जाएँ",
-      "make": "इसे बनाओ",
       "nameSave": "सेव करो",
-      "remove": "हटाओ",
       "searchLabel": "गाना ढूंढो",
       "searchPlaceholder": "गाने खोजो",
       "songValue": "{artist} का {title}",
-      "sung": "गाया हुआ मार्क करो",
-      "up": "{song} को ऊपर ले जाएँ"
+      "up": "{song} को ऊपर ले जाएँ",
+      "deleteSetlist": "सेटलिस्ट डिलीट करो",
+      "menuLabel": "इस सेटलिस्ट का नाम बदलो या इसे डिलीट करो",
+      "position": "{number}. {song}",
+      "removeFrom": "सेटलिस्ट से हटाओ",
+      "edit": "एडिट करो"
     },
     "allSongs": "तुम्हारे सभी गाने",
     "home": {
@@ -2141,7 +2138,15 @@
       "profileTitle": "तुम्हारा म्यूज़िक प्रोफ़ाइल",
       "voiceHint": "ऐसे गाने ढूंढो जो तुम्हारी आवाज़ के लिए सही हों",
       "voiceRange": "रेंज {range}",
-      "known": "{count, plural, one {# गाना जानते हो} other {# गाने जानते हो}}"
+      "known": "{count, plural, one {# गाना जानते हो} other {# गाने जानते हो}}",
+      "mostSungValue": "{song} ({count}×)",
+      "profilePrompt": "अपने हिसाब के सुझाव पाने के लिए अपनी प्रोफ़ाइल पूरी करो",
+      "statNights": "{count, plural, one {रात} other {रातें}}",
+      "statPerformances": "{count, plural, one {परफ़ॉर्मेंस} other {परफ़ॉर्मेंस}}",
+      "statSongs": "{count, plural, one {गाना} other {गाने}}",
+      "statVenues": "{count, plural, one {वेन्यू} other {वेन्यू}}",
+      "topArtistLabel": "टॉप आर्टिस्ट",
+      "mostSungLabel": "सबसे ज़्यादा गाए गए"
     },
     "songs": {
       "addPast": "मेरे गाए हुए गाने जोड़ो",
@@ -2171,13 +2176,19 @@
       "timesSung": "{count}×",
       "vibeLabel": "वाइब",
       "crowdPleaser": "सबका पसंदीदा",
-      "feelLabel": "तुम्हारी रेटिंग",
+      "feelLabel": "कैसा रहा",
       "loadError": "तुम्हारे गाने लोड नहीं हो सके।",
       "moodLabel": "मूड",
       "saved": "सेव किया गया",
       "searchPlaceholder": "गाना या कलाकार",
       "sortLabel": "सॉर्ट करें",
-      "timesSungLabel": "{count, plural, one {# बार गाया गया} other {# बार गाया गया}}"
+      "timesSungLabel": "{count, plural, one {# बार गाया गया} other {# बार गाया गया}}",
+      "filtersCount": "फ़िल्टर ({count})",
+      "showSongs": "{count, plural, =0 {कोई गाना नहीं मिला} one {# गाना दिखाओ} other {# गाने दिखाओ}}",
+      "sortChip": "क्रम: {value}",
+      "clearFilters": "हटाओ",
+      "filters": "फ़िल्टर्स",
+      "menuOpen": "{title} के लिए और विकल्प"
     },
     "getMade": {
       "boardVotes": "{count, plural, one {बोर्ड पर # वोट} other {बोर्ड पर # वोट}}",
@@ -2221,6 +2232,14 @@
       "unmatched": "{count, plural, one {# और गाना मैच नहीं हो सका} other {# और गाने मैच नहीं हो सके}}",
       "songValue": "{title} · {artist}",
       "rateLimited": "एक साथ बहुत सारे अनुरोध। कुछ मिनट बाद फिर से कोशिश करो।"
+    },
+    "toast": {
+      "addedTo": "{name} में जोड़ दिया गया",
+      "removed": "हटा दिया गया",
+      "removedFrom": "{name} से हटा दिया गया",
+      "unsaved": "सेव से हटा दिया गया",
+      "saved": "सेव किया गया",
+      "undo": "पूर्ववत करो"
     }
   },
   "push": {
@@ -2243,9 +2262,7 @@
   },
   "settings": {
     "account": {
-      "notifications": "नोटिफ़िकेशन",
-      "row": "अकाउंट और नोटिफ़िकेशन",
-      "title": "अकाउंट और नोटिफ़िकेशन"
+      "notifications": "नोटिफ़िकेशन"
     },
     "notifications": {
       "askBody": "नोटिफ़िकेशन चालू करो ताकि तुम्हारा वीडियो तैयार होने या उस पर तुम्हारे ध्यान की ज़रूरत होने पर तुम्हें पता चल सके।",
@@ -2258,7 +2275,7 @@
       },
       "problems": {
         "hint": "जब किसी वीडियो में कोई समस्या आए।",
-        "label": "समस्याएं"
+        "label": "वीडियो की समस्याएं"
       },
       "ready": {
         "hint": "जब तुम्हारा कराओके वीडियो देखने के लिए तैयार हो।",
@@ -2270,8 +2287,23 @@
       },
       "title": "नोटिफ़िकेशन",
       "openSettings": "सेटिंग्स खोलें",
-      "loadFailed": "तुम्हारी नोटिफ़िकेशन सेटिंग्स लोड नहीं हो सकीं। अपना कनेक्शन जांचो और फिर से कोशिश करो।"
-    }
+      "loadFailed": "तुम्हारी नोटिफ़िकेशन सेटिंग्स लोड नहीं हो सकीं। अपना कनेक्शन जांचो और फिर से कोशिश करो।",
+      "groups": {
+        "nights": "Nomad Nights",
+        "videos": "तुम्हारे वीडियो"
+      }
+    },
+    "groups": {
+      "app": "ऐप",
+      "help": "मदद और कानूनी जानकारी",
+      "account": "अकाउंट"
+    },
+    "help": "मदद",
+    "helpHint": "{email} पर ईमेल करो",
+    "languageHint": "तुम्हारे फ़ोन की भाषा के अनुसार सेट होता है",
+    "version": "वर्ज़न {version}",
+    "email": "ईमेल",
+    "title": "सेटिंग्स"
   },
   "deleteAccount": {
     "appleFailed": "Apple से पुष्टि नहीं हो सकी। कृपया फिर कोशिश करो।",

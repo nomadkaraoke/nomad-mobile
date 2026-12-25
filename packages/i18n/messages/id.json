@@ -2,7 +2,6 @@
   "account": {
     "signIn": "Masuk",
     "signOut": "Keluar",
-    "signedInAs": "Masuk sebagai {email}",
     "language": "Bahasa",
     "credits": "{credits, plural, other {# kredit}}",
     "title": "Saya",
@@ -146,8 +145,6 @@
       "nomadNight": "Malam Nomad",
       "otherVenue": "Bar lain",
       "pageTitle": "Riwayat lagu",
-      "removeBody": "Lagu ini tidak akan lagi dihitung sebagai pernah dinyanyikan.",
-      "removeTitle": "Hapus catatan ini?",
       "times": "×{count}",
       "title": "Riwayat Anda",
       "edit": "Edit",
@@ -1152,7 +1149,8 @@
     "picksNoneBody": "Tambahkan artis dan lagu favorit Anda untuk mendapatkan rekomendasi.",
     "picksNoneTitle": "Belum ada pilihan lagu",
     "shareLink": "Bagikan tautan",
-    "copyLink": "Salin tautan"
+    "copyLink": "Salin tautan",
+    "menuMake": "Buat"
   },
   "review": {
     "discard": "Buang editan saya",
@@ -2072,14 +2070,12 @@
     "setlists": {
       "add": "Tambah lagu",
       "addNew": "Buat dan tambah",
-      "addNewPlaceholder": "Nama setlist baru",
       "addToTitle": "Tambah ke setlist",
       "addTyped": "Tambah \"{query}\" sebagai lagu baru",
       "count": "{count, plural, =0 {Belum ada lagu} other {# lagu}}",
       "deleteBody": "{name} akan dihapus. Tindakan ini tidak dapat dibatalkan.",
       "deleteTitle": "Hapus setlist ini?",
       "detailTitle": "Setlist",
-      "editOrder": "Ubah urutan",
       "empty": "Belum ada setlist. Buat satu untuk menyusun daftar lagu malam ini.",
       "full": "Setlist ini sudah penuh (500 lagu).",
       "itemsEmpty": "Belum ada lagu. Tambahkan beberapa lagu.",
@@ -2088,7 +2084,6 @@
       "new": "Setlist baru",
       "newTitle": "Setlist baru",
       "notFound": "Setlist ini sudah tidak tersedia.",
-      "number": "{number}",
       "rename": "Ubah nama",
       "renameTitle": "Ubah nama setlist",
       "saveOrder": "Simpan urutan",
@@ -2101,14 +2096,16 @@
       "delete": "Hapus",
       "done": "Selesai",
       "down": "Pindahkan {song} ke bawah",
-      "make": "Buat",
       "nameSave": "Simpan",
-      "remove": "Hapus",
       "searchLabel": "Cari lagu",
       "searchPlaceholder": "Cari lagu",
       "songValue": "{title} oleh {artist}",
-      "sung": "Tandai sudah dinyanyikan",
-      "up": "Pindahkan {song} ke atas"
+      "up": "Pindahkan {song} ke atas",
+      "deleteSetlist": "Hapus setlist",
+      "menuLabel": "Ubah nama atau hapus setlist ini",
+      "position": "{number}. {song}",
+      "removeFrom": "Hapus dari setlist",
+      "edit": "Edit"
     },
     "allSongs": "Semua lagumu",
     "home": {
@@ -2141,7 +2138,15 @@
       "profileTitle": "Profil musik Anda",
       "voiceHint": "Temukan lagu yang sesuai dengan suara Anda",
       "voiceRange": "Rentang nada {range}",
-      "known": "{count, plural, other {# lagu dikenali}}"
+      "known": "{count, plural, other {# lagu dikenali}}",
+      "mostSungValue": "{song} ({count}×)",
+      "profilePrompt": "Lengkapi profil Anda untuk mendapatkan rekomendasi yang cocok",
+      "statNights": "{count, plural, other {malam}}",
+      "statPerformances": "{count, plural, other {penampilan}}",
+      "statSongs": "{count, plural, other {lagu}}",
+      "statVenues": "{count, plural, other {lokasi}}",
+      "topArtistLabel": "Artis teratas",
+      "mostSungLabel": "Paling sering dinyanyikan"
     },
     "songs": {
       "addPast": "Tambah lagu yang pernah kunyanyikan",
@@ -2171,13 +2176,19 @@
       "timesSung": "{count}×",
       "vibeLabel": "Vibe",
       "crowdPleaser": "Favorit penonton",
-      "feelLabel": "Penilaianmu",
+      "feelLabel": "Kesan performa",
       "loadError": "Tidak bisa memuat lagu-lagumu.",
       "moodLabel": "Suasana hati",
       "saved": "Tersimpan",
       "searchPlaceholder": "Lagu atau artis",
       "sortLabel": "Urutkan",
-      "timesSungLabel": "{count, plural, other {Dinyanyikan # kali}}"
+      "timesSungLabel": "{count, plural, other {Dinyanyikan # kali}}",
+      "filtersCount": "Filter ({count})",
+      "showSongs": "{count, plural, =0 {Tidak ada lagu yang cocok} other {Tampilkan # lagu}}",
+      "sortChip": "Urutkan: {value}",
+      "clearFilters": "Hapus",
+      "filters": "Filter",
+      "menuOpen": "Opsi lainnya untuk {title}"
     },
     "getMade": {
       "boardVotes": "{count, plural, other {# suara di papan}}",
@@ -2221,6 +2232,14 @@
       "unmatched": "{count, plural, one {# lagu lainnya tidak dapat dicocokkan} other {# lagu lainnya tidak dapat dicocokkan}}",
       "songValue": "{title} · {artist}",
       "rateLimited": "Terlalu banyak permintaan sekaligus. Coba lagi dalam beberapa menit."
+    },
+    "toast": {
+      "addedTo": "Ditambahkan ke {name}",
+      "removed": "Dihapus",
+      "removedFrom": "Dihapus dari {name}",
+      "unsaved": "Batal disimpan",
+      "saved": "Tersimpan",
+      "undo": "Urungkan"
     }
   },
   "push": {
@@ -2243,9 +2262,7 @@
   },
   "settings": {
     "account": {
-      "notifications": "Notifikasi",
-      "row": "Akun dan notifikasi",
-      "title": "Akun dan notifikasi"
+      "notifications": "Notifikasi"
     },
     "notifications": {
       "askBody": "Aktifkan notifikasi untuk mengetahui saat video Anda sudah siap atau membutuhkan tindakan Anda.",
@@ -2258,7 +2275,7 @@
       },
       "problems": {
         "hint": "Saat terjadi kendala pada video.",
-        "label": "Kendala"
+        "label": "Kendala video"
       },
       "ready": {
         "hint": "Saat video karaoke Anda siap ditonton.",
@@ -2270,8 +2287,23 @@
       },
       "title": "Notifikasi",
       "openSettings": "Buka Pengaturan",
-      "loadFailed": "Gagal memuat pengaturan notifikasi Anda. Periksa koneksi Anda dan coba lagi."
-    }
+      "loadFailed": "Gagal memuat pengaturan notifikasi Anda. Periksa koneksi Anda dan coba lagi.",
+      "groups": {
+        "nights": "Malam Nomad",
+        "videos": "Video Anda"
+      }
+    },
+    "groups": {
+      "app": "Aplikasi",
+      "help": "Bantuan dan info hukum",
+      "account": "Akun"
+    },
+    "help": "Bantuan",
+    "helpHint": "Email {email}",
+    "languageHint": "Mengikuti bahasa ponsel Anda",
+    "version": "Versi {version}",
+    "email": "Email",
+    "title": "Pengaturan"
   },
   "deleteAccount": {
     "appleFailed": "Tidak dapat mengonfirmasi ke Apple. Silakan coba lagi.",

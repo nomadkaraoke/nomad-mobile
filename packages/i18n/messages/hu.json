@@ -2,7 +2,6 @@
   "account": {
     "signIn": "Bejelentkezés",
     "signOut": "Kijelentkezés",
-    "signedInAs": "Bejelentkezve mint {email}",
     "language": "Nyelv",
     "credits": "{credits, plural, one {# kredit} other {# kredit}}",
     "title": "Profilom",
@@ -146,8 +145,6 @@
       "nomadNight": "Nomad este",
       "otherVenue": "Másik bár",
       "pageTitle": "Dalelőzmények",
-      "removeBody": "Már nem fog énekeltként szerepelni.",
-      "removeTitle": "Törlöd ezt a bejegyzést?",
       "times": "×{count}",
       "title": "Előzményeid",
       "edit": "Szerkesztés",
@@ -1152,7 +1149,8 @@
     "picksNoneBody": "Adj hozzá kedvenc előadókat és dalokat, hogy ajánlásokat kaphass.",
     "picksNoneTitle": "Még nincsenek ajánlások",
     "shareLink": "Hivatkozás megosztása",
-    "copyLink": "Link másolása"
+    "copyLink": "Link másolása",
+    "menuMake": "Készítsd el"
   },
   "review": {
     "discard": "Módosításaim elvetése",
@@ -2072,14 +2070,12 @@
     "setlists": {
       "add": "Számok hozzáadása",
       "addNew": "Létrehozás és hozzáadás",
-      "addNewPlaceholder": "Új dallista neve",
       "addToTitle": "Hozzáadás a dallistához",
       "addTyped": "\"{query}\" hozzáadása új dalként",
       "count": "{count, plural, =0 {Nincs dal} one {# dal} other {# dal}}",
       "deleteBody": "A(z) {name} törlődik. Ez a művelet nem vonható vissza.",
       "deleteTitle": "Törlöd ezt a dallistát?",
       "detailTitle": "Dallista",
-      "editOrder": "Sorrend módosítása",
       "empty": "Még nincsenek dallistáid. Hozz létre egyet, és tervezd meg az est számait!",
       "full": "Ez a dallista megtelt (500 dal).",
       "itemsEmpty": "Még nincsenek dalok. Adj hozzá párat!",
@@ -2088,7 +2084,6 @@
       "new": "Új dallista",
       "newTitle": "Új dallista",
       "notFound": "Ez a dallista már nem található.",
-      "number": "{number}",
       "rename": "Átnevezés",
       "renameTitle": "Dallista átnevezése",
       "saveOrder": "Sorrend mentése",
@@ -2101,14 +2096,16 @@
       "delete": "Törlés",
       "done": "Kész",
       "down": "{song} mozgatása lefelé",
-      "make": "Készítsd el",
       "nameSave": "Mentés",
-      "remove": "Eltávolítás",
       "searchLabel": "Keress egy dalt",
       "searchPlaceholder": "Dalok keresése",
       "songValue": "{artist} – {title}",
-      "sung": "Megjelölés elénekeltként",
-      "up": "{song} mozgatása felfelé"
+      "up": "{song} mozgatása felfelé",
+      "deleteSetlist": "Dallista törlése",
+      "menuLabel": "Dallista átnevezése vagy törlése",
+      "position": "{number}. {song}",
+      "removeFrom": "Eltávolítás a dallistából",
+      "edit": "Szerkesztés"
     },
     "allSongs": "Minden dalod",
     "home": {
@@ -2141,7 +2138,15 @@
       "profileTitle": "Zenei profilod",
       "voiceHint": "Keress a hangodhoz illő dalokat",
       "voiceRange": "Hangterjedelem: {range}",
-      "known": "{count, plural, one {# ismert dal} other {# ismert dal}}"
+      "known": "{count, plural, one {# ismert dal} other {# ismert dal}}",
+      "mostSungValue": "{song} ({count}×)",
+      "profilePrompt": "Fejezd be a profilod kitöltését, hogy személyre szabott ajánlásokat kapj",
+      "statNights": "{count, plural, one {este} other {este}}",
+      "statPerformances": "{count, plural, one {előadás} other {előadás}}",
+      "statSongs": "{count, plural, one {dal} other {dal}}",
+      "statVenues": "{count, plural, one {helyszín} other {helyszín}}",
+      "topArtistLabel": "Kedvenc előadó",
+      "mostSungLabel": "Legtöbbet énekelt"
     },
     "songs": {
       "addPast": "Már énekelt dalaim hozzáadása",
@@ -2171,13 +2176,19 @@
       "timesSung": "{count}×",
       "vibeLabel": "Hangulat",
       "crowdPleaser": "Közönségkedvenc",
-      "feelLabel": "Értékelésed",
+      "feelLabel": "Hogy sikerült?",
       "loadError": "Nem sikerült betölteni a dalaidat.",
       "moodLabel": "Hangulat",
       "saved": "Mentve",
       "searchPlaceholder": "Dal vagy előadó",
       "sortLabel": "Rendezés",
-      "timesSungLabel": "{count, plural, one {# alkalommal elénekelve} other {# alkalommal elénekelve}}"
+      "timesSungLabel": "{count, plural, one {# alkalommal elénekelve} other {# alkalommal elénekelve}}",
+      "filtersCount": "Szűrők ({count})",
+      "showSongs": "{count, plural, =0 {Nincs találat} one {# dal megjelenítése} other {# dal megjelenítése}}",
+      "sortChip": "Rendezés: {value}",
+      "clearFilters": "Törlés",
+      "filters": "Szűrők",
+      "menuOpen": "További lehetőségek ehhez: {title}"
     },
     "getMade": {
       "boardVotes": "{count, plural, one {# szavazat a táblán} other {# szavazat a táblán}}",
@@ -2221,6 +2232,14 @@
       "unmatched": "{count, plural, one {További # dalt nem sikerült párosítani} other {További # dalt nem sikerült párosítani}}",
       "songValue": "{title} · {artist}",
       "rateLimited": "Túl sok egyszerre. Próbáld újra néhány perc múlva."
+    },
+    "toast": {
+      "addedTo": "Hozzáadva: {name}",
+      "removed": "Eltávolítva",
+      "removedFrom": "Eltávolítva innen: {name}",
+      "unsaved": "Eltávolítva a mentettek közül",
+      "saved": "Mentve",
+      "undo": "Visszavonás"
     }
   },
   "push": {
@@ -2243,9 +2262,7 @@
   },
   "settings": {
     "account": {
-      "notifications": "Értesítések",
-      "row": "Fiók és értesítések",
-      "title": "Fiók és értesítések"
+      "notifications": "Értesítések"
     },
     "notifications": {
       "askBody": "Kapcsold be az értesítéseket, hogy tudd, ha a videód elkészült, vagy ha a segítségedre van szükség.",
@@ -2258,7 +2275,7 @@
       },
       "problems": {
         "hint": "Ha valami probléma merül fel egy videóval.",
-        "label": "Problémák"
+        "label": "Videóval kapcsolatos problémák"
       },
       "ready": {
         "hint": "Amikor a karaoke videód készen áll a megtekintésre.",
@@ -2270,8 +2287,23 @@
       },
       "title": "Értesítések",
       "openSettings": "Beállítások megnyitása",
-      "loadFailed": "Nem sikerült betölteni az értesítési beállításaidat. Ellenőrizd az internetkapcsolatodat, és próbáld újra."
-    }
+      "loadFailed": "Nem sikerült betölteni az értesítési beállításaidat. Ellenőrizd az internetkapcsolatodat, és próbáld újra.",
+      "groups": {
+        "nights": "Nomad estek",
+        "videos": "Videóid"
+      }
+    },
+    "groups": {
+      "app": "Alkalmazás",
+      "help": "Súgó és jogi infók",
+      "account": "Fiók"
+    },
+    "help": "Súgó",
+    "helpHint": "E-mail: {email}",
+    "languageHint": "A telefonod nyelvét követi",
+    "version": "Verzió: {version}",
+    "email": "E-mail",
+    "title": "Beállítások"
   },
   "deleteAccount": {
     "appleFailed": "Nem sikerült az Apple-lel megerősíteni. Kérlek, próbáld újra.",

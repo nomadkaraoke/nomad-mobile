@@ -2,7 +2,6 @@
   "account": {
     "signIn": "Log ind",
     "signOut": "Log ud",
-    "signedInAs": "Logget ind som {email}",
     "language": "Sprog",
     "credits": "{credits, plural, one {# kredit} other {# kreditter}}",
     "title": "Mig",
@@ -146,8 +145,6 @@
       "nomadNight": "Nomad-aften",
       "otherVenue": "En anden bar",
       "pageTitle": "Sanghistorik",
-      "removeBody": "Den vil ikke længere tælle som sunget.",
-      "removeTitle": "Fjern denne registrering?",
       "times": "×{count}",
       "title": "Din historik",
       "edit": "Rediger",
@@ -1152,7 +1149,8 @@
     "picksNoneBody": "Tilføj kunstnere og sange, du er vild med, for at få nogen.",
     "picksNoneTitle": "Ingen anbefalinger endnu",
     "shareLink": "Del link",
-    "copyLink": "Kopiér link"
+    "copyLink": "Kopiér link",
+    "menuMake": "Lav den"
   },
   "review": {
     "discard": "Kassér mine ændringer",
@@ -2072,14 +2070,12 @@
     "setlists": {
       "add": "Tilføj sange",
       "addNew": "Opret og tilføj",
-      "addNewPlaceholder": "Navn på ny setliste",
       "addToTitle": "Tilføj til setliste",
       "addTyped": "Tilføj \"{query}\" som en ny sang",
       "count": "{count, plural, =0 {Ingen sange} one {# sang} other {# sange}}",
       "deleteBody": "{name} vil blive slettet. Dette kan ikke fortrydes.",
       "deleteTitle": "Vil du slette denne setliste?",
       "detailTitle": "Setliste",
-      "editOrder": "Rediger rækkefølge",
       "empty": "Ingen setlister endnu. Opret en for at planlægge dine sange til en aften.",
       "full": "Den setliste er fuld (500 sange).",
       "itemsEmpty": "Ingen sange endnu. Tilføj nogle.",
@@ -2088,7 +2084,6 @@
       "new": "Ny setliste",
       "newTitle": "Ny setliste",
       "notFound": "Denne setliste findes ikke længere.",
-      "number": "{number}",
       "rename": "Omdøb",
       "renameTitle": "Omdøb setliste",
       "saveOrder": "Gem rækkefølge",
@@ -2101,14 +2096,16 @@
       "delete": "Slet",
       "done": "Færdig",
       "down": "Flyt {song} ned",
-      "make": "Lav den",
       "nameSave": "Gem",
-      "remove": "Fjern",
       "searchLabel": "Find en sang",
       "searchPlaceholder": "Søg efter sange",
       "songValue": "{title} af {artist}",
-      "sung": "Markér som sunget",
-      "up": "Flyt {song} op"
+      "up": "Flyt {song} op",
+      "deleteSetlist": "Slet sætliste",
+      "menuLabel": "Omdøb eller slet denne sætliste",
+      "position": "{number}. {song}",
+      "removeFrom": "Fjern fra sætliste",
+      "edit": "Rediger"
     },
     "allSongs": "Alle dine sange",
     "home": {
@@ -2141,7 +2138,15 @@
       "profileTitle": "Din musikprofil",
       "voiceHint": "Find sange, der passer til din stemme",
       "voiceRange": "Toneomfang {range}",
-      "known": "{count, plural, one {# kendt sang} other {# kendte sange}}"
+      "known": "{count, plural, one {# kendt sang} other {# kendte sange}}",
+      "mostSungValue": "{song} ({count}×)",
+      "profilePrompt": "Færdiggør din profil for at få anbefalinger, der passer til dig",
+      "statNights": "{count, plural, one {aften} other {aftener}}",
+      "statPerformances": "{count, plural, one {optræden} other {optrædener}}",
+      "statSongs": "{count, plural, one {sang} other {sange}}",
+      "statVenues": "{count, plural, one {spillested} other {spillesteder}}",
+      "topArtistLabel": "Topkunstner",
+      "mostSungLabel": "Mest sunget"
     },
     "songs": {
       "addPast": "Tilføj sange, jeg har sunget",
@@ -2171,13 +2176,19 @@
       "timesSung": "{count}×",
       "vibeLabel": "Stemning",
       "crowdPleaser": "Publikumsfavorit",
-      "feelLabel": "Din bedømmelse",
+      "feelLabel": "Hvordan det gik",
       "loadError": "Kunne ikke indlæse dine sange.",
       "moodLabel": "Stemning",
       "saved": "Gemt",
       "searchPlaceholder": "Sang eller kunstner",
       "sortLabel": "Sortér",
-      "timesSungLabel": "{count, plural, one {Sunget # gang} other {Sunget # gange}}"
+      "timesSungLabel": "{count, plural, one {Sunget # gang} other {Sunget # gange}}",
+      "filtersCount": "Filtre ({count})",
+      "showSongs": "{count, plural, =0 {Ingen sange matcher} one {Vis # sang} other {Vis # sange}}",
+      "sortChip": "Sortér: {value}",
+      "clearFilters": "Ryd",
+      "filters": "Filtre",
+      "menuOpen": "Flere muligheder for {title}"
     },
     "getMade": {
       "boardVotes": "{count, plural, one {# stemme på tavlen} other {# stemmer på tavlen}}",
@@ -2221,6 +2232,14 @@
       "unmatched": "{count, plural, one {Yderligere # sang kunne ikke matches} other {Yderligere # sange kunne ikke matches}}",
       "songValue": "{title} · {artist}",
       "rateLimited": "For mange på én gang. Prøv igen om et par minutter."
+    },
+    "toast": {
+      "addedTo": "Føjet til {name}",
+      "removed": "Fjernet",
+      "removedFrom": "Fjernet fra {name}",
+      "unsaved": "Ikke længere gemt",
+      "saved": "Gemt",
+      "undo": "Fortryd"
     }
   },
   "push": {
@@ -2243,9 +2262,7 @@
   },
   "settings": {
     "account": {
-      "notifications": "Notifikationer",
-      "row": "Konto og notifikationer",
-      "title": "Konto og notifikationer"
+      "notifications": "Notifikationer"
     },
     "notifications": {
       "askBody": "Slå notifikationer til for at få besked, når din video er klar, eller hvis der er brug for dig.",
@@ -2258,7 +2275,7 @@
       },
       "problems": {
         "hint": "Når der opstår et problem med en video.",
-        "label": "Problemer"
+        "label": "Videoproblemer"
       },
       "ready": {
         "hint": "Når din karaokevideo er klar til at blive set.",
@@ -2270,8 +2287,23 @@
       },
       "title": "Notifikationer",
       "openSettings": "Åbn Indstillinger",
-      "loadFailed": "Dine notifikationsindstillinger kunne ikke indlæses. Tjek din internetforbindelse, og prøv igen."
-    }
+      "loadFailed": "Dine notifikationsindstillinger kunne ikke indlæses. Tjek din internetforbindelse, og prøv igen.",
+      "groups": {
+        "nights": "Nomad-aftener",
+        "videos": "Dine videoer"
+      }
+    },
+    "groups": {
+      "app": "App",
+      "help": "Hjælp og jura",
+      "account": "Konto"
+    },
+    "help": "Hjælp",
+    "helpHint": "Send en e-mail til {email}",
+    "languageHint": "Følger din telefons sprog",
+    "version": "Version {version}",
+    "email": "E-mail",
+    "title": "Indstillinger"
   },
   "deleteAccount": {
     "appleFailed": "Kunne ikke bekræfte hos Apple. Prøv igen.",

@@ -2,7 +2,6 @@
   "account": {
     "signIn": "サインイン",
     "signOut": "サインアウト",
-    "signedInAs": "{email} でログイン中",
     "language": "言語",
     "credits": "{credits, plural, one {# クレジット} other {# クレジット}}",
     "title": "マイページ",
@@ -146,8 +145,6 @@
       "nomadNight": "Nomadナイト",
       "otherVenue": "別のお店",
       "pageTitle": "歌唱履歴",
-      "removeBody": "歌った記録としてカウントされなくなります。",
-      "removeTitle": "この記録を削除しますか？",
       "times": "×{count}",
       "title": "あなたの歌唱履歴",
       "edit": "編集",
@@ -1152,7 +1149,8 @@
     "picksNoneBody": "お気に入りのアーティストや曲を追加すると、おすすめが表示されます。",
     "picksNoneTitle": "おすすめはまだありません",
     "shareLink": "リンクを共有",
-    "copyLink": "リンクをコピー"
+    "copyLink": "リンクをコピー",
+    "menuMake": "作成する"
   },
   "review": {
     "discard": "編集内容を破棄",
@@ -2072,14 +2070,12 @@
     "setlists": {
       "add": "曲を追加",
       "addNew": "作成して追加",
-      "addNewPlaceholder": "新しいセットリスト名",
       "addToTitle": "セットリストに追加",
       "addTyped": "「{query}」を新しい曲として追加",
       "count": "{count, plural, =0 {曲なし} other {#曲}}",
       "deleteBody": "「{name}」が削除されます。この操作は取り消せません。",
       "deleteTitle": "このセットリストを削除しますか？",
       "detailTitle": "セットリスト",
-      "editOrder": "並び替え",
       "empty": "セットリストはまだありません。作成して今夜歌う曲をリストアップしてみましょう。",
       "full": "このセットリストは上限に達しています（500曲）。",
       "itemsEmpty": "曲はまだありません。曲を追加してみましょう。",
@@ -2088,7 +2084,6 @@
       "new": "新規セットリスト",
       "newTitle": "新規セットリスト",
       "notFound": "このセットリストは現在見つかりません。",
-      "number": "{number}",
       "rename": "名前を変更",
       "renameTitle": "セットリスト名を変更",
       "saveOrder": "並び順を保存",
@@ -2101,14 +2096,16 @@
       "delete": "削除",
       "done": "完了",
       "down": "{song}を下に移動",
-      "make": "作成する",
       "nameSave": "保存",
-      "remove": "削除",
       "searchLabel": "曲を探す",
       "searchPlaceholder": "曲を検索",
       "songValue": "{artist} - {title}",
-      "sung": "歌った曲として記録",
-      "up": "{song}を上に移動"
+      "up": "{song}を上に移動",
+      "deleteSetlist": "セットリストを削除",
+      "menuLabel": "このセットリストの名前変更または削除",
+      "position": "{number}. {song}",
+      "removeFrom": "セットリストから削除",
+      "edit": "編集"
     },
     "allSongs": "すべての曲",
     "home": {
@@ -2141,7 +2138,15 @@
       "profileTitle": "あなたの音楽プロフィール",
       "voiceHint": "あなたの声に合う曲を見つける",
       "voiceRange": "音域：{range}",
-      "known": "{count, plural, one {#曲を把握} other {#曲を把握}}"
+      "known": "{count, plural, one {#曲を把握} other {#曲を把握}}",
+      "mostSungValue": "{song}（{count}回）",
+      "profilePrompt": "プロフィールを完成させて、あなたにぴったりの曲を見つけましょう",
+      "statNights": "{count, plural, one {回} other {回}}",
+      "statPerformances": "{count, plural, one {曲歌唱} other {曲歌唱}}",
+      "statSongs": "{count, plural, one {曲} other {曲}}",
+      "statVenues": "{count, plural, one {店舗} other {店舗}}",
+      "topArtistLabel": "よく歌うアーティスト",
+      "mostSungLabel": "歌った回数順"
     },
     "songs": {
       "addPast": "歌った曲を追加",
@@ -2171,13 +2176,19 @@
       "timesSung": "{count}回",
       "vibeLabel": "雰囲気",
       "crowdPleaser": "盛り上がり曲",
-      "feelLabel": "あなたの評価",
+      "feelLabel": "歌ってみた感想",
       "loadError": "曲を読み込めませんでした。",
       "moodLabel": "ムード",
       "saved": "保存済み",
       "searchPlaceholder": "曲名またはアーティスト名",
       "sortLabel": "並べ替え",
-      "timesSungLabel": "{count, plural, one {#回歌唱} other {#回歌唱}}"
+      "timesSungLabel": "{count, plural, one {#回歌唱} other {#回歌唱}}",
+      "filtersCount": "フィルター（{count}）",
+      "showSongs": "{count, plural, =0 {一致する曲がありません} one {#曲を表示} other {#曲を表示}}",
+      "sortChip": "並び替え: {value}",
+      "clearFilters": "クリア",
+      "filters": "フィルター",
+      "menuOpen": "「{title}」のその他のオプション"
     },
     "getMade": {
       "boardVotes": "{count, plural, one {ボードで#票獲得中} other {ボードで#票獲得中}}",
@@ -2221,6 +2232,14 @@
       "unmatched": "{count, plural, one {他#曲を照合できませんでした} other {他#曲を照合できませんでした}}",
       "songValue": "{title} · {artist}",
       "rateLimited": "リクエストが多すぎます。数分後にもう一度お試しください。"
+    },
+    "toast": {
+      "addedTo": "{name} に追加しました",
+      "removed": "削除しました",
+      "removedFrom": "{name} から削除しました",
+      "unsaved": "保存を解除しました",
+      "saved": "保存済み",
+      "undo": "元に戻す"
     }
   },
   "push": {
@@ -2243,9 +2262,7 @@
   },
   "settings": {
     "account": {
-      "notifications": "通知",
-      "row": "アカウントと通知",
-      "title": "アカウントと通知"
+      "notifications": "通知"
     },
     "notifications": {
       "askBody": "通知をオンにすると、動画の完成時や確認が必要なときにお知らせが届きます。",
@@ -2258,7 +2275,7 @@
       },
       "problems": {
         "hint": "動画の処理でエラーが発生したときにお知らせします。",
-        "label": "エラー・不具合"
+        "label": "動画のエラー通知"
       },
       "ready": {
         "hint": "カラオケ動画が完成して視聴できるようになったときにお知らせします。",
@@ -2270,8 +2287,23 @@
       },
       "title": "通知",
       "openSettings": "設定を開く",
-      "loadFailed": "通知設定を読み込めませんでした。通信環境をご確認の上、もう一度お試しください。"
-    }
+      "loadFailed": "通知設定を読み込めませんでした。通信環境をご確認の上、もう一度お試しください。",
+      "groups": {
+        "nights": "Nomad nights",
+        "videos": "あなたの動画"
+      }
+    },
+    "groups": {
+      "app": "アプリ",
+      "help": "ヘルプと法的情報",
+      "account": "アカウント"
+    },
+    "help": "ヘルプ",
+    "helpHint": "メール: {email}",
+    "languageHint": "スマートフォンの言語設定に従います",
+    "version": "バージョン {version}",
+    "email": "メールアドレス",
+    "title": "設定"
   },
   "deleteAccount": {
     "appleFailed": "Appleとの認証に失敗しました。もう一度お試しください。",

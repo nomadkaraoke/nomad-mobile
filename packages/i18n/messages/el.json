@@ -2,7 +2,6 @@
   "account": {
     "signIn": "Σύνδεση",
     "signOut": "Αποσύνδεση",
-    "signedInAs": "Συνδεδεμένος ως {email}",
     "language": "Γλώσσα",
     "credits": "{credits, plural, one {# πίστωση} other {# πιστώσεις}}",
     "title": "Εγώ",
@@ -146,8 +145,6 @@
       "nomadNight": "Βραδιά Nomad",
       "otherVenue": "Άλλο μπαρ",
       "pageTitle": "Ιστορικό τραγουδιού",
-      "removeBody": "Δεν θα υπολογίζεται πλέον στα τραγούδια που έχεις πει.",
-      "removeTitle": "Αφαίρεση αυτής της εγγραφής;",
       "times": "×{count}",
       "title": "Το ιστορικό σου",
       "edit": "Επεξεργασία",
@@ -1152,7 +1149,8 @@
     "picksNoneBody": "Πρόσθεσε καλλιτέχνες και τραγούδια που αγαπάς για να λάβεις προτάσεις.",
     "picksNoneTitle": "Δεν υπάρχουν προτάσεις ακόμα",
     "shareLink": "Κοινοποίηση συνδέσμου",
-    "copyLink": "Αντιγραφή συνδέσμου"
+    "copyLink": "Αντιγραφή συνδέσμου",
+    "menuMake": "Φτιάξ' το"
   },
   "review": {
     "discard": "Απόρριψη των αλλαγών μου",
@@ -2072,14 +2070,12 @@
     "setlists": {
       "add": "Πρόσθεσε τραγούδια",
       "addNew": "Δημιουργία και προσθήκη",
-      "addNewPlaceholder": "Όνομα νέας setlist",
       "addToTitle": "Προσθήκη σε setlist",
       "addTyped": "Πρόσθεσε το \"{query}\" ως νέο τραγούδι",
       "count": "{count, plural, =0 {Κανένα τραγούδι} one {# τραγούδι} other {# τραγούδια}}",
       "deleteBody": "Η setlist {name} θα διαγραφεί. Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.",
       "deleteTitle": "Διαγραφή αυτής της setlist;",
       "detailTitle": "Setlist",
-      "editOrder": "Επεξεργασία σειράς",
       "empty": "Δεν υπάρχουν setlists ακόμα. Φτιάξε μία για να οργανώσεις τα τραγούδια σου για μια βραδιά.",
       "full": "Αυτή η setlist είναι γεμάτη (500 τραγούδια).",
       "itemsEmpty": "Δεν υπάρχουν τραγούδια ακόμα. Πρόσθεσε μερικά.",
@@ -2088,7 +2084,6 @@
       "new": "Νέα setlist",
       "newTitle": "Νέα setlist",
       "notFound": "Αυτή η setlist δεν υπάρχει πια εδώ.",
-      "number": "{number}",
       "rename": "Μετονομασία",
       "renameTitle": "Μετονομασία setlist",
       "saveOrder": "Αποθήκευση σειράς",
@@ -2101,14 +2096,16 @@
       "delete": "Διαγραφή",
       "done": "Τέλος",
       "down": "Μετακίνηση του {song} κάτω",
-      "make": "Φτιάξ' το",
       "nameSave": "Αποθήκευση",
-      "remove": "Αφαίρεση",
       "searchLabel": "Βρες ένα τραγούδι",
       "searchPlaceholder": "Αναζήτηση τραγουδιών",
       "songValue": "{title} από {artist}",
-      "sung": "Επισήμανση ως τραγουδισμένο",
-      "up": "Μετακίνηση του {song} πάνω"
+      "up": "Μετακίνηση του {song} πάνω",
+      "deleteSetlist": "Διαγραφή setlist",
+      "menuLabel": "Μετονομασία ή διαγραφή αυτής της setlist",
+      "position": "{number}. {song}",
+      "removeFrom": "Αφαίρεση από τη setlist",
+      "edit": "Επεξεργασία"
     },
     "allSongs": "Όλα τα τραγούδια σου",
     "home": {
@@ -2141,7 +2138,15 @@
       "profileTitle": "Το μουσικό προφίλ σου",
       "voiceHint": "Βρες τραγούδια που ταιριάζουν στη φωνή σου",
       "voiceRange": "Έκταση: {range}",
-      "known": "{count, plural, one {# γνωστό τραγούδι} other {# γνωστά τραγούδια}}"
+      "known": "{count, plural, one {# γνωστό τραγούδι} other {# γνωστά τραγούδια}}",
+      "mostSungValue": "{song} ({count}×)",
+      "profilePrompt": "Ολοκλήρωσε το προφίλ σου για να λαμβάνεις προτάσεις που σου ταιριάζουν",
+      "statNights": "{count, plural, one {βραδιά} other {βραδιές}}",
+      "statPerformances": "{count, plural, one {ερμηνεία} other {ερμηνείες}}",
+      "statSongs": "{count, plural, one {τραγούδι} other {τραγούδια}}",
+      "statVenues": "{count, plural, one {χώρος} other {χώροι}}",
+      "topArtistLabel": "Κορυφαίος καλλιτέχνης",
+      "mostSungLabel": "Πιο πολυτραγουδισμένα"
     },
     "songs": {
       "addPast": "Πρόσθεσε τραγούδια που έχεις πει",
@@ -2171,13 +2176,19 @@
       "timesSung": "{count}×",
       "vibeLabel": "Διάθεση",
       "crowdPleaser": "Αγαπημένο του κοινού",
-      "feelLabel": "Η αξιολόγησή σου",
+      "feelLabel": "Πώς πήγε",
       "loadError": "Δεν ήταν δυνατή η φόρτωση των τραγουδιών σου.",
       "moodLabel": "Διάθεση",
       "saved": "Αποθηκεύτηκε",
       "searchPlaceholder": "Τραγούδι ή καλλιτέχνης",
       "sortLabel": "Ταξινόμηση",
-      "timesSungLabel": "{count, plural, one {Ειπώθηκε # φορά} other {Ειπώθηκε # φορές}}"
+      "timesSungLabel": "{count, plural, one {Ειπώθηκε # φορά} other {Ειπώθηκε # φορές}}",
+      "filtersCount": "Φίλτρα ({count})",
+      "showSongs": "{count, plural, =0 {Δεν ταιριάζει κανένα τραγούδι} one {Εμφάνιση # τραγουδιού} other {Εμφάνιση # τραγουδιών}}",
+      "sortChip": "Ταξινόμηση: {value}",
+      "clearFilters": "Καθαρισμός",
+      "filters": "Φίλτρα",
+      "menuOpen": "Περισσότερες επιλογές για {title}"
     },
     "getMade": {
       "boardVotes": "{count, plural, one {# ψήφος στον πίνακα} other {# ψήφοι στον πίνακα}}",
@@ -2221,6 +2232,14 @@
       "unmatched": "{count, plural, one {# ακόμη τραγούδι δεν μπόρεσε να αντιστοιχιστεί} other {# ακόμη τραγούδια δεν μπόρεσαν να αντιστοιχιστούν}}",
       "songValue": "{title} · {artist}",
       "rateLimited": "Πάρα πολλά ταυτόχρονα. Δοκίμασε ξανά σε λίγα λεπτά."
+    },
+    "toast": {
+      "addedTo": "Προστέθηκε στο {name}",
+      "removed": "Αφαιρέθηκε",
+      "removedFrom": "Αφαιρέθηκε από {name}",
+      "unsaved": "Δεν είναι πλέον αποθηκευμένο",
+      "saved": "Αποθηκεύτηκε",
+      "undo": "Αναίρεση"
     }
   },
   "push": {
@@ -2243,9 +2262,7 @@
   },
   "settings": {
     "account": {
-      "notifications": "Ειδοποιήσεις",
-      "row": "Λογαριασμός και ειδοποιήσεις",
-      "title": "Λογαριασμός και ειδοποιήσεις"
+      "notifications": "Ειδοποιήσεις"
     },
     "notifications": {
       "askBody": "Ενεργοποίησε τις ειδοποιήσεις για να μαθαίνεις πότε το βίντεό σου είναι έτοιμο ή χρειάζεται τη βοήθειά σου.",
@@ -2258,7 +2275,7 @@
       },
       "problems": {
         "hint": "Όταν κάτι πάει στραβά με κάποιο βίντεο.",
-        "label": "Προβλήματα"
+        "label": "Προβλήματα βίντεο"
       },
       "ready": {
         "hint": "Όταν το karaoke βίντεό σου είναι έτοιμο για αναπαραγωγή.",
@@ -2270,8 +2287,23 @@
       },
       "title": "Ειδοποιήσεις",
       "openSettings": "Άνοιγμα Ρυθμίσεων",
-      "loadFailed": "Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων ειδοποιήσεών σου. Έλεγξε τη σύνδεσή σου και δοκίμασε ξανά."
-    }
+      "loadFailed": "Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων ειδοποιήσεών σου. Έλεγξε τη σύνδεσή σου και δοκίμασε ξανά.",
+      "groups": {
+        "nights": "Βραδιές Nomad",
+        "videos": "Τα βίντεό σου"
+      }
+    },
+    "groups": {
+      "app": "Εφαρμογή",
+      "help": "Βοήθεια και νομικά",
+      "account": "Λογαριασμός"
+    },
+    "help": "Βοήθεια",
+    "helpHint": "Email: {email}",
+    "languageHint": "Ακολουθεί τη γλώσσα του τηλεφώνου σου",
+    "version": "Έκδοση {version}",
+    "email": "Email",
+    "title": "Ρυθμίσεις"
   },
   "deleteAccount": {
     "appleFailed": "Δεν ήταν δυνατή η επιβεβαίωση με την Apple. Προσπάθησε ξανά.",

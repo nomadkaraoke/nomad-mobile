@@ -2,7 +2,6 @@
   "account": {
     "signIn": "Přihlásit se",
     "signOut": "Odhlásit se",
-    "signedInAs": "Přihlášen jako {email}",
     "language": "Jazyk",
     "credits": "{credits, plural, one {# kredit} few {# kredity} other {# kreditů}}",
     "title": "Já",
@@ -146,8 +145,6 @@
       "nomadNight": "Nomad večer",
       "otherVenue": "Jiný bar",
       "pageTitle": "Historie písničky",
-      "removeBody": "Už se nebude počítat jako odzpívaná.",
-      "removeTitle": "Odebrat tento záznam?",
       "times": "×{count}",
       "title": "Tvoje historie",
       "edit": "Upravit",
@@ -1152,7 +1149,8 @@
     "picksNoneBody": "Přidej své oblíbené umělce a písničky, ať máme z čeho vybírat.",
     "picksNoneTitle": "Zatím žádný výběr",
     "shareLink": "Sdílet odkaz",
-    "copyLink": "Kopírovat odkaz"
+    "copyLink": "Kopírovat odkaz",
+    "menuMake": "Vytvořit"
   },
   "review": {
     "discard": "Zahodit moje úpravy",
@@ -2072,14 +2070,12 @@
     "setlists": {
       "add": "Přidat písničky",
       "addNew": "Vytvořit a přidat",
-      "addNewPlaceholder": "Název nového setlistu",
       "addToTitle": "Přidat do setlistu",
       "addTyped": "Přidat „{query}“ jako novou písničku",
       "count": "{count, plural, =0 {Žádné písničky} one {# písnička} few {# písničky} other {# písniček}}",
       "deleteBody": "{name} bude smazán. Tuto akci nelze vrátit zpět.",
       "deleteTitle": "Smazat tento setlist?",
       "detailTitle": "Setlist",
-      "editOrder": "Upravit pořadí",
       "empty": "Zatím žádné setlisty. Vytvoř si setlist a naplánuj si písničky na večer.",
       "full": "Tento setlist je plný (500 písniček).",
       "itemsEmpty": "Zatím žádné písničky. Přidej nějaké.",
@@ -2088,7 +2084,6 @@
       "new": "Nový setlist",
       "newTitle": "Nový setlist",
       "notFound": "Tento setlist už tady není.",
-      "number": "{number}",
       "rename": "Přejmenovat",
       "renameTitle": "Přejmenovat setlist",
       "saveOrder": "Uložit pořadí",
@@ -2101,14 +2096,16 @@
       "delete": "Smazat",
       "done": "Hotovo",
       "down": "Posunout {song} dolů",
-      "make": "Vytvořit",
       "nameSave": "Uložit",
-      "remove": "Odstranit",
       "searchLabel": "Najít skladbu",
       "searchPlaceholder": "Hledat skladby",
       "songValue": "{title} od {artist}",
-      "sung": "Označit jako zazpívané",
-      "up": "Posunout {song} nahoru"
+      "up": "Posunout {song} nahoru",
+      "deleteSetlist": "Smazat setlist",
+      "menuLabel": "Přejmenovat nebo smazat tento setlist",
+      "position": "{number}. {song}",
+      "removeFrom": "Odebrat ze setlistu",
+      "edit": "Upravit"
     },
     "allSongs": "Všechny tvoje písničky",
     "home": {
@@ -2141,7 +2138,15 @@
       "profileTitle": "Tvůj hudební profil",
       "voiceHint": "Najdi písničky, které sedí tvému hlasu",
       "voiceRange": "Rozsah {range}",
-      "known": "{count, plural, one {# známá písnička} few {# známé písničky} other {# známých písniček}}"
+      "known": "{count, plural, one {# známá písnička} few {# známé písničky} other {# známých písniček}}",
+      "mostSungValue": "{song} ({count}×)",
+      "profilePrompt": "Dokonči svůj profil a získej tipy na míru",
+      "statNights": "{count, plural, one {noc} few {noci} other {nocí}}",
+      "statPerformances": "{count, plural, one {vystoupení} few {vystoupení} other {vystoupení}}",
+      "statSongs": "{count, plural, one {skladba} few {skladby} other {skladeb}}",
+      "statVenues": "{count, plural, one {podnik} few {podniky} other {podniků}}",
+      "topArtistLabel": "Nejčastější interpret",
+      "mostSungLabel": "Nejzpívanější"
     },
     "songs": {
       "addPast": "Přidat odzpívané písničky",
@@ -2171,13 +2176,19 @@
       "timesSung": "{count}×",
       "vibeLabel": "Vibe",
       "crowdPleaser": "Trhák pro publikum",
-      "feelLabel": "Tvoje hodnocení",
+      "feelLabel": "Jaké to bylo",
       "loadError": "Nepodařilo se načíst tvoje skladby.",
       "moodLabel": "Nálada",
       "saved": "Uloženo",
       "searchPlaceholder": "Písnička nebo interpret",
       "sortLabel": "Seřadit",
-      "timesSungLabel": "{count, plural, one {Zpíváno #krát} few {Zpíváno #krát} other {Zpíváno #krát}}"
+      "timesSungLabel": "{count, plural, one {Zpíváno #krát} few {Zpíváno #krát} other {Zpíváno #krát}}",
+      "filtersCount": "Filtry ({count})",
+      "showSongs": "{count, plural, =0 {Žádné odpovídající skladby} one {Zobrazit # skladbu} few {Zobrazit # skladby} other {Zobrazit # skladeb}}",
+      "sortChip": "Řazení: {value}",
+      "clearFilters": "Vymazat",
+      "filters": "Filtry",
+      "menuOpen": "Další možnosti pro {title}"
     },
     "getMade": {
       "boardVotes": "{count, plural, one {# hlas na nástěnce} few {# hlasy na nástěnce} many {# hlasu na nástěnce} other {# hlasů na nástěnce}}",
@@ -2221,6 +2232,14 @@
       "unmatched": "{count, plural, one {Nepodařilo se přiřadit ještě # další písničku} few {Nepodařilo se přiřadit ještě # další písničky} other {Nepodařilo se přiřadit ještě # dalších písniček}}",
       "songValue": "{title} · {artist}",
       "rateLimited": "Příliš mnoho požadavků najednou. Zkus to znovu za pár minut."
+    },
+    "toast": {
+      "addedTo": "Přidáno do {name}",
+      "removed": "Odebráno",
+      "removedFrom": "Odebráno z {name}",
+      "unsaved": "Už není uloženo",
+      "saved": "Uloženo",
+      "undo": "Zpět"
     }
   },
   "push": {
@@ -2243,9 +2262,7 @@
   },
   "settings": {
     "account": {
-      "notifications": "Oznámení",
-      "row": "Účet a oznámení",
-      "title": "Účet a oznámení"
+      "notifications": "Oznámení"
     },
     "notifications": {
       "askBody": "Zapni si oznámení, ať víš, kdy je tvoje video hotové nebo potřebuje tvůj zásah.",
@@ -2258,7 +2275,7 @@
       },
       "problems": {
         "hint": "Když se u videa něco pokazí.",
-        "label": "Problémy"
+        "label": "Problémy s videem"
       },
       "ready": {
         "hint": "Když je tvoje karaoke video připravené ke zhlédnutí.",
@@ -2270,8 +2287,23 @@
       },
       "title": "Oznámení",
       "openSettings": "Otevřít Nastavení",
-      "loadFailed": "Nepodařilo se načíst tvoje nastavení oznámení. Zkontroluj připojení a zkus to znovu."
-    }
+      "loadFailed": "Nepodařilo se načíst tvoje nastavení oznámení. Zkontroluj připojení a zkus to znovu.",
+      "groups": {
+        "nights": "Nomad večery",
+        "videos": "Tvoje videa"
+      }
+    },
+    "groups": {
+      "app": "Aplikace",
+      "help": "Nápověda a právní informace",
+      "account": "Účet"
+    },
+    "help": "Nápověda",
+    "helpHint": "Napiš na {email}",
+    "languageHint": "Podle jazyka tvého telefonu",
+    "version": "Verze {version}",
+    "email": "E-mail",
+    "title": "Nastavení"
   },
   "deleteAccount": {
     "appleFailed": "Nepodařilo se ověřit přes Apple. Zkus to prosím znovu.",

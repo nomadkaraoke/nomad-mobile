@@ -2,7 +2,6 @@
   "account": {
     "signIn": "Prijavi se",
     "signOut": "Odjavi se",
-    "signedInAs": "Prijavljen/a kao {email}",
     "language": "Jezik",
     "credits": "{credits, plural, one {# kredit} few {# kredita} other {# kredita}}",
     "title": "Ja",
@@ -146,8 +145,6 @@
       "nomadNight": "Nomad večer",
       "otherVenue": "Drugi bar",
       "pageTitle": "Povijest pjesama",
-      "removeBody": "Više se neće računati kao otpjevano.",
-      "removeTitle": "Želiš li ukloniti ovaj zapis?",
       "times": "×{count}",
       "title": "Tvoja povijest",
       "edit": "Uredi",
@@ -1152,7 +1149,8 @@
     "picksNoneBody": "Dodaj izvođače i pjesme koje voliš kako bi dobio prijedloge.",
     "picksNoneTitle": "Još nema prijedloga",
     "shareLink": "Podijeli poveznicu",
-    "copyLink": "Kopiraj poveznicu"
+    "copyLink": "Kopiraj poveznicu",
+    "menuMake": "Izradi"
   },
   "review": {
     "discard": "Odbaci moje izmjene",
@@ -2072,14 +2070,12 @@
     "setlists": {
       "add": "Dodaj pjesme",
       "addNew": "Izradi i dodaj",
-      "addNewPlaceholder": "Naziv nove setliste",
       "addToTitle": "Dodaj na setlistu",
       "addTyped": "Dodaj „{query}” kao novu pjesmu",
       "count": "{count, plural, =0 {Nema pjesama} one {# pjesma} few {# pjesme} other {# pjesama}}",
       "deleteBody": "{name} će se izbrisati. Ova se radnja ne može poništiti.",
       "deleteTitle": "Izbrisati ovu setlistu?",
       "detailTitle": "Setlista",
-      "editOrder": "Uredi redoslijed",
       "empty": "Još nema setlisti. Izradi jednu kako bi isplanirao/la pjesme za večer.",
       "full": "Ta je setlista puna (500 pjesama).",
       "itemsEmpty": "Još nema pjesama. Dodaj neku.",
@@ -2088,7 +2084,6 @@
       "new": "Nova setlista",
       "newTitle": "Nova setlista",
       "notFound": "Ova setlista više nije ovdje.",
-      "number": "{number}",
       "rename": "Preimenuj",
       "renameTitle": "Preimenuj setlistu",
       "saveOrder": "Spremi redoslijed",
@@ -2101,14 +2096,16 @@
       "delete": "Izbriši",
       "done": "Gotovo",
       "down": "Pomakni pjesmu {song} dolje",
-      "make": "Izradi",
       "nameSave": "Spremi",
-      "remove": "Ukloni",
       "searchLabel": "Pronađi pjesmu",
       "searchPlaceholder": "Pretraži pjesme",
       "songValue": "{title} – {artist}",
-      "sung": "Označi kao otpjevano",
-      "up": "Pomakni pjesmu {song} gore"
+      "up": "Pomakni pjesmu {song} gore",
+      "deleteSetlist": "Izbriši setlistu",
+      "menuLabel": "Preimenuj ili izbriši ovu setlistu",
+      "position": "{number}. {song}",
+      "removeFrom": "Ukloni sa setliste",
+      "edit": "Uredi"
     },
     "allSongs": "Sve tvoje pjesme",
     "home": {
@@ -2141,7 +2138,15 @@
       "profileTitle": "Tvoj glazbeni profil",
       "voiceHint": "Pronađi pjesme koje odgovaraju tvom glasu",
       "voiceRange": "Raspon {range}",
-      "known": "{count, plural, one {# poznata pjesma} few {# poznate pjesme} other {# poznatih pjesama}}"
+      "known": "{count, plural, one {# poznata pjesma} few {# poznate pjesme} other {# poznatih pjesama}}",
+      "mostSungValue": "{song} ({count}×)",
+      "profilePrompt": "Dovrši svoj profil da dobiješ preporuke po svojoj mjeri",
+      "statNights": "{count, plural, one {večer} few {večeri} other {večeri}}",
+      "statPerformances": "{count, plural, one {izvedba} few {izvedbe} other {izvedbi}}",
+      "statSongs": "{count, plural, one {pjesma} few {pjesme} other {pjesama}}",
+      "statVenues": "{count, plural, one {lokacija} few {lokacije} other {lokacija}}",
+      "topArtistLabel": "Vodeći izvođač",
+      "mostSungLabel": "Najviše pjevano"
     },
     "songs": {
       "addPast": "Dodaj pjesme koje sam pjevao/la",
@@ -2171,13 +2176,19 @@
       "timesSung": "{count}×",
       "vibeLabel": "Ugođaj",
       "crowdPleaser": "Favorit publike",
-      "feelLabel": "Tvoja ocjena",
+      "feelLabel": "Dojam",
       "loadError": "Učitavanje tvojih pjesama nije uspjelo.",
       "moodLabel": "Raspoloženje",
       "saved": "Spremljeno",
       "searchPlaceholder": "Pjesma ili izvođač",
       "sortLabel": "Sortiraj",
-      "timesSungLabel": "{count, plural, one {Otpjevano # put} few {Otpjevano # puta} other {Otpjevano # puta}}"
+      "timesSungLabel": "{count, plural, one {Otpjevano # put} few {Otpjevano # puta} other {Otpjevano # puta}}",
+      "filtersCount": "Filtri ({count})",
+      "showSongs": "{count, plural, =0 {Nema podudarnih pjesama} one {Prikaži # pjesmu} few {Prikaži # pjesme} other {Prikaži # pjesama}}",
+      "sortChip": "Poredaj: {value}",
+      "clearFilters": "Očisti",
+      "filters": "Filteri",
+      "menuOpen": "Više opcija za {title}"
     },
     "getMade": {
       "boardVotes": "{count, plural, one {# glas na ploči} few {# glasa na ploči} other {# glasova na ploči}}",
@@ -2221,6 +2232,14 @@
       "unmatched": "{count, plural, one {Još # pjesma nije se mogla povezati} few {Još # pjesme nisu se mogle povezati} other {Još # pjesama nije se moglo povezati}}",
       "songValue": "{title} · {artist}",
       "rateLimited": "Previše odjednom. Pokušaj ponovno za nekoliko minuta."
+    },
+    "toast": {
+      "addedTo": "Dodano na {name}",
+      "removed": "Uklonjeno",
+      "removedFrom": "Uklonjeno s popisa {name}",
+      "unsaved": "Više nije spremljeno",
+      "saved": "Spremljeno",
+      "undo": "Poništi"
     }
   },
   "push": {
@@ -2243,9 +2262,7 @@
   },
   "settings": {
     "account": {
-      "notifications": "Obavijesti",
-      "row": "Račun i obavijesti",
-      "title": "Račun i obavijesti"
+      "notifications": "Obavijesti"
     },
     "notifications": {
       "askBody": "Uključi obavijesti kako bi na vrijeme saznao kada je tvoj video spreman ili kada treba tvoju pažnju.",
@@ -2258,7 +2275,7 @@
       },
       "problems": {
         "hint": "Kada nešto pođe po zlu s videozapisom.",
-        "label": "Poteškoće"
+        "label": "Problemi s videom"
       },
       "ready": {
         "hint": "Kada je tvoj karaoke videozapis spreman za gledanje.",
@@ -2270,8 +2287,23 @@
       },
       "title": "Obavijesti",
       "openSettings": "Otvori Postavke",
-      "loadFailed": "Nismo uspjeli učitati tvoje postavke obavijesti. Provjeri vezu i pokušaj ponovno."
-    }
+      "loadFailed": "Nismo uspjeli učitati tvoje postavke obavijesti. Provjeri vezu i pokušaj ponovno.",
+      "groups": {
+        "nights": "Nomad večeri",
+        "videos": "Tvoji videozapisi"
+      }
+    },
+    "groups": {
+      "app": "Aplikacija",
+      "help": "Pomoć i pravne informacije",
+      "account": "Račun"
+    },
+    "help": "Pomoć",
+    "helpHint": "Piši na {email}",
+    "languageHint": "Prati jezik tvog telefona",
+    "version": "Verzija {version}",
+    "email": "E-pošta",
+    "title": "Postavke"
   },
   "deleteAccount": {
     "appleFailed": "Potvrda s Appleom nije uspjela. Pokušaj ponovno.",
