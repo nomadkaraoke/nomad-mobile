@@ -6,10 +6,10 @@ import { Asset, requestPermissionsAsync } from 'expo-media-library';
 import { router } from 'expo-router';
 import { renderRouter } from 'expo-router/testing-library';
 import { useVideoPlayer } from 'expo-video';
-import { Linking, Platform, Share, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, Linking, Platform, Share, StyleSheet, View } from 'react-native';
 
 import { useAuth } from '../auth/store';
-import { copiedToast } from '../jobs/readyUi';
+import { copiedFeedback } from '../jobs/readyUi';
 import { jobsPoll } from '../jobs/useMyJobs';
 import { appRoutes } from '../test-utils/routes';
 import { gen, session } from '../test-utils/genAuthMock';
@@ -97,12 +97,34 @@ it('a long title wraps to 2 lines and the link shrinks rather than overflowing (
   expect(StyleSheet.flatten(link.props.style)).toEqual(expect.objectContaining({ flexShrink: 1 }));
 });
 
-it('Copy link puts the youtu.be URL on the clipboard and says Copied', async () => {
+it('says the video is ready and what to do with the link, with a play mark on the thumbnail', async () => {
+  open();
+  await screen.findByTestId('ready-youtube');
+  expect(screen.getByTestId('ready-heading')).toHaveTextContent('Your karaoke video is ready');
+  expect(screen.getByTestId('ready-next-step')).toHaveTextContent('Give this link to your KJ.');
+  // Decorative: hidden from screen readers (the link is labelled "Open in YouTube").
+  expect(screen.getByTestId('ready-youtube-play-mark', { includeHiddenElements: true })).toBeTruthy();
+  expect(screen.getByText('Open in YouTube')).toBeTruthy();
+});
+
+it('Copy link puts the youtu.be URL on the clipboard and the button says Copied in place, announced', async () => {
+  const announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => {});
   open();
   await screen.findByTestId('ready-youtube');
   await act(async () => fireEvent.press(screen.getByTestId('ready-copy')));
   expect(Clipboard.setStringAsync).toHaveBeenCalledWith('https://youtu.be/dQw4w9WgXcQ');
-  expect(screen.getByTestId('ready-copied')).toHaveTextContent('Copied');
+  // The same button, relabelled: nothing is inserted, so nothing below it moves.
+  const copied = screen.getByTestId('ready-copied');
+  expect(copied).toHaveTextContent('Copied');
+  expect(copied.props.accessibilityRole).toBe('button');
+  expect(screen.queryByTestId('ready-copy')).toBeNull();
+  expect(screen.queryByTestId('toast')).toBeNull();
+  expect(announce).toHaveBeenCalledWith('Copied');
+  announce.mockRestore();
+});
+
+it('Copied stays for 4 seconds', () => {
+  expect(copiedFeedback.ms).toBe(4000);
 });
 
 it('Share opens the native share sheet with the link', async () => {
@@ -212,13 +234,16 @@ it('Copy again restarts the Copied timer', async () => {
   // renderRouter runs on fake timers.
   const elapse = (ms: number) => act(() => jest.advanceTimersByTimeAsync(ms));
   await act(async () => fireEvent.press(screen.getByTestId('ready-copy')));
-  await elapse(copiedToast.ms - 500);
-  await act(async () => fireEvent.press(screen.getByTestId('ready-copy')));
+  await elapse(copiedFeedback.ms - 500);
+  // The button is still the copy button while it reads Copied.
+  await act(async () => fireEvent.press(screen.getByTestId('ready-copied')));
+  expect(Clipboard.setStringAsync).toHaveBeenCalledTimes(2);
   await elapse(1000);
-  // Past the first tap's 2s, within the second's: still showing.
+  // Past the first tap's time, within the second's: still showing.
   expect(screen.getByTestId('ready-copied')).toBeTruthy();
-  await elapse(copiedToast.ms);
+  await elapse(copiedFeedback.ms);
   expect(screen.queryByTestId('ready-copied')).toBeNull();
+  expect(screen.getByTestId('ready-copy')).toHaveTextContent('Copy link');
 });
 
 it('a progress event arriving after the save does not bring the progress line back', async () => {
@@ -261,10 +286,84 @@ it("the player's cached MP4 is kept for Download and deleted when the screen goe
   expect(fetched.delete).toHaveBeenCalledTimes(1);
 });
 
-it('a job that is not finished says so', async () => {
-  open(ready({ status: 'rendering_video' }));
-  expect(await screen.findByTestId('ready-not-ready')).toBeTruthy();
-  expect(screen.queryByTestId('ready-download')).toBeNull();
+describe('an unfinished job', () => {
+  const state = (n: number) => screen.getByTestId(`job-step-r1-${n}`).props.accessibilityState;
+
+  it('shows the live steps: done, current and to do, with finished steps in the past tense', async () => {
+    open(ready({ status: 'generating_screens', progress: 45 }));
+    expect(await screen.findByTestId('ready-not-ready')).toBeTruthy();
+    expect(screen.queryByTestId('ready-download')).toBeNull();
+    expect(screen.queryByTestId('ready-heading')).toBeNull();
+    expect(screen.getByTestId('job-progress-r1').props.accessibilityValue).toMatchObject({ now: 45 });
+    // generating_screens is stage 3.
+    expect(state(1)).toEqual({ checked: true, selected: false });
+    expect(state(2)).toEqual({ checked: true, selected: false });
+    expect(state(3)).toEqual({ checked: false, selected: true });
+    expect(state(4)).toEqual({ checked: false, selected: false });
+    expect(state(5)).toEqual({ checked: false, selected: false });
+    expect(screen.getByTestId('job-step-r1-1')).toHaveTextContent('Got the audio');
+    expect(screen.getByTestId('job-step-r1-2')).toHaveTextContent('Separated the vocals');
+    expect(screen.getByTestId('job-step-r1-3')).toHaveTextContent('Syncing lyrics');
+    expect(screen.getByTestId('job-step-r1-5')).toHaveTextContent('Posting to YouTube');
+    // Shape, not only colour, reaches a screen reader as words.
+    expect(screen.getByTestId('job-step-r1-1').props.accessibilityLabel).toBe('Got the audio, done');
+    expect(screen.getByTestId('job-step-r1-3').props.accessibilityLabel).toBe('Syncing lyrics, in progress');
+    expect(screen.getByTestId('job-step-r1-4').props.accessibilityLabel).toBe('Making the video, not started');
+    expect(await screen.findByTestId('job-can-close-r1')).toBeTruthy();
+    expect(screen.queryByTestId('job-starting-r1')).toBeNull();
+  });
+
+  it('pending: "Starting…" with every step still to do, and a warning that the lyrics may need a check', async () => {
+    open(ready({ status: 'pending', progress: 0 }));
+    expect(await screen.findByTestId('job-starting-r1')).toHaveTextContent('Starting…');
+    expect(state(1)).toEqual({ checked: false, selected: false });
+    expect(screen.getByTestId('ready-may-ask-lyrics')).toBeTruthy();
+  });
+
+  it('slow: says it is still working', async () => {
+    open(ready({ status: 'render_pending_capacity', progress: 70 }));
+    expect(await screen.findByTestId('job-slow-r1')).toHaveTextContent("Still working, this one's taking a little longer");
+    // Past the lyrics step: no lyrics warning.
+    expect(screen.queryByTestId('ready-may-ask-lyrics')).toBeNull();
+  });
+
+  it('turns into the ready screen when the job finishes', async () => {
+    jobsPoll.intervalMs = 1000;
+    gen.getJob
+      .mockResolvedValueOnce(ready({ status: 'encoding', progress: 80 }))
+      .mockResolvedValue(ready());
+    renderRouter(appRoutes(), { initialUrl: '/job/r1' });
+    expect(await screen.findByTestId('ready-not-ready')).toBeTruthy();
+    await act(() => jest.advanceTimersByTimeAsync(1100));
+    expect(await screen.findByTestId('ready-youtube')).toBeTruthy();
+    expect(screen.getByTestId('ready-heading')).toBeTruthy();
+    expect(screen.queryByTestId('ready-not-ready')).toBeNull();
+    // Finished: polling stops.
+    const calls = gen.getJob.mock.calls.length;
+    await act(() => jest.advanceTimersByTimeAsync(3000));
+    expect(gen.getJob.mock.calls.length).toBe(calls);
+  });
+
+  it('a failed job shows what went wrong with Try again, not a dead end', async () => {
+    open(ready({ status: 'failed', error_message: 'boom' } as never));
+    expect(await screen.findByTestId('job-retry-r1')).toBeTruthy();
+    expect(screen.getByText('Something went wrong making this one.')).toBeTruthy();
+  });
+
+  it('a job waiting on the cost confirm offers Confirm cost', async () => {
+    open(ready({ status: 'awaiting_duration_confirm' }));
+    expect(await screen.findByTestId('job-confirm-r1')).toBeTruthy();
+  });
+
+  it('opens from a working card on the Make tab, showing the steps at once from the list', async () => {
+    const working = ready({ status: 'rendering_video', progress: 60 });
+    gen.listMyJobs.mockResolvedValue([working]);
+    gen.getJob.mockImplementation(() => new Promise(() => {}));
+    const app = renderRouter(appRoutes(), { initialUrl: '/make' });
+    await act(async () => fireEvent.press(await screen.findByTestId('job-card-r1')));
+    expect(await screen.findByTestId('job-steps-r1')).toBeTruthy();
+    expect(app.getPathname()).toBe('/job/r1');
+  });
 });
 
 it('a job waiting for review offers Review lyrics, which opens the native review', async () => {

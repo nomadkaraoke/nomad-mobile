@@ -1036,7 +1036,26 @@
       "lyrics": "Syncing lyrics",
       "video": "Making the video",
       "youtube": "Posting to YouTube"
-    }
+    },
+    "stepOf": "Step {step} of {total} · {label}",
+    "starting": "Starting…",
+    "canClose": "You can close the app. We'll notify you when it's ready.",
+    "canCloseNoPush": "You can close the app. Check back here to see when it's ready.",
+    "stepsDone": {
+      "audio": "Got the audio",
+      "separated": "Separated the vocals",
+      "lyrics": "Synced the lyrics",
+      "video": "Made the video",
+      "youtube": "Posted to YouTube"
+    },
+    "stepState": {
+      "done": "{label}, done",
+      "current": "{label}, in progress",
+      "todo": "{label}, not started"
+    },
+    "makingTitle": "Making your video",
+    "mayAskLyrics": "We may ask you to check the lyrics before it's finished.",
+    "loading": "Loading this song…"
   },
   "duration": {
     "title": "Confirm cost",
@@ -1065,7 +1084,9 @@
     "archived": "This video has been archived. Ask for it to be re-made from the website.",
     "downloadFailed": "Couldn't download the video. Try again.",
     "play": "Play video",
-    "notReady": "This video isn't ready yet. You'll find it on the {tab} tab when it's done."
+    "notReady": "This video isn't ready yet. You'll find it on the {tab} tab when it's done.",
+    "heading": "Your karaoke video is ready",
+    "giveToKj": "Give this link to your KJ."
   },
   "review": {
     "title": "Review",

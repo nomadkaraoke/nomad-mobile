@@ -105,6 +105,24 @@ name: screens-make-tour
       id: "make-list"
     timeout: 20000
 - takeScreenshot: ${TOUR_SHOTS}/make-14-tab-working
+# The working card opens the job screen with the live steps. With the local stack's fast fake workers the job may
+# already be done by now, so the wait is optional and the shot shows whichever state the screen is in.
+- tapOn:
+    id: "job-card-.*"
+- extendedWaitUntil:
+    visible:
+      id: "job-steps-.*"
+    timeout: 5000
+    optional: true
+- takeScreenshot: ${TOUR_SHOTS}/make-15-job-steps
+- runFlow:
+    file: ../common/header-back.yaml
+    env:
+      LOCALE: ${LOCALE}
+- extendedWaitUntil:
+    visible:
+      id: "make-list"
+    timeout: 20000
 - extendedWaitUntil:
     visible:
       id: "job-ready-.*"
