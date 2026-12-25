@@ -60,6 +60,31 @@ onFlowComplete:
 - waitForAnimationToEnd:
     timeout: 5000
 - takeScreenshot: ${TOUR_SHOTS}/tour-03-karafun
+# A search that finds nothing in one venue library leads with the same search in all of them.
+- tapOn:
+    id: "discover-search-input"
+- inputText: "zzzzqq"
+- extendedWaitUntil:
+    visible:
+      id: "no-results-all-libraries"
+    timeout: 20000
+- pressKey: Enter
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: ${TOUR_SHOTS}/tour-03b-no-results-library
+- tapOn:
+    id: "no-results-all-libraries"
+- extendedWaitUntil:
+    visible:
+      id: "no-results-describe"
+    timeout: 20000
+- takeScreenshot: ${TOUR_SHOTS}/tour-03c-no-results
+- tapOn:
+    id: "discover-search-input-clear"
+- extendedWaitUntil:
+    visible:
+      id: "rec-row-.*-0"
+    timeout: 30000
 - runFlow:
     file: ../common/library-filter-set.yaml
     env:
