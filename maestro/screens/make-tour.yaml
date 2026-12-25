@@ -48,9 +48,15 @@ name: screens-make-tour
     id: "song-card"
 - extendedWaitUntil:
     visible:
-      id: "song-badge"
+      id: "song-share"
     timeout: 20000
 - takeScreenshot: ${TOUR_SHOTS}/make-07-song-page
+# With a version to play, Play best version is the sticky primary and Make it sits under the version list.
+- scrollUntilVisible:
+    element:
+      id: "song-make"
+    direction: DOWN
+    timeout: 15000
 - tapOn:
     id: "song-make"
 - extendedWaitUntil:

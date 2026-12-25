@@ -42,9 +42,10 @@ export function useFitMeta(): (fit: BadgeFit | null | undefined, testID: string)
 
 /**
  * How a song fits the singer's voice: "Fits your voice", "Try it 2 keys down", "Fits an octave up", "A stretch".
- * A song outside the range shows nothing (the picks never call a song a bad fit).
+ * A song outside the range shows nothing (the picks never call a song a bad fit). `line` is the larger size for
+ * the song page, where fit is one of the page's main facts.
  */
-export function FitBadge({ fit, testID }: { fit: BadgeFit | null | undefined; testID: string }) {
+export function FitBadge({ fit, testID, size = 'pill' }: { fit: BadgeFit | null | undefined; testID: string; size?: 'pill' | 'line' }) {
   const t = useTranslations('fit');
   const copy = fit ? fitCopy(fit) : null;
   if (!fit || !copy) return null;
@@ -52,7 +53,7 @@ export function FitBadge({ fit, testID }: { fit: BadgeFit | null | undefined; te
   return (
     <Text
       testID={testID}
-      className={`overflow-hidden rounded-full px-2 py-0.5 text-xs font-semibold ${
+      className={`overflow-hidden rounded-full font-semibold ${size === 'line' ? 'px-2.5 py-1 text-sm' : 'px-2 py-0.5 text-xs'} ${
         good ? 'bg-success/15 text-success' : 'bg-gold/15 text-gold'
       }`}
     >

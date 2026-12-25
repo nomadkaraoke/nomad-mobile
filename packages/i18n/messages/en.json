@@ -238,16 +238,16 @@
     "signInCardTitle": "Find songs you'll love singing",
     "signInCardBody": "Tell us what you like and we'll pick songs for you.",
     "signInCardAction": "Get my picks",
-    "menuOpenSong": "Open song"
+    "menuOpenSong": "Open song",
+    "linkCopied": "Link copied",
+    "copyLink": "Copy link",
+    "shareLink": "Share link"
   },
   "song": {
     "artistLabel": "Artist",
     "titleLabel": "Song title",
     "makeIt": "Make it · 1 credit",
-    "noKaraoke": "No karaoke version found",
-    "hasKaraoke": "Karaoke versions exist",
     "noKaraokeHint": "Make your own karaoke video of it, ready to sing and share.",
-    "hasKaraokeHint": "You can still make your own, from the audio you pick.",
     "offlineNote": "Offline · from the song list saved on this phone",
     "offlineMissing": "You're offline, and this song isn't in the song list saved on this phone.",
     "cloudErrorNote": "Can't reach search right now · showing the song list saved on this phone",
@@ -272,18 +272,51 @@
     },
     "crowd": {
       "bucket": {
-        "bass": "{share, number, percent} of basses found the key comfortable",
-        "baritone": "{share, number, percent} of baritones found the key comfortable",
-        "tenor": "{share, number, percent} of tenors found the key comfortable",
-        "alto": "{share, number, percent} of altos found the key comfortable",
-        "mezzo": "{share, number, percent} of mezzo-sopranos found the key comfortable",
-        "soprano": "{share, number, percent} of sopranos found the key comfortable"
+        "bass": {
+          "most": "Most basses found the key comfortable",
+          "half": "About half of basses found the key comfortable",
+          "few": "Few basses found the key comfortable"
+        },
+        "baritone": {
+          "most": "Most baritones found the key comfortable",
+          "half": "About half of baritones found the key comfortable",
+          "few": "Few baritones found the key comfortable"
+        },
+        "tenor": {
+          "most": "Most tenors found the key comfortable",
+          "half": "About half of tenors found the key comfortable",
+          "few": "Few tenors found the key comfortable"
+        },
+        "alto": {
+          "most": "Most altos found the key comfortable",
+          "half": "About half of altos found the key comfortable",
+          "few": "Few altos found the key comfortable"
+        },
+        "mezzo": {
+          "most": "Most mezzo-sopranos found the key comfortable",
+          "half": "About half of mezzo-sopranos found the key comfortable",
+          "few": "Few mezzo-sopranos found the key comfortable"
+        },
+        "soprano": {
+          "most": "Most sopranos found the key comfortable",
+          "half": "About half of sopranos found the key comfortable",
+          "few": "Few sopranos found the key comfortable"
+        }
       },
-      "overall": "{comfortable, number} of {singers, plural, one {# singer} other {# singers}} found the key comfortable",
+      "overall": {
+        "most": "Most singers found the key comfortable",
+        "half": "About half of singers found the key comfortable",
+        "few": "Few singers found the key comfortable"
+      },
       "mostlyHigh": "Most singers found it a bit high"
     },
     "saveShort": "Save",
-    "share": "Share"
+    "share": "Share",
+    "noVersion": "No karaoke version yet",
+    "makeOwnHint": "You can also make your own karaoke video of this song.",
+    "playBest": "Play best version",
+    "setlistShort": "Setlist",
+    "sungShort": "Sung"
   },
   "signIn": {
     "emailTitle": "Sign in",

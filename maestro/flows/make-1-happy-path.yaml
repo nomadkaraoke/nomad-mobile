@@ -38,9 +38,15 @@ onFlowComplete:
     id: "song-card"
 - extendedWaitUntil:
     visible:
-      id: "song-badge"
+      id: "song-share"
     timeout: 20000
 - takeScreenshot: ${SHOTS}/song-page
+# With a version to play, Play best version is the sticky primary and Make it sits under the version list.
+- scrollUntilVisible:
+    element:
+      id: "song-make"
+    direction: DOWN
+    timeout: 15000
 - tapOn:
     id: "song-make"
 # Sign-in sheet → email → code from the stack's captured outbox.
