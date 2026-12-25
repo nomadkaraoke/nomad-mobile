@@ -1,6 +1,6 @@
 import { getSingers } from '@nomad/api-kjbox';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Button, Tappable, Text, TextField } from '@nomad/ui';
+import { Button, Icon, Tappable, Text, TextField } from '@nomad/ui';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { ScrollView, View } from 'react-native';
@@ -141,7 +141,7 @@ export function DuetPicker({ visible, night, userKey, selected, onChange, onClos
                   className={`min-h-[46px] flex-row items-center justify-between border-b border-border px-1 ${disabled ? 'opacity-40' : ''}`}
                 >
                   <Text className={on ? 'font-bold text-primary' : ''}>{n}</Text>
-                  {on ? <Text className="font-bold text-primary">{'✓'}</Text> : null}
+                  {on ? <Icon name="checkmark" tone="primary" /> : null}
                 </Tappable>
               </View>
             );

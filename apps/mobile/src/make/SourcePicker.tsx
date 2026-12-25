@@ -8,7 +8,7 @@ import {
   type SearchConfidence,
 } from '@nomad/core';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Tappable, Text } from '@nomad/ui';
+import { Icon, Tappable, Text } from '@nomad/ui';
 import { useState } from 'react';
 import { Platform, View } from 'react-native';
 
@@ -140,9 +140,12 @@ export function PickCard(props: {
           {pickSummary(r, t)}
         </Text>
         {warnings.map((w, i) => (
-          <Text key={i} testID={`make-pick-warning-${i}`} className="rounded bg-gold/10 p-2 text-sm text-gold">
-            {`⚠ ${w}`}
-          </Text>
+          <View key={i} className="flex-row items-start gap-2 rounded bg-gold/10 p-2">
+            <Icon name="warning-outline" size={16} tone="gold" />
+            <Text testID={`make-pick-warning-${i}`} className="flex-1 text-sm text-gold">
+              {w}
+            </Text>
+          </View>
         ))}
       </Tappable>
       <Tappable
