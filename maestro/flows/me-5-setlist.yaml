@@ -135,3 +135,39 @@ tags:
 - assertVisible:
     id: "setlist-count"
     text: "2 songs"
+# Phase 7: Remove is in the row's ⋯ menu, immediate, with "Removed · Undo"; Undo puts the song back in its place.
+- tapOn:
+    id: "setlist-item-menu-1"
+- extendedWaitUntil:
+    visible:
+      id: "song-menu-remove"
+    timeout: 10000
+- takeScreenshot: ${ME_SHOTS}/me-5-row-menu
+- tapOn:
+    id: "song-menu-remove"
+- extendedWaitUntil:
+    visible:
+      id: "setlist-undo"
+    timeout: 10000
+- assertVisible:
+    id: "setlist-count"
+    text: "1 song"
+- tapOn:
+    id: "setlist-undo"
+- extendedWaitUntil:
+    visible:
+      id: "setlist-count"
+      text: "2 songs"
+    timeout: 10000
+- assertVisible:
+    text: ".*Starlight.*"
+    above:
+      text: ".*Hello.*"
+- runScript:
+    file: ../scripts/stack.js
+    env:
+      ACTION: setlists-assert
+      DECIDE_STACK: ${DECIDE_STACK}
+      EXPECT_NAME: "Friday"
+      EXPECT_TITLES: "Starlight,Hello"
+      EXPECT_COUNT: "1"

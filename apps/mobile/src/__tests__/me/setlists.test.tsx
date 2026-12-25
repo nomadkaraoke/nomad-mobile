@@ -1,6 +1,7 @@
 // setlists: list, detail, add-to-setlist sheet, reorder (Phase 4a, B11).
 import * as decide from '@nomad/api-decide';
-import { fireEvent, screen, waitFor, within } from '@testing-library/react-native';
+import { toast as uiToast } from '@nomad/ui';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 import { Alert, Platform } from 'react-native';
 import { renderRouter } from 'expo-router/testing-library';
 
@@ -208,6 +209,21 @@ describe('setlist detail', () => {
     fireEvent.press(screen.getByTestId('setlist-item-menu-1'));
     fireEvent.press(await screen.findByTestId('song-menu-remove'));
     await waitFor(() => expect(queuedFor(SEED)?.items.map((x) => x.title)).toEqual(['Song 1', 'Song 3']));
+  });
+
+  it('Remove says "Removed" with Undo, and Undo puts the song back where it was', async () => {
+    const show = jest.spyOn(uiToast, 'show');
+    renderRouter(appRoutes(), { initialUrl: `/me/setlists/${SEED}` });
+    await screen.findByTestId('setlist-item-0');
+    fireEvent.press(screen.getByTestId('setlist-item-menu-1'));
+    fireEvent.press(await screen.findByTestId('song-menu-remove'));
+    await waitFor(() => expect(queuedFor(SEED)?.items).toHaveLength(2));
+    const { message, action } = show.mock.calls.at(-1)![0];
+    expect(message).toBe('Removed');
+    expect(action).toMatchObject({ label: 'Undo', testID: 'setlist-undo' });
+    act(() => action!.onPress());
+    await waitFor(() => expect(queuedFor(SEED)?.items.map((x) => x.title)).toEqual(['Song 1', 'Song 2', 'Song 3']));
+    show.mockRestore();
   });
 
   it('shows Make it only for songs without a karaoke version', async () => {

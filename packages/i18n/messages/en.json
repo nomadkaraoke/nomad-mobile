@@ -267,9 +267,7 @@
       "key": "Key: {value}",
       "crowd": "Crowd-pleaser",
       "edit": "Edit",
-      "remove": "Remove",
-      "removeTitle": "Remove this record?",
-      "removeBody": "It will no longer count as sung."
+      "remove": "Remove"
     },
     "crowd": {
       "bucket": {
@@ -2230,7 +2228,11 @@
     },
     "toast": {
       "saved": "Saved",
-      "unsaved": "No longer saved"
+      "unsaved": "No longer saved",
+      "removed": "Removed",
+      "undo": "Undo",
+      "addedTo": "Added to {name}",
+      "removedFrom": "Removed from {name}"
     }
   },
   "push": {

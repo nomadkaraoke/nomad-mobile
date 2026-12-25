@@ -1,7 +1,7 @@
 import type { PlaylistItemOut } from '@nomad/api-decide';
 import { isolate, useTranslations } from '@nomad/i18n';
 import { Ionicons } from '@expo/vector-icons';
-import { Button, Chip, colors, List, MenuRow, Sheet, Tappable, Text } from '@nomad/ui';
+import { Button, Chip, colors, List, MenuRow, Sheet, Tappable, Text, useToast } from '@nomad/ui';
 import { router, Stack, useLocalSearchParams, type Href } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, Alert, View } from 'react-native';
@@ -16,6 +16,9 @@ import { SetlistSearchSheet } from '../../../me/SetlistSearchSheet';
 import { useSetlists } from '../../../me/useSetlists';
 import { useAfterDismiss } from '../../../ui/useAfterDismiss';
 
+/** How long "Removed · Undo" stays. */
+const UNDO_MS = 6_000;
+
 /** A setlist song as Me's row menu takes it, with the item it came from (Remove and Make it need it). */
 type MenuItem = { item: PlaylistItemOut; artist: string; title: string; song_key?: string };
 
@@ -29,7 +32,9 @@ export default function SetlistScreen() {
   const tc = useTranslations('common');
   const { id } = useLocalSearchParams<{ id: string }>();
   const signedIn = useAuth((s) => s.state.status === 'signedIn');
-  const { setlists, loading, renameSetlist, setItems, addSongs, removeItem, deleteSetlist } = useSetlists();
+  const { setlists, loading, renameSetlist, setItems, addSongs, removeItem, restoreItem, deleteSetlist } = useSetlists();
+  const toast = useToast();
+  const tm = useTranslations('me.toast');
   const list = setlists.find((s) => s.id === id);
   const [renaming, setRenaming] = useState(false);
   const [adding, setAdding] = useState(false);
@@ -76,6 +81,19 @@ export default function SetlistScreen() {
     useMakeIntent.getState().set(s.song_key ? identifiedIntent({ artist: s.artist, title: s.title, song_key: s.song_key }) : typedIntent({ artist: s.artist, title: s.title, editedFields: [] }));
     if (signedIn) router.push('/make/new');
     else openSignIn('/make/new');
+  };
+
+  /** Remove is immediate (no confirm): the toast's Undo puts the song back where it was, through the same outbox. */
+  const remove = (item: PlaylistItemOut) => {
+    const index = items.findIndex((x) => x.item_id === item.item_id);
+    const song = { artist: item.artist, title: item.title, song_key: item.song_key ?? null };
+    removeItem(list.id, item.item_id);
+    toast.show({
+      message: tm('removed'),
+      testID: 'setlist-removed-toast',
+      duration: UNDO_MS,
+      action: { label: tm('undo'), testID: 'setlist-undo', onPress: () => restoreItem(list.id, index, song) },
+    });
   };
 
   const move = (i: number, by: -1 | 1) =>
@@ -197,7 +215,7 @@ export default function SetlistScreen() {
         song={menu}
         onClose={() => setMenu(null)}
         onMake={menu && needsMake(menu.item) ? (m) => make(m.item) : undefined}
-        remove={{ label: t('removeFrom'), onPress: (m) => removeItem(list.id, m.item.item_id) }}
+        remove={{ label: t('removeFrom'), onPress: (m) => remove(m.item) }}
       />
       <SetlistNameSheet visible={renaming} initial={list.name} title={t('renameTitle')} onSave={(name) => renameSetlist(list.id, name)} onClose={() => setRenaming(false)} />
       <SetlistSearchSheet
