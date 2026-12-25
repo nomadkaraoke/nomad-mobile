@@ -36,11 +36,23 @@ const NOTE_TIMEOUT_MS = 20_000;
 export const SING_MS = 30_000;
 const PITCH_INTERVAL_MS = 1000 / 15;
 
+/** The level meter's scale: −60 dBFS (a quiet room) reads 0 and −12 dBFS (singing close to the phone) reads 1. */
+const LEVEL_FLOOR_DB = -60;
+const LEVEL_CEILING_DB = -12;
+
+/** A frame's RMS (0..1 of full scale) as a 0..1 meter level, on a decibel scale so quiet sounds still show. */
+export function levelFromRms(rms: number): number {
+  if (!(rms > 0)) return 0;
+  const db = 20 * Math.log10(rms);
+  return Math.min(1, Math.max(0, (db - LEVEL_FLOOR_DB) / (LEVEL_CEILING_DB - LEVEL_FLOOR_DB)));
+}
+
 type Setters = {
   initialSource: PitchSource;
   setStep: (s: VoiceStep) => void;
   setPhase: (p: VoicePhase) => void;
   setLivePitch: (m: number | null) => void;
+  setLevel: (level: number) => void;
   setHeld: (h: HeldNote[]) => void;
   setStepHeldCount: (n: number) => void;
   setResult: (r: VoiceResult | null) => void;
@@ -53,6 +65,7 @@ function createMachine({
   setStep,
   setPhase,
   setLivePitch,
+  setLevel,
   setHeld,
   setStepHeldCount,
   setResult,
@@ -132,6 +145,8 @@ function createMachine({
     if (now - r.lastPitchAt >= PITCH_INTERVAL_MS) {
       r.lastPitchAt = now;
       setLivePitch(v ? v.midi : null);
+      // Every listening frame moves the meter, voiced or not: it shows the mic hears something before a note is found.
+      setLevel(levelFromRms(f.rms));
     }
   };
   const framer = createFramer(onFrame);
@@ -365,6 +380,7 @@ export function useVoiceTest(source: PitchSource) {
   const [step, setStep] = useState<VoiceStep>('intro');
   const [phase, setPhase] = useState<VoicePhase>('quiet');
   const [livePitch, setLivePitch] = useState<number | null>(null);
+  const [level, setLevel] = useState(0);
   const [held, setHeld] = useState<HeldNote[]>([]);
   const [stepHeldCount, setStepHeldCount] = useState(0);
   const [result, setResult] = useState<VoiceResult | null>(null);
@@ -378,6 +394,7 @@ export function useVoiceTest(source: PitchSource) {
       setStep,
       setPhase,
       setLivePitch,
+      setLevel,
       setHeld,
       setStepHeldCount,
       setResult,
@@ -398,6 +415,8 @@ export function useVoiceTest(source: PitchSource) {
     step,
     phase,
     livePitch,
+    /** The mic's input level, 0..1, from the latest listening frame. Only meaningful while `phase` is 'listening'. */
+    level,
     held,
     result,
     /** Date.now() when sing capture started (and its SING_MS timer with it); null otherwise. */
