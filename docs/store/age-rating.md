@@ -24,7 +24,7 @@ Check the wording against the live forms when filling them in: Apple reworked it
 | Parental controls (in-app) | No | |
 | Age assurance (in-app) | No | |
 | Unrestricted web access | **No** | The app opens specific pages in the in-app browser: web checkout (Stripe), Spotify / Apple / ListenBrainz help pages, the MusicKit connect page, YouTube links. There's no address bar or open browsing. The only WebView is our own YouTube player page for the voice session. |
-| User-generated content | **No** (Andrew to confirm, see below) | Survey notes and the karaoke log are private to the user. At a Nomad night, the name you sing under (and a friend's or duet partner's name) shows on the host's queue, the venue screen and other singers' duet picker. That's a display name on a queue the host moderates (the host can rename or remove anyone), not content shared between users. |
+| User-generated content | **No** (decided 2026-12-25, see below) | Survey notes and the karaoke log are private to the user. At a Nomad night, the name you sing under (and a friend's or duet partner's name) shows on the host's queue, the venue screen and other singers' duet picker. That's a display name on a queue the host moderates (the host can rename or remove anyone), not content shared between users. |
 | Messaging and chat | No | No user-to-user messages. "Text me when I'm up" is a one-way SMS from the host's system. |
 | Advertising | No | |
 | Profanity or crude humor | **Infrequent / Mild** | Lyrics of real songs |
@@ -40,18 +40,19 @@ Check the wording against the live forms when filling them in: Apple reworked it
 | Medical or treatment information | None | The voice type is entertainment, not a medical assessment |
 | Health or wellness topics | None | Warm-up and posture tips in the voice session are singing tips; answer None |
 | Simulated gambling | None | |
-| Contests | None | Tips can move a singer's next song up a little at a Nomad night. That's a host's perk, not a contest or prize. |
+| Contests | None | (On Android, tips can move a singer's next song up a little at a Nomad night. That's a host's perk, not a contest or prize.) |
 | Gambling (real money) | No | |
 | Loot boxes | No | |
 
 **Expected result: 13+** (mild, infrequent mature themes). If Apple's calculator gives 9+, accept it;
 don't answer down to get it.
 
-**On user-generated content:** if the answer is "Yes", Guideline 1.2 then expects a way to filter
+**On user-generated content:** decided "No" on 2026-12-25. Apple's definition is "broad distribution of content created by users
+as a component of the app's intended user experience"; a first name on a queue the host runs isn't that. If the answer were "Yes", Guideline 1.2 then expects a way to filter
 content, report it and block people. The host already moderates the queue (rename, remove), but the app
 has no report or block button. Answering "No" is defensible because names only show at a physical event
 the host runs. If App Review pushes back, the fallback is a "Report this name to the host" action on the
-duet picker. Andrew decides.
+duet picker. Google's question is broader ("interact or exchange content"), so the Play answer below stays Yes, limited.
 
 ## Google Play (IARC questionnaire)
 
