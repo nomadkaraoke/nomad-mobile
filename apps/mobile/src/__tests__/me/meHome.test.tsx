@@ -119,11 +119,13 @@ describe('Me home', () => {
     expect(screen.queryByTestId('me-claim')).toBeNull();
   });
 
-  it('profile card: voice CTA and connect CTA with nothing set up; manage opens the music profile', async () => {
+  it('profile card: with nothing set up, one prompt with the two steps side by side; manage opens the music profile', async () => {
     renderRouter(appRoutes(), { initialUrl: '/me' });
     const card = await screen.findByTestId('me-profile-card');
-    expect(within(card).getByTestId('me-profile-voice-cta')).toBeTruthy();
-    expect(await within(card).findByTestId('me-profile-connect')).toBeTruthy();
+    const setup = await within(card).findByTestId('me-profile-setup');
+    expect(setup).toHaveTextContent(/Finish your profile/);
+    expect(within(setup).getByTestId('me-profile-voice-cta')).toHaveTextContent('Find your voice range');
+    expect(within(setup).getByTestId('me-profile-connect')).toHaveTextContent('Connect your music');
     fireEvent.press(within(card).getByTestId('me-profile-manage'));
     expect(await screen.findByTestId('profile-screen')).toBeTruthy();
   });
@@ -144,6 +146,19 @@ describe('Me home', () => {
     expect(await within(card).findByTestId('me-profile-source-spotify', { includeHiddenElements: true })).toBeTruthy();
     expect(within(card).queryByTestId('me-profile-known')).toBeNull();
     expect(within(card).getByTestId('me-profile-sung')).toHaveTextContent(/8/);
+  });
+
+  it('profile card: with a voice but no music, only the Connect step is offered, as one row', async () => {
+    useVoiceStore.getState().save({
+      lowMidi: 45, highMidi: 69, comfortLow: 48, comfortHigh: 66, voiceType: 'baritone', voiceTypeBetween: null,
+      register: null, confidence: 'high', method: 'mic', measuredAt: '2026-10-01T00:00:00Z',
+    });
+    renderRouter(appRoutes(), { initialUrl: '/me' });
+    const card = await screen.findByTestId('me-profile-card');
+    expect(await within(card).findByTestId('me-profile-connect')).toBeTruthy();
+    expect(within(card).queryByTestId('me-profile-setup')).toBeNull();
+    expect(within(card).queryByTestId('me-profile-voice-cta')).toBeNull();
+    expect(within(card).getByTestId('me-profile-keys')).toBeTruthy();
   });
 
   it('profile card: songs known comes from decide (deduped), and is hidden when decide does not send it', async () => {

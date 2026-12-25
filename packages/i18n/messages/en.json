@@ -2137,7 +2137,15 @@
       "topArtist": "Top artist: {artist}",
       "mostSung": "Most sung: {song} ({count}×)",
       "greatShare": "{percent}% went great",
-      "statsEmpty": "Nothing sung yet. Mark a song as sung to start your stats."
+      "statsEmpty": "Nothing sung yet. Mark a song as sung to start your stats.",
+      "statSongs": "{count, plural, one {song} other {songs}}",
+      "statPerformances": "{count, plural, one {performance} other {performances}}",
+      "statNights": "{count, plural, one {night} other {nights}}",
+      "statVenues": "{count, plural, one {venue} other {venues}}",
+      "topArtistLabel": "Top artist",
+      "mostSungLabel": "Most sung",
+      "mostSungValue": "{song} ({count}×)",
+      "profilePrompt": "Finish your profile to get picks that fit you"
     },
     "allSongs": "All your songs",
     "songs": {
