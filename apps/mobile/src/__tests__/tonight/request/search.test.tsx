@@ -247,7 +247,7 @@ describe('compact rows (web v0.143) with a one-tap Request (web v0.145, no confi
     expect(screen.getByTestId('tonight-version-1-0-class')).toHaveTextContent('Cover band');
     expect(screen.getByTestId('tonight-version-0-0-brand')).toHaveTextContent('Brand 1');
     expect(screen.getByTestId('tonight-version-0-0-preview')).toBeTruthy();
-    expect(screen.getByTestId('tonight-result-versions-0')).toHaveTextContent('Choose from 3 versions →');
+    expect(screen.getByTestId('tonight-result-versions-0')).toHaveTextContent('Choose from 3 versions');
     expect(screen.queryByTestId('tonight-result-versions-1')).toBeNull();
     expect(screen.queryByText(/reliable|Almost always|Definitely|YouTube downloads/i)).toBeNull();
     expect(screen.queryByText(/Community|Commercial/)).toBeNull();

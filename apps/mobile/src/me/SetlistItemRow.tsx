@@ -67,8 +67,8 @@ export function SetlistItemRow({ item, index: i, count, editing, onMove, onMenu 
       actions={
         editing ? (
           <>
-            <ArrowButton testID={`setlist-item-up-${i}`} glyph="▲" label={t('up', { song: name })} disabled={i === 0} onPress={() => onMove(-1)} />
-            <ArrowButton testID={`setlist-item-down-${i}`} glyph="▼" label={t('down', { song: name })} disabled={i === count - 1} onPress={() => onMove(1)} />
+            <ArrowButton testID={`setlist-item-up-${i}`} direction="up" label={t('up', { song: name })} disabled={i === 0} onPress={() => onMove(-1)} />
+            <ArrowButton testID={`setlist-item-down-${i}`} direction="down" label={t('down', { song: name })} disabled={i === count - 1} onPress={() => onMove(1)} />
           </>
         ) : undefined
       }

@@ -10,7 +10,7 @@ export type MissingCardProps = {
   onMake: () => void;
 };
 
-/** "🎵 No karaoke version yet · Title — Artist · Make it →" (spec §4.1 outcome 2, kjbox D13). */
+/** "No karaoke version yet · Title — Artist · Make it" (spec §4.1 outcome 2, kjbox D13). */
 export function MissingCard({ song, offline, onMake }: MissingCardProps) {
   const t = useTranslations('discover');
   return (

@@ -1,6 +1,6 @@
 import { KjboxError, setSongConsent, updateMe, type Song } from '@nomad/api-kjbox';
 import { useTranslations } from '@nomad/i18n';
-import { Tappable, Text } from '@nomad/ui';
+import { Icon, Tappable, Text } from '@nomad/ui';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
@@ -25,7 +25,7 @@ export const showsConsent = (song: Song): boolean =>
   song.request.status !== 'cancelled';
 
 /**
- * 📷 "OK to post / Don't post" on one of the singer's own songs (spec §4.1 consent, ruling E6-R4): only when the host
+ * "OK to post / Don't post" on one of the singer's own songs (spec §4.1 consent, ruling E6-R4): only when the host
  * asks (`features.ask_photo_consent`), never on friend songs. Taps settle for 600 ms and send one PUT, and only when
  * the value differs from what the box already has (A.95: one singer's 11 taps in 10 s hit 429s). Turning yes into no
  * on a sung song asks "Just this song" / "Nothing from tonight".
@@ -154,8 +154,9 @@ function ConsentButton({ song, m }: { song: Song; m: ManageContextValue }) {
         accessibilityState={{ checked: ok }}
         accessibilityLabel={ok ? t('yesLabel') : t('noLabel')}
         onPress={tap}
-        className={`min-h-11 justify-center self-start rounded-md border px-3 ${ok ? 'border-success' : 'border-border'}`}
+        className={`min-h-11 flex-row items-center gap-1.5 self-start rounded-md border px-3 ${ok ? 'border-success' : 'border-border'}`}
       >
+        <Icon name="camera-outline" tone={ok ? 'success' : 'text'} />
         <Text className={ok ? 'font-semibold text-success' : 'font-semibold'}>{ok ? t('yes') : t('no')}</Text>
       </Tappable>
       {asking ? (

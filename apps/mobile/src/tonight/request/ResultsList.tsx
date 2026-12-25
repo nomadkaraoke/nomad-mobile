@@ -1,6 +1,6 @@
 import type { SearchSong, SearchVersion } from '@nomad/api-kjbox';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Tappable, Text } from '@nomad/ui';
+import { Icon, Tappable, Text } from '@nomad/ui';
 import { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 
@@ -138,11 +138,12 @@ export function ResultsList({
                 accessibilityRole="button"
                 accessibilityState={{ expanded: open }}
                 onPress={arm.guard(() => toggle(k))}
-                className="self-start"
+                className="flex-row items-center gap-1 self-start"
               >
                 <Text variant="label" className="text-primary">
                   {open ? t('hideVersions') : t('versionsToggle', { count })}
                 </Text>
+                <Icon name={open ? 'chevron-up' : 'chevron-down'} size={16} tone="primary" />
               </Tappable>
             ) : null}
             {open

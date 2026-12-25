@@ -1,6 +1,6 @@
 import type { ArtistTitle } from '@nomad/api-kjbox';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Tappable, Text } from '@nomad/ui';
+import { Icon, Tappable, Text } from '@nomad/ui';
 import { ActivityIndicator, View } from 'react-native';
 
 import type { Correction } from './useKjboxSearch';
@@ -16,7 +16,7 @@ export type CorrectionBannerProps = {
 };
 
 /**
- * Auto-correct (A.29, only after an empty search): "Checking the spelling…", then "✓ Corrected to X — you typed …"
+ * Auto-correct (A.29, only after an empty search): "Checking the spelling…", then "Corrected to X — you typed …"
  * with Undo (and back), or "Did you mean…?" chips when it's ambiguous.
  */
 export function CorrectionBanner({ resolving, correction, undone, onUndo, onRedo, alternatives, onAlternative }: CorrectionBannerProps) {
@@ -33,9 +33,16 @@ export function CorrectionBanner({ resolving, correction, undone, onUndo, onRedo
     const song = t('songByArtist', { title: isolate(correction.corrected.title), artist: isolate(correction.corrected.artist) });
     return (
       <View testID="tonight-correction" className="gap-1 rounded-xl border border-success/40 bg-success/10 p-3">
-        <Text testID="tonight-correction-text">
-          {undone ? t('usingTyped', { typed: isolate(correction.typed) }) : t('correctedTo', { song, typed: isolate(correction.typed) })}
-        </Text>
+        <View className="flex-row items-start gap-2">
+          {undone ? null : (
+            <View className="pt-0.5">
+              <Icon name="checkmark-circle" tone="success" />
+            </View>
+          )}
+          <Text testID="tonight-correction-text" className="flex-1">
+            {undone ? t('usingTyped', { typed: isolate(correction.typed) }) : t('correctedTo', { song, typed: isolate(correction.typed) })}
+          </Text>
+        </View>
         <Tappable
           testID={undone ? 'tonight-correction-redo' : 'tonight-correction-undo'}
           accessibilityRole="button"

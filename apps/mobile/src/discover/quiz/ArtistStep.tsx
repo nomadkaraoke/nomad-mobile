@@ -1,7 +1,7 @@
 import { searchArtists, type ArtistSearchResult } from '@nomad/api-decide';
 import { cycleAffinity, type Affinity, type ArtistIds } from '@nomad/core';
 import { useTranslations } from '@nomad/i18n';
-import { colors, Tappable, Text, TextField } from '@nomad/ui';
+import { colors, Icon, Tappable, Text, TextField } from '@nomad/ui';
 import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 
@@ -14,13 +14,16 @@ const MIN_CHARS = 2;
 
 const norm = (s: string) => s.trim().toLowerCase();
 
-/** "✓ Like" / "♥ Love" on a picked artist. */
+/** A check and "Like", or a heart and "Love", on a picked artist. */
 function Badge({ affinity }: { affinity: Affinity }) {
   const t = useTranslations('quiz');
   return (
-    <Text className={`text-xs font-bold ${affinity === 'love' ? 'text-primary' : 'text-text'}`}>
-      {affinity === 'love' ? t('badgeLove') : t('badgeLike')}
-    </Text>
+    <View className="flex-row items-center gap-1">
+      <Icon name={affinity === 'love' ? 'heart' : 'checkmark'} size={16} tone={affinity === 'love' ? 'primary' : 'text'} />
+      <Text className={`text-xs font-bold ${affinity === 'love' ? 'text-primary' : 'text-text'}`}>
+        {affinity === 'love' ? t('badgeLove') : t('badgeLike')}
+      </Text>
+    </View>
   );
 }
 

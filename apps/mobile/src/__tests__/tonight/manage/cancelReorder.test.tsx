@@ -79,7 +79,7 @@ describe('reorder (A.57, ruling E6-R3)', () => {
     expect(reorderable(songs()).map((r) => r.item)).toEqual([{ id: 1 }, { entry_id: 77 }, { id: 3 }]);
   });
 
-  it('▲/▼ with row numbers; polling pauses while editing; one reorder call; "✓ New order saved"', async () => {
+  it('up/down arrows with row numbers; polling pauses while editing; one reorder call; "New order saved"', async () => {
     api.getMe.mockResolvedValue(me({ songs: songs() }));
     api.reorder.mockResolvedValue(requestResult({ source_type: 'reorder' }));
     showNight(night);
@@ -99,7 +99,7 @@ describe('reorder (A.57, ruling E6-R3)', () => {
 
     fireEvent.press(screen.getByTestId('tonight-reorder-save'));
     fireEvent.press(screen.getByTestId('tonight-reorder-save'));
-    expect(await screen.findByTestId('tonight-notice')).toHaveTextContent('✓ New order saved');
+    expect(await screen.findByTestId('tonight-notice')).toHaveTextContent('New order saved');
     expect(api.reorder).toHaveBeenCalledTimes(1);
     expect(api.reorder).toHaveBeenCalledWith('2121', [{ entry_id: 77 }, { id: 3 }, { id: 1 }], night.nightId);
     expect(useEditingStore.getState().editing).toBe(false);

@@ -1,6 +1,6 @@
 import type { Song } from '@nomad/api-kjbox';
 import { useTranslations } from '@nomad/i18n';
-import { Tappable, Text } from '@nomad/ui';
+import { Icon, Tappable, Text } from '@nomad/ui';
 import { useState } from 'react';
 import { View } from 'react-native';
 
@@ -8,7 +8,7 @@ import { SongRow } from './SongRow';
 import { songKey } from './model';
 
 /**
- * "✓ Already sung tonight (N)", collapsed by default; sung rows are read-only (actions would 409, A.50), except
+ * "Already sung tonight (N)", collapsed by default; sung rows are read-only (actions would 409, A.50), except
  * "How did it go?" (spec §6.3) on songs logged to the singer (non-null history_id), which reopens the survey.
  */
 export function SungTonight({ songs, onSurvey }: { songs: Song[]; onSurvey?: (song: Song) => void }) {
@@ -25,9 +25,10 @@ export function SungTonight({ songs, onSurvey }: { songs: Song[]; onSurvey?: (so
         accessibilityLabel={label}
         accessibilityState={{ expanded: open }}
         onPress={() => setOpen((o) => !o)}
-        className="min-h-11 justify-center"
+        className="min-h-11 flex-row items-center gap-1.5"
       >
-        <Text className="font-semibold text-success">{label}</Text>
+        <Icon name="checkmark-circle" tone="success" />
+        <Text className="flex-1 font-semibold text-success">{label}</Text>
       </Tappable>
       {open
         ? songs.map((s) => (

@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { Version } from '@nomad/api-decide';
 import { useTranslations } from '@nomad/i18n';
-import { colors, Tappable, Text, useToast } from '@nomad/ui';
+import { colors, Icon, Tappable, Text, useToast } from '@nomad/ui';
 import * as Clipboard from 'expo-clipboard';
 import { useState } from 'react';
 import { Share, View } from 'react-native';
@@ -52,8 +52,9 @@ function VersionRow({ v, index, openUrl }: { v: Version; index: number; openUrl:
             testID={`version-row-${index}-youtube`}
             accessibilityRole="link"
             onPress={() => openUrl(url)}
-            className="min-h-11 justify-center px-2"
+            className="min-h-11 flex-row items-center gap-1 px-2"
           >
+            <Icon name="play" size={16} tone="primary" />
             <Text variant="label" className="text-primary">
               {t('youtube')}
             </Text>

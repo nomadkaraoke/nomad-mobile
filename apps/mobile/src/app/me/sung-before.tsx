@@ -1,6 +1,6 @@
 import { libraryKey, normalize } from '@nomad/core';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Button, List, Tappable, Text, TextField } from '@nomad/ui';
+import { Button, Icon, List, Tappable, Text, TextField } from '@nomad/ui';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { View } from 'react-native';
@@ -11,8 +11,6 @@ import { useLibrary } from '../../me/useLibrary';
 import { artistLabel, useLogStore } from '../../tonight/log/logStore';
 
 const MAX_SEARCH_ROWS = 20;
-/** The tick on a picked row (a glyph, not words). */
-const CHECK_MARK = '✓';
 
 /** Every word of the query appears in the song's artist or title (normalized: case, accents, punctuation). */
 const matches = (words: string[], s: { artist: string; title: string }) => {
@@ -119,7 +117,7 @@ export default function SungBeforeScreen() {
                 checked ? 'border-primary bg-primary/15' : 'border-border bg-card'
               } ${already ? 'opacity-60' : ''}`}
             >
-              <Text className="w-5 text-primary">{checked ? CHECK_MARK : ''}</Text>
+              <View className="w-5">{checked ? <Icon name="checkmark" tone="primary" /> : null}</View>
               <Text className="flex-1" numberOfLines={2}>
                 {t('songValue', { title: isolate(c.title), artist: isolate(artistLabel(c.artist, tu('unknownArtist'))) })}
               </Text>

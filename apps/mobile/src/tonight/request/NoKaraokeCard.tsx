@@ -10,7 +10,7 @@ export type NoKaraokeCardProps = {
   onMake: () => void;
 };
 
-/** "🎵 No karaoke version yet · Title — Artist · Make it now" on a confident identification (A.31). */
+/** "No karaoke version yet · Title — Artist · Make it now" on a confident identification (A.31). */
 export function NoKaraokeCard({ song, offerMake, onMake }: NoKaraokeCardProps) {
   const t = useTranslations('tonight.request');
   return (
