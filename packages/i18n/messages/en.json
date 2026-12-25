@@ -2155,7 +2155,7 @@
         "rated": "Best rated",
         "az": "A to Z"
       },
-      "feelLabel": "Your rating",
+      "feelLabel": "How it went",
       "feel": {
         "great": "Great",
         "ok": "OK",
@@ -2179,7 +2179,12 @@
       "offline": "You're offline. Showing the songs saved on this phone.",
       "loadError": "Couldn't load your songs.",
       "count": "{count, plural, one {# song} other {# songs}}",
-      "menuOpen": "More options for {title}"
+      "menuOpen": "More options for {title}",
+      "sortChip": "Sort: {value}",
+      "filters": "Filters",
+      "filtersCount": "Filters ({count})",
+      "clearFilters": "Clear",
+      "showSongs": "{count, plural, =0 {No songs match} one {Show # song} other {Show # songs}}"
     },
     "getMade": {
       "title": "Get this made",

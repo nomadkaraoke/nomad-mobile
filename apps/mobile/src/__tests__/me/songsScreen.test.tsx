@@ -48,7 +48,13 @@ it('lists every song, most-sung first, and offers only the vibes in use', async 
   expect(await screen.findByTestId('me-song-2')).toBeTruthy();
   expect(screen.getByTestId('me-song-0')).toHaveTextContent(/Zed/);
   expect(screen.getByTestId('me-song-2')).toHaveTextContent(/Yak/);
-  expect(screen.getByTestId('me-songs-vibe-party')).toBeTruthy();
+  // The list starts under the search field and one control row; every other filter is in the sheet.
+  expect(screen.queryByTestId('me-songs-vibe-party')).toBeNull();
+  expect(screen.getByTestId('me-songs-sort')).toHaveTextContent(/Most sung/);
+  expect(screen.getByTestId('me-songs-filters')).toHaveTextContent('Filters');
+  expect(screen.getByTestId('me-songs-add-past').props.accessibilityLabel).toBe("Add songs I've sung");
+  fireEvent.press(screen.getByTestId('me-songs-filters'));
+  expect(await screen.findByTestId('me-songs-vibe-party')).toBeTruthy();
   expect(screen.getByTestId('me-songs-vibe-ballad')).toBeTruthy();
   expect(screen.queryByTestId('me-songs-vibe-duet')).toBeNull();
 });
@@ -70,15 +76,32 @@ it('filters (feel, often, mood, vibe, saved), searches and sorts', async () => {
     expect(screen.queryByTestId('me-song-1')).toBeNull();
     fireEvent.press(screen.getByTestId(chip));
   };
+  // The two quick chips sit on the screen.
   only('me-songs-feel-great', /Zed/);
+  only('me-songs-saved', /Zed/);
+  // The rest are in the Filters sheet and apply as they are tapped; the button counts them and Show says how many.
+  fireEvent.press(screen.getByTestId('me-songs-filters'));
+  await screen.findByTestId('me-songs-filters-show');
+  expect(screen.getByTestId('me-songs-filters-show')).toHaveTextContent('Show 3 songs');
+  expect(screen.getByTestId('me-songs-filters-clear').props.accessibilityState).toMatchObject({ disabled: true });
   only('me-songs-often-unsung', /Yak/);
   only('me-songs-mood-happy', /Zed/);
   only('me-songs-vibe-ballad', /Xi/);
-  only('me-songs-saved', /Zed/);
+  only('me-songs-sheet-feel-great', /Zed/);
+  fireEvent.press(screen.getByTestId('me-songs-often-unsung'));
+  fireEvent.press(screen.getByTestId('me-songs-feel-unrated'));
+  expect(screen.getByTestId('me-songs-filters')).toHaveTextContent('Filters (2)');
+  expect(screen.getByTestId('me-songs-filters-show')).toHaveTextContent('Show 1 song');
+  fireEvent.press(screen.getByTestId('me-songs-filters-clear'));
+  expect(screen.getByTestId('me-songs-filters')).toHaveTextContent('Filters');
+  expect(screen.getByTestId('me-songs-filters-show')).toHaveTextContent('Show 3 songs');
+  fireEvent.press(screen.getByTestId('me-songs-filters-show'));
   fireEvent.changeText(screen.getByTestId('me-songs-search'), 'bravo');
   expect(screen.getByTestId('me-song-0')).toHaveTextContent(/Yak/);
   fireEvent.changeText(screen.getByTestId('me-songs-search'), '');
-  fireEvent.press(screen.getByTestId('me-songs-sort-az'));
+  fireEvent.press(screen.getByTestId('me-songs-sort'));
+  fireEvent.press(await screen.findByTestId('me-songs-sort-az'));
+  expect(screen.getByTestId('me-songs-sort')).toHaveTextContent(/A to Z/);
   expect(screen.getByTestId('me-song-0')).toHaveTextContent(/Zed/);
   expect(screen.getByTestId('me-song-2')).toHaveTextContent(/Xi/);
 });
@@ -86,7 +109,8 @@ it('filters (feel, often, mood, vibe, saved), searches and sorts', async () => {
 it('an uncatalogued row opens its history page; a catalogued one opens the song page', async () => {
   renderRouter({ ...appRoutes(), 'song/[id]': () => <View testID="song-stub" /> }, { initialUrl: '/me/songs' });
   await screen.findByTestId('me-song-2');
-  fireEvent.press(screen.getByTestId('me-songs-sort-az'));
+  fireEvent.press(screen.getByTestId('me-songs-sort'));
+  fireEvent.press(await screen.findByTestId('me-songs-sort-az'));
   fireEvent.press(screen.getByTestId('me-song-2'));
   expect(await screen.findByTestId('history-title')).toHaveTextContent(/Xi/);
 });

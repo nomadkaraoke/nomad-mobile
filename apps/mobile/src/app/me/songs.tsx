@@ -1,7 +1,8 @@
 import type { MeSong } from '@nomad/core';
 import { queryLibrary } from '@nomad/core';
 import { useTranslations } from '@nomad/i18n';
-import { List, Tappable, Text } from '@nomad/ui';
+import { Ionicons } from '@expo/vector-icons';
+import { colors, List, Tappable, Text } from '@nomad/ui';
 import { router, Stack, type Href } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
@@ -15,7 +16,10 @@ import { useOffline } from '../../net/useOffline';
 
 const VIBE_ORDER = ['party', 'ballad', 'warm_up', 'duet', 'emotional', 'rock_out', 'singalong'];
 
-/** Me -> All your songs: everything you've sung, saved or put on a setlist, with search, sort and filters. */
+/**
+ * Me -> All your songs: everything you've sung, saved or put on a setlist. Search, one control row (Sort, Filters,
+ * Saved, Great) and the list; "Add songs I've sung" is the + in the header.
+ */
 export default function SongsScreen() {
   const t = useTranslations('me.songs');
   const offline = useOffline();
@@ -46,8 +50,8 @@ export default function SongsScreen() {
       <Stack.Screen
         options={{
           headerRight: () => (
-            <Tappable testID="me-songs-add-past" accessibilityRole="button" accessibilityLabel={t('addPast')} onPress={() => router.push('/me/sung-before' as Href)} className="min-h-11 justify-center px-2">
-              <Text className="font-semibold text-primary">{t('addPast')}</Text>
+            <Tappable testID="me-songs-add-past" accessibilityRole="button" accessibilityLabel={t('addPast')} onPress={() => router.push('/me/sung-before' as Href)} className="h-11 w-11 items-center justify-center">
+              <Ionicons name="add" size={26} color={colors.text} />
             </Tappable>
           ),
         }}
@@ -57,6 +61,8 @@ export default function SongsScreen() {
           {t('offline')}
         </Text>
       ) : null}
+      {/* Above the list, not its header: the controls stay put while the songs scroll. */}
+      <SongsFilters value={filter} onChange={setFilter} vibesInUse={vibesInUse} resultCount={rows.length} />
       <List<MeSong>
         testID="me-songs-list"
         data={rows}
@@ -66,7 +72,6 @@ export default function SongsScreen() {
             <CollectionRow song={s} index={i} onMenu={setMenu} />
           </View>
         )}
-        ListHeaderComponent={<SongsFilters value={filter} onChange={setFilter} vibesInUse={vibesInUse} />}
         ListEmptyComponent={empty}
       />
       <MeSongMenu song={menu} onClose={() => setMenu(null)} />

@@ -237,6 +237,15 @@ appId: com.nomadkaraoke.mobile
 - takeScreenshot: ${TOUR_SHOTS}/me-16-songs-great
 - tapOn:
     id: "me-songs-feel-great"
+- tapOn:
+    id: "me-songs-filters"
+- extendedWaitUntil:
+    visible:
+      id: "me-songs-filters-show"
+    timeout: 10000
+- takeScreenshot: ${TOUR_SHOTS}/me-16b-songs-filter-sheet
+- tapOn:
+    id: "me-songs-filters-show"
 - scrollUntilVisible:
     element:
       id: "me-song-4"
@@ -274,8 +283,10 @@ appId: com.nomadkaraoke.mobile
 - openLink: "nomadkaraoke://me/songs"
 - extendedWaitUntil:
     visible:
-      id: "me-songs-sort-az"
+      id: "me-songs-sort"
     timeout: 20000
+- tapOn:
+    id: "me-songs-sort"
 - tapOn:
     id: "me-songs-sort-az"
 # A to Z ignores a leading "A", so this one sorts under V, near the end.
