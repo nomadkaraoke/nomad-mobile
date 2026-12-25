@@ -58,7 +58,11 @@
     "artistsRemoveA11y": "Alisin ang {artist}",
     "artistsRemoveGlyph": "×",
     "artistsSeeAll": "{count, plural, one {Tingnan lahat (#)} other {Tingnan lahat (#)}}",
-    "artistsSearch": "Maghanap ng artist"
+    "artistsSearch": "Maghanap ng artist",
+    "signedOutHistory": "Listahan ng mga kinanta mo at kung kamusta ang kinalabasan.",
+    "signedOutPicks": "Mga rekomendadong kanta na babagay sa panlasa at boses mo.",
+    "signedOutSetlists": "Mga setlist na handa na para sa susunod mong tugtugan o gimik.",
+    "signedOutTitle": "I-save ang bawat kantang kinakanta mo"
   },
   "common": {
     "error": "May nagkaproblema.",
@@ -105,7 +109,21 @@
     "tooManyCodes": "Masyadong maraming hiniling na code, subukan muli mamaya",
     "resend": "Magpadala ng bagong code",
     "sheetTitleGeneric": "Mag-sign in sa Nomad Karaoke",
-    "or": "o"
+    "or": "o",
+    "appleRelayToast": "Itinago mo ang iyong email gamit ang Apple, kaya bago itong account. Hindi ito nakakonekta sa dati mong account sa nomadkaraoke.com.",
+    "reason": {
+      "creditsBody": "Kaparehong account at credits sa nomadkaraoke.com.",
+      "genericBody": "Kaparehong account sa nomadkaraoke.com.",
+      "makeTitle": "Mag-sign in para gumawa ng mga karaoke video",
+      "meBody": "Ang iyong history, mga setlist, at boses, sa kahit anong device.",
+      "meTitle": "Mag-sign in para i-save ang iyong mga kanta",
+      "picksBody": "Tandaan namin ang mga gusto mo at ang mga nakanta mo na.",
+      "tonightBody": "Mag-request ng mga kanta at maabisuhan kapag ikaw na. Naka-save para sa iyo ang bawat kantang kinakanta mo.",
+      "tonightTitle": "Mag-sign in para sumali ngayong gabi",
+      "creditsTitle": "Mag-sign in para bumili ng mga credit",
+      "picksTitle": "Mag-sign in para makuha ang iyong mga napili"
+    },
+    "close": "Isara"
   },
   "song": {
     "artistLabel": "Artist",
@@ -239,7 +257,9 @@
     "release": "Release:",
     "titleMatch": "Tugma ang pamagat",
     "youtubeFallbackHint": "Nahanap ang kanta sa YouTube? I-paste ang link at gagawin naming karaoke video iyon.",
-    "categoryCount": "{label} ({count})"
+    "categoryCount": "{label} ({count})",
+    "pickDetails": "Mga Detalye",
+    "pickDetailsHide": "Itago ang mga detalye"
   },
   "makeTab": {
     "emptyTitle": "Wala pang nagagawa",
@@ -249,7 +269,10 @@
     "loadFailed": "Hindi ma-load ang iyong mga kanta.",
     "findSong": "Maghanap ng kanta",
     "refreshFailed": "Hindi ma-refresh. Hilahin pababa para subukang muli.",
-    "loading": "Nilo-load ang mga kanta mo…"
+    "loading": "Nilo-load ang mga kanta mo…",
+    "signedOutBody": "Pumili ng kanta at gagawin namin ang video, may lyrics sa screen at tinanggal ang lead vocals.",
+    "signedOutFree": "Libre ang una mo.",
+    "signedOutTitle": "Gawing karaoke video ang anumang kanta"
   },
   "tonight": {
     "title": "Ngayong Gabi",
@@ -305,7 +328,7 @@
       "namePlaceholder": "Ang iyong unang pangalan",
       "nameTitle": "Ano ang dapat itawag sa 'yo ng host?",
       "notStarted": "Hindi pa nagsisimula ang night ngayong gabi. Subukan ulit kapag nagbukas na ng requests ang host.",
-      "signIn": "Mag-sign in para sumali sa night ngayong gabi.",
+      "signIn": "Mag-sign in para sumali ngayong gabi.",
       "switchBody": "Kasalukuyan ka nang nasa ibang night. Aalis ka ba roon at sasali rito?",
       "switchConfirm": "Lumipat sa night na ito",
       "switchKeep": "Manatili kung nasaan ako",
@@ -793,7 +816,11 @@
     },
     "store": {
       "awaitingApproval": "Naghihintay ng pag-apruba. Lalabas ang iyong mga credit kapag naaprubahan na ang pagbili."
-    }
+    },
+    "eachSave": "{price} bawat isa · Makatipid nang {percent}%",
+    "needForSong": "Kailangan mo ng {needed, plural, one {# credit} other {# credits}} para gawin ang {title}",
+    "needGeneric": "Kailangan mo ng {needed, plural, one {# credit} other {# credits}} para gumawa ng video",
+    "negativeBalance": "Ang balanse mo ay {balance} dahil na-refund ang isang binili matapos magamit ang mga credit nito. Bumili ng {needed} o higit pang credits para makagawa ng bagong video."
   },
   "duration": {
     "body": "Ang track na ito ay {duration} ang haba, kaya ang kabuuang halaga nito ay {total, plural, one {# credit} other {# credits}} (karagdagang {extra}).",
@@ -834,7 +861,26 @@
     "keepTrying": "Subukan pa rin",
     "stalledBody": "Maaaring offline ang source ng track na ito ngayon. Madalas naman itong bumabalik agad: puwede naming ipagpatuloy ang pagsubok nang hanggang isang oras, o puwede kang pumili ng ibang audio sa website.",
     "stalledBodyExtended": "Sinubukan namin nang paulit-ulit, ngunit offline pa rin ang source ng track na ito. Puwede mong subukang muli, o pumili ng ibang audio sa website.",
-    "stalledTitle": "Sinusubukan pa rin naming ma-access ang audio source"
+    "stalledTitle": "Sinusubukan pa rin naming ma-access ang audio source",
+    "canClose": "Puwede mo nang isara ang app. Sasabihan ka namin kapag handa na ito.",
+    "canCloseNoPush": "Puwede mo nang isara ang app. Bumalik na lang dito para makita kung handa na ito.",
+    "loading": "Nilo-load ang kantang ito…",
+    "makingTitle": "Ginagawa ang iyong video",
+    "mayAskLyrics": "Maaari ka naming hilingang i-check ang lyrics bago ito matapos.",
+    "stepOf": "Hakbang {step} ng {total} · {label}",
+    "stepState": {
+      "current": "{label}, kasalukuyang ginagawa",
+      "done": "{label}, tapos na",
+      "todo": "{label}, hindi pa nasisimulan"
+    },
+    "stepsDone": {
+      "lyrics": "Nai-sync ang lyrics",
+      "video": "Nagawa ang video",
+      "youtube": "Na-post sa YouTube",
+      "audio": "Nakuha na ang audio",
+      "separated": "Nahiwalay na ang vocals"
+    },
+    "starting": "Sinisimulan na…"
   },
   "ready": {
     "archived": "Nai-archive na ang video na ito. Mag-request na gawin itong muli mula sa website.",
@@ -851,7 +897,9 @@
     "saved": "Nai-save sa Photos",
     "share": "I-share",
     "savedGallery": "Nai-save na sa iyong gallery",
-    "notReady": "Hindi pa handa ang video na ito. Makikita mo ito sa {tab} tab kapag tapos na."
+    "notReady": "Hindi pa handa ang video na ito. Makikita mo ito sa {tab} tab kapag tapos na.",
+    "giveToKj": "Ibigay ang link na ito sa iyong KJ.",
+    "heading": "Handa na ang iyong karaoke video"
   },
   "discover": {
     "describeLabel": "Ilarawan ang kanta",
@@ -1041,7 +1089,10 @@
     "signInForPicksAction": "Mag-sign in",
     "menuSaved": "Nai-save na",
     "menuAddToSetlist": "Idagdag sa setlist",
-    "menuMarkSung": "Markahan bilang nakanta na"
+    "menuMarkSung": "Markahan bilang nakanta na",
+    "signInCardAction": "Kunin ang mga napiling kanta para sa akin",
+    "signInCardBody": "Sabihin sa amin ang mga gusto mo at pipili kami ng mga kanta para sa iyo.",
+    "signInCardTitle": "Maghanap ng mga kantang magugustuhan mong kantahin"
   },
   "review": {
     "discard": "I-discard ang aking mga edit",
@@ -1279,7 +1330,8 @@
     "skip": "Laktawan",
     "songSearchLabel": "Maghanap ng kanta",
     "songValue": "{title} · {artist}",
-    "suggestionsNone": "Walang mga mungkahi sa ngayon. Maghanap ng artist sa itaas, o laktawan ang hakbang na ito."
+    "suggestionsNone": "Walang mga mungkahi sa ngayon. Maghanap ng artist sa itaas, o laktawan ang hakbang na ito.",
+    "close": "Isara"
   },
   "connect": {
     "appleExport": "Walang subscription sa Apple Music? I-import na lang ang iyong play history",
@@ -2180,6 +2232,9 @@
     "retryPartWay": "May nagkaproblema habang pinoproseso ito. Pakisubukang muli — magpapatuloy ang pagbura kung saan ito natigil.",
     "row": "I-delete ang account",
     "signedOutBody": "Naka-sign out ka na. Kung kabubura mo lang ng iyong account, tuluyan na itong nabura. Kung hindi naman, mag-sign in at subukang muli.",
-    "title": "I-delete ang iyong account"
+    "title": "I-delete ang iyong account",
+    "askBody": "Hindi na ito mababawi.",
+    "askBodyCredits": "{count, plural, one {Mawawala ang # credit mo. Hindi na ito mababawi.} other {Mawawala ang # credits mo. Hindi na ito mababawi.}}",
+    "askTitle": "I-delete ang iyong account?"
   }
 }

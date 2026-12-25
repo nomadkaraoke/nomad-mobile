@@ -210,7 +210,10 @@
     },
     "menuSaved": "Saved",
     "menuAddToSetlist": "Add to setlist",
-    "menuMarkSung": "Mark as sung"
+    "menuMarkSung": "Mark as sung",
+    "signInCardTitle": "Find songs you'll love singing",
+    "signInCardBody": "Tell us what you like and we'll pick songs for you.",
+    "signInCardAction": "Get my picks"
   },
   "song": {
     "artistLabel": "Artist",
@@ -286,7 +289,21 @@
     "network": "Couldn't connect. Check your connection and try again.",
     "resend": "Send a new code",
     "resent": "We sent a new code to {email}.",
-    "or": "or"
+    "or": "or",
+    "close": "Close",
+    "appleRelayToast": "You hid your email with Apple, so this is a new account. It is not linked to an existing nomadkaraoke.com account.",
+    "reason": {
+      "makeTitle": "Sign in to make karaoke videos",
+      "tonightTitle": "Sign in to join tonight",
+      "tonightBody": "Request songs and get told when you're up. Every song you sing is saved for you.",
+      "picksTitle": "Sign in to get your picks",
+      "picksBody": "We'll remember what you like and what you've sung.",
+      "meTitle": "Sign in to keep your songs",
+      "meBody": "Your history, setlists and voice, on any device.",
+      "creditsTitle": "Sign in to buy credits",
+      "creditsBody": "Same account and credits as nomadkaraoke.com.",
+      "genericBody": "Same account as nomadkaraoke.com."
+    }
   },
   "account": {
     "signIn": "Sign in",
@@ -347,7 +364,11 @@
     "appleMusicDisconnect": "Disconnect Apple Music",
     "appleMusicFailed": "Couldn't reach Apple Music. Check your connection and try again.",
     "appleMusicDenied": "Nomad Karaoke doesn't have access to Apple Music. Turn it on in Settings › Nomad Karaoke › Media & Apple Music, then try again.",
-    "appleMusicNoSubscription": "Apple Music didn't share your library. Connecting needs an Apple Music subscription."
+    "appleMusicNoSubscription": "Apple Music didn't share your library. Connecting needs an Apple Music subscription.",
+    "signedOutTitle": "Keep every song you sing",
+    "signedOutHistory": "A history of what you've sung and how it went.",
+    "signedOutSetlists": "Setlists ready for your next night out.",
+    "signedOutPicks": "Song picks that fit your taste and your voice."
   },
   "tonight": {
     "title": "Tonight",
@@ -849,7 +870,7 @@
     "join": {
       "title": "Join tonight",
       "loading": "Finding tonight's night…",
-      "signIn": "Sign in to join tonight's night.",
+      "signIn": "Sign in to join tonight.",
       "signInButton": "Sign in",
       "badCode": "That code isn't tonight's. Check the code on the host's screen and try again.",
       "notStarted": "Tonight's night hasn't started yet. Try again once the host opens requests.",
@@ -875,7 +896,10 @@
     "findSong": "Find a song",
     "loading": "Loading your songs…",
     "loadFailed": "Couldn't load your songs.",
-    "refreshFailed": "Couldn't refresh. Pull down to try again."
+    "refreshFailed": "Couldn't refresh. Pull down to try again.",
+    "signedOutTitle": "Turn any song into a karaoke video",
+    "signedOutBody": "Pick a song and we make the video, with the lyrics on screen and the lead vocals taken out.",
+    "signedOutFree": "Your first one's free."
   },
   "make": {
     "searching": "Finding the best audio…",
@@ -957,7 +981,9 @@
       "spotify": "Spotify",
       "youtube": "YouTube",
       "other": "Other"
-    }
+    },
+    "pickDetails": "Details",
+    "pickDetailsHide": "Hide details"
   },
   "credits": {
     "title": "Buy credits",
@@ -983,7 +1009,11 @@
     },
     "store": {
       "awaitingApproval": "Waiting for approval. Your credits will appear once the purchase is approved."
-    }
+    },
+    "negativeBalance": "Your balance is {balance} because a purchase was refunded after its credits were used. Buy {needed} or more credits to make a new video.",
+    "needForSong": "You need {needed, plural, one {# credit} other {# credits}} to make {title}",
+    "needGeneric": "You need {needed, plural, one {# credit} other {# credits}} to make a video",
+    "eachSave": "{price} each · Save {percent}%"
   },
   "jobs": {
     "untitled": "Untitled song",
@@ -1012,7 +1042,26 @@
       "lyrics": "Syncing lyrics",
       "video": "Making the video",
       "youtube": "Posting to YouTube"
-    }
+    },
+    "stepOf": "Step {step} of {total} · {label}",
+    "starting": "Starting…",
+    "canClose": "You can close the app. We'll notify you when it's ready.",
+    "canCloseNoPush": "You can close the app. Check back here to see when it's ready.",
+    "stepsDone": {
+      "audio": "Got the audio",
+      "separated": "Separated the vocals",
+      "lyrics": "Synced the lyrics",
+      "video": "Made the video",
+      "youtube": "Posted to YouTube"
+    },
+    "stepState": {
+      "done": "{label}, done",
+      "current": "{label}, in progress",
+      "todo": "{label}, not started"
+    },
+    "makingTitle": "Making your video",
+    "mayAskLyrics": "We may ask you to check the lyrics before it's finished.",
+    "loading": "Loading this song…"
   },
   "duration": {
     "title": "Confirm cost",
@@ -1041,7 +1090,9 @@
     "archived": "This video has been archived. Ask for it to be re-made from the website.",
     "downloadFailed": "Couldn't download the video. Try again.",
     "play": "Play video",
-    "notReady": "This video isn't ready yet. You'll find it on the {tab} tab when it's done."
+    "notReady": "This video isn't ready yet. You'll find it on the {tab} tab when it's done.",
+    "heading": "Your karaoke video is ready",
+    "giveToKj": "Give this link to your KJ."
   },
   "review": {
     "title": "Review",
@@ -1279,7 +1330,8 @@
     "skip": "Skip",
     "next": "Next",
     "finish": "Finish",
-    "submitError": "Couldn't save your answers. Try again."
+    "submitError": "Couldn't save your answers. Try again.",
+    "close": "Close"
   },
   "connect": {
     "errors": {
@@ -2180,6 +2232,9 @@
     "doneBody": "Your account is gone, and this phone has been cleared.",
     "signedOutTitle": "You've been signed out",
     "signedOutBody": "You've been signed out. If you just deleted your account, it's gone. Otherwise sign in and try again.",
-    "ok": "OK"
+    "ok": "OK",
+    "askTitle": "Delete your account?",
+    "askBody": "This can't be undone.",
+    "askBodyCredits": "{count, plural, one {You'll lose # credit. This can't be undone.} other {You'll lose # credits. This can't be undone.}}"
   }
 }

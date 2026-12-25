@@ -58,7 +58,11 @@
     "artistsRemoveA11y": "Usuń wykonawcę {artist}",
     "artistsRemoveGlyph": "×",
     "artistsSeeAll": "{count, plural, one {Zobacz wszystkich (#)} few {Zobacz wszystkich (#)} many {Zobacz wszystkich (#)} other {Zobacz wszystkich (#)}}",
-    "artistsSearch": "Znajdź wykonawcę"
+    "artistsSearch": "Znajdź wykonawcę",
+    "signedOutHistory": "Historia tego, co śpiewasz i jak Ci poszło.",
+    "signedOutPicks": "Propozycje piosenek dopasowane do Twojego gustu i głosu.",
+    "signedOutSetlists": "Setlisty gotowe na Twój kolejny wieczór.",
+    "signedOutTitle": "Zachowaj każdą zaśpiewaną piosenkę"
   },
   "common": {
     "error": "Coś poszło nie tak.",
@@ -105,7 +109,21 @@
     "tooManyCodes": "Zbyt wiele próśb o kod. Spróbuj ponownie za chwilę.",
     "resend": "Wyślij nowy kod",
     "sheetTitleGeneric": "Zaloguj się do Nomad Karaoke",
-    "or": "lub"
+    "or": "lub",
+    "appleRelayToast": "Twój adres e-mail został ukryty przez Apple, więc powstało nowe konto. Nie jest ono połączone z istniejącym kontem na nomadkaraoke.com.",
+    "reason": {
+      "creditsBody": "To samo konto i kredyty co na nomadkaraoke.com.",
+      "genericBody": "To samo konto co na nomadkaraoke.com.",
+      "makeTitle": "Zaloguj się, aby tworzyć wideo karaoke",
+      "meBody": "Twoja historia, setlisty i głos na dowolnym urządzeniu.",
+      "meTitle": "Zaloguj się, aby zachować swoje piosenki",
+      "picksBody": "Zapamiętamy, co lubisz i co masz już na swoim koncie.",
+      "tonightBody": "Zamawiaj piosenki i dowiedz się, kiedy nadejdzie Twoja kolej. Każdy Twój występ zostanie zapisany.",
+      "tonightTitle": "Zaloguj się, aby dołączyć dziś wieczorem",
+      "creditsTitle": "Zaloguj się, aby kupić kredyty",
+      "picksTitle": "Zaloguj się, aby otrzymać propozycje"
+    },
+    "close": "Zamknij"
   },
   "song": {
     "artistLabel": "Wykonawca",
@@ -239,7 +257,9 @@
     "release": "Wydanie:",
     "titleMatch": "Dopasowanie tytułu",
     "youtubeFallbackHint": "Piosenka znaleziona na YouTube? Wklej link, a zrobimy z niego wideo karaoke.",
-    "categoryCount": "{label} ({count})"
+    "categoryCount": "{label} ({count})",
+    "pickDetails": "Szczegóły",
+    "pickDetailsHide": "Ukryj szczegóły"
   },
   "makeTab": {
     "emptyTitle": "Jeszcze nic tu nie ma",
@@ -249,7 +269,10 @@
     "loadFailed": "Nie udało się wczytać Twoich utworów.",
     "findSong": "Znajdź piosenkę",
     "refreshFailed": "Nie udało się odświeżyć. Przeciągnij w dół, aby spróbować ponownie.",
-    "loading": "Ładowanie twoich piosenek…"
+    "loading": "Ładowanie twoich piosenek…",
+    "signedOutBody": "Wybierz piosenkę, a my przygotujemy wideo z tekstem na ekranie i usuniętym wokalem prowadzącym.",
+    "signedOutFree": "Twoje pierwsze wideo jest za darmo.",
+    "signedOutTitle": "Zmień dowolną piosenkę w wideo karaoke"
   },
   "tonight": {
     "title": "Dziś wieczorem",
@@ -305,7 +328,7 @@
       "namePlaceholder": "Twoje imię",
       "nameTitle": "Jak ma Cię wywołać prowadzący?",
       "notStarted": "Dzisiejsza impreza jeszcze się nie zaczęła. Spróbuj ponownie, gdy prowadzący otworzy zamawianie piosenek.",
-      "signIn": "Zaloguj się, aby dołączyć do dzisiejszej imprezy.",
+      "signIn": "Zaloguj się, aby dołączyć dziś wieczorem.",
       "switchBody": "Bierzesz już udział w innej imprezie. Opuścić ją i dołączyć do tej?",
       "switchConfirm": "Przełącz na tę imprezę",
       "switchKeep": "Zostań tu, gdzie jestem",
@@ -793,7 +816,11 @@
     },
     "store": {
       "awaitingApproval": "Oczekiwanie na zatwierdzenie. Twoje kredyty pojawią się, gdy tylko zakup zostanie zatwierdzony."
-    }
+    },
+    "eachSave": "{price} za szt. · Oszczędzasz {percent}%",
+    "needForSong": "Potrzebujesz {needed, plural, one {# kredytu} few {# kredytów} many {# kredytów} other {# kredytu}}, aby utworzyć {title}",
+    "needGeneric": "Potrzebujesz {needed, plural, one {# kredytu} few {# kredytów} many {# kredytów} other {# kredytu}}, aby utworzyć wideo",
+    "negativeBalance": "Stan Twojego konta wynosi {balance}, ponieważ zakup został zwrócony po wykorzystaniu kredytów. Kup co najmniej {needed} kredytów, aby utworzyć nowe wideo."
   },
   "duration": {
     "body": "Ten utwór trwa {duration}, więc kosztuje łącznie {total, plural, one {# kredyt} few {# kredyty} many {# kredytów} other {# kredytów}} ({extra} więcej).",
@@ -834,7 +861,26 @@
     "keepTrying": "Próbuj dalej",
     "stalledBody": "Źródło tego utworu może być teraz niedostępne. Zwykle szybko wraca: możemy ponawiać próby przez maksymalnie godzinę albo możesz wybrać inne audio na stronie.",
     "stalledBodyExtended": "Próbowaliśmy, ale źródło tego utworu nadal jest niedostępne. Możesz ponowić próbę lub wybrać inne audio na stronie.",
-    "stalledTitle": "Nadal próbujemy połączyć się ze źródłem audio"
+    "stalledTitle": "Nadal próbujemy połączyć się ze źródłem audio",
+    "canClose": "Możesz zamknąć aplikację. Powiadomimy Cię, gdy wszystko będzie gotowe.",
+    "canCloseNoPush": "Możesz zamknąć aplikację. Zajrzyj tu później, aby sprawdzić, czy jest gotowe.",
+    "loading": "Wczytywanie piosenki…",
+    "makingTitle": "Tworzymy Twoje wideo",
+    "mayAskLyrics": "Przed zakończeniem możemy poprosić Cię o sprawdzenie tekstu.",
+    "stepOf": "Krok {step} z {total} · {label}",
+    "stepState": {
+      "current": "{label}, w toku",
+      "done": "{label}, gotowe",
+      "todo": "{label}, nierozpoczęte"
+    },
+    "stepsDone": {
+      "lyrics": "Zsynchronizowano tekst",
+      "video": "Utworzono wideo",
+      "youtube": "Opublikowano na YouTube",
+      "audio": "Pobrano dźwięk",
+      "separated": "Wyizolowano wokal"
+    },
+    "starting": "Uruchamianie…"
   },
   "ready": {
     "archived": "To wideo zostało zarchiwizowane. Poproś o jego ponowne utworzenie na stronie internetowej.",
@@ -851,7 +897,9 @@
     "saved": "Zapisano w Zdjęciach",
     "share": "Udostępnij",
     "savedGallery": "Zapisano w Twojej galerii",
-    "notReady": "To wideo nie jest jeszcze gotowe. Znajdziesz je w zakładce {tab}, gdy będzie gotowe."
+    "notReady": "To wideo nie jest jeszcze gotowe. Znajdziesz je w zakładce {tab}, gdy będzie gotowe.",
+    "giveToKj": "Przekaż ten link swojemu KJ-owi.",
+    "heading": "Twoje wideo karaoke jest gotowe"
   },
   "discover": {
     "describeLabel": "Opisz piosenkę",
@@ -1041,7 +1089,10 @@
     "signInForPicksAction": "Zaloguj się",
     "menuSaved": "Zapisano",
     "menuAddToSetlist": "Dodaj do playlisty",
-    "menuMarkSung": "Oznacz jako zaśpiewane"
+    "menuMarkSung": "Oznacz jako zaśpiewane",
+    "signInCardAction": "Pokaż moje propozycje",
+    "signInCardBody": "Powiedz nam, co lubisz, a dobierzemy piosenki dla Ciebie.",
+    "signInCardTitle": "Odkryj piosenki, które pokochasz śpiewać"
   },
   "review": {
     "discard": "Odrzuć moje zmiany",
@@ -1279,7 +1330,8 @@
     "skip": "Pomiń",
     "songSearchLabel": "Znajdź piosenkę",
     "songValue": "{title} · {artist}",
-    "suggestionsNone": "Brak propozycji w tej chwili. Wyszukaj wykonawcę powyżej lub pomiń ten krok."
+    "suggestionsNone": "Brak propozycji w tej chwili. Wyszukaj wykonawcę powyżej lub pomiń ten krok.",
+    "close": "Zamknij"
   },
   "connect": {
     "appleExport": "Nie masz subskrypcji Apple Music? Zamiast tego zaimportuj swoją historię odtwarzania",
@@ -2180,6 +2232,9 @@
     "retryPartWay": "Coś poszło nie tak w trakcie. Spróbuj ponownie — usuwanie zostanie wznowione od miejsca, w którym zostało przerwane.",
     "row": "Usuń konto",
     "signedOutBody": "Wylogowano Cię. Jeśli właśnie usunięto Twoje konto, to już go nie ma. W przeciwnym razie zaloguj się i spróbuj ponownie.",
-    "title": "Usuń konto"
+    "title": "Usuń konto",
+    "askBody": "Tej operacji nie można cofnąć.",
+    "askBodyCredits": "{count, plural, one {Stracisz # kredyt. Tej operacji nie można cofnąć.} few {Stracisz # kredyty. Tej operacji nie można cofnąć.} many {Stracisz # kredytów. Tej operacji nie można cofnąć.} other {Stracisz # kredytu. Tej operacji nie można cofnąć.}}",
+    "askTitle": "Usunąć konto?"
   }
 }

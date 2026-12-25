@@ -58,7 +58,11 @@
     "artistsRemoveA11y": "Alih keluar {artist}",
     "artistsRemoveGlyph": "×",
     "artistsSeeAll": "{count, plural, other {Lihat semua (#)}}",
-    "artistsSearch": "Cari artis"
+    "artistsSearch": "Cari artis",
+    "signedOutHistory": "Rekod lagu yang telah anda nyanyikan dan prestasinya.",
+    "signedOutPicks": "Pilihan lagu yang sesuai dengan citarasa dan suara anda.",
+    "signedOutSetlists": "Senarai lagu sedia ada untuk malam karaoke anda yang seterusnya.",
+    "signedOutTitle": "Simpan setiap lagu yang anda nyanyikan"
   },
   "common": {
     "error": "Sesuatu telah berlaku masalah.",
@@ -105,7 +109,21 @@
     "tooManyCodes": "Terlalu banyak kod diminta, cuba lagi sebentar lagi.",
     "resend": "Hantar kod baharu",
     "sheetTitleGeneric": "Log masuk ke Nomad Karaoke",
-    "or": "atau"
+    "or": "atau",
+    "appleRelayToast": "Anda telah menyembunyikan e-mel anda melalui Apple, jadi ini ialah akaun baharu. Ia tidak dipautkan dengan akaun nomadkaraoke.com sedia ada.",
+    "reason": {
+      "creditsBody": "Akaun dan kredit yang sama seperti nomadkaraoke.com.",
+      "genericBody": "Akaun yang sama seperti nomadkaraoke.com.",
+      "makeTitle": "Log masuk untuk menghasilkan video karaoke",
+      "meBody": "Rekod lagu, senarai lagu dan suara anda, di mana-mana peranti.",
+      "meTitle": "Log masuk untuk menyimpan lagu anda",
+      "picksBody": "Kami akan ingati lagu kegemaran anda dan apa yang telah anda nyanyikan.",
+      "tonightBody": "Minta lagu dan dapatkan pemberitahuan apabila giliran anda tiba. Setiap lagu yang dinyanyikan disimpan untuk anda.",
+      "tonightTitle": "Log masuk untuk menyertai malam ini",
+      "creditsTitle": "Log masuk untuk membeli kredit",
+      "picksTitle": "Log masuk untuk mendapatkan pilihan anda"
+    },
+    "close": "Tutup"
   },
   "song": {
     "artistLabel": "Artis",
@@ -239,7 +257,9 @@
     "release": "Keluaran:",
     "titleMatch": "Tajuk sepadan",
     "youtubeFallbackHint": "Jumpa lagu di YouTube? Tampal pautan dan kami akan buatkan video karaoke daripadanya.",
-    "categoryCount": "{label} ({count})"
+    "categoryCount": "{label} ({count})",
+    "pickDetails": "Butiran",
+    "pickDetailsHide": "Sembunyikan butiran"
   },
   "makeTab": {
     "emptyTitle": "Belum ada yang dibuat",
@@ -249,7 +269,10 @@
     "loadFailed": "Tidak dapat memuatkan lagu anda.",
     "findSong": "Cari lagu",
     "refreshFailed": "Gagal menyegar semula. Tarik ke bawah untuk mencuba lagi.",
-    "loading": "Memuatkan lagu anda…"
+    "loading": "Memuatkan lagu anda…",
+    "signedOutBody": "Pilih lagu dan kami akan hasilkan video, lengkap dengan lirik pada skrin dan vokal utama dipadamkan.",
+    "signedOutFree": "Video pertama anda adalah percuma.",
+    "signedOutTitle": "Tukarkan mana-mana lagu menjadi video karaoke"
   },
   "tonight": {
     "title": "Malam Ini",
@@ -305,7 +328,7 @@
       "namePlaceholder": "Nama pertama anda",
       "nameTitle": "Apakah nama yang ingin dipanggil oleh hos?",
       "notStarted": "Sesi malam ini belum bermula lagi. Cuba lagi setelah hos membuka permintaan lagu.",
-      "signIn": "Log masuk untuk menyertai sesi malam ini.",
+      "signIn": "Log masuk untuk menyertai malam ini.",
       "switchBody": "Anda sudah berada dalam sesi malam yang lain. Tinggalkan sesi tersebut dan sertai sesi ini?",
       "switchConfirm": "Tukar ke sesi ini",
       "switchKeep": "Kekal di sesi semasa",
@@ -793,7 +816,11 @@
     },
     "store": {
       "awaitingApproval": "Menunggu kelulusan. Kredit anda akan dipaparkan sebaik sahaja pembelian diluluskan."
-    }
+    },
+    "eachSave": "{price} setiap satu · Jimat {percent}%",
+    "needForSong": "Anda perlukan {needed, plural, one {# kredit} other {# kredit}} untuk menghasilkan {title}",
+    "needGeneric": "Anda perlukan {needed, plural, one {# kredit} other {# kredit}} untuk menghasilkan video",
+    "negativeBalance": "Baki anda ialah {balance} kerana pembelian telah dibayar balik selepas kredit digunakan. Beli {needed} atau lebih kredit untuk menghasilkan video baharu."
   },
   "duration": {
     "body": "Trek ini berdurasi {duration}, jadi jumlah kosnya ialah {total, plural, other {# kredit}} ({extra} lagi).",
@@ -834,7 +861,26 @@
     "keepTrying": "Terus mencuba",
     "stalledBody": "Sumber trek ini mungkin berada di luar talian sekarang. Ia biasanya pulih tidak lama lagi: kami boleh terus mencuba sehingga satu jam, atau anda boleh memilih audio lain di tapak web.",
     "stalledBodyExtended": "Kami sudah mencuba berulang kali, tetapi sumber trek ini masih di luar talian. Anda boleh terus mencuba lagi, atau memilih audio lain di tapak web.",
-    "stalledTitle": "Kami masih cuba menyambung ke sumber audio"
+    "stalledTitle": "Kami masih cuba menyambung ke sumber audio",
+    "canClose": "Anda boleh tutup aplikasi. Kami akan beritahu anda apabila ia sudah siap.",
+    "canCloseNoPush": "Anda boleh tutup aplikasi. Semak semula di sini untuk melihat bila ia siap.",
+    "loading": "Memuatkan lagu ini…",
+    "makingTitle": "Sedang menghasilkan video anda",
+    "mayAskLyrics": "Kami mungkin meminta anda menyemak lirik sebelum ia siap sepenuhnya.",
+    "stepOf": "Langkah {step} daripada {total} · {label}",
+    "stepState": {
+      "current": "{label}, sedang diproses",
+      "done": "{label}, selesai",
+      "todo": "{label}, belum bermula"
+    },
+    "stepsDone": {
+      "lyrics": "Lirik disegerakkan",
+      "video": "Video dihasilkan",
+      "youtube": "Dimuat naik ke YouTube",
+      "audio": "Audio sedia ada",
+      "separated": "Vokal telah diasingkan"
+    },
+    "starting": "Memulakan…"
   },
   "ready": {
     "archived": "Video ini telah diarkibkan. Buat permintaan di laman web untuk menghasilkannya semula.",
@@ -851,7 +897,9 @@
     "saved": "Disimpan ke Foto",
     "share": "Kongsi",
     "savedGallery": "Disimpan ke galeri anda",
-    "notReady": "Video ini belum siap lagi. Anda boleh mencarinya di tab {tab} setelah selesai."
+    "notReady": "Video ini belum siap lagi. Anda boleh mencarinya di tab {tab} setelah selesai.",
+    "giveToKj": "Berikan pautan ini kepada KJ anda.",
+    "heading": "Video karaoke anda sudah siap"
   },
   "discover": {
     "describeLabel": "Huraikan lagu tersebut",
@@ -1041,7 +1089,10 @@
     "signInForPicksAction": "Log masuk",
     "menuSaved": "Disimpan",
     "menuAddToSetlist": "Tambah ke setlist",
-    "menuMarkSung": "Tandakan sebagai pernah dinyanyikan"
+    "menuMarkSung": "Tandakan sebagai pernah dinyanyikan",
+    "signInCardAction": "Dapatkan pilihan saya",
+    "signInCardBody": "Beritahu kami lagu kegemaran anda dan kami akan pilihkan lagu khas untuk anda.",
+    "signInCardTitle": "Cari lagu yang pasti anda gemar nyanyikan"
   },
   "review": {
     "discard": "Buang suntingan saya",
@@ -1279,7 +1330,8 @@
     "skip": "Langkau",
     "songSearchLabel": "Cari lagu",
     "songValue": "{title} · {artist}",
-    "suggestionsNone": "Tiada cadangan buat masa ini. Cari artis di atas, atau langkau langkah ini."
+    "suggestionsNone": "Tiada cadangan buat masa ini. Cari artis di atas, atau langkau langkah ini.",
+    "close": "Tutup"
   },
   "connect": {
     "appleExport": "Tiada langganan Apple Music? Import sejarah pendengaran anda sebagai ganti",
@@ -2180,6 +2232,9 @@
     "retryPartWay": "Terdapat masalah di pertengahan proses. Sila cuba lagi — proses pemadaman akan bersambung dari tempat ia terhenti.",
     "row": "Padam akaun",
     "signedOutBody": "Anda telah dilog keluar. Jika anda baru sahaja memadamkan akaun anda, akaun tersebut telah tiada. Jika tidak, sila log masuk dan cuba lagi.",
-    "title": "Padam akaun anda"
+    "title": "Padam akaun anda",
+    "askBody": "Tindakan ini tidak boleh dibuat asal.",
+    "askBodyCredits": "{count, plural, one {Anda akan kehilangan # kredit. Tindakan ini tidak boleh dibuat asal.} other {Anda akan kehilangan # kredit. Tindakan ini tidak boleh dibuat asal.}}",
+    "askTitle": "Padam akaun anda?"
   }
 }

@@ -58,7 +58,11 @@
     "artistsRemoveA11y": "移除 {artist}",
     "artistsRemoveGlyph": "×",
     "artistsSeeAll": "{count, plural, other {查看全部 (#)}}",
-    "artistsSearch": "查找歌手"
+    "artistsSearch": "查找歌手",
+    "signedOutHistory": "记录你唱过的每首歌以及现场表现。",
+    "signedOutPicks": "精选契合你品味与音色的歌曲。",
+    "signedOutSetlists": "为你下一次欢唱之夜准备好的歌单。",
+    "signedOutTitle": "留存你唱过的每一首歌"
   },
   "common": {
     "error": "出错了。",
@@ -105,7 +109,21 @@
     "tooManyCodes": "获取验证码过于频繁，请稍后再试",
     "resend": "重新发送验证码",
     "sheetTitleGeneric": "登录 Nomad Karaoke",
-    "or": "或"
+    "or": "或",
+    "appleRelayToast": "你通过 Apple 隐藏了真实邮箱，因此系统创建了新账号。该账号未与现有的 nomadkaraoke.com 账号绑定。",
+    "reason": {
+      "creditsBody": "与 nomadkaraoke.com 账号及积分通用。",
+      "genericBody": "与 nomadkaraoke.com 账号通用。",
+      "makeTitle": "登录以制作卡拉OK视频",
+      "meBody": "在任意设备上查看你的记录、歌单和声音档案。",
+      "meTitle": "登录以保存你的歌曲",
+      "picksBody": "我们会记住你的偏好以及唱过的歌曲。",
+      "tonightBody": "点歌并在轮到你演唱时收到提醒。你唱过的每首歌都会为你保存。",
+      "tonightTitle": "登录以加入今晚的活动",
+      "creditsTitle": "登录以购买积分",
+      "picksTitle": "登录以获取专属精选"
+    },
+    "close": "关闭"
   },
   "song": {
     "artistLabel": "歌手",
@@ -239,7 +257,9 @@
     "release": "发行：",
     "titleMatch": "标题匹配",
     "youtubeFallbackHint": "在 YouTube 上找到了这首歌？粘贴链接，我们将用它来制作卡拉OK视频。",
-    "categoryCount": "{label}（{count}）"
+    "categoryCount": "{label}（{count}）",
+    "pickDetails": "详情",
+    "pickDetailsHide": "隐藏详情"
   },
   "makeTab": {
     "emptyTitle": "尚未制作任何歌曲",
@@ -249,7 +269,10 @@
     "loadFailed": "无法加载您的歌曲。",
     "findSong": "查找歌曲",
     "refreshFailed": "刷新失败。下拉即可重试。",
-    "loading": "正在加载您的歌…"
+    "loading": "正在加载您的歌…",
+    "signedOutBody": "挑选一首歌，我们将为你制作视频：屏幕同步显示歌词，并消除主唱人声。",
+    "signedOutFree": "首支视频免费制作。",
+    "signedOutTitle": "将任意歌曲制作成卡拉OK视频"
   },
   "tonight": {
     "title": "今晚",
@@ -793,7 +816,11 @@
     },
     "store": {
       "awaitingApproval": "等待审核。购买审核通过后，点数将显示在您的账户中。"
-    }
+    },
+    "eachSave": "每点 {price} · 省 {percent}%",
+    "needForSong": "制作《{title}》需要 {needed, plural, one {# 点积分} other {# 点积分}}",
+    "needGeneric": "制作视频需要 {needed, plural, one {# 点积分} other {# 点积分}}",
+    "negativeBalance": "你的余额为 {balance}，因为某笔订单在积分使用后办理了退款。请购买 {needed} 点或更多积分以制作新视频。"
   },
   "duration": {
     "body": "这首曲目时长为 {duration}，因此总共需要 {total, plural, one {# 点积分} other {# 点积分}}（需额外支付 {extra} 点）。",
@@ -834,7 +861,26 @@
     "keepTrying": "继续尝试",
     "stalledBody": "该曲目的音频源当前可能处于离线状态。通常很快就会恢复：我们可以继续尝试最多 1 小时，或者您也可以在网站上选择其他音频。",
     "stalledBodyExtended": "我们一直在尝试，但该曲目的音频源仍处于离线状态。您可以继续重试，也可以在网站上选择其他音频。",
-    "stalledTitle": "我们仍在尝试连接音频源"
+    "stalledTitle": "我们仍在尝试连接音频源",
+    "canClose": "你可以关闭应用。制作完成后我们会通知你。",
+    "canCloseNoPush": "你可以关闭应用。稍后回到此处查看制作进度。",
+    "loading": "正在加载这首歌…",
+    "makingTitle": "正在制作你的视频",
+    "mayAskLyrics": "在完成之前，我们可能会请你核对歌词。",
+    "stepOf": "第 {step} 步，共 {total} 步 · {label}",
+    "stepState": {
+      "current": "{label}，进行中",
+      "done": "{label}，已完成",
+      "todo": "{label}，未开始"
+    },
+    "stepsDone": {
+      "lyrics": "已同步歌词",
+      "video": "已制作视频",
+      "youtube": "已发布至 YouTube",
+      "audio": "已获取音频",
+      "separated": "已分离伴奏与人声"
+    },
+    "starting": "正在启动…"
   },
   "ready": {
     "archived": "此视频已归档。如需重新制作，请前往网站申请。",
@@ -851,7 +897,9 @@
     "saved": "已保存到“照片”",
     "share": "分享",
     "savedGallery": "已保存至您的作品库",
-    "notReady": "该视频尚未准备就绪。制作完成后，您可以在“{tab}”标签页中找到它。"
+    "notReady": "该视频尚未准备就绪。制作完成后，您可以在“{tab}”标签页中找到它。",
+    "giveToKj": "把此链接提供给你的 KJ。",
+    "heading": "你的卡拉OK视频已制作完成"
   },
   "discover": {
     "describeLabel": "描述这首歌",
@@ -1041,7 +1089,10 @@
     "signInForPicksAction": "登录",
     "menuSaved": "已保存",
     "menuAddToSetlist": "添加到歌单",
-    "menuMarkSung": "标记为已唱"
+    "menuMarkSung": "标记为已唱",
+    "signInCardAction": "获取我的专属推荐",
+    "signInCardBody": "告诉我们你的喜好，我们将为你推荐歌曲。",
+    "signInCardTitle": "发现你爱唱的歌曲"
   },
   "review": {
     "discard": "放弃我的修改",
@@ -1279,7 +1330,8 @@
     "skip": "跳过",
     "songSearchLabel": "查找歌曲",
     "songValue": "{title} · {artist}",
-    "suggestionsNone": "目前没有推荐。请在上方搜索歌手，或跳过此步骤。"
+    "suggestionsNone": "目前没有推荐。请在上方搜索歌手，或跳过此步骤。",
+    "close": "关闭"
   },
   "connect": {
     "appleExport": "没有订阅 Apple Music？改为导入播放记录",
@@ -2180,6 +2232,9 @@
     "retryPartWay": "处理过程中出了点问题。请重试——删除流程将从中断处继续。",
     "row": "注销账户",
     "signedOutBody": "您已退出登录。如果您刚刚注销了账户，该账户已被成功删除。否则，请重新登录并重试。",
-    "title": "注销您的账户"
+    "title": "注销您的账户",
+    "askBody": "此操作无法撤销。",
+    "askBodyCredits": "{count, plural, one {你将失去 # 点积分。此操作无法撤销。} other {你将失去 # 点积分。此操作无法撤销。}}",
+    "askTitle": "删除你的账号？"
   }
 }

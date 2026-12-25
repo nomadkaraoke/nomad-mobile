@@ -58,7 +58,11 @@
     "artistsRemoveA11y": "{artist} verwijderen",
     "artistsRemoveGlyph": "×",
     "artistsSeeAll": "{count, plural, one {Alles bekijken (#)} other {Alles bekijken (#)}}",
-    "artistsSearch": "Zoek een artiest"
+    "artistsSearch": "Zoek een artiest",
+    "signedOutHistory": "Een overzicht van wat je hebt gezongen en hoe het ging.",
+    "signedOutPicks": "Nummerkeuzes die passen bij jouw smaak en stem.",
+    "signedOutSetlists": "Setlists klaar voor je volgende avondje uit.",
+    "signedOutTitle": "Bewaar elk nummer dat je zingt"
   },
   "common": {
     "error": "Er is iets misgegaan.",
@@ -105,7 +109,21 @@
     "tooManyCodes": "Te veel codes aangevraagd. Probeer het over een tijdje opnieuw.",
     "resend": "Stuur een nieuwe code",
     "sheetTitleGeneric": "Log in bij Nomad Karaoke",
-    "or": "of"
+    "or": "of",
+    "appleRelayToast": "Je hebt je e-mailadres verborgen via Apple, dus dit is een nieuw account. Dit account is niet gekoppeld aan een bestaand nomadkaraoke.com-account.",
+    "reason": {
+      "creditsBody": "Hetzelfde account en dezelfde credits als op nomadkaraoke.com.",
+      "genericBody": "Hetzelfde account als op nomadkaraoke.com.",
+      "makeTitle": "Log in om karaokevideo's te maken",
+      "meBody": "Je geschiedenis, setlists en stem, op elk apparaat.",
+      "meTitle": "Log in om je nummers te bewaren",
+      "picksBody": "We onthouden wat je leuk vindt en wat je hebt gezongen.",
+      "tonightBody": "Vraag nummers aan en hoor wanneer je aan de beurt bent. Elk nummer dat je zingt, wordt voor je bewaard.",
+      "tonightTitle": "Log in om vanavond mee te doen",
+      "creditsTitle": "Log in om credits te kopen",
+      "picksTitle": "Log in om je selecties te zien"
+    },
+    "close": "Sluiten"
   },
   "song": {
     "artistLabel": "Artiest",
@@ -239,7 +257,9 @@
     "release": "Release:",
     "titleMatch": "Titel komt overeen",
     "youtubeFallbackHint": "Heb je het nummer op YouTube gevonden? Plak de link en we maken daar de karaokevideo van.",
-    "categoryCount": "{label} ({count})"
+    "categoryCount": "{label} ({count})",
+    "pickDetails": "Details",
+    "pickDetailsHide": "Details verbergen"
   },
   "makeTab": {
     "emptyTitle": "Nog niets gemaakt",
@@ -249,7 +269,10 @@
     "loadFailed": "Kon je nummers niet laden.",
     "findSong": "Zoek een nummer",
     "refreshFailed": "Vernieuwen mislukt. Trek omlaag om het opnieuw te proberen.",
-    "loading": "Je nummers laden…"
+    "loading": "Je nummers laden…",
+    "signedOutBody": "Kies een nummer en wij maken de video, met de songtekst op het scherm en zonder de leadzang.",
+    "signedOutFree": "Je eerste is gratis.",
+    "signedOutTitle": "Verander elk nummer in een karaokevideo"
   },
   "tonight": {
     "title": "Vanavond",
@@ -305,7 +328,7 @@
       "namePlaceholder": "Je voornaam",
       "nameTitle": "Hoe moet de host je noemen?",
       "notStarted": "De avond van vanavond is nog niet begonnen. Probeer het opnieuw zodra de host aanvragen opent.",
-      "signIn": "Meld je aan om mee te doen met de avond van vanavond.",
+      "signIn": "Log in om vanavond mee te doen.",
       "switchBody": "Je neemt al deel aan een andere avond. Wil je die verlaten en aan deze deelnemen?",
       "switchConfirm": "Overschakelen naar deze avond",
       "switchKeep": "Blijven waar ik ben",
@@ -793,7 +816,11 @@
     },
     "store": {
       "awaitingApproval": "Wachten op goedkeuring. Je credits verschijnen zodra de aankoop is goedgekeurd."
-    }
+    },
+    "eachSave": "{price} per stuk · Bespaar {percent}%",
+    "needForSong": "Je hebt {needed, plural, one {# credit} other {# credits}} nodig om {title} te maken",
+    "needGeneric": "Je hebt {needed, plural, one {# credit} other {# credits}} nodig om een video te maken",
+    "negativeBalance": "Je saldo is {balance} omdat een aankoop is terugbetaald nadat de credits zijn gebruikt. Koop {needed} of meer credits om een nieuwe video te maken."
   },
   "duration": {
     "body": "Dit nummer duurt {duration}, dus kost het in totaal {total, plural, one {# credit} other {# credits}} ({extra} extra).",
@@ -834,7 +861,26 @@
     "keepTrying": "Blijven proberen",
     "stalledBody": "De bron van dit nummer is momenteel mogelijk offline. Meestal werkt dit snel weer: we kunnen het tot een uur lang blijven proberen, of je kunt andere audio kiezen op de website.",
     "stalledBodyExtended": "We zijn het blijven proberen, maar de bron van dit nummer is nog steeds offline. Je kunt het nog eens laten proberen of andere audio kiezen op de website.",
-    "stalledTitle": "We proberen de audiobron nog steeds te bereiken"
+    "stalledTitle": "We proberen de audiobron nog steeds te bereiken",
+    "canClose": "Je kunt de app sluiten. We geven je een seintje als het klaar is.",
+    "canCloseNoPush": "Je kunt de app sluiten. Kijk hier later terug om te zien of het klaar is.",
+    "loading": "Dit nummer laden…",
+    "makingTitle": "Je video wordt gemaakt",
+    "mayAskLyrics": "We kunnen je vragen om de songtekst te controleren voordat hij klaar is.",
+    "stepOf": "Stap {step} van {total} · {label}",
+    "stepState": {
+      "current": "{label}, bezig",
+      "done": "{label}, voltooid",
+      "todo": "{label}, nog niet gestart"
+    },
+    "stepsDone": {
+      "lyrics": "Songtekst gesynchroniseerd",
+      "video": "Video gemaakt",
+      "youtube": "Geplaatst op YouTube",
+      "audio": "Audio ontvangen",
+      "separated": "Zang gescheiden"
+    },
+    "starting": "Bezig met starten…"
   },
   "ready": {
     "archived": "Deze video is gearchiveerd. Vraag via de website aan om deze opnieuw te laten maken.",
@@ -851,7 +897,9 @@
     "saved": "Opgeslagen in Foto's",
     "share": "Delen",
     "savedGallery": "Opgeslagen in je galerij",
-    "notReady": "Deze video is nog niet klaar. Je vindt hem op het tabblad {tab} zodra hij klaar is."
+    "notReady": "Deze video is nog niet klaar. Je vindt hem op het tabblad {tab} zodra hij klaar is.",
+    "giveToKj": "Geef deze link aan je KJ.",
+    "heading": "Je karaokevideo is klaar"
   },
   "discover": {
     "describeLabel": "Beschrijf het nummer",
@@ -1041,7 +1089,10 @@
     "signInForPicksAction": "Inloggen",
     "menuSaved": "Opgeslagen",
     "menuAddToSetlist": "Toevoegen aan setlist",
-    "menuMarkSung": "Markeren als gezongen"
+    "menuMarkSung": "Markeren als gezongen",
+    "signInCardAction": "Bekijk mijn suggesties",
+    "signInCardBody": "Vertel ons wat je leuk vindt en wij kiezen nummers voor je uit.",
+    "signInCardTitle": "Vind nummers die je geweldig vindt om te zingen"
   },
   "review": {
     "discard": "Mijn bewerkingen wissen",
@@ -1279,7 +1330,8 @@
     "skip": "Overslaan",
     "songSearchLabel": "Zoek een nummer",
     "songValue": "{title} · {artist}",
-    "suggestionsNone": "Op dit moment geen suggesties. Zoek hierboven naar een artiest of sla deze stap over."
+    "suggestionsNone": "Op dit moment geen suggesties. Zoek hierboven naar een artiest of sla deze stap over.",
+    "close": "Sluiten"
   },
   "connect": {
     "appleExport": "Geen Apple Music-abonnement? Importeer in plaats daarvan je afspeelgeschiedenis",
@@ -2180,6 +2232,9 @@
     "retryPartWay": "Er ging onderweg iets mis. Probeer het opnieuw — het verwijderen gaat verder waar het gebleven was.",
     "row": "Account verwijderen",
     "signedOutBody": "Je bent uitgelogd. Als je zojuist je account hebt verwijderd, is deze nu weg. Log anders opnieuw in en probeer het nog eens.",
-    "title": "Je account verwijderen"
+    "title": "Je account verwijderen",
+    "askBody": "Dit kan niet ongedaan worden gemaakt.",
+    "askBodyCredits": "{count, plural, one {Je verliest # credit. Dit kan niet ongedaan worden gemaakt.} other {Je verliest # credits. Dit kan niet ongedaan worden gemaakt.}}",
+    "askTitle": "Je account verwijderen?"
   }
 }

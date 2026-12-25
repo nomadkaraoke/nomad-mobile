@@ -58,7 +58,11 @@
     "artistsRemoveA11y": "Odebrat {artist}",
     "artistsRemoveGlyph": "×",
     "artistsSeeAll": "{count, plural, one {Zobrazit všechny (#)} few {Zobrazit všechny (#)} many {Zobrazit všechny (#)} other {Zobrazit všechny (#)}}",
-    "artistsSearch": "Najít umělce"
+    "artistsSearch": "Najít umělce",
+    "signedOutHistory": "Historie toho, cos zpíval a jak ti to šlo.",
+    "signedOutPicks": "Výběr písniček přesně pro tvůj vkus i hlas.",
+    "signedOutSetlists": "Setlisty připravené na tvůj další večer.",
+    "signedOutTitle": "Uchovej si každou písničku, kterou zpíváš"
   },
   "common": {
     "error": "Něco se pokazilo.",
@@ -105,7 +109,21 @@
     "tooManyCodes": "Příliš mnoho vyžádaných kódů, zkus to za chvíli znovu",
     "resend": "Poslat nový kód",
     "sheetTitleGeneric": "Přihlas se do Nomad Karaoke",
-    "or": "nebo"
+    "or": "nebo",
+    "appleRelayToast": "Tento e-mail byl skryt přes Apple, takže jde o nový účet. Není propojen s existujícím účtem na nomadkaraoke.com.",
+    "reason": {
+      "creditsBody": "Stejný účet a kredity jako na nomadkaraoke.com.",
+      "genericBody": "Stejný účet jako na nomadkaraoke.com.",
+      "makeTitle": "Přihlas se a vytvářej karaoke videa",
+      "meBody": "Tvoje historie, setlisty i hlas na jakémkoli zařízení.",
+      "meTitle": "Přihlas se a uchovej si své písničky",
+      "picksBody": "Zapamatujeme si, co se ti líbí a cos už zpíval.",
+      "tonightBody": "Objednávej si písničky a měj přehled, kdy jsi na řadě. Každá písnička, kterou zazpíváš, se ti uloží.",
+      "tonightTitle": "Přihlas se a přidej se k dnešnímu večeru",
+      "creditsTitle": "Pro nákup kreditů se přihlas",
+      "picksTitle": "Přihlas se a získej doporučení"
+    },
+    "close": "Zavřít"
   },
   "song": {
     "artistLabel": "Umělec",
@@ -239,7 +257,9 @@
     "release": "Vydání:",
     "titleMatch": "Shoda názvu",
     "youtubeFallbackHint": "Našel jsi písničku na YouTube? Vlož odkaz a my z něj uděláme karaoke video.",
-    "categoryCount": "{label} ({count})"
+    "categoryCount": "{label} ({count})",
+    "pickDetails": "Podrobnosti",
+    "pickDetailsHide": "Skrýt podrobnosti"
   },
   "makeTab": {
     "emptyTitle": "Zatím tu nic není",
@@ -249,7 +269,10 @@
     "loadFailed": "Nepodařilo se načíst tvoje skladby.",
     "findSong": "Najít skladbu",
     "refreshFailed": "Obnovení se nezdařilo. Potáhni dolů a zkus to znovu.",
-    "loading": "Načítám tvé písně…"
+    "loading": "Načítám tvé písně…",
+    "signedOutBody": "Vyber písničku a my vytvoříme video s textem na obrazovce a bez hlavních vokálů.",
+    "signedOutFree": "První máš zdarma.",
+    "signedOutTitle": "Proměň jakoukoli písničku v karaoke video"
   },
   "tonight": {
     "title": "Dnes večer",
@@ -305,7 +328,7 @@
       "namePlaceholder": "Tvé křestní jméno",
       "nameTitle": "Jak ti má moderátor říkat?",
       "notStarted": "Dnešní večer ještě nezačal. Zkus to znovu, jakmile moderátor otevře příjem požadavků.",
-      "signIn": "Přihlas se a připoj se k dnešnímu večeru.",
+      "signIn": "Přihlas se a přidej se k dnešnímu večeru.",
       "switchBody": "Už jsi připojen k jinému večeru. Chceš ho opustit a připojit se k tomuto?",
       "switchConfirm": "Přejít na tento večer",
       "switchKeep": "Zůstat tam, kde jsem",
@@ -793,7 +816,11 @@
     },
     "store": {
       "awaitingApproval": "Čeká se na schválení. Tvé kredity se objeví, jakmile bude nákup schválen."
-    }
+    },
+    "eachSave": "{price} za kus · Ušetři {percent} %",
+    "needForSong": "K vytvoření skladby {title} potřebuješ {needed, plural, one {# kredit} few {# kredity} other {# kreditů}}",
+    "needGeneric": "K vytvoření videa potřebuješ {needed, plural, one {# kredit} few {# kredity} other {# kreditů}}",
+    "negativeBalance": "Tvůj zůstatek je {balance}, protože nákup byl vrácen po využití kreditů. Kup si {needed} nebo více kreditů a vytvoř nové video."
   },
   "duration": {
     "body": "Tato skladba má délku {duration}, takže celkem stojí {total, plural, one {# kredit} few {# kredity} other {# kreditů}} (o {extra} navíc).",
@@ -834,7 +861,26 @@
     "keepTrying": "Zkoušet dál",
     "stalledBody": "Zdroj této skladby je možná právě offline. Často bývá brzy znovu dostupný: můžeme to zkoušet dál až hodinu, nebo můžeš vybrat jiné audio na webu.",
     "stalledBodyExtended": "Zkoušeli jsme to dál, ale zdroj této skladby je stále offline. Můžeš to zkusit ještě jednou, nebo vybrat jiné audio na webu.",
-    "stalledTitle": "Stále se pokoušíme připojit ke zdroji zvuku"
+    "stalledTitle": "Stále se pokoušíme připojit ke zdroji zvuku",
+    "canClose": "Můžeš aplikaci zavřít. Až bude hotovo, dáme ti vědět.",
+    "canCloseNoPush": "Můžeš aplikaci zavřít. Stav můžeš zkontrolovat tady.",
+    "loading": "Načítání písničky…",
+    "makingTitle": "Vytváříme tvoje video",
+    "mayAskLyrics": "Před dokončením tě možná požádáme o kontrolu textu.",
+    "stepOf": "{step}. krok z {total} · {label}",
+    "stepState": {
+      "current": "{label}, probíhá",
+      "done": "{label}, hotovo",
+      "todo": "{label}, nezahájeno"
+    },
+    "stepsDone": {
+      "lyrics": "Synchronizace textu dokončena",
+      "video": "Video vytvořeno",
+      "youtube": "Nahráno na YouTube",
+      "audio": "Zvuk je připraven",
+      "separated": "Oddělení vokálů"
+    },
+    "starting": "Spouští se…"
   },
   "ready": {
     "archived": "Toto video bylo archivováno. Požádej o jeho opětovné vytvoření na webu.",
@@ -851,7 +897,9 @@
     "saved": "Uloženo do Fotek",
     "share": "Sdílet",
     "savedGallery": "Uloženo do tvé galerie",
-    "notReady": "Tohle video ještě není připravené. Až bude hotové, najdeš ho na kartě {tab}."
+    "notReady": "Tohle video ještě není připravené. Až bude hotové, najdeš ho na kartě {tab}.",
+    "giveToKj": "Předej tento odkaz svému KJ.",
+    "heading": "Tvoje karaoke video je hotové"
   },
   "discover": {
     "describeLabel": "Popiš písničku",
@@ -1041,7 +1089,10 @@
     "signInForPicksAction": "Přihlásit se",
     "menuSaved": "Uloženo",
     "menuAddToSetlist": "Přidat do setlistu",
-    "menuMarkSung": "Označit jako zazpívané"
+    "menuMarkSung": "Označit jako zazpívané",
+    "signInCardAction": "Získat doporučení",
+    "signInCardBody": "Řekni nám, co se ti líbí, a my ti vybereme písničky.",
+    "signInCardTitle": "Najdi písničky, které tě bude bavit zpívat"
   },
   "review": {
     "discard": "Zahodit moje úpravy",
@@ -1279,7 +1330,8 @@
     "skip": "Přeskočit",
     "songSearchLabel": "Najít skladbu",
     "songValue": "{title} · {artist}",
-    "suggestionsNone": "Právě teď nemáme žádné návrhy. Vyhledej interpreta výše, nebo tento krok přeskoč."
+    "suggestionsNone": "Právě teď nemáme žádné návrhy. Vyhledej interpreta výše, nebo tento krok přeskoč.",
+    "close": "Zavřít"
   },
   "connect": {
     "appleExport": "Nemáš předplatné Apple Music? Importuj si místo toho historii přehrávání",
@@ -2180,6 +2232,9 @@
     "retryPartWay": "Během procesu se něco pokazilo. Zkus to prosím znovu – mazání bude pokračovat tam, kde skončilo.",
     "row": "Smazat účet",
     "signedOutBody": "Byl jsi odhlášen. Pokud jsi právě smazal svůj účet, je pryč. V opačném případě se přihlas a zkus to znovu.",
-    "title": "Smazat účet"
+    "title": "Smazat účet",
+    "askBody": "Tuto akci nelze vzít zpět.",
+    "askBodyCredits": "{count, plural, one {Přijdeš o # kredit. Tuto akci nelze vzít zpět.} few {Přijdeš o # kredity. Tuto akci nelze vzít zpět.} other {Přijdeš o # kreditů. Tuto akci nelze vzít zpět.}}",
+    "askTitle": "Smazat účet?"
   }
 }

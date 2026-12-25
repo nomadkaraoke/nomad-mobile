@@ -58,7 +58,11 @@
     "artistsRemoveA11y": "Supprimer {artist}",
     "artistsRemoveGlyph": "×",
     "artistsSeeAll": "{count, plural, one {Tout afficher (#)} other {Tout afficher (#)}}",
-    "artistsSearch": "Trouver un artiste"
+    "artistsSearch": "Trouver un artiste",
+    "signedOutHistory": "L'historique de ce que tu as chanté et de tes prestations.",
+    "signedOutPicks": "Des suggestions de chansons adaptées à tes goûts et à ta voix.",
+    "signedOutSetlists": "Des setlists prêtes pour ta prochaine soirée.",
+    "signedOutTitle": "Garde une trace de chaque chanson que tu chantes"
   },
   "common": {
     "error": "Une erreur s'est produite.",
@@ -105,7 +109,21 @@
     "tooManyCodes": "Trop de codes demandés, réessaie dans un instant",
     "resend": "Renvoyer un code",
     "sheetTitleGeneric": "Connecte-toi à Nomad Karaoke",
-    "or": "ou"
+    "or": "ou",
+    "appleRelayToast": "Tu as masqué ton adresse e-mail avec Apple, il s'agit donc d'un nouveau compte. Il n'est pas lié à un compte nomadkaraoke.com existant.",
+    "reason": {
+      "creditsBody": "Même compte et mêmes crédits que sur nomadkaraoke.com.",
+      "genericBody": "Même compte que sur nomadkaraoke.com.",
+      "makeTitle": "Connecte-toi pour créer des vidéos karaoké",
+      "meBody": "Ton historique, tes setlists et ta voix, sur n'importe quel appareil.",
+      "meTitle": "Connecte-toi pour conserver tes chansons",
+      "picksBody": "Nous retiendrons ce que tu aimes et ce que tu as chanté.",
+      "tonightBody": "Demande des chansons et sois prévenu quand c'est ton tour. Chaque morceau que tu chantes est enregistré pour toi.",
+      "tonightTitle": "Connecte-toi pour participer ce soir",
+      "creditsTitle": "Connecte-toi pour acheter des crédits",
+      "picksTitle": "Connecte-toi pour obtenir tes sélections"
+    },
+    "close": "Fermer"
   },
   "song": {
     "artistLabel": "Artiste",
@@ -239,7 +257,9 @@
     "release": "Sortie :",
     "titleMatch": "Titre correspondant",
     "youtubeFallbackHint": "Tu as trouvé la chanson sur YouTube ? Colle le lien et on créera la vidéo de karaoké à partir de ça.",
-    "categoryCount": "{label} ({count})"
+    "categoryCount": "{label} ({count})",
+    "pickDetails": "Détails",
+    "pickDetailsHide": "Masquer les détails"
   },
   "makeTab": {
     "emptyTitle": "Rien de créé pour l'instant",
@@ -249,7 +269,10 @@
     "loadFailed": "Impossible de charger tes morceaux.",
     "findSong": "Trouver un morceau",
     "refreshFailed": "Impossible d'actualiser. Glisse vers le bas pour réessayer.",
-    "loading": "Chargement de tes chansons…"
+    "loading": "Chargement de tes chansons…",
+    "signedOutBody": "Choisis une chanson et nous créons la vidéo, avec les paroles à l'écran et la voix principale supprimée.",
+    "signedOutFree": "La première est offerte.",
+    "signedOutTitle": "Transforme n'importe quel morceau en vidéo karaoké"
   },
   "tonight": {
     "title": "Ce soir",
@@ -305,7 +328,7 @@
       "namePlaceholder": "Ton prénom",
       "nameTitle": "Comment l'animateur doit-il t'appeler ?",
       "notStarted": "La soirée de ce soir n'a pas encore commencé. Réessaie dès que l'animateur ouvrira les demandes.",
-      "signIn": "Connecte-toi pour rejoindre la soirée de ce soir.",
+      "signIn": "Connecte-toi pour participer ce soir.",
       "switchBody": "Tu es déjà dans une autre soirée. La quitter pour rejoindre celle-ci ?",
       "switchConfirm": "Passer à cette soirée",
       "switchKeep": "Rester où je suis",
@@ -793,7 +816,11 @@
     },
     "store": {
       "awaitingApproval": "En attente de validation. Tes crédits apparaîtront dès que l'achat aura été validé."
-    }
+    },
+    "eachSave": "{price} l'unité · Économise {percent} %",
+    "needForSong": "Tu as besoin de {needed, plural, one {# crédit} other {# crédits}} pour créer {title}",
+    "needGeneric": "Tu as besoin de {needed, plural, one {# crédit} other {# crédits}} pour créer une vidéo",
+    "negativeBalance": "Ton solde est de {balance} car un achat a été remboursé après l'utilisation de ses crédits. Achète au moins {needed} crédits pour créer une nouvelle vidéo."
   },
   "duration": {
     "body": "Ce morceau dure {duration}, il coûte donc {total, plural, one {# crédit} other {# crédits}} au total ({extra} de plus).",
@@ -834,7 +861,26 @@
     "keepTrying": "Continuer d'essayer",
     "stalledBody": "La source de cette piste est peut-être hors ligne pour le moment. Elle revient souvent rapidement : nous pouvons continuer d'essayer pendant une heure maximum, ou tu peux choisir un autre fichier audio sur le site web.",
     "stalledBodyExtended": "Nous avons continué d'essayer, mais la source de cette piste est toujours hors ligne. Tu peux réessayer, ou choisir un autre fichier audio sur le site web.",
-    "stalledTitle": "Nous essayons toujours de contacter la source audio"
+    "stalledTitle": "Nous essayons toujours de contacter la source audio",
+    "canClose": "Tu peux fermer l'application. On te préviendra dès que c'est prêt.",
+    "canCloseNoPush": "Tu peux fermer l'application. Reviens ici pour voir quand c'est prêt.",
+    "loading": "Chargement de la chanson…",
+    "makingTitle": "Création de ta vidéo",
+    "mayAskLyrics": "On te demandera peut-être de vérifier les paroles avant de terminer.",
+    "stepOf": "Étape {step} sur {total} · {label}",
+    "stepState": {
+      "current": "{label}, en cours",
+      "done": "{label}, terminé",
+      "todo": "{label}, pas commencé"
+    },
+    "stepsDone": {
+      "lyrics": "Paroles synchronisées",
+      "video": "Vidéo créée",
+      "youtube": "Publiée sur YouTube",
+      "audio": "Audio récupéré",
+      "separated": "Voix isolée"
+    },
+    "starting": "Démarrage…"
   },
   "ready": {
     "archived": "Cette vidéo a été archivée. Demande sa recréation depuis le site web.",
@@ -851,7 +897,9 @@
     "saved": "Enregistré dans Photos",
     "share": "Partager",
     "savedGallery": "Enregistré dans ta galerie",
-    "notReady": "Cette vidéo n'est pas encore prête. Tu la trouveras dans l'onglet {tab} quand elle sera terminée."
+    "notReady": "Cette vidéo n'est pas encore prête. Tu la trouveras dans l'onglet {tab} quand elle sera terminée.",
+    "giveToKj": "Donne ce lien à ton KJ.",
+    "heading": "Ta vidéo karaoké est prête"
   },
   "discover": {
     "describeLabel": "Décris la chanson",
@@ -1041,7 +1089,10 @@
     "signInForPicksAction": "Se connecter",
     "menuSaved": "Enregistré",
     "menuAddToSetlist": "Ajouter à la setlist",
-    "menuMarkSung": "Marquer comme chantée"
+    "menuMarkSung": "Marquer comme chantée",
+    "signInCardAction": "Voir mes suggestions",
+    "signInCardBody": "Dis-nous ce que tu aimes et nous choisirons des chansons pour toi.",
+    "signInCardTitle": "Trouve des chansons que tu vas adorer chanter"
   },
   "review": {
     "discard": "Ignorer mes modifications",
@@ -1279,7 +1330,8 @@
     "skip": "Passer",
     "songSearchLabel": "Trouver un morceau",
     "songValue": "{title} · {artist}",
-    "suggestionsNone": "Aucune suggestion pour le moment. Recherche un artiste ci-dessus ou passe cette étape."
+    "suggestionsNone": "Aucune suggestion pour le moment. Recherche un artiste ci-dessus ou passe cette étape.",
+    "close": "Fermer"
   },
   "connect": {
     "appleExport": "Pas d'abonnement Apple Music ? Importe plutôt ton historique d'écoute",
@@ -2180,6 +2232,9 @@
     "retryPartWay": "Un problème est survenu en cours de route. Réessaie — la suppression reprendra là où elle s'est arrêtée.",
     "row": "Supprimer le compte",
     "signedOutBody": "Tu as été déconnecté. Si tu viens de supprimer ton compte, il n'existe plus. Sinon, reconnecte-toi et réessaie.",
-    "title": "Supprimer ton compte"
+    "title": "Supprimer ton compte",
+    "askBody": "Cette action est irréversible.",
+    "askBodyCredits": "{count, plural, one {Tu vas perdre # crédit. Cette action est irréversible.} other {Tu vas perdre # crédits. Cette action est irréversible.}}",
+    "askTitle": "Supprimer ton compte ?"
   }
 }
