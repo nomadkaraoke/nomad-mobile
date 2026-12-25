@@ -981,7 +981,9 @@
       "spotify": "Spotify",
       "youtube": "YouTube",
       "other": "Other"
-    }
+    },
+    "pickDetails": "Details",
+    "pickDetailsHide": "Hide details"
   },
   "credits": {
     "title": "Buy credits",
@@ -1007,7 +1009,11 @@
     },
     "store": {
       "awaitingApproval": "Waiting for approval. Your credits will appear once the purchase is approved."
-    }
+    },
+    "negativeBalance": "Your balance is {balance} because a purchase was refunded after its credits were used. Buy {needed} or more credits to make a new video.",
+    "needForSong": "You need {needed, plural, one {# credit} other {# credits}} to make {title}",
+    "needGeneric": "You need {needed, plural, one {# credit} other {# credits}} to make a video",
+    "eachSave": "{price} each · Save {percent}%"
   },
   "jobs": {
     "untitled": "Untitled song",
@@ -2226,6 +2232,9 @@
     "doneBody": "Your account is gone, and this phone has been cleared.",
     "signedOutTitle": "You've been signed out",
     "signedOutBody": "You've been signed out. If you just deleted your account, it's gone. Otherwise sign in and try again.",
-    "ok": "OK"
+    "ok": "OK",
+    "askTitle": "Delete your account?",
+    "askBody": "This can't be undone.",
+    "askBodyCredits": "{count, plural, one {You'll lose # credit. This can't be undone.} other {You'll lose # credits. This can't be undone.}}"
   }
 }

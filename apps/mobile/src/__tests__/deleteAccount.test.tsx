@@ -51,6 +51,7 @@ const confirm = async () => {
 };
 
 let alert: jest.SpyInstance;
+let answer: 'delete' | 'keep' = 'delete';
 beforeEach(async () => {
   jest.clearAllMocks();
   jest.useRealTimers();
@@ -60,7 +61,62 @@ beforeEach(async () => {
   gen.getMe.mockResolvedValue(ME);
   gen.getDeletionPreview.mockResolvedValue(PREVIEW);
   gen.deleteMyAccount.mockResolvedValue(undefined);
-  alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+  answer = 'delete';
+  // The "Delete your account?" question is answered as `answer` says; other alerts (the outcome) just record.
+  alert = jest.spyOn(Alert, 'alert').mockImplementation((_title, _body, buttons) => {
+    const destructive = buttons?.find((b) => b.style === 'destructive');
+    if (destructive && answer === 'delete') destructive.onPress?.();
+  });
+});
+
+describe('the second confirm', () => {
+  it('the button is the red one, and tapping it asks once more, restating the credits lost', async () => {
+    answer = 'keep';
+    const button = await openDelete();
+    // Button's danger variant.
+    expect(button.props.className ?? JSON.stringify(button.props)).toMatch(/bg-danger/);
+    fireEvent.press(button);
+    expect(alert).toHaveBeenCalledWith("Delete your account?", "You'll lose 3 credits. This can't be undone.", [
+      { text: 'Keep my account', style: 'cancel' },
+      expect.objectContaining({ text: 'Delete my account', style: 'destructive' }),
+    ]);
+    // Keep (or dismissing the alert) deletes nothing.
+    await act(async () => {});
+    expect(gen.deleteMyAccount).not.toHaveBeenCalled();
+    expect(useAuth.getState().state.status).toBe('signedIn');
+    expect(screen.getByTestId('delete-account-confirm')).toBeTruthy();
+  });
+
+  it('with no credits the question says only that it cannot be undone', async () => {
+    answer = 'keep';
+    gen.getDeletionPreview.mockResolvedValue({ credits: 0, jobsInProgress: 0, blocked: null });
+    fireEvent.press(await openDelete());
+    expect(alert).toHaveBeenCalledWith('Delete your account?', "This can't be undone.", expect.any(Array));
+  });
+
+  it('one credit reads in the singular', async () => {
+    answer = 'keep';
+    gen.getDeletionPreview.mockResolvedValue({ credits: 1, jobsInProgress: 0, blocked: null });
+    fireEvent.press(await openDelete());
+    expect(alert).toHaveBeenCalledWith('Delete your account?', "You'll lose 1 credit. This can't be undone.", expect.any(Array));
+  });
+
+  it('choosing Delete my account in the alert deletes', async () => {
+    await confirm();
+    await waitFor(() => expect(gen.deleteMyAccount).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(useAuth.getState().state.status).toBe('signedOut'));
+  });
+
+  it('a retry after a failure does not ask again', async () => {
+    gen.deleteMyAccount.mockRejectedValueOnce(apiError(503, 'busy'));
+    await confirm();
+    await screen.findByTestId('delete-account-retry-message');
+    const asked = () => alert.mock.calls.filter(([title]) => title === 'Delete your account?').length;
+    expect(asked()).toBe(1);
+    fireEvent.press(screen.getByTestId('delete-account-confirm'));
+    await waitFor(() => expect(gen.deleteMyAccount).toHaveBeenCalledTimes(2));
+    expect(asked()).toBe(1);
+  });
 });
 
 it('confirm shows credits and jobs counts', async () => {
