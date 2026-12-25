@@ -153,7 +153,7 @@ name: screens-make-tour
 - scroll
 - takeScreenshot: ${TOUR_SHOTS}/make-17-ready-scrolled
 - runFlow: ../common/header-back.yaml
-# Me: the settings at the bottom, account and notifications, deletion's preview (nothing is deleted).
+# Me, then Settings behind the gear: notifications, deletion's preview (nothing is deleted).
 - tapOn:
     id: "tab-me"
 - extendedWaitUntil:
@@ -163,17 +163,14 @@ name: screens-make-tour
 - takeScreenshot: ${TOUR_SHOTS}/make-19-me-new-user
 - scrollUntilVisible:
     element:
-      id: "me-signout"
+      id: "me-credits"
     direction: DOWN
     timeout: 15000
-- takeScreenshot: ${TOUR_SHOTS}/make-20-me-settings
-- tapOn:
-    id: "me-account"
-- extendedWaitUntil:
-    visible:
-      id: "account-notifications"
-    timeout: 20000
-- takeScreenshot: ${TOUR_SHOTS}/make-21-account
+- takeScreenshot: ${TOUR_SHOTS}/make-20-me-credits
+- runFlow: ../common/open-settings.yaml
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ${TOUR_SHOTS}/make-21-settings
 - tapOn:
     id: "account-notifications"
 - extendedWaitUntil:
@@ -184,10 +181,12 @@ name: screens-make-tour
     timeout: 3000
 - takeScreenshot: ${TOUR_SHOTS}/make-22-notifications
 - runFlow: ../common/header-back.yaml
-- extendedWaitUntil:
-    visible:
+- scrollUntilVisible:
+    element:
       id: "account-delete"
+    direction: DOWN
     timeout: 20000
+- takeScreenshot: ${TOUR_SHOTS}/make-21b-settings-end
 - tapOn:
     id: "account-delete"
 - extendedWaitUntil:

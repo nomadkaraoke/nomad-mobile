@@ -1,6 +1,8 @@
-# On Me: removes the offline song list if one is saved (Remove → the confirm's Remove). English UI.
+# On the Me tab: opens Settings (where the offline song list lives since Phase 7) and removes the list if one is
+# saved (Remove → the confirm's Remove). Leaves Settings open. English UI.
 appId: com.nomadkaraoke.mobile
 ---
+- runFlow: open-settings.yaml
 - scrollUntilVisible:
     element:
       id: "me-offline"

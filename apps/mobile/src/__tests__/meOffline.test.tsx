@@ -59,7 +59,7 @@ const answerAlert = (alert: jest.SpyInstance, label: string) => {
 const RAW_TEXT = { normalizer: (text: string) => text };
 
 const renderMe = async () => {
-  renderRouter(appRoutes(), { initialUrl: '/me' });
+  renderRouter(appRoutes(), { initialUrl: '/me/settings' }); // the offline list lives in Settings' App group
   return screen.findByTestId('me-offline');
 };
 

@@ -206,16 +206,19 @@ it('permission granted: no banner', async () => {
   expect(screen.queryByTestId('notif-ask')).toBeNull();
 });
 
-it('Me hides the account row when signed out', async () => {
+it('signed out, Settings still reaches Notifications (the Nomad night alerts need no account)', async () => {
   await useAuth.getState().signOut();
   renderRouter(appRoutes(), { initialUrl: '/me' });
   await screen.findByTestId('me-signin');
-  expect(screen.queryByTestId('me-account')).toBeNull();
+  fireEvent.press(screen.getByTestId('me-settings'));
+  fireEvent.press(await screen.findByTestId('account-notifications'));
+  expect(await screen.findByTestId('notif-night')).toBeTruthy();
+  expect(screen.queryByTestId('notif-ready')).toBeNull();
 });
 
-it('Me links to Account, which links to Notifications', async () => {
+it("Me's gear opens Settings, which links to Notifications", async () => {
   renderRouter(appRoutes(), { initialUrl: '/me' });
-  fireEvent.press(await screen.findByTestId('me-account'));
+  fireEvent.press(await screen.findByTestId('me-settings'));
   fireEvent.press(await screen.findByTestId('account-notifications'));
   expect(await screen.findByTestId('notifications-screen')).toBeTruthy();
 });
@@ -237,7 +240,7 @@ it('coming back to the screen re-reads gen\'s switches', async () => {
   renderRouter(appRoutes(), { initialUrl: '/me/notifications' });
   await screen.findByTestId('notif-ready');
   await waitFor(() => expect(sw('notif-ready').props.disabled).toBeFalsy());
-  await act(async () => router.push('/me/account'));
+  await act(async () => router.push('/me/settings'));
   await act(async () => {});
   // Whatever the screen on top fetched, the change lands only after the notifications screen is back in focus.
   const beforeBack = gen.getMe.mock.calls.length;

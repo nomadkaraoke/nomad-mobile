@@ -234,12 +234,13 @@ describe('musicProfile', () => {
     await waitFor(() => expect(app.getSearchParams()).toEqual(expect.objectContaining({ step: '2' })));
   });
 
-  it('Me shows the entry row only when signed in', async () => {
+  it("Me has one way in, the profile card's Manage, and only when signed in", async () => {
     const app = open('/me');
     expect(await screen.findByTestId('me-signin')).toBeTruthy();
-    expect(screen.queryByTestId('me-music-profile')).toBeNull();
+    expect(screen.queryByTestId('me-profile-manage')).toBeNull();
     await signIn();
-    fireEvent.press(await screen.findByTestId('me-music-profile'));
+    expect(screen.queryByTestId('me-music-profile')).toBeNull(); // the duplicate button under the stats is gone
+    fireEvent.press(await screen.findByTestId('me-profile-manage'));
     await waitFor(() => expect(app.getPathname()).toBe('/me/music-profile'));
   });
 

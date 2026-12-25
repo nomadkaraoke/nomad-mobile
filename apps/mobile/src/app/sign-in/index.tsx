@@ -11,9 +11,9 @@ import { finishSignIn, useSignInErrorText, type SignInParams } from '../../auth/
 import { appleAvailable, signInWithApple, signInWithGoogle, type SocialResult } from '../../auth/social';
 import { useAuth } from '../../auth/store';
 import { fakeSocialEnabled } from '../../config';
+import { PRIVACY_URL } from '../../legal';
 import { isFreshIntent, useMakeIntent } from '../../make/intentStore';
 
-const PRIVACY_URL = 'https://nomadkaraoke.com/privacy';
 
 /** Long enough to read two lines; it only shows to people who hid their email with Apple. */
 const RELAY_NOTE_MS = 10_000;

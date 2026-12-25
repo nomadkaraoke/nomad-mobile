@@ -369,7 +369,6 @@
   "account": {
     "signIn": "Sign in",
     "signOut": "Sign out",
-    "signedInAs": "Signed in as {email}",
     "language": "Language",
     "title": "Me",
     "credits": "{credits, plural, one {# credit} other {# credits}}",
@@ -2254,8 +2253,6 @@
   },
   "settings": {
     "account": {
-      "row": "Account and notifications",
-      "title": "Account and notifications",
       "notifications": "Notifications"
     },
     "notifications": {
@@ -2282,7 +2279,18 @@
       },
       "error": "Couldn't save that change. Check your connection and try again.",
       "loadFailed": "Couldn't load your notification settings. Check your connection and try again."
-    }
+    },
+    "title": "Settings",
+    "groups": {
+      "account": "Account",
+      "app": "App",
+      "help": "Help and legal"
+    },
+    "email": "Email",
+    "languageHint": "Follows your phone's language",
+    "help": "Help",
+    "helpHint": "Email {email}",
+    "version": "Version {version}"
   },
   "deleteAccount": {
     "row": "Delete account",

@@ -1,0 +1,15 @@
+# On the Me tab (signed in or out, scrolled anywhere): the gear at the top → Settings (Phase 7: account,
+# notifications, language, the offline song list, help, sign out and delete account live there, not on Me).
+appId: com.nomadkaraoke.mobile
+---
+- scrollUntilVisible:
+    element:
+      id: "me-settings"
+    direction: UP
+    timeout: 15000
+- tapOn:
+    id: "me-settings"
+- extendedWaitUntil:
+    visible:
+      id: "settings-screen"
+    timeout: 10000

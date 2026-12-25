@@ -54,11 +54,12 @@ tags:
       text: ".*Private set.*"
     timeout: 10000
 - takeScreenshot: ${ME_SHOTS}/me-8-user-a
+# Sign out is in Settings (the gear); it lands back on Me, signed out.
+- runFlow: ../common/open-settings.yaml
 - scrollUntilVisible:
     element:
       id: "me-signout"
     direction: DOWN
-    centerElement: true
 - tapOn:
     id: "me-signout"
 - extendedWaitUntil:

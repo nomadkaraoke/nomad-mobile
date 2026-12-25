@@ -77,9 +77,9 @@ describe('Me home', () => {
     expect(screen.queryByTestId('me-goto-5')).toBeNull();
     expect(await screen.findByTestId('me-all-songs')).toHaveTextContent(/8/);
     expect(screen.getByTestId('me-stats')).toBeTruthy();
-    for (const id of ['me-credits', 'me-buy', 'me-music-profile', 'me-signout', 'me-offline', 'me-language']) {
-      expect(await screen.findByTestId(id)).toBeTruthy();
-    }
+    for (const id of ['me-credits', 'me-buy', 'me-settings']) expect(await screen.findByTestId(id)).toBeTruthy();
+    // Utilities live in Settings now.
+    for (const id of ['me-music-profile', 'me-signout', 'me-offline', 'me-language', 'me-account']) expect(screen.queryByTestId(id)).toBeNull();
     fireEvent.press(screen.getByTestId('me-all-songs'));
     expect(await screen.findByTestId('me-songs')).toBeTruthy();
   });

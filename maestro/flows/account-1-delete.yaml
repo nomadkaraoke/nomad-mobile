@@ -22,17 +22,12 @@ tags:
 - assertVisible:
     id: "me-credits"
     text: "2 credits"
+- runFlow: ../common/open-settings.yaml
+# Shown only once /me says gen offers deletion (capabilities.account_deletion); it is below Sign out.
 - scrollUntilVisible:
     element:
-      id: "me-signout"  # the row below Account: scrolled this far, Account is clear of the tab bar (a tap on a
-    direction: DOWN       # bottom-edge Account once landed on the Make tab)
-    timeout: 15000
-- tapOn:
-    id: "me-account"
-# Shown only once /me says gen offers deletion (capabilities.account_deletion).
-- extendedWaitUntil:
-    visible:
       id: "account-delete"
+    direction: DOWN
     timeout: 20000
 - tapOn:
     id: "account-delete"
@@ -83,7 +78,7 @@ tags:
       id: "me-signin"
     timeout: 15000
 - assertNotVisible:
-    id: "me-account"
+    id: "me-credits"
 # The same email again: a new, empty account (no second welcome credit).
 - runFlow:
     file: ../common/me-signin.yaml
