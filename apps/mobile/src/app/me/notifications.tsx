@@ -58,7 +58,7 @@ export default function NotificationsScreen() {
 
   return (
     <Screen testID="notifications-screen" underHeader scroll>
-      <Text variant="title">{t('title')}</Text>
+      {/* The native header shows the title (_layout: settings.notifications.title). */}
       {p.permission === 'denied' ? (
         <View testID="notif-denied" className="gap-2 rounded-xl border border-border bg-card p-3">
           <Text>{t('deniedBody')}</Text>

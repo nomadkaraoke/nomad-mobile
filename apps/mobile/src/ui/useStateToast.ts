@@ -9,7 +9,9 @@ import { useEffect, useRef } from 'react';
 export function useStateToast(key: string | null, options: Omit<ToastOptions, 'duration'>): void {
   const toast = useToast();
   const latest = useRef(options);
-  latest.current = options;
+  useEffect(() => {
+    latest.current = options;
+  });
 
   useEffect(() => {
     if (key === null) return;

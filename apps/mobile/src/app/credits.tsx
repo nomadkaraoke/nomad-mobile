@@ -3,7 +3,7 @@ import { formatPrice } from '@nomad/core';
 import { useTranslations } from '@nomad/i18n';
 import { Button, colors, Screen, Tappable, Text } from '@nomad/ui';
 import { useQuery } from '@tanstack/react-query';
-import { router, useLocalSearchParams, type Href } from 'expo-router';
+import { router, Stack, useLocalSearchParams, type Href } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { ActivityIndicator, Platform, View } from 'react-native';
@@ -66,7 +66,7 @@ export default function CreditsScreen() {
   if (!email) {
     return (
       <Screen testID="credits-screen" underHeader>
-        <Text variant="title">{t('title')}</Text>
+        <Stack.Screen options={{ title: t('title') }} />
         <Text variant="muted">{t('signInPrompt')}</Text>
         <Button testID="credits-signin" label={ta('signIn')} onPress={() => openSignIn(signInReturn)} />
       </Screen>
@@ -273,7 +273,8 @@ function Header({ email }: { email: string }) {
   const me = useQuery({ queryKey: ['me', email], queryFn: getMe });
   return (
     <>
-      <Text variant="title">{t('title')}</Text>
+      {/* "Buy credits" is the native header's title. */}
+      <Stack.Screen options={{ title: t('title') }} />
       <Text variant="muted">{t('explainer')}</Text>
       {me.data ? (
         <Text testID="credits-balance">{t('balance', { credits: displayCredits(me.data.credits) })}</Text>

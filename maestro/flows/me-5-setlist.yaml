@@ -31,11 +31,13 @@ tags:
 - inputText: "Friday"
 - tapOn:
     id: "setlist-name-save"
+# The setlist's name is the native header's title (Phase 7), so it has no testID: wait for the screen, then the text.
 - extendedWaitUntil:
     visible:
-      id: "setlist-name"
-      text: ".*Friday.*"
+      id: "setlist-add"
     timeout: 10000
+- assertVisible:
+    text: ".*Friday.*"
 - assertVisible:
     id: "setlist-empty"
 - tapOn:

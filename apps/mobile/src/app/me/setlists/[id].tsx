@@ -1,7 +1,7 @@
 import type { PlaylistItemOut } from '@nomad/api-decide';
 import { isolate, useTranslations } from '@nomad/i18n';
 import { Button, List, Text } from '@nomad/ui';
-import { router, useLocalSearchParams, type Href } from 'expo-router';
+import { router, Stack, useLocalSearchParams, type Href } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, Alert, View } from 'react-native';
 
@@ -90,9 +90,6 @@ export default function SetlistScreen() {
 
   const header = (
     <View className="gap-3 p-4">
-      <Text testID="setlist-name" className="text-xl font-bold">
-        {isolate(list.name)}
-      </Text>
       <Text variant="muted">{t('count', { count: items.length })}</Text>
       {editing ? (
         <View className="gap-2">
@@ -117,6 +114,8 @@ export default function SetlistScreen() {
 
   return (
     <View testID="setlist" className="flex-1 bg-bg">
+      {/* The setlist's own name is the native header's title (it was "Setlist" over the name in the page). */}
+      <Stack.Screen options={{ title: list.name }} />
       {/* The header changes height (Edit order swaps the button row for Save / Cancel): with FlashList holding the
           visible rows still, that scrolled the setlist's name and buttons out of view. Let the rows move instead. */}
       <List

@@ -44,11 +44,13 @@ onFlowComplete:
 - inputText: "Offline set"
 - tapOn:
     id: "setlist-name-save"
+# The setlist's name is the native header's title (Phase 7), so it has no testID: wait for the screen, then the text.
 - extendedWaitUntil:
     visible:
-      id: "setlist-name"
-      text: ".*Offline set.*"
+      id: "setlist-add"
     timeout: 10000
+- assertVisible:
+    text: ".*Offline set.*"
 - tapOn:
     id: "setlist-add"
 - tapOn:

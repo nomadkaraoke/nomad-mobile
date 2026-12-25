@@ -46,12 +46,7 @@ export function useTonightBadge(): TonightBadge {
 
   useEffect(() => {
     if (!badge) return;
-    const wait = expiresAt - Date.now();
-    if (wait <= 0) {
-      setNow(Date.now());
-      return;
-    }
-    const timer = setTimeout(() => setNow(Date.now()), wait);
+    const timer = setTimeout(() => setNow(Date.now()), Math.max(0, expiresAt - Date.now()));
     return () => clearTimeout(timer);
   }, [badge, expiresAt]);
 

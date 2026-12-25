@@ -1,6 +1,6 @@
 import { getMe } from '@nomad/api-gen';
 import { useTranslations } from '@nomad/i18n';
-import { Button, Screen, Text } from '@nomad/ui';
+import { Button, Screen } from '@nomad/ui';
 import { useQuery } from '@tanstack/react-query';
 import { router } from 'expo-router';
 
@@ -17,7 +17,7 @@ export default function AccountScreen() {
   const me = useQuery({ queryKey: ['me', email], queryFn: getMe, enabled: email !== null });
   return (
     <Screen testID="account-screen" underHeader scroll>
-      <Text variant="title">{t('title')}</Text>
+      {/* The native header shows the title (_layout: settings.account.title). */}
       <Button
         testID="account-notifications"
         label={t('notifications')}
