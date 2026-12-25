@@ -1152,7 +1152,7 @@
     "play": "Play video",
     "notReady": "This video isn't ready yet. You'll find it on the {tab} tab when it's done.",
     "heading": "Your karaoke video is ready",
-    "giveToKj": "Give this link to your KJ."
+    "giveToKj": "Give this link to the karaoke host."
   },
   "review": {
     "title": "Review",
