@@ -277,6 +277,14 @@ appId: com.nomadkaraoke.mobile
       id: "add-setlist-done"
     timeout: 10000
 - takeScreenshot: ${TOUR_SHOTS}/me-20-add-to-setlist
+# Phase 7: the name field shows only after New setlist is tapped.
+- tapOn:
+    id: "add-setlist-new-row"
+- extendedWaitUntil:
+    visible:
+      id: "add-setlist-new-input"
+    timeout: 10000
+- takeScreenshot: ${TOUR_SHOTS}/me-20b-add-to-setlist-new
 - tapOn:
     id: "add-to-setlist-close"
 # An uncatalogued song's history page.

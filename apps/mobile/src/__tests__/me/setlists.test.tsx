@@ -1,7 +1,7 @@
 // setlists: list, detail, add-to-setlist sheet, reorder (Phase 4a, B11).
 import * as decide from '@nomad/api-decide';
 import { toast as uiToast } from '@nomad/ui';
-import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { Alert, Platform } from 'react-native';
 import { renderRouter } from 'expo-router/testing-library';
 
@@ -281,30 +281,69 @@ describe('setlist detail', () => {
 describe('AddToSetlistSheet', () => {
   const SONG = { artist: 'Band 2', title: 'Song 2', song_key: 'sk_2' };
 
-  it('ticks the setlists that already have the song; done applies changes', async () => {
+  it('a tick applies at once and says so; Done only closes, then the last change shows as the toast', async () => {
     api.listSetlists.mockResolvedValue([setlist(SEED, 'Friday', [item(1), item(2)]), setlist('pl_other001', 'Sunday', [item(5)])] as never);
+    const show = jest.spyOn(uiToast, 'show');
     const onClose = jest.fn();
     renderTonight(<AddToSetlistSheet song={SONG} onClose={onClose} />);
     const friday = await screen.findByTestId(`add-setlist-${SEED}`);
     expect(friday.props.accessibilityState).toMatchObject({ checked: true });
+    expect(friday).toHaveTextContent(/Friday/);
+    expect(friday).toHaveTextContent(/2 songs/);
     expect(screen.getByTestId('add-setlist-pl_other001').props.accessibilityState).toMatchObject({ checked: false });
     fireEvent.press(screen.getByTestId('add-setlist-pl_other001'));
-    fireEvent.press(friday); // untick
-    fireEvent.press(screen.getByTestId('add-setlist-done'));
+    // Applied without Done.
     await waitFor(() => expect(queuedFor('pl_other001')?.items.map((x) => x.title)).toEqual(['Song 5', 'Song 2']));
-    expect(queuedFor(SEED)?.items.map((x) => x.title)).toEqual(['Song 1']);
+    expect(screen.getByTestId('add-setlist-pl_other001').props.accessibilityState).toMatchObject({ checked: true });
+    expect(screen.getByTestId('add-setlist-status')).toHaveTextContent(/Added to .*Sunday/);
+    fireEvent.press(screen.getByTestId(`add-setlist-${SEED}`)); // untick
+    await waitFor(() => expect(queuedFor(SEED)?.items.map((x) => x.title)).toEqual(['Song 1']));
+    expect(screen.getByTestId('add-setlist-status')).toHaveTextContent(/Removed from .*Friday/);
+    expect(onClose).not.toHaveBeenCalled();
+    expect(show).not.toHaveBeenCalled(); // the sheet covers the toast: it waits for the close
+    fireEvent.press(screen.getByTestId('add-setlist-done'));
     expect(onClose).toHaveBeenCalled();
+    expect(show).toHaveBeenCalledWith(expect.objectContaining({ message: expect.stringMatching(/Removed from .*Friday/) }));
+    show.mockRestore();
   });
 
-  it('creates a new setlist and adds the song to it', async () => {
-    api.listSetlists.mockResolvedValue([]);
+  it('closing without a change shows no toast', async () => {
+    const show = jest.spyOn(uiToast, 'show');
     renderTonight(<AddToSetlistSheet song={SONG} onClose={jest.fn()} />);
+    fireEvent.press(await screen.findByTestId('add-setlist-done'));
+    expect(show).not.toHaveBeenCalled();
+    show.mockRestore();
+  });
+
+  it('lists the most recently updated setlist first, under the New setlist row, and a tick does not reorder the rows', async () => {
+    api.listSetlists.mockResolvedValue([
+      { ...setlist('pl_old', 'Old', [item(7)]), updated_at: '2026-09-01T00:00:00Z' },
+      { ...setlist('pl_new', 'New one', [item(8)]), updated_at: '2026-11-01T00:00:00Z' },
+      { ...setlist('pl_mid', 'Middle', [item(9)]), updated_at: '2026-10-01T00:00:00Z' },
+    ] as never);
+    renderTonight(<AddToSetlistSheet song={SONG} onClose={jest.fn()} />);
+    await screen.findByTestId('add-setlist-pl_old');
+    const ids = () => screen.getAllByTestId(/^add-setlist-(new-row|pl_)/).map((n) => n.props.testID);
+    expect(ids()).toEqual(['add-setlist-new-row', 'add-setlist-pl_new', 'add-setlist-pl_mid', 'add-setlist-pl_old']);
+    fireEvent.press(screen.getByTestId('add-setlist-pl_old'));
+    await waitFor(() => expect(queuedFor('pl_old')?.items).toHaveLength(2));
+    expect(ids()).toEqual(['add-setlist-new-row', 'add-setlist-pl_new', 'add-setlist-pl_mid', 'add-setlist-pl_old']);
+  });
+
+  it('New setlist: the name field appears only on tap; creating adds the song and lists the setlist first, ticked', async () => {
+    renderTonight(<AddToSetlistSheet song={SONG} onClose={jest.fn()} />);
+    await screen.findByTestId(`add-setlist-${SEED}`);
+    expect(screen.queryByTestId('add-setlist-new-input')).toBeNull();
+    fireEvent.press(screen.getByTestId('add-setlist-new-row'));
     fireEvent.changeText(await screen.findByTestId('add-setlist-new-input'), 'Fresh');
     fireEvent.press(screen.getByTestId('add-setlist-new'));
-    const q = useMeOutbox.getState().items.find((i) => i.op === 'save') as { name: string; items: { title?: string }[] };
-    expect(q.name).toBe('Fresh');
+    const q = useMeOutbox.getState().items.find((i) => i.op === 'save' && i.name === 'Fresh') as { name: string; items: { title?: string }[] };
     expect(q.items.map((x) => x.title)).toEqual(['Song 2']);
-    expect(within(screen.getByTestId('add-to-setlist')).getByText(/Fresh/)).toBeTruthy();
+    expect(screen.queryByTestId('add-setlist-new-input')).toBeNull();
+    const rows = screen.getAllByTestId(/^add-setlist-pl_/);
+    expect(rows[0]).toHaveTextContent(/Fresh/);
+    expect(rows[0]!.props.accessibilityState).toMatchObject({ checked: true });
+    expect(screen.getByTestId('add-setlist-status')).toHaveTextContent(/Added to .*Fresh/);
   });
 });
 
