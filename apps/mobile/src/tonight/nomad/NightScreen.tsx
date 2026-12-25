@@ -38,7 +38,7 @@ import { heroCoversRow, StageTile, StatusTile } from './StatusTile';
 import { SungTonight } from './SungTonight';
 import { TurnBanner } from './TurnBanner';
 import { Unreachable } from './Unreachable';
-import { useKeepAwakeNearTurn } from './useKeepAwakeNearTurn';
+import { keepAwakeNow, useKeepAwakeNearTurn } from './useKeepAwakeNearTurn';
 import { useTurnAlerts } from './useTurnAlerts';
 import { VenueInfo } from './VenueInfo';
 import { YourSongs } from './YourSongs';
@@ -185,9 +185,9 @@ export function NightScreen({ night, focused, onRequest, onReorder, onPreviewEnt
   const someoneOnStage = Boolean(now.data?.now_singing);
   const turn = useTurnAlerts(me.data, me.dataUpdatedAt, userKey, night.nightId, someoneOnStage, survey !== null);
   // Near the turn (3 or fewer from the mic, or on stage) the screen stays on while this tab is in front.
+  // Held only on live data (see below, once read-only is known): a cached /me must never keep the screen on.
   const foreground = useAppForeground();
   const nearTurn = me.data ? turnSummary(me.data, someoneOnStage).urgent && me.data.songs.some((s) => s.owner !== 'friend' && isLive(s)) : false;
-  useKeepAwakeNearTurn(focused && foreground && nearTurn);
   // The "up next" line lies over the list just under the title row, so nothing moves when it appears.
   const [titleRowHeight, setTitleRowHeight] = useState(44);
   // A toast ("Sent: …" with Undo) sits above the pinned Request button, not on it.
@@ -226,6 +226,9 @@ export function NightScreen({ night, focused, onRequest, onReorder, onPreviewEnt
   const readOnly = unreachable || pausedByError || closed !== null;
   const showRequest = Boolean(data) && !readOnly && !reordering && !over;
   useToastLift(footerHeight + FOOTER_GAP, focused && showRequest && footerHeight > 0);
+  useKeepAwakeNearTurn(
+    keepAwakeNow({ focused, foreground, nearTurn, readOnly, failed: me.isError, updatedAt: me.dataUpdatedAt, now: tick }),
+  );
 
   if (over) return <Screen testID="tonight-night">{null}</Screen>;
 

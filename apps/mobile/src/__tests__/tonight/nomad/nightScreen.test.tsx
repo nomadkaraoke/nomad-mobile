@@ -9,6 +9,7 @@ import { useNightStore, type NomadNight } from '../../../tonight/nightStore';
 import { useEditingStore } from '../../../tonight/nomad/editingStore';
 import { NightScreen } from '../../../tonight/nomad/NightScreen';
 import { isUnreachable, nextPollDelay, nightPoll } from '../../../tonight/nomad/queries';
+import { keepAwakeNow } from '../../../tonight/nomad/useKeepAwakeNearTurn';
 import { at, by, entry, me, nightOpen, nowResult, renderTonight, rotationResult, song } from '../../../test-utils/tonightFixtures';
 
 jest.mock('@nomad/api-kjbox', () => ({
@@ -405,5 +406,42 @@ describe('keep the screen awake near the turn (never all night)', () => {
     await waitFor(() => expect(awake.activateKeepAwakeAsync).toHaveBeenCalledTimes(1));
     view.unmount();
     await waitFor(() => expect(awake.deactivateKeepAwake).toHaveBeenCalledTimes(1));
+  });
+
+  it('lets go when the box goes out of reach: a cached "near the mic" never holds the screen', async () => {
+    api.getMe.mockResolvedValue(near(2));
+    show();
+    await screen.findByTestId('tonight-status-tile');
+    await waitFor(() => expect(awake.activateKeepAwakeAsync).toHaveBeenCalledTimes(1));
+    api.getMe.mockRejectedValue(unreachable());
+    fireEvent.press(screen.getByTestId('tonight-refresh'));
+    expect(await screen.findByTestId('tonight-unreachable')).toBeTruthy();
+    await waitFor(() => expect(awake.deactivateKeepAwake).toHaveBeenCalledTimes(1));
+    expect(awake.activateKeepAwakeAsync).toHaveBeenCalledTimes(1);
+  });
+
+  it('lets go while requests are paused (read-only night)', async () => {
+    api.getMe.mockResolvedValue(near(2));
+    show();
+    await screen.findByTestId('tonight-status-tile');
+    await waitFor(() => expect(awake.activateKeepAwakeAsync).toHaveBeenCalledTimes(1));
+    api.getMe.mockRejectedValue(new KjboxError('not_open', 403));
+    api.getNight.mockResolvedValue({ ...nightOpen(), open: false } as never);
+    fireEvent.press(screen.getByTestId('tonight-refresh'));
+    await waitFor(() => expect(awake.deactivateKeepAwake).toHaveBeenCalledTimes(1));
+  });
+
+  it('the rule: focused, foreground, near the turn, live night, a fresh successful /me', () => {
+    const ok = { focused: true, foreground: true, nearTurn: true, readOnly: false, failed: false, updatedAt: 1_000_000, now: 1_010_000 };
+    expect(keepAwakeNow(ok)).toBe(true);
+    expect(keepAwakeNow({ ...ok, focused: false })).toBe(false);
+    expect(keepAwakeNow({ ...ok, foreground: false })).toBe(false);
+    expect(keepAwakeNow({ ...ok, nearTurn: false })).toBe(false);
+    expect(keepAwakeNow({ ...ok, readOnly: true })).toBe(false);
+    expect(keepAwakeNow({ ...ok, failed: true })).toBe(false);
+    expect(keepAwakeNow({ ...ok, updatedAt: 0 })).toBe(false);
+    // Over a minute old (polling stopped): stale.
+    expect(keepAwakeNow({ ...ok, now: ok.updatedAt + 61_000 })).toBe(false);
+    expect(keepAwakeNow({ ...ok, now: ok.updatedAt + 59_000 })).toBe(true);
   });
 });

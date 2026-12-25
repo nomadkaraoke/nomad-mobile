@@ -1,9 +1,9 @@
 import { logSearchEvent, type ArtistTitle, type MeResult, type SearchSong, type SearchVersion } from '@nomad/api-kjbox';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Button, colors, Tappable, Text, TextField } from '@nomad/ui';
+import { Button, colors, Tappable, Text, TextField, useToast } from '@nomad/ui';
 import { useQueryClient } from '@tanstack/react-query';
-import { router, useIsFocused } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { router, useFocusEffect, useIsFocused } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -19,7 +19,7 @@ import { errorCopy } from './errorCopy';
 import { MakeBar } from './MakeBar';
 import { NoKaraokeCard } from './NoKaraokeCard';
 import { defaultChoice, useRequestFlowScope, useRequestStore } from './requestStore';
-import { ResultsList } from './ResultsList';
+import { ResultsList, songIdentity } from './ResultsList';
 import { useSendRequest } from './sendRequest';
 import { confidentSong, KJBOX_MIN_QUERY, showMakeBar, songMissing, useKjboxSearch } from './useKjboxSearch';
 import { useListArm } from './useListArm';
@@ -70,12 +70,41 @@ export function SearchScreen({ change, friend, initialQuery }: SearchScreenProps
     else if (friend) store.startFriend(friend);
     else store.clear();
   }, [changeId, changeTitle, friend]);
+  // "Cancel: it's for me" sticks: coming back to this screen never turns the request back into the friend's.
+  const forMe = useRef(false);
+  // Back from a screen pushed over search (Make it, the sign-in sheet): the route still says whose song this is and
+  // which one it replaces, so the flow is put back if anything reset it meanwhile. Without this, one tap would send
+  // the song as the singer's own new request. Only a mismatch is touched, so partners and the pick stay.
+  useFocusEffect(
+    useCallback(() => {
+      const store = useRequestStore.getState();
+      if (changeId !== undefined) {
+        if (store.mode !== 'change' || store.replaces?.id !== changeId) store.startChange({ id: changeId, title: changeTitle ?? '' });
+      } else if (friend && !forMe.current) {
+        if (store.mode !== 'friend' || store.friendName !== friend.trim()) store.startFriend(friend);
+      } else if (store.mode !== 'new') {
+        store.clear();
+      }
+    }, [changeId, changeTitle, friend]),
+  );
 
-  const [q, setQ] = useState(initialQuery ?? '');
+  const [q, setQuery] = useState(initialQuery ?? '');
   const s = useKjboxSearch(q);
   const arm = useListArm();
   const [info, setInfo] = useState<SearchVersion | null>(null);
   const focused = useIsFocused();
+  const toast = useToast();
+  // Whether this screen can still show a send's failure itself (it is mounted and in front), and what it lists.
+  const here = useRef({ mounted: true, focused, shown: s.shown });
+  useEffect(() => {
+    here.current = { mounted: true, focused, shown: s.shown };
+  }, [focused, s.shown]);
+  useEffect(
+    () => () => {
+      here.current = { ...here.current, mounted: false };
+    },
+    [],
+  );
   // ▶ on a version row (spec §4.1 Preview, ruling E10-R1/R2).
   const preview = (song: SearchSong, v: SearchVersion) => {
     if (!code) return;
@@ -117,17 +146,29 @@ export function SearchScreen({ change, friend, initialQuery }: SearchScreenProps
   const make = (where: Where) => {
     log('make_offer_tap', { where });
     const { artist, title } = makePrefill();
-    // The request flow clears on leaving search, so a friend's song carries the friend as a param (E7).
-    const params = mode === 'friend' && friendName ? { artist, title, friend: friendName } : { artist, title };
+    // The made song is for the same people as a request from here: the friend and the duet partners go as params
+    // (the make screen may be reopened from its own link after sign-in, when this screen's flow is gone).
+    const params = {
+      artist,
+      title,
+      ...(mode === 'friend' && friendName ? { friend: friendName } : {}),
+      ...(mode !== 'change' && partners.length ? { partners: JSON.stringify(partners) } : {}),
+    };
     router.push({ pathname: MAKE_ROUTE as never, params });
   };
 
   // Request sends at once (no confirm step). One send at a time: a double tap, or a tap on another row while one is
-  // on its way, is ignored; a failure shows under the row it came from and the same tap retries.
+  // on its way, is ignored; a failure shows under the song it was for and the same tap retries.
   const send = useSendRequest();
   const busy = useRef(false);
   const [sending, setSending] = useState<string | null>(null);
-  const [sendError, setSendError] = useState<{ key: string; text: string } | null>(null);
+  // Keyed by the song, never the row number: another search puts another song on that row.
+  const [sendError, setSendError] = useState<{ song: string; text: string } | null>(null);
+  // A new query is a new list: the last send's failure doesn't follow the singer into it.
+  const setQ = (next: string) => {
+    setQuery(next);
+    setSendError(null);
+  };
   const choose = async (song: SearchSong, version: SearchVersion | 'auto', sendKey: string) => {
     if (busy.current) return;
     busy.current = true;
@@ -139,7 +180,14 @@ export function SearchScreen({ change, friend, initialQuery }: SearchScreenProps
     if (out.ok) return; // the screen is on its way back to Tonight
     busy.current = false;
     setSending(null);
-    if (out.error) setSendError({ key: sendKey, text: out.error });
+    if (!out.error) return;
+    // The failure shows under its song while this screen is in front and still lists it. Otherwise (the singer went
+    // back, opened another screen, or searched for something else) it is said as a toast: a request that didn't go
+    // through must never fail silently.
+    const id = songIdentity(song);
+    const { mounted, focused: inFront, shown } = here.current;
+    if (mounted && inFront && shown.some((x) => songIdentity(x) === id)) setSendError({ song: id, text: out.error });
+    else toast.show({ testID: 'tonight-send-error-toast', message: out.error });
   };
 
   const ownName = night?.kind === 'nomad' ? queryClient.getQueryData<MeResult>([...nightKey(night, userKey), 'me'])?.me.name : undefined;
@@ -170,7 +218,13 @@ export function SearchScreen({ change, friend, initialQuery }: SearchScreenProps
         ) : null}
         {mode === 'friend' && friendName ? (
           // "Cancel: it's for me" turns this back into a request for yourself (A.14).
-          <FriendBanner name={friendName} onCancel={() => useRequestStore.getState().clear()} />
+          <FriendBanner
+            name={friendName}
+            onCancel={() => {
+              forMe.current = true;
+              useRequestStore.getState().clear();
+            }}
+          />
         ) : null}
         <TextField
           testID="tonight-search-input"

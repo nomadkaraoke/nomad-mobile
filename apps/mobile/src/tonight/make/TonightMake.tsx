@@ -39,12 +39,34 @@ export type TonightMakeProps = {
   title: string;
   /** A song for a friend (A.10): arrives as a route param, since the request flow clears on leaving search. */
   friend?: string;
+  /** Duet partners chosen on search (up to 3): the made song is added for them too, like a request from a row. */
+  partners?: string[];
 };
 
+/** The most duet partners a song takes (the box's limit). */
+export const MAX_PARTNERS = 3;
+
+/** The `partners` route param (a JSON list of names) as clean names; anything else is no partners. */
+export function parsePartners(raw: string | undefined): string[] {
+  if (!raw) return [];
+  try {
+    const v: unknown = JSON.parse(raw);
+    if (!Array.isArray(v)) return [];
+    return v
+      .filter((n): n is string => typeof n === 'string')
+      .map((n) => n.trim())
+      .filter(Boolean)
+      .slice(0, MAX_PARTNERS);
+  } catch {
+    return [];
+  }
+}
+
 /** This screen's own path with its params (sign-in returns here). */
-export function makeHref({ artist, title, friend }: TonightMakeProps): string {
+export function makeHref({ artist, title, friend, partners }: TonightMakeProps): string {
   const q = [`artist=${encodeURIComponent(artist)}`, `title=${encodeURIComponent(title)}`];
   if (friend) q.push(`friend=${encodeURIComponent(friend)}`);
+  if (partners?.length) q.push(`partners=${encodeURIComponent(JSON.stringify(partners))}`);
   return `/tonight/make?${q.join('&')}`;
 }
 
@@ -56,6 +78,18 @@ function FriendLine({ name }: { name: string }) {
   return (
     <Text testID="tonight-make-friend" className="font-semibold">
       {t('forFriend', { name: isolate(name) })}
+    </Text>
+  );
+}
+
+/** "With Ben and Zoe": the duet partners the made song is added with (the same line as on Your songs). */
+function PartnersLine({ names }: { names: string[] }) {
+  const t = useTranslations('tonight.night.song');
+  const [a = '', b = '', ...rest] = names.map((n) => isolate(n));
+  if (names.length === 0) return null;
+  return (
+    <Text testID="tonight-make-partners" variant="muted">
+      {names.length === 1 ? t('with1', { a }) : names.length === 2 ? t('with2', { a, b }) : t('with3', { a, b, c: rest.join(', ') })}
     </Text>
   );
 }
@@ -79,7 +113,7 @@ function AskHost({ simple }: { simple?: boolean }) {
  * A.39). After a successful submit, the night queries are invalidated and the singer goes back to Tonight, where the
  * "Being made" row arrives through /me (ruling E7-R3).
  */
-export function TonightMake({ artist, title, friend }: TonightMakeProps) {
+export function TonightMake({ artist, title, friend, partners }: TonightMakeProps) {
   const t = useTranslations('tonight.make');
   const tConfirm = useTranslations('tonight.request.confirm');
   const night = useNightStore((s) => s.active);
@@ -108,7 +142,7 @@ export function TonightMake({ artist, title, friend }: TonightMakeProps) {
       </Screen>
     );
   }
-  return <MakeGate night={night} userKey={userKey} artist={artist} title={title} friend={friend} />;
+  return <MakeGate night={night} userKey={userKey} artist={artist} title={title} friend={friend} partners={partners} />;
 }
 
 /** GET /night's features decide whether make is on offer tonight (shares the night screen's cached read). */
@@ -177,6 +211,7 @@ function MakeFlow(props: TonightMakeProps & { night: NomadNight; userKey: string
         <Text variant="title">{t('formTitle')}</Text>
         <Text variant="muted">{t('formHint')}</Text>
         {props.friend ? <FriendLine name={props.friend} /> : null}
+        <PartnersLine names={props.partners ?? []} />
         <TextField
           testID="tonight-make-artist-input"
           label={t('artistLabel')}
@@ -210,7 +245,7 @@ type SendArgs = { clientRequestId: string; sourceMeta: SourceMeta; artist: strin
  * keyed on the song asked for) before it goes out, so leaving mid-send never loses its client_request_id; the record
  * is cleared once the outcome is clear. Success: invalidate the night and go back to Tonight (ruling E7-R3).
  */
-function useMakeSend(night: NomadNight, userKey: string | null, wanted: Wanted) {
+function useMakeSend(night: NomadNight, userKey: string | null, wanted: Wanted, partners: string[] = []) {
   const t = useTranslations('tonight.make');
   const tAll = useTranslations();
   const queryClient = useQueryClient();
@@ -256,6 +291,8 @@ function useMakeSend(night: NomadNight, userKey: string | null, wanted: Wanted) 
       // The night's photo answer, only ever given when the host asked (A.91); never on a friend's song. The box's own
       // answer (/me) wins over this device's.
       ...(friend ? {} : consentFields(loadNightConsent(userKey, night.nightId), serverNightConsent(queryClient, night, userKey))),
+      // Duet partners chosen on search: the box keeps them on a made song as on any other request.
+      ...(partners.length ? { additional_singers: partners.map((name) => ({ name })) } : {}),
     };
     try {
       await sendMake(() => submitRequest(night.code, body), {
@@ -329,23 +366,25 @@ function SendStatus({ waiting, error }: { waiting: boolean; error: string | null
  * source (the box replays it for 24 h), never a fresh search that would mint a new id and maybe a second gen job.
  */
 function PendingGate(props: TonightMakeProps & { night: NomadNight; userKey: string | null; song: Song }) {
-  const { night, userKey, friend, song } = props;
+  const { night, userKey, friend, song, partners } = props;
   const wanted = useMemo(() => ({ ...song, ...(friend ? { friend } : {}) }), [song, friend]);
   const [pending, setPending] = useState(() => getPendingMake(userKey, night.nightId, wanted));
   if (!pending) return <MakeSearch {...props} wanted={wanted} />;
-  return <ResumeMake night={night} userKey={userKey} wanted={wanted} pending={pending} onFresh={() => setPending(null)} />;
+  return <ResumeMake night={night} userKey={userKey} wanted={wanted} partners={partners ?? []} pending={pending} onFresh={() => setPending(null)} />;
 }
 
 function ResumeMake({
   night,
   userKey,
   wanted,
+  partners,
   pending,
   onFresh,
 }: {
   night: NomadNight;
   userKey: string | null;
   wanted: Wanted;
+  partners: string[];
   pending: PendingMake;
   onFresh: () => void;
 }) {
@@ -360,7 +399,7 @@ function ResumeMake({
   useEffect(() => {
     if (row) clearPendingMake(userKey, night.nightId, wanted);
   }, [row, userKey, night.nightId, wanted]);
-  const s = useMakeSend(night, userKey, wanted);
+  const s = useMakeSend(night, userKey, wanted, partners);
 
   let body;
   if (me.isPending) {
@@ -408,13 +447,14 @@ function ResumeMake({
         </Text>
         <Text variant="muted">{pending.songArtist}</Text>
         {wanted.friend ? <FriendLine name={wanted.friend} /> : null}
+        <PartnersLine names={partners} />
       </View>
       {body}
     </Screen>
   );
 }
 
-function MakeSearch({ night, userKey, friend, wanted }: TonightMakeProps & { night: NomadNight; userKey: string | null; wanted: Wanted }) {
+function MakeSearch({ night, userKey, friend, partners, wanted }: TonightMakeProps & { night: NomadNight; userKey: string | null; wanted: Wanted }) {
   const t = useTranslations('tonight.make');
   const tMake = useTranslations('make');
   const tAll = useTranslations();
@@ -437,7 +477,7 @@ function MakeSearch({ night, userKey, friend, wanted }: TonightMakeProps & { nig
   const [linkError, setLinkError] = useState<string | null>(null);
   const [checkingLink, setCheckingLink] = useState(false);
   const [searchedAgain, setSearchedAgain] = useState(false);
-  const sender = useMakeSend(night, userKey, wanted);
+  const sender = useMakeSend(night, userKey, wanted, partners);
   const { sending: submitting, waiting, error, askHost, inFlight } = sender;
   const sending = submitting || checkingLink;
 
@@ -597,6 +637,7 @@ function MakeSearch({ night, userKey, friend, wanted }: TonightMakeProps & { nig
           {song.artist}
         </Text>
         {friend ? <FriendLine name={friend} /> : null}
+        <PartnersLine names={partners ?? []} />
       </View>
       {judge.correction ? <MatchNotice correction={judge.correction} onUndo={judge.undo} onRedo={judge.redo} /> : null}
       {judge.suggestions.length > 0 ? <DidYouMean options={judge.suggestions} onPick={judge.acceptAlternative} /> : null}

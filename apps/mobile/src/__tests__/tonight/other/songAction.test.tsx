@@ -3,7 +3,7 @@ import type { SongDetail } from '@nomad/api-decide';
 import * as kjbox from '@nomad/api-kjbox';
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { renderRouter } from 'expo-router/testing-library';
-import { Text, View } from 'react-native';
+import { AccessibilityInfo, Text, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 
 import { useNightStore } from '../../../tonight/nightStore';
@@ -123,14 +123,38 @@ describe('song page action adapts to night kind (E9-R5)', () => {
     expect(kapi.submitRequest).toHaveBeenCalledWith('2121', expect.objectContaining({ song_artist: exact.artist, source_ref: 'https://youtu.be/1' }));
   });
 
-  it('"Request tonight" opens the results when the send fails (the row there retries)', async () => {
+  it('"Request tonight" says why a send failed under the button, announces it, and the same tap retries', async () => {
+    const { KjboxError } = jest.requireActual<typeof kjbox>('@nomad/api-kjbox');
+    const announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => {});
     useNightStore.getState().joinNomad('2121', 'n1', 'Andrew');
     kapi.searchSongs.mockResolvedValue(results([group('Starlight', 'Muse', [kn(1)])]));
-    kapi.submitRequest.mockRejectedValue(new Error('down'));
+    kapi.submitRequest.mockRejectedValueOnce(new KjboxError('rate_limited', 429, 120));
+    const { getPathname } = renderRouter(routes(), { initialUrl: '/song/muse%7Cstarlight' });
+    fireEvent.press(await screen.findByTestId('song-tonight-action'));
+    const error = await screen.findByTestId('song-tonight-action-error');
+    expect(error).toHaveTextContent(/2 min/);
+    expect(error.props.accessibilityLiveRegion).toBe('polite');
+    expect(announce).toHaveBeenCalledWith(expect.stringMatching(/2 min/));
+    // Still on the song page: the results screen would have dropped the reason.
+    expect(getPathname()).toBe('/song/muse|starlight');
+    expect(screen.queryByTestId('search-stub')).toBeNull();
+    fireEvent.press(screen.getByTestId('song-tonight-action'));
+    expect(await screen.findByTestId('tonight-stub')).toBeTruthy();
+    expect(kapi.submitRequest).toHaveBeenCalledTimes(2);
+    announce.mockRestore();
+  });
+
+  it('"Request tonight": a send that timed out shows under the button and retries with the same id', async () => {
+    useNightStore.getState().joinNomad('2121', 'n1', 'Andrew');
+    kapi.searchSongs.mockResolvedValue(results([group('Starlight', 'Muse', [kn(1)])]));
+    kapi.submitRequest.mockRejectedValueOnce(new Error('down'));
     renderRouter(routes(), { initialUrl: '/song/muse%7Cstarlight' });
     fireEvent.press(await screen.findByTestId('song-tonight-action'));
-    expect(await screen.findByTestId('search-stub')).toBeTruthy();
-    expect(params('search-stub')).toEqual(expect.objectContaining({ q: 'Muse Starlight' }));
+    expect(await screen.findByTestId('song-tonight-action-error')).toBeTruthy();
+    fireEvent.press(screen.getByTestId('song-tonight-action'));
+    expect(await screen.findByTestId('tonight-stub')).toBeTruthy();
+    const ids = kapi.submitRequest.mock.calls.map((c) => c[1].client_request_id);
+    expect(ids[1]).toBe(ids[0]);
   });
 
   it('"Request tonight" opens the results when the box search fails', async () => {

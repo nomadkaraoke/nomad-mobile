@@ -1,7 +1,6 @@
 import type { SearchSong, SearchVersion, SubmitRequest } from '@nomad/api-kjbox';
 import { randomUUID } from 'expo-crypto';
-import { useFocusEffect } from 'expo-router';
-import { useCallback } from 'react';
+import { useEffect } from 'react';
 import { create } from 'zustand';
 
 import { useNightStore } from '../nightStore';
@@ -51,7 +50,7 @@ type RequestStore = {
   startFriend(name: string): void;
   /** Picks a song: a fresh client_request_id for this send, or the ambiguous send's when it is the same pick. */
   pick(song: SearchSong, version: SearchVersion | 'auto', searched?: string): PendingRequest;
-  /** Forgets the pending pick and any change/friend mode (leaving search and confirm, A.39). */
+  /** Forgets the pending pick and any change/friend mode (leaving search, A.39). */
   clear(): void;
   /** Sets the flow's duet partners. They are part of a pick's signature, so other partners never reuse an ambiguous send's id. */
   setPartners(names: string[]): void;
@@ -163,24 +162,24 @@ export function sourceFor(song: SearchSong, version: SearchVersion | 'auto'): So
 export const defaultChoice = (song: SearchSong): SearchVersion | 'auto' =>
   song.versions.length === 1 && song.versions[0] ? song.versions[0] : 'auto';
 
-/** After the search screen loses focus, the flow is cleared this much later (unless one regained it). */
+/** After the search screen is removed, the flow is cleared this much later (unless another search screen took over). */
 export const FLOW_LEAVE_GRACE_MS = 300;
-let flowFocused = 0;
+let flowMounted = 0;
 
 /**
- * Call in the search screen. Leaving it (back to the night, another tab) clears the pick, the duet partners and any
- * change or friend mode, so an abandoned change can't misroute a later request (A.39, ruling E5-R4).
+ * Call in the search screen. Leaving it (back to the night, a sent request) clears the pick, the duet partners and
+ * any change or friend mode, so an abandoned change can't misroute a later request (A.39, ruling E5-R4). "Leaving"
+ * is the screen being removed, not losing focus: a screen pushed over search (Make it, the sign-in sheet) is part of
+ * the same flow, and on Back the singer must still be picking for the friend, or replacing the same song.
  */
 export function useRequestFlowScope(): void {
-  useFocusEffect(
-    useCallback(() => {
-      flowFocused += 1;
-      return () => {
-        flowFocused -= 1;
-        setTimeout(() => {
-          if (flowFocused === 0) useRequestStore.getState().clear();
-        }, FLOW_LEAVE_GRACE_MS);
-      };
-    }, []),
-  );
+  useEffect(() => {
+    flowMounted += 1;
+    return () => {
+      flowMounted -= 1;
+      setTimeout(() => {
+        if (flowMounted === 0) useRequestStore.getState().clear();
+      }, FLOW_LEAVE_GRACE_MS);
+    };
+  }, []);
 }

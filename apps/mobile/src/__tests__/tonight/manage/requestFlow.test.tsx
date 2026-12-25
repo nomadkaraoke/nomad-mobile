@@ -14,11 +14,12 @@ import { usePhoneStore } from '../../../tonight/manage/PhoneSheet';
 import { tipsAvailable } from '../../../tonight/manage/tipsAvailable';
 import { useNightStore } from '../../../tonight/nightStore';
 import { nightPoll } from '../../../tonight/nomad/queries';
-import { requestSignature, useRequestStore } from '../../../tonight/request/requestStore';
+import { FLOW_LEAVE_GRACE_MS, requestSignature, useRequestStore } from '../../../tonight/request/requestStore';
+import { rowSendKey, versionSendKey } from '../../../tonight/request/ResultsList';
 import { resetSendInFlight } from '../../../tonight/request/sendRequest';
 import { gen, session } from '../../../test-utils/genAuthMock';
 import { at, me, nightOpen, nowResult, rotationResult, song } from '../../../test-utils/tonightFixtures';
-import { group, kn, requestRoutes, results } from '../request/helpers';
+import { deferred, group, kn, requestRoutes, results } from '../request/helpers';
 import { requestResult, restoreTiming } from './setup';
 
 jest.mock('@nomad/api-decide', () => ({
@@ -428,4 +429,150 @@ it('requestSignature includes the night: an ambiguous id never carries into a la
   expect(s.pick(starlight(), 'auto', 'starl').clientRequestId).toBe(a.clientRequestId);
   act(() => useNightStore.getState().joinNomad('2121', 'bbbbbbbbbbbbbbbb', 'Andrew'));
   expect(useRequestStore.getState().pick(starlight(), 'auto', 'starl').clientRequestId).not.toBe(a.clientRequestId);
+});
+
+describe('review fixes: the flow, its errors and the photo answer', () => {
+  const leaveGrace = () => act(async () => jest.advanceTimersByTimeAsync(FLOW_LEAVE_GRACE_MS + 200));
+  const pushOver = async () => {
+    act(() => router.push('/tonight/make'));
+    expect(await screen.findByTestId('tonight-make-stub')).toBeTruthy();
+    await leaveGrace();
+  };
+
+  it('friend mode survives a screen pushed over search: back, then Request still sends it for the friend', async () => {
+    renderRouter(requestRoutes(), { initialUrl: '/tonight/search?friend=Bob' });
+    expect(await screen.findByTestId('tonight-friend-banner')).toBeTruthy();
+    await pushOver();
+    act(() => router.back());
+    expect(await screen.findByTestId('tonight-friend-banner')).toHaveTextContent(/⁨Bob⁩/);
+    await searchAndRequest();
+    await waitFor(() => expect(api.submitRequest).toHaveBeenCalled());
+    expect(api.submitRequest.mock.calls[0]![1]).toMatchObject({ for_friend: true, friend_name: 'Bob' });
+  });
+
+  it('change mode survives a screen pushed over search: back, then Swap replaces the same request', async () => {
+    renderRouter(requestRoutes(), { initialUrl: '/tonight/search?change=41&replacing=Old%20Song' });
+    expect(await screen.findByTestId('tonight-replacing')).toBeTruthy();
+    await pushOver();
+    act(() => router.back());
+    expect(await screen.findByTestId('tonight-replacing')).toBeTruthy();
+    await searchAndRequest();
+    await waitFor(() => expect(api.changeRequest).toHaveBeenCalled());
+    expect(api.changeRequest.mock.calls[0]![1]).toBe(41);
+    expect(api.submitRequest).not.toHaveBeenCalled();
+  });
+
+  it('coming back to search puts the route\'s flow back if something reset it meanwhile', async () => {
+    renderRouter(requestRoutes(), { initialUrl: '/tonight/search?friend=Bob' });
+    expect(await screen.findByTestId('tonight-friend-banner')).toBeTruthy();
+    await pushOver();
+    act(() => useRequestStore.getState().clear());
+    act(() => router.back());
+    expect(await screen.findByTestId('tonight-friend-banner')).toBeTruthy();
+    expect(useRequestStore.getState()).toMatchObject({ mode: 'friend', friendName: 'Bob' });
+  });
+
+  it('"Cancel: it\'s for me" sticks through a push and back', async () => {
+    renderRouter(requestRoutes(), { initialUrl: '/tonight/search?friend=Bob' });
+    fireEvent.press(await screen.findByTestId('tonight-friend-cancel'));
+    await pushOver();
+    act(() => router.back());
+    expect(await screen.findByTestId('tonight-search-input')).toBeTruthy();
+    expect(screen.queryByTestId('tonight-friend-banner')).toBeNull();
+    expect(useRequestStore.getState().mode).toBe('new');
+    await searchAndRequest();
+    await waitFor(() => expect(api.submitRequest).toHaveBeenCalled());
+    expect(api.submitRequest.mock.calls[0]![1]).not.toHaveProperty('for_friend');
+  });
+
+  it('leaving search (back to the night) still clears the flow', async () => {
+    renderRouter(requestRoutes(), { initialUrl: '/tonight' });
+    expect(await screen.findByTestId('tonight-friend-open')).toBeTruthy();
+    act(() => router.push('/tonight/search?friend=Bob'));
+    expect(await screen.findByTestId('tonight-friend-banner')).toBeTruthy();
+    act(() => router.back());
+    await waitFor(() => expect(screen.queryByTestId('tonight-search-input')).toBeNull());
+    await leaveGrace();
+    expect(useRequestStore.getState().mode).toBe('new');
+    expect(useRequestStore.getState().friendName).toBeUndefined();
+  });
+
+  it('a send error is for its song: a new search never shows it under another song on that row', async () => {
+    api.submitRequest.mockRejectedValueOnce(new KjboxError('rate_limited', 429));
+    renderRouter(requestRoutes(), { initialUrl: '/tonight/search' });
+    await searchAndRequest();
+    expect(await screen.findByTestId('tonight-send-error')).toBeTruthy();
+    api.searchSongs.mockResolvedValue(results([group('Hello', 'Adele')]));
+    fireEvent.changeText(screen.getByTestId('tonight-search-input'), 'hello');
+    // Gone at once (the old rows are still up while the new search loads), and not back under the new first row.
+    expect(screen.queryByTestId('tonight-send-error')).toBeNull();
+    expect(await screen.findByText('Hello')).toBeTruthy();
+    expect(screen.queryByTestId('tonight-send-error')).toBeNull();
+  });
+
+  it('send keys name the song and version, never the row', () => {
+    const a = starlight();
+    const b = group('Hello', 'Adele', [kn(1), kn(2)]);
+    expect(rowSendKey(a)).not.toBe(rowSendKey(b));
+    expect(rowSendKey(a)).toBe(rowSendKey(starlight()));
+    expect(versionSendKey(a, a.versions[0]!)).not.toBe(versionSendKey(a, a.versions[1]!));
+    expect(versionSendKey(a, a.versions[0]!)).not.toBe(versionSendKey(b, b.versions[0]!));
+  });
+
+  it('a slow send that fails after the singer left search says so in a toast', async () => {
+    const slow = deferred<kjbox.RequestResult>();
+    api.submitRequest.mockReturnValue(slow.promise);
+    const show = jest.spyOn(toast, 'show');
+    renderRouter(requestRoutes(), { initialUrl: '/tonight' });
+    expect(await screen.findByTestId('tonight-friend-open')).toBeTruthy();
+    act(() => router.push('/tonight/search'));
+    await searchAndRequest();
+    await waitFor(() => expect(api.submitRequest).toHaveBeenCalled());
+    act(() => router.back());
+    await waitFor(() => expect(screen.queryByTestId('tonight-search-input')).toBeNull());
+    await act(async () => slow.reject(new KjboxError('rate_limited', 429)));
+    await waitFor(() =>
+      expect(show).toHaveBeenCalledWith(expect.objectContaining({ testID: 'tonight-send-error-toast', message: expect.stringMatching(/\S/) })),
+    );
+    show.mockRestore();
+  });
+
+  it('photo question: Yes then No quickly ends as No (the last answer wins)', async () => {
+    api.getNight.mockResolvedValue(
+      nightOpen({ night_id: NIGHT, features: { make: true, simple_mode: false, ask_photo_consent: true, quick_version: true, tips: true } }),
+    );
+    api.getMe.mockResolvedValue(me({ songs: [song({ request: { id: 2 }, estimate: at(4) })] }));
+    const first = deferred<Awaited<ReturnType<typeof kjbox.updateMe>>>();
+    const answer = (photo_consent: 'yes' | 'no') => ({ api_version: '1.0' as const, me: { name: 'Sam', phone: null, photo_consent, instagram: null } });
+    api.updateMe.mockReturnValueOnce(first.promise).mockResolvedValue(answer('no'));
+    renderRouter(requestRoutes(), { initialUrl: '/tonight' });
+    fireEvent.press(await screen.findByTestId('tonight-night-consent-yes'));
+    await waitFor(() => expect(api.updateMe).toHaveBeenCalledTimes(1));
+    fireEvent.press(screen.getByTestId('tonight-night-consent-no'));
+    // The box now holds the first answer; the second must still go out.
+    api.getMe.mockResolvedValue(me({ me: { name: 'Sam', phone: null, photo_consent: 'yes', instagram: null }, songs: [song({ request: { id: 2 }, estimate: at(4) })] }));
+    await act(async () => first.resolve(answer('yes')));
+    await waitFor(() => expect(api.updateMe).toHaveBeenCalledTimes(2));
+    expect(api.updateMe).toHaveBeenLastCalledWith('2121', { photo_consent: 'no', night_id: NIGHT });
+    await waitFor(() => expect(loadNightConsent(useNightStore.getState().userKey, NIGHT)).toEqual({ consent: 'no' }));
+    await waitFor(() => expect(screen.queryByTestId('tonight-night-consent')).toBeNull());
+  });
+
+  it('photo question: a failed No after a saved Yes goes back to Yes (never shows an unsaved answer)', async () => {
+    api.getNight.mockResolvedValue(
+      nightOpen({ night_id: NIGHT, features: { make: true, simple_mode: false, ask_photo_consent: true, quick_version: true, tips: true } }),
+    );
+    api.getMe.mockResolvedValue(me({ songs: [song({ request: { id: 2 }, estimate: at(4) })] }));
+    api.updateMe
+      .mockResolvedValueOnce({ api_version: '1.0', me: { name: 'Sam', phone: null, photo_consent: 'yes', instagram: null } })
+      .mockRejectedValueOnce(new KjboxError('internal', 0, undefined, {}, true));
+    renderRouter(requestRoutes(), { initialUrl: '/tonight' });
+    fireEvent.press(await screen.findByTestId('tonight-night-consent-yes'));
+    await waitFor(() => expect(api.updateMe).toHaveBeenCalledTimes(1));
+    expect(await screen.findByTestId('tonight-night-consent-instagram')).toBeTruthy();
+    fireEvent.press(screen.getByTestId('tonight-night-consent-no'));
+    await waitFor(() => expect(api.updateMe).toHaveBeenCalledTimes(2));
+    expect(await screen.findByTestId('tonight-night-consent-instagram')).toBeTruthy();
+    expect(loadNightConsent(useNightStore.getState().userKey, NIGHT)).toEqual({ consent: 'yes' });
+  });
 });

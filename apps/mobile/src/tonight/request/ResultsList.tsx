@@ -4,12 +4,19 @@ import { Tappable, Text } from '@nomad/ui';
 import { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 
+import { sourceFor } from './requestStore';
 import type { ListArm } from './useListArm';
 import { PreviewButton, SendButton, VersionFacts, VersionRow } from './VersionRow';
 
-/** Names the button a send came from: `r3` = result 3's own Request, `v3-1` = its second version. */
-export const rowSendKey = (i: number) => `r${i}`;
-export const versionSendKey = (i: number, j: number) => `v${i}-${j}`;
+/** A song's identity in the results, whatever row it is on (rows move when the list changes). */
+export const songIdentity = (s: SearchSong) => s.key ?? `${s.artist}\u0000${s.title}`;
+
+/** Names the button a send came from by what it sends, never by row number: a song's own Request, or one of its versions. */
+export const rowSendKey = (song: SearchSong) => `r\u0001${songIdentity(song)}`;
+export const versionSendKey = (song: SearchSong, version: SearchVersion) => {
+  const { source_type, source_ref } = sourceFor(song, version);
+  return `v\u0001${songIdentity(song)}\u0001${source_type}\u0001${source_ref ?? ''}`;
+};
 
 export type ResultsListProps = {
   songs: SearchSong[];
@@ -30,8 +37,8 @@ export type ResultsListProps = {
   swap?: boolean;
   /** The send key of the request on its way (every other send waits), or null. */
   sending: string | null;
-  /** The last send's failure, shown under the row it came from. */
-  sendError?: { key: string; text: string } | null;
+  /** The last send's failure, shown under the song it was for (`song` = its `songIdentity`), wherever that row now is. */
+  sendError?: { song: string; text: string } | null;
   /** Near-misses under a no-karaoke card: the card's "Make it now" is the view's main action, so these stay neutral. */
   quiet?: boolean;
 };
@@ -98,7 +105,7 @@ export function ResultsList({
         const open = !single && (simpleMode || expanded.has(k));
         const best = song.versions[0];
         const previewLabel = t('version.previewSong', { song: isolate(song.title) });
-        const errorHere = sendError && (sendError.key === rowSendKey(i) || sendError.key.startsWith(`v${i}-`)) ? sendError.text : null;
+        const errorHere = sendError && sendError.song === songIdentity(song) ? sendError.text : null;
         return (
           <View key={k} testID={`tonight-result-${i}`} className="gap-2 border-b border-border py-3">
             <View className="flex-row flex-wrap items-center gap-x-3 gap-y-2">
@@ -120,7 +127,7 @@ export function ResultsList({
                   <SendButton
                     testID={`tonight-result-request-${i}`}
                     tone={quiet ? 'quiet' : 'primary'}
-                    {...sendProps(song.title, rowSendKey(i), () => onRequest(song, rowSendKey(i)))}
+                    {...sendProps(song.title, rowSendKey(song), () => onRequest(song, rowSendKey(song)))}
                   />
                 ) : null}
               </View>
@@ -148,7 +155,7 @@ export function ResultsList({
                     onInfo={() => onInfo(v)}
                     onPreview={onPreview ? () => onPreview(song, v) : undefined}
                     previewLabel={previewLabel}
-                    send={sendProps(song.title, versionSendKey(i, j), () => onPickVersion(song, v, versionSendKey(i, j)))}
+                    send={sendProps(song.title, versionSendKey(song, v), () => onPickVersion(song, v, versionSendKey(song, v)))}
                   />
                 ))
               : null}

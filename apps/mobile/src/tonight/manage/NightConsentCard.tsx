@@ -30,30 +30,59 @@ function Card({ m }: { m: ManageContextValue }) {
   const [value, setValue] = useState<NightConsent>({});
   const [done, setDone] = useState(false);
   const inFlight = useRef(false);
+  // The answer tapped while another was on its way: the LAST answer is the one the box must end up with.
+  const queued = useRef<{ next: NightConsent; finish: boolean } | null>(null);
+  // What the box last accepted from this card: a failed save shows this again, never an answer that wasn't saved.
+  const saved = useRef<NightConsent>({});
   const [saving, setSaving] = useState(false);
 
   const serverAnswered = m.profile?.photo_consent === 'yes' || m.profile?.photo_consent === 'no';
   // A yes keeps the card up for the handle until Done, even once /me carries the answer.
   const askingHandle = value.consent === 'yes' && !done;
-  if (done || answeredBefore || (serverAnswered && !askingHandle)) return null;
+  // Never hidden mid-save: /me may already carry the first answer while a later one is still going out.
+  if (done || answeredBefore || (serverAnswered && !askingHandle && !saving)) return null;
 
-  const send = async (next: NightConsent, finish: boolean) => {
-    if (inFlight.current) return;
+  const send = async (first: NightConsent, firstFinish: boolean) => {
+    if (inFlight.current) {
+      queued.current = { next: first, finish: firstFinish };
+      return;
+    }
     inFlight.current = true;
     setSaving(true);
-    const handle = next.consent === 'yes' ? sanitizeInstagram(next.instagram) : '';
+    let job: { next: NightConsent; finish: boolean } | null = { next: first, finish: firstFinish };
     try {
-      await updateMe(m.night.code, { photo_consent: next.consent, ...(handle ? { instagram: handle } : {}), night_id: m.night.nightId });
-      saveNightConsent(m.userKey, m.night.nightId, next);
-      if (finish) setDone(true);
-      invalidate();
-    } catch (e) {
-      if (!finish) setValue({});
-      const c = errorCopy(e);
-      m.notify(e instanceof KjboxError && !e.unreachable && e.code === 'rate_limited' ? tAll(c.key, c.values) : tAll('tonight.manage.consent.failed'), 'error');
+      while (job) {
+        const { next, finish } = job;
+        const handle = next.consent === 'yes' ? sanitizeInstagram(next.instagram) : '';
+        let failure: unknown = null;
+        try {
+          await updateMe(m.night.code, { photo_consent: next.consent, ...(handle ? { instagram: handle } : {}), night_id: m.night.nightId });
+          saveNightConsent(m.userKey, m.night.nightId, next);
+          saved.current = next;
+        } catch (e) {
+          failure = e ?? new Error('failed');
+        }
+        job = queued.current;
+        queued.current = null;
+        // A newer answer is waiting: it decides how this ends.
+        if (job) continue;
+        if (failure) {
+          // Done on a typed handle keeps what was typed; a failed yes / no goes back to the last saved answer.
+          if (!(finish && next.consent === 'yes')) setValue(saved.current);
+          const c = errorCopy(failure);
+          m.notify(
+            failure instanceof KjboxError && !failure.unreachable && failure.code === 'rate_limited' ? tAll(c.key, c.values) : tAll('tonight.manage.consent.failed'),
+            'error',
+          );
+        } else if (finish) {
+          setDone(true);
+        }
+      }
     } finally {
       inFlight.current = false;
+      queued.current = null;
       setSaving(false);
+      invalidate();
     }
   };
 

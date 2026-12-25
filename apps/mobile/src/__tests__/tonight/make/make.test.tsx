@@ -10,6 +10,7 @@ import { useNightStore } from '../../../tonight/nightStore';
 import * as signInUi from '../../../auth/signInUi';
 import { clearPendingMake, getPendingMake } from '../../../tonight/make/pendingMake';
 import { makeTiming } from '../../../tonight/make/sendMake';
+import { makeHref, parsePartners } from '../../../tonight/make/TonightMake';
 import { nightPoll } from '../../../tonight/nomad/queries';
 import { useRequestStore } from '../../../tonight/request/requestStore';
 import { gen, session } from '../../../test-utils/genAuthMock';
@@ -295,6 +296,36 @@ it('search in friend mode passes the friend to the make route', async () => {
   fireEvent.press(await screen.findByTestId('tonight-empty-make', {}, { timeout: 3000 }));
   await waitFor(() => expect(getPathname()).toBe('/tonight/make'));
   expect(await screen.findByTestId('tonight-make-friend')).toHaveTextContent(/Alex/);
+});
+
+it('duet partners arrive as the partners route param and the made song is sent with them', async () => {
+  openMake(`artist=Muse&title=Starlight&partners=${encodeURIComponent(JSON.stringify(['Ben', 'Zoe']))}`);
+  expect(await screen.findByTestId('tonight-make-partners')).toHaveTextContent('With ⁨Ben⁩ and ⁨Zoe⁩');
+  await submitEnabled();
+  fireEvent.press(screen.getByTestId('tonight-make-submit'));
+  await waitFor(() => expect(api.submitRequest).toHaveBeenCalled());
+  expect(api.submitRequest.mock.calls[0]![1]).toMatchObject({ source_type: 'make', additional_singers: [{ name: 'Ben' }, { name: 'Zoe' }] });
+});
+
+it('search passes the chosen duet partners to the make route', async () => {
+  api.searchSongs.mockResolvedValue({ api_version: '1.0', songs: [], make_requests_enabled: true, simple_mode: false });
+  api.identify.mockResolvedValue({ api_version: '1.0', status: 'none' });
+  api.resolve.mockResolvedValue({ api_version: '1.0', status: 'none' } as never);
+  const { getPathname } = renderRouter(routes(), { initialUrl: '/tonight/search' });
+  fireEvent.changeText(await screen.findByTestId('tonight-search-input'), 'machu picchu');
+  act(() => useRequestStore.getState().setPartners(['Ben']));
+  fireEvent.press(await screen.findByTestId('tonight-empty-make', {}, { timeout: 3000 }));
+  await waitFor(() => expect(getPathname()).toBe('/tonight/make'));
+  // Typed words only: the artist form comes first, and already says who the song is with.
+  expect(await screen.findByTestId('tonight-make-partners')).toHaveTextContent('With ⁨Ben⁩');
+});
+
+it('the partners param is read defensively', () => {
+  expect(parsePartners(undefined)).toEqual([]);
+  expect(parsePartners('not json')).toEqual([]);
+  expect(parsePartners('{"a":1}')).toEqual([]);
+  expect(parsePartners(JSON.stringify([' Ben ', '', 3, 'Zoe', 'Al', 'Extra']))).toEqual(['Ben', 'Zoe', 'Al']);
+  expect(makeHref({ artist: 'Muse', title: 'Starlight', partners: ['Ben'] })).toContain('partners=%5B%22Ben%22%5D');
 });
 
 it('no artist yet (typed words only): asks for the artist before searching', async () => {
