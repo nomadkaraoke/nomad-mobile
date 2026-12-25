@@ -43,7 +43,8 @@ jest.mock('@nomad/api-gen', () => ({
 }));
 
 const m = (f: unknown) => f as jest.Mock;
-const CARDS = ['screenshot', 'playlist', 'spotify-export', 'listenbrainz', 'lastfm', 'apple'];
+// Quick (Apple Music first: jest runs as iOS), then Your full history.
+const CARDS = ['apple', 'screenshot', 'playlist', 'spotify-export', 'lastfm', 'listenbrainz'];
 const CARD_ID = /^connect-card-(screenshot|playlist|spotify-export|listenbrainz|lastfm|apple)$/;
 const LINK = { connect_url: 'https://decide.test/en/connect/apple-music?state=s&return=app', expires_in: 600 };
 const source = (over: Partial<decide.SourceSummary>): decide.SourceSummary => ({
@@ -102,8 +103,8 @@ describe('Connect your music hub', () => {
     const copy: Record<string, [string, string]> = {
       screenshot: ['Screenshot your music app', 'Artists in seconds'],
       playlist: ['Paste a playlist link', 'Spotify or YouTube Music · seconds'],
-      'spotify-export': ['Your Spotify history', 'Your whole listening history · takes Spotify 5–30 days'],
-      listenbrainz: ['ListenBrainz', 'Keeps your picks fresh as you listen'],
+      'spotify-export': ['Your Spotify history', "Everything you've played. Spotify takes 5–30 days to send it, so start with a playlist today and add this later."],
+      listenbrainz: ['ListenBrainz', 'A free service that keeps a record of what you play, so your picks stay fresh'],
       lastfm: ['Last.fm', 'Your scrobbles · a few minutes'],
       apple: ['Apple Music', 'Your library and recent plays · seconds'],
     };
@@ -115,7 +116,31 @@ describe('Connect your music hub', () => {
     expect(screen.getByText('No Apple Music subscription? Import your play history instead')).toBeTruthy();
   });
 
-  it('shows each service card\'s brand mark, and none on the generic cards', async () => {
+  it('groups the rows under "Quick" and "Your full history"', async () => {
+    open();
+    await screen.findByTestId('connect-card-screenshot');
+    const quick = within(screen.getByTestId('connect-section-quick'));
+    const history = within(screen.getByTestId('connect-section-history'));
+    expect(quick.getByText('Quick')).toBeTruthy();
+    expect(history.getByText('Your full history')).toBeTruthy();
+    expect(quick.getAllByTestId(CARD_ID).map((n) => n.props.testID)).toEqual(['connect-card-apple', 'connect-card-screenshot', 'connect-card-playlist']);
+    expect(history.getAllByTestId(CARD_ID).map((n) => n.props.testID)).toEqual(['connect-card-spotify-export', 'connect-card-lastfm', 'connect-card-listenbrainz']);
+  });
+
+  it('a row ends with its action until the source has data, then with Connected', async () => {
+    sources = [source({ source: 'lastfm' })];
+    open();
+    expect(await screen.findByTestId('connect-card-lastfm-connected')).toBeTruthy();
+    expect(screen.queryByTestId('connect-card-lastfm-action')).toBeNull();
+    expect(screen.getByTestId('connect-card-lastfm').props.accessibilityLabel).toBe('Last.fm, Your scrobbles · a few minutes, Connected');
+
+    expect(within(screen.getByTestId('connect-card-screenshot-action')).getByText('Add')).toBeTruthy();
+    expect(within(screen.getByTestId('connect-card-listenbrainz-action')).getByText('Connect')).toBeTruthy();
+    expect(within(screen.getByTestId('connect-card-apple-action')).getByText('Connect')).toBeTruthy();
+    expect(screen.getByTestId('connect-card-playlist').props.accessibilityLabel).toBe('Paste a playlist link, Spotify or YouTube Music · seconds, Add');
+  });
+
+  it('shows each service row\'s brand mark; the playlist row names both services it takes', async () => {
     open();
     await screen.findByTestId('connect-card-screenshot');
     const hidden = { includeHiddenElements: true };
@@ -125,7 +150,8 @@ describe('Connect your music hub', () => {
     expect(icon('lastfm', 'lastfm')).toBeTruthy();
     expect(icon('apple', 'apple_music')).toBeTruthy();
     expect(within(screen.getByTestId('connect-card-screenshot')).queryByTestId(/^brand-icon-/, hidden)).toBeNull();
-    expect(within(screen.getByTestId('connect-card-playlist')).queryByTestId(/^brand-icon-/, hidden)).toBeNull();
+    expect(icon('playlist', 'spotify')).toBeTruthy();
+    expect(icon('playlist', 'youtube_music')).toBeTruthy();
   });
 
   it('the hub has a back button to where it was opened from (the root stack hides its header for the group)', async () => {
