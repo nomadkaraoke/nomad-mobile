@@ -57,10 +57,12 @@ set_cfg() {
 }
 
 boot() { # -> 0 when booted within BOOT_S
-  local log="/tmp/emulator-$AVD.log"
+  local log="${EMULATOR_TMP_ROOT:-/tmp}/emulator-$AVD.log"
+  # A reboot must not overwrite the log of the emulator that died (setup-stacks.sh logs puts both in the artifact).
+  [[ ! -f "$log" ]] || mv -f "$log" "${log%.log}.prev.log"
   TMPDIR="$LANE_TMP/" nohup "$SDK/emulator/emulator" -avd "$AVD" -port "$EMULATOR_PORT" -no-window -no-audio -no-boot-anim \
     -no-snapshot -wipe-data -memory "${EMULATOR_RAM_MB:-3072}" -gpu "${EMULATOR_GPU:-swiftshader_indirect}" \
-    -netsim-args "--instance=$((LANE + 1))" -feature -WiFiPacketStream >"$log" 2>&1 &
+    -netsim-args "--instance=$((LANE + 1))" -feature -WiFiPacketStream -log-detailed >"$log" 2>&1 &
   # The launcher's own pid: qemu starts a moment after it, so "no qemu yet" isn't "exited".
   local launcher=$! deadline=$((SECONDS + ${BOOT_S:-300}))
   until [[ "$(adb_ get-state 2>/dev/null)" == device ]]; do

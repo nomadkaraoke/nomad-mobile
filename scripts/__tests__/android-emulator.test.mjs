@@ -102,3 +102,13 @@ test('ensure waits for a reboot already in progress instead of starting a second
   other.kill();
   s.run('stop');
 });
+
+test('a reboot keeps the log of the emulator that died', () => {
+  const s = sandbox(8);
+  s.run('start');
+  writeFileSync(join(s.root, 'tmp/emulator-nomad_lane8.log'), 'last words');
+  s.run('stop');
+  s.run('ensure', '/tmp/app.apk');
+  assert.equal(s.read('tmp/emulator-nomad_lane8.prev.log'), 'last words');
+  s.run('stop');
+});
