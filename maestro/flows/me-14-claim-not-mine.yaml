@@ -47,9 +47,11 @@ onFlowComplete:
       EMAIL: ${output.email}
       PROFILE: '{}'
       ENTRIES: '[]'
+# To the section title, not the card: centring the whole card pushed its header above the viewport on iOS (as in me-13;
+# 3 of the 7 nightlies of 2026-12-19…25, once on the retry too).
 - scrollUntilVisible:
     element:
-      id: "me-claim-night-0"
+      text: ".*Were these you.*"
     direction: DOWN
     centerElement: true
     timeout: 30000
@@ -172,7 +174,7 @@ onFlowComplete:
     id: "tab-me"
 - scrollUntilVisible:
     element:
-      id: "me-claim-night-0"
+      text: ".*Were these you.*"
     direction: DOWN
     centerElement: true
     timeout: 30000
