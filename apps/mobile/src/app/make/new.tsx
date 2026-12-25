@@ -27,7 +27,7 @@ import { useAudioSearch } from '../../make/useAudioSearch';
 import { useMatchJudge } from '../../make/useMatchJudge';
 import { requestPushAsk } from '../../notifications/push';
 import { track } from '../../observability';
-import { FooterScreen } from '../../ui/FooterScreen';
+import { FooterScreen, type ContentSpan } from '../../ui/FooterScreen';
 
 // Only a basic shape check: gen downloads from many sites, and `validateUrl` asks gen before creating.
 const LINK = /^https?:\/\/\S+$/i;
@@ -116,6 +116,9 @@ export default function MakeScreen() {
     () => (search.isSuccess && searched ? getSearchConfidence(results, searched.title, searched.artist).tier : null),
     [search.isSuccess, searched, results],
   );
+  // While the link field has the cursor it stays clear of the keyboard and the pinned footer (iOS hid it).
+  const [linkFocused, setLinkFocused] = useState(false);
+  const [linkSpan, setLinkSpan] = useState<ContentSpan | null>(null);
   // Set while a job is being created (declared before the judge, which must not re-search under a submit).
   const inFlight = useRef(false);
   const judge = useMatchJudge(active, {
@@ -271,7 +274,11 @@ export default function MakeScreen() {
 
   // The link box: typing in it chooses the link (as tapping a source chooses that source).
   const linkBox = (
-    <View testID="make-youtube" className="gap-2">
+    <View
+      testID="make-youtube"
+      className="gap-2"
+      onLayout={(e) => setLinkSpan({ y: e.nativeEvent.layout.y, height: e.nativeEvent.layout.height })}
+    >
       {linkFirst ? <Text variant="muted">{t('youtubeFallbackHint')}</Text> : null}
       <TextField
         testID="make-youtube-input"
@@ -285,6 +292,8 @@ export default function MakeScreen() {
         }}
         autoCapitalize="none"
         keyboardType="url"
+        onFocus={() => setLinkFocused(true)}
+        onBlur={() => setLinkFocused(false)}
         error={url && !urlValid ? t('linkInvalid') : undefined}
       />
       {linkError ? (
@@ -338,7 +347,7 @@ export default function MakeScreen() {
   ) : null;
 
   return (
-    <FooterScreen testID="make-screen" footer={footer}>
+    <FooterScreen testID="make-screen" footer={footer} keepVisible={linkFocused ? linkSpan : null}>
       <View className="gap-1">
         <Text testID="make-song-title" variant="title">
           {song?.title ?? intent.title}
