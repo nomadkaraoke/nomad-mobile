@@ -237,11 +237,11 @@
       },
       "screen-title": {
         "displayName": "screen-title",
-        "purpose": "Largest title; a screen-reader heading."
+        "purpose": "The title of a tab root (Tonight, Make, Me); a screen-reader heading."
       },
       "title": {
         "displayName": "title",
-        "purpose": "Tab, page and sheet-level titles; a screen-reader heading."
+        "purpose": "Page and sheet-level titles; a screen-reader heading."
       },
       "subtitle": {
         "displayName": "subtitle",
@@ -332,9 +332,9 @@
       "name": "Chip",
       "kind": "chip",
       "refersTo": "chip",
-      "description": "A filter or single choice; selected fills pink.",
+      "description": "A filter or single choice; selected fills pink, and at rest its edge is border-strong.",
       "html": "<div class=\"ds-chips\"><button class=\"ds-chip ds-chip-on\">1980s</button><button class=\"ds-chip\">Energy</button></div>",
-      "css": ".ds-chips{display:flex;gap:8px;}.ds-chip{font-family:system-ui,-apple-system,Roboto,sans-serif;min-height:44px;padding:8px 16px;border-radius:9999px;border:1px solid #2a2a2a;background:#1a1a1a;color:#e5e5e5;font-size:14px;font-weight:600;cursor:pointer;}.ds-chip-on{background:#ff7acc;border-color:#ff7acc;color:#0f0f0f;font-weight:700;}.ds-chip:active{opacity:.6;}.ds-chip:focus-visible{outline:2px solid #e5e5e5;outline-offset:2px;}"
+      "css": ".ds-chips{display:flex;gap:8px;}.ds-chip{font-family:system-ui,-apple-system,Roboto,sans-serif;min-height:44px;padding:8px 16px;border-radius:9999px;border:1px solid #6b6b6b;background:#1a1a1a;color:#e5e5e5;font-size:14px;font-weight:600;cursor:pointer;}.ds-chip-on{background:#ff7acc;border-color:#ff7acc;color:#0f0f0f;font-weight:700;}.ds-chip:active{opacity:.6;}.ds-chip:focus-visible{outline:2px solid #e5e5e5;outline-offset:2px;}"
     },
     {
       "name": "Text Field",
@@ -396,7 +396,7 @@
     "dos": [
       "Do use `Tappable`, `Button`, `Chip`, `SongRow` and the state components before writing a new one.",
       "Do keep one `primary` button per view and make the rest `secondary`.",
-      "Do say what is loading in words, and what an empty screen will hold in a sentence.",
+      "Do say what is loading in words, and what an empty screen will hold in a sentence. A spinner never stands alone.",
       "Do use `border-strong` for any boundary a person has to find, and pair colour with an icon or words.",
       "Do write copy about the singer's task in plain words, and check it in Arabic or Hebrew with a long title."
     ],
@@ -406,7 +406,7 @@
       "Don't badge a normal, permanent state, and never pulse a badge. Badges here mean \"needs you\" or \"your turn\".",
       "Don't surface the stack, the backend's state or internal names in copy (\"queued\", \"synced\", field names). No reliability copy in Tonight.",
       "Don't write marketing voice (Elevate, Supercharge, Unleash, Seamless) or hint text that repeats the button beside it.",
-      "Don't nest cards in cards (separate with spacing, a hairline or type weight) or put emoji in headings, buttons or navigation (use Ionicons, and only where an icon adds clarity).",
+      "Don't nest cards in cards (separate with spacing, a hairline or type weight) or put emoji or text glyphs (✓ ▶ → ↑ ♥) in headings, buttons, labels, badges or navigation: use `Icon` beside the words, and only where the pictogram adds clarity.",
       "Don't use white text on pink, pink headings, a second pink button, or green (or purple) for a library or source pill: green is a positive state only.",
       "Don't import `Pressable`, FlashList or Skia in app code, show a toast any other way, or use left / right."
     ]

@@ -22,7 +22,7 @@ export default function MakeTabScreen() {
   // A make just started: the in-context push question, once the make screen has gone.
   usePendingPushAsk('make');
 
-  const title = <Text variant="title">{t('title')}</Text>;
+  const title = <Text variant="screenTitle">{t('title')}</Text>;
   const findSong = () => router.navigate('/discover');
   // Starting a new song is always one tap away, not only before the first one. Neutral: a card's own action
   // (Review lyrics) is the pink one on this tab.

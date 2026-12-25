@@ -254,7 +254,7 @@ export function NightScreen({ night, focused, onRequest, onReorder, onPreviewEnt
     <View className="gap-4 pb-2">
       {/* The tab's heading with Refresh beside it (not at the far end: the dev menu's floating button sits there). */}
       <View testID="tonight-title-row" className="flex-row items-center gap-1" onLayout={(e) => setTitleRowHeight(e.nativeEvent.layout.height)}>
-        <Text testID="tonight-night-title" variant="title">
+        <Text testID="tonight-night-title" variant="screenTitle" className="shrink">
           {tTonight('title')}
         </Text>
         <RefreshButton onRefresh={() => void refresh()} refreshing={refreshing} disabled={reordering} />

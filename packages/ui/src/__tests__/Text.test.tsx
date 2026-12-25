@@ -83,3 +83,9 @@ describe('type variants', () => {
     expect(screen.getByText('Small title').props.className).toMatch(/text-title .*text-base/);
   });
 });
+
+it('screenTitle (a tab root\'s title) is the 32 / 40 size and a heading', () => {
+  render(<Text variant="screenTitle" testID="t">Tonight</Text>);
+  expect(screen.getByTestId('t').props.className).toContain('text-screen-title');
+  expect(screen.getByTestId('t').props.accessibilityRole).toBe('header');
+});
