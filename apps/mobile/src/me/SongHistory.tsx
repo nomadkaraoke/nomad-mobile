@@ -4,7 +4,7 @@ import { isolate, useFormatter, useTranslations } from '@nomad/i18n';
 import { Tappable, Text } from '@nomad/ui';
 import { useQuery } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View } from 'react-native';
+import { AppState, View } from 'react-native';
 
 import { useAuth } from '../auth/store';
 import { artistLabel, useLogStore, type LogEntry } from '../tonight/log/logStore';
@@ -99,7 +99,7 @@ export const HISTORY_UNDO_MS = 6_000;
 /**
  * Your history with one song: when and where you sang it, how it went, with Edit (the survey) and Remove.
  * Remove hides the record at once and shows "Removed · Undo". The delete is only queued when the toast goes
- * (or the page is left, or another record is removed): a delete decide has taken can't be reversed for an app
+ * (or the page or the app is left, or another record is removed): a delete decide has taken can't be reversed for an app
  * record, so Undo works by never sending it.
  */
 export function SongHistory({ libraryKey }: { libraryKey: string }) {
@@ -111,22 +111,35 @@ export function SongHistory({ libraryKey }: { libraryKey: string }) {
   const when = useWhen();
   const [editing, setEditing] = useState<KaraokeLogEntry | null>(null);
   const [removing, setRemoving] = useState<string | null>(null);
-  const held = useRef<{ id: string; timer: ReturnType<typeof setTimeout> } | null>(null);
+  const held = useRef<{ id: string; owner: string; timer: ReturnType<typeof setTimeout> } | null>(null);
 
-  /** Sends the held removal, if any. */
+  /** Sends the held removal, if any, for the account that asked for it (it may have signed out since). */
   const commit = useCallback(() => {
     const h = held.current;
     if (!h) return;
     clearTimeout(h.timer);
     held.current = null;
-    useLogStore.getState().remove(h.id);
+    useLogStore.getState().removeFor(h.owner, h.id);
   }, []);
   useEffect(() => commit, [commit]); // leaving the page: the removal stands
+  // Leaving the app (iOS goes 'inactive' first): the removal stands now, since the app may be killed before the
+  // timer fires and a removal that was never queued would bring the record back.
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (next) => {
+      if (next === 'active' || !held.current) return;
+      commit();
+      setRemoving(null);
+    });
+    return () => sub.remove();
+  }, [commit]);
 
   const remove = (e: KaraokeLogEntry) => {
     commit();
+    const owner = useLogStore.getState().userKey;
+    if (!owner) return;
     held.current = {
       id: e.id,
+      owner,
       timer: setTimeout(() => {
         commit();
         setRemoving(null);

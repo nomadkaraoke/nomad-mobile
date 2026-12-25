@@ -3,7 +3,7 @@ import { isolate, useTranslations } from '@nomad/i18n';
 import { Ionicons } from '@expo/vector-icons';
 import { Button, Chip, colors, List, MenuRow, Sheet, Tappable, Text, useToast } from '@nomad/ui';
 import { router, Stack, useLocalSearchParams, type Href } from 'expo-router';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ActivityIndicator, Alert, View } from 'react-native';
 
 import { openSignIn } from '../../../auth/signInUi';
@@ -18,6 +18,19 @@ import { useAfterDismiss } from '../../../ui/useAfterDismiss';
 
 /** How long "Removed · Undo" stays. */
 const UNDO_MS = 6_000;
+
+/**
+ * The order being edited, plus any song the setlist has gained since, at the end. Matched by item id or by song: a
+ * queued item's local id is replaced by decide's once it is sent, and that must not read as a new song.
+ */
+function withGained(order: PlaylistItemOut[], live: PlaylistItemOut[]): PlaylistItemOut[] {
+  const name = (x: PlaylistItemOut) => `${x.artist ?? ''}\u0000${x.title ?? ''}`;
+  const ids = new Set(order.map((x) => x.item_id));
+  const keys = new Set(order.map((x) => x.song_key).filter(Boolean));
+  const names = new Set(order.map(name));
+  const gained = live.filter((x) => !ids.has(x.item_id) && !(x.song_key && keys.has(x.song_key)) && !names.has(name(x)));
+  return gained.length ? [...order, ...gained] : order;
+}
 
 /** A setlist song as Me's row menu takes it, with the item it came from (Remove and Make it need it). */
 type MenuItem = { item: PlaylistItemOut; artist: string; title: string; song_key?: string };
@@ -43,6 +56,7 @@ export default function SetlistScreen() {
   const listMenu = useAfterDismiss();
   const [order, setOrder] = useState<PlaylistItemOut[] | null>(null);
   const [full, setFull] = useState(false);
+  const undoToast = useRef<number | null>(null);
 
   if (!list) {
     return (
@@ -59,7 +73,9 @@ export default function SetlistScreen() {
   }
 
   const items = list.items ?? [];
-  const shown = order ?? items;
+  // While editing, a song the setlist gained since Edit was tapped (an Undo, a sync) joins the end: Save writes
+  // what is shown, so it can never drop a song the snapshot didn't have.
+  const shown = order ? withGained(order, items) : items;
   const editing = order !== null;
 
   const confirmDelete = () =>
@@ -88,7 +104,7 @@ export default function SetlistScreen() {
     const index = items.findIndex((x) => x.item_id === item.item_id);
     const song = { artist: item.artist, title: item.title, song_key: item.song_key ?? null };
     removeItem(list.id, item.item_id);
-    toast.show({
+    undoToast.current = toast.show({
       message: tm('removed'),
       testID: 'setlist-removed-toast',
       duration: UNDO_MS,
@@ -96,19 +112,24 @@ export default function SetlistScreen() {
     });
   };
 
-  const move = (i: number, by: -1 | 1) =>
-    setOrder((o) => {
-      const cur = o ?? items;
-      const j = i + by;
-      if (j < 0 || j >= cur.length) return cur;
-      const next = [...cur];
-      [next[i], next[j]] = [next[j]!, next[i]!];
-      return next;
-    });
+  /** Undo restores into the live list, which Edit doesn't show in place: the toast goes when Edit starts. */
+  const startEdit = () => {
+    if (undoToast.current !== null) toast.hide(undoToast.current);
+    undoToast.current = null;
+    setOrder(items);
+  };
+
+  const move = (i: number, by: -1 | 1) => {
+    const j = i + by;
+    if (j < 0 || j >= shown.length) return;
+    const next = [...shown];
+    [next[i], next[j]] = [next[j]!, next[i]!];
+    setOrder(next);
+  };
 
   const saveOrder = () => {
     if (order) {
-      const ok = setItems(list.id, order.map((x) => ({ item_id: x.item_id, song_key: x.song_key, artist: x.artist, title: x.title })));
+      const ok = setItems(list.id, shown.map((x) => ({ item_id: x.item_id, song_key: x.song_key, artist: x.artist, title: x.title })));
       if (!ok) {
         setFull(true); // refused (past 500): stay in edit mode so the order isn't lost
         return;
@@ -135,7 +156,7 @@ export default function SetlistScreen() {
       ) : (
         <View className="flex-row flex-wrap gap-2">
           <Chip testID="setlist-add" leading="+" label={t('add')} selected={false} onPress={() => setAdding(true)} />
-          {items.length > 1 ? <Chip testID="setlist-edit-order" label={t('edit')} selected={false} onPress={() => setOrder(items)} /> : null}
+          {items.length > 1 ? <Chip testID="setlist-edit-order" label={t('edit')} selected={false} onPress={startEdit} /> : null}
         </View>
       )}
       {full ? (

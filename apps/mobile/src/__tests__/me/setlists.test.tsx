@@ -226,6 +226,44 @@ describe('setlist detail', () => {
     show.mockRestore();
   });
 
+  it('Edit order closes the Undo toast, and Save keeps the two songs that are left', async () => {
+    const show = jest.spyOn(uiToast, 'show');
+    const hide = jest.spyOn(uiToast, 'hide');
+    renderRouter(appRoutes(), { initialUrl: `/me/setlists/${SEED}` });
+    await screen.findByTestId('setlist-item-0');
+    fireEvent.press(screen.getByTestId('setlist-item-menu-1'));
+    fireEvent.press(await screen.findByTestId('song-menu-remove'));
+    await waitFor(() => expect(queuedFor(SEED)?.items).toHaveLength(2));
+    const toastId = show.mock.results.at(-1)!.value as number;
+    expect(await screen.findByTestId('setlist-undo')).toBeTruthy();
+    fireEvent.press(screen.getByTestId('setlist-edit-order'));
+    expect(hide).toHaveBeenCalledWith(toastId);
+    await waitFor(() => expect(screen.queryByTestId('setlist-undo')).toBeNull());
+    fireEvent.press(screen.getByTestId('setlist-item-down-0'));
+    fireEvent.press(screen.getByTestId('setlist-order-save'));
+    await waitFor(() => expect(queuedFor(SEED)?.items.map((x) => x.title)).toEqual(['Song 3', 'Song 1']));
+    show.mockRestore();
+    hide.mockRestore();
+  });
+
+  it('a song restored while editing the order shows in the list and survives Save', async () => {
+    const show = jest.spyOn(uiToast, 'show');
+    renderRouter(appRoutes(), { initialUrl: `/me/setlists/${SEED}` });
+    await screen.findByTestId('setlist-item-0');
+    fireEvent.press(screen.getByTestId('setlist-item-menu-1'));
+    fireEvent.press(await screen.findByTestId('song-menu-remove'));
+    await waitFor(() => expect(queuedFor(SEED)?.items).toHaveLength(2));
+    const { action } = show.mock.calls.at(-1)![0];
+    fireEvent.press(screen.getByTestId('setlist-edit-order'));
+    act(() => action!.onPress()); // the Undo, landing after Edit started
+    await waitFor(() => expect(queuedFor(SEED)?.items).toHaveLength(3));
+    expect(await screen.findByTestId('setlist-item-2')).toHaveTextContent(/Song 2/);
+    fireEvent.press(screen.getByTestId('setlist-item-down-0'));
+    fireEvent.press(screen.getByTestId('setlist-order-save'));
+    await waitFor(() => expect(queuedFor(SEED)?.items.map((x) => x.title)).toEqual(['Song 3', 'Song 1', 'Song 2']));
+    show.mockRestore();
+  });
+
   it('shows Make it only for songs without a karaoke version', async () => {
     api.listSetlists.mockResolvedValue([setlist(SEED, 'Friday', [item(1), item(2, { facets: { has_karaoke: false } }), item(3, { facets: null })])] as never);
     renderRouter(appRoutes(), { initialUrl: `/me/setlists/${SEED}` });
