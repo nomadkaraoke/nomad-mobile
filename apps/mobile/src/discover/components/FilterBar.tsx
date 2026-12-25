@@ -85,7 +85,7 @@ export function FilterBar({ filters, onChange, library, onLibrary, picks, onClea
             testID="filter-clear-all"
             accessibilityRole="button"
             accessibilityLabel={tAll('discover.picksClear')}
-            onPress={onClearAll}
+            onPress={picks ? onClearAll : () => onLibrary('any')}
             className="h-11 w-11 items-center justify-center rounded-full border border-border bg-card"
           >
             <Ionicons name="close" size={18} color={colors.text} />

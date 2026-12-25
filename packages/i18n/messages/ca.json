@@ -58,21 +58,30 @@
     "artistsRemoveA11y": "Elimina {artist}",
     "artistsRemoveGlyph": "×",
     "artistsSeeAll": "{count, plural, one {Mostra'ls tots (#)} other {Mostra'ls tots (#)}}",
-    "artistsSearch": "Cerca un artista"
+    "artistsSearch": "Cerca un artista",
+    "signedOutHistory": "Un historial del que has cantat i de com ha anat.",
+    "signedOutPicks": "Cançons recomanades que s'adapten al teu gust i a la teva veu.",
+    "signedOutSetlists": "Repertoris a punt per a la teva propera sortida.",
+    "signedOutTitle": "Guarda cada cançó que cantis"
   },
   "common": {
     "error": "S'ha produït un error.",
     "retry": "Torna-ho a provar",
     "loading": "Carregant…",
     "cancel": "Cancel·la",
-    "continue": "Continua"
+    "continue": "Continua",
+    "dismiss": "Descarta"
   },
   "find": {
     "karaokeVersions": "{count, plural, =0 {Encara no hi ha cap versió de karaoke} one {# versió de karaoke} other {# versions de karaoke}}",
     "makeAnySong": "No la trobes? Crea qualsevol cançó",
-    "noResults": "No s'ha trobat cap cançó per a “{query}”.",
+    "noResults": "No s'han trobat cançons per a «{query}»",
     "popularHeading": "Populars per al karaoke",
-    "searchPlaceholder": "Cerca cançons o artistes"
+    "searchPlaceholder": "Cerca cançons o artistes",
+    "clearSearch": "Esborra la cerca",
+    "describeIt": "Descriu-la",
+    "noResultsLibrary": "Només s'ha cercat a les cançons de {library}.",
+    "searchAllLibraries": "Cerca a totes les biblioteques"
   },
   "signIn": {
     "codeHelp": "Hem enviat un codi de 6 dígits a {email}.",
@@ -105,15 +114,26 @@
     "signupLimited": "Hi ha massa comptes nous ara mateix. Torna-ho a provar d'aquí a una estona.",
     "tooManyCodes": "S'han demanat massa codis; torna-ho a provar d'aquí a una estona",
     "sheetTitleGeneric": "Inicia sessió a Nomad Karaoke",
-    "or": "o"
+    "or": "o",
+    "appleRelayToast": "Has ocultat el teu correu electrònic amb Apple, així que aquest és un compte nou. No està enllaçat a cap compte existent de nomadkaraoke.com.",
+    "reason": {
+      "creditsBody": "El mateix compte i els mateixos crèdits que a nomadkaraoke.com.",
+      "genericBody": "El mateix compte que a nomadkaraoke.com.",
+      "makeTitle": "Inicia sessió per crear vídeos de karaoke",
+      "meBody": "El teu historial, repertoris i veu, a qualsevol dispositiu.",
+      "meTitle": "Inicia sessió per guardar les teves cançons",
+      "picksBody": "Recordarem què t'agrada i què has cantat.",
+      "tonightBody": "Demana cançons i t'avisarem quan et toqui. Cada cançó que cantis es guarda per a tu.",
+      "tonightTitle": "Inicia sessió per participar-hi aquesta nit",
+      "creditsTitle": "Inicia sessió per comprar crèdits",
+      "picksTitle": "Inicia la sessió per veure les teves seleccions"
+    },
+    "close": "Tanca"
   },
   "song": {
     "artistLabel": "Artista",
     "titleLabel": "Títol de la cançó",
-    "hasKaraoke": "Hi ha versions de karaoke",
     "makeIt": "Crea-la · 1 crèdit",
-    "noKaraoke": "No s'ha trobat cap versió de karaoke",
-    "hasKaraokeHint": "Encara pots crear el teu propi karaoke, a partir de l'àudio que triïs.",
     "noKaraokeHint": "Crea el teu propi vídeo de karaoke d'aquesta cançó, a punt per cantar i compartir.",
     "offlineMissing": "No tens connexió i aquesta cançó no és a la llista desada en aquest telèfon.",
     "offlineNote": "Sense connexió · de la llista de cançons desada en aquest telèfon",
@@ -139,16 +159,51 @@
     "markSung": "Marca com a cantada",
     "crowd": {
       "bucket": {
-        "alto": "El {share, number, percent} de les contralts van trobar el to còmode",
-        "baritone": "El {share, number, percent} dels barítons van trobar el to còmode",
-        "bass": "El {share, number, percent} dels baixos van trobar el to còmode",
-        "mezzo": "El {share, number, percent} de les mezzosopranos van trobar el to còmode",
-        "soprano": "El {share, number, percent} de les sopranos van trobar el to còmode",
-        "tenor": "El {share, number, percent} dels tenors van trobar el to còmode"
+        "alto": {
+          "few": "A pocs contralts els ha resultat còmode el to",
+          "half": "A aproximadament la meitat dels contralts els ha resultat còmode el to",
+          "most": "A la majoria dels contralts els ha resultat còmode el to"
+        },
+        "baritone": {
+          "few": "A pocs barítons els ha resultat còmode el to",
+          "half": "A aproximadament la meitat dels barítons els ha resultat còmode el to",
+          "most": "A la majoria dels barítons els ha resultat còmode el to"
+        },
+        "bass": {
+          "few": "A pocs baixos els ha resultat còmode el to",
+          "half": "A aproximadament la meitat dels baixos els ha resultat còmode el to",
+          "most": "A la majoria dels baixos els ha resultat còmode el to"
+        },
+        "mezzo": {
+          "few": "A poques mezzosopranos els ha resultat còmode el to",
+          "half": "A aproximadament la meitat de les mezzosopranos els ha resultat còmode el to",
+          "most": "A la majoria de les mezzosopranos els ha resultat còmode el to"
+        },
+        "soprano": {
+          "few": "A poques sopranos els ha resultat còmode el to",
+          "half": "A aproximadament la meitat de les sopranos els ha resultat còmode el to",
+          "most": "A la majoria de les sopranos els ha resultat còmode el to"
+        },
+        "tenor": {
+          "few": "A pocs tenors els ha resultat còmode el to",
+          "half": "A aproximadament la meitat dels tenors els ha resultat còmode el to",
+          "most": "A la majoria dels tenors els ha resultat còmode el to"
+        }
       },
       "mostlyHigh": "La majoria de cantants el van trobar una mica alt",
-      "overall": "{comfortable, number} de {singers, plural, one {# cantant} other {# cantants}} van trobar el to còmode"
-    }
+      "overall": {
+        "few": "A pocs cantants els ha resultat còmode el to",
+        "half": "A aproximadament la meitat dels cantants els ha resultat còmode el to",
+        "most": "A la majoria dels cantants els ha resultat còmode el to"
+      }
+    },
+    "makeOwnHint": "També pots crear el teu propi vídeo de karaoke d'aquesta cançó.",
+    "playBest": "Reprodueix la millor versió",
+    "sungShort": "Cantada",
+    "noVersion": "Encara no hi ha cap versió de karaoke",
+    "saveShort": "Desa",
+    "setlistShort": "Repertori",
+    "share": "Comparteix"
   },
   "tabs": {
     "discover": "Descobreix",
@@ -239,7 +294,9 @@
     "filename": "Nom del fitxer:",
     "release": "Llançament:",
     "titleMatch": "Coincidència de títol",
-    "categoryCount": "{label} ({count})"
+    "categoryCount": "{label} ({count})",
+    "pickDetails": "Detalls",
+    "pickDetailsHide": "Amaga els detalls"
   },
   "makeTab": {
     "emptyTitle": "Encara no has creat res",
@@ -249,7 +306,10 @@
     "loadFailed": "No s'han pogut carregar les teves cançons.",
     "findSong": "Cerca una cançó",
     "refreshFailed": "No s'ha pogut actualitzar. Llisca cap avall per tornar-ho a intentar.",
-    "loading": "Carregant les teves cançons…"
+    "loading": "Carregant les teves cançons…",
+    "signedOutBody": "Tria una cançó i nosaltres creem el vídeo, amb la lletra en pantalla i sense la veu principal.",
+    "signedOutFree": "El primer és de franc.",
+    "signedOutTitle": "Converteix qualsevol cançó en un vídeo de karaoke"
   },
   "tonight": {
     "title": "Aquesta nit",
@@ -305,7 +365,7 @@
       "namePlaceholder": "El teu nom de pila",
       "nameTitle": "Com vols que et cridi l'amfitrió?",
       "notStarted": "La sessió d'aquesta nit encara no ha començat. Torna-ho a provar quan l'amfitrió obri les sol·licituds.",
-      "signIn": "Inicia sessió per unir-te a la sessió d'aquesta nit.",
+      "signIn": "Inicia sessió per participar-hi aquesta nit.",
       "switchBody": "Ja ets a una altra sessió. Vols sortir-ne i unir-te a aquesta?",
       "switchConfirm": "Canvia a aquesta sessió",
       "switchKeep": "Queda'm on soc",
@@ -793,7 +853,11 @@
     },
     "store": {
       "awaitingApproval": "Esperant l'aprovació. Els teus crèdits apareixeran un cop s'hagi aprovat la compra."
-    }
+    },
+    "eachSave": "{price} cadascun · Estalvia un {percent}%",
+    "needForSong": "Necessites {needed, plural, one {# crèdit} other {# crèdits}} per crear {title}",
+    "needGeneric": "Necessites {needed, plural, one {# crèdit} other {# crèdits}} per crear un vídeo",
+    "negativeBalance": "El teu saldo és de {balance} perquè s'ha reemborsat una compra després d'utilitzar-ne els crèdits. Compra {needed} o més crèdits per crear un vídeo nou."
   },
   "duration": {
     "body": "Aquesta pista dura {duration}, així que costa {total, plural, one {# crèdit} other {# crèdits}} en total ({extra} més).",
@@ -834,7 +898,26 @@
     "keepTrying": "Continua intentant-ho",
     "stalledBody": "És possible que la font d'aquesta pista estigui fora de línia ara mateix. Sovint torna a estar disponible aviat: podem continuar intentant-ho fins a una hora, o pots triar un altre àudio al lloc web.",
     "stalledBodyExtended": "Ho hem continuat intentant, però la font d'aquesta pista encara està fora de línia. Pots tornar-ho a intentar o triar un altre àudio al lloc web.",
-    "stalledTitle": "Encara estem intentant connectar amb la font d'àudio"
+    "stalledTitle": "Encara estem intentant connectar amb la font d'àudio",
+    "canClose": "Pots tancar l'aplicació. T'avisarem quan estigui a punt.",
+    "canCloseNoPush": "Pots tancar l'aplicació. Torna a comprovar-ho aquí per veure quan estigui a punt.",
+    "loading": "S'està carregant aquesta cançó…",
+    "makingTitle": "S'està creant el teu vídeo",
+    "mayAskLyrics": "És possible que et demanem que revisis la lletra abans d'acabar.",
+    "stepOf": "Pas {step} de {total} · {label}",
+    "stepState": {
+      "current": "{label}, en curs",
+      "done": "{label}, fet",
+      "todo": "{label}, no començat"
+    },
+    "stepsDone": {
+      "lyrics": "Lletra sincronitzada",
+      "video": "Vídeo creat",
+      "youtube": "Publicat a YouTube",
+      "audio": "Àudio obtingut",
+      "separated": "Veu separada"
+    },
+    "starting": "S'està iniciant…"
   },
   "ready": {
     "archived": "Aquest vídeo s'ha arxivat. Demana que es torni a crear des del lloc web.",
@@ -851,7 +934,9 @@
     "saved": "Desat a Fotos",
     "share": "Comparteix",
     "savedGallery": "S'ha desat a la teva galeria",
-    "notReady": "Aquest vídeo encara no està a punt. El trobaràs a la pestanya {tab} quan estigui acabat."
+    "notReady": "Aquest vídeo encara no està a punt. El trobaràs a la pestanya {tab} quan estigui acabat.",
+    "giveToKj": "Dona aquest enllaç al teu KJ.",
+    "heading": "El teu vídeo de karaoke està a punt"
   },
   "discover": {
     "describeLabel": "Descriu la cançó",
@@ -968,7 +1053,6 @@
         "shortest": "Primer les més curtes",
         "fit": "S'adapta a la meva veu"
       },
-      "apply": "Aplica",
       "chipGenre": "Gènere",
       "chipMore": "Més…",
       "chipSort": "Ordena",
@@ -983,16 +1067,18 @@
         "d2010s": "Anys 2010",
         "d2020s": "Anys 2020"
       },
-      "explicit": "Amaga explícit"
+      "explicit": "Amaga explícit",
+      "chipLabelValue": "{label}: {value}",
+      "chipLibrary": "Biblioteca: {value}",
+      "chipValueMore": "{value} +{count}",
+      "showSongs": "Mostra les cançons"
     },
     "hiddenToast": "S'ha amagat de les teves seleccions",
     "improveArtists": "Afegeix artistes i cançons que t'encantin",
-    "improveTitle": "Millora les teves seleccions",
     "libraryInfo": "Catàleg de KaraFun / Karaoke Version",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Catàleg del local",
     "loved": "Preferides",
-    "menuLoveIt": "Desa a Les meves cançons",
     "menuNotForMe": "No és per a mi",
     "menuOpen": "Més opcions per a {title}",
     "offlinePicks": "Sense connexió: es mostren les teves últimes seleccions",
@@ -1000,7 +1086,6 @@
     "picksEmpty": "Cap selecció coincideix amb aquests filtres",
     "picksError": "No s'han pogut carregar les teves seleccions ara mateix.",
     "picksLoading": "Carregant les teves seleccions…",
-    "picksNone": "Encara no hi ha seleccions. Afegeix artistes i cançons que t'encantin per començar a rebre'n.",
     "picksOffline": "Estàs sense connexió i no hi ha seleccions recents desades en aquest telèfon.",
     "picksWarming": "Preparant les teves seleccions…",
     "quizCardBody": "Tria alguns gèneres i artistes que t'encantin.",
@@ -1036,12 +1121,38 @@
     "signInForPicksBody": "Explica'ns què t'agrada i triarem cançons de karaoke que t'encantarà cantar.",
     "libraryAny": "Qualsevol",
     "libraryCommunity": "Comunitat",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Torna-ho a provar",
     "signInForPicksAction": "Inicia la sessió",
-    "menuSaved": "Desat",
-    "menuAddToSetlist": "Afegeix al repertori",
-    "menuMarkSung": "Marca com a cantada"
+    "signInCardAction": "Descobreix les meves recomanacions",
+    "signInCardBody": "Digues-nos què t'agrada i triarem cançons per a tu.",
+    "signInCardTitle": "Troba cançons que t'encantarà cantar",
+    "libraryBoth": "Comunitat, KaraFun",
+    "linkCopied": "Enllaç copiat",
+    "menuOpenSong": "Obre la cançó",
+    "nextStep": {
+      "connect": {
+        "body": "Les teves seleccions milloren quan sabem què escoltes.",
+        "title": "Connecta la teva música"
+      },
+      "session": {
+        "body": "Canta unes quantes cançons que coneguis per determinar el teu tipus de veu amb més precisió.",
+        "title": "Troba la teva veu"
+      },
+      "stale": {
+        "body": "Connecta Spotify a ListenBrainz perquè s'afegeixin les cançons noves que escoltes.",
+        "title": "El teu historial de reproducció ha deixat d'actualitzar-se"
+      },
+      "voice": {
+        "body": "Fes una breu prova de veu per veure quines cançons s'adapten al teu registre.",
+        "title": "Troba cançons que s'adaptin a la teva veu"
+      }
+    },
+    "picksAllLibraries": "Mostra totes les biblioteques",
+    "picksEmptyLibrary": "Només es mostren cançons de {library}.",
+    "picksNoneBody": "Afegeix artistes i cançons que t'agradin per rebre seleccions.",
+    "picksNoneTitle": "Encara no hi ha cap selecció",
+    "shareLink": "Comparteix l'enllaç",
+    "copyLink": "Copia l'enllaç"
   },
   "review": {
     "discard": "Descarta les meves edicions",
@@ -1279,7 +1390,8 @@
     "skip": "Omet",
     "songSearchLabel": "Cerca una cançó",
     "songValue": "{title} · {artist}",
-    "suggestionsNone": "Ara mateix no hi ha cap suggeriment. Cerca un artista a dalt o omet aquest pas."
+    "suggestionsNone": "Ara mateix no hi ha cap suggeriment. Cerca un artista a dalt o omet aquest pas.",
+    "close": "Tanca"
   },
   "connect": {
     "appleExport": "No tens cap subscripció a Apple Music? Importa el teu historial de reproducció",
@@ -1302,7 +1414,7 @@
         "title": "Last.fm"
       },
       "listenbrainz": {
-        "detail": "Manté les teves seleccions al dia mentre escoltes música",
+        "detail": "Un servei gratuït que guarda un registre del que escoltes perquè les teves seleccions estiguin sempre al dia",
         "title": "ListenBrainz"
       },
       "playlist": {
@@ -1314,7 +1426,7 @@
         "title": "Fes una captura de pantalla de la teva app de música"
       },
       "spotifyExport": {
-        "detail": "Tot el teu historial d'escolta · Spotify triga entre 5 i 30 dies",
+        "detail": "Tot el que has escoltat. Spotify triga entre 5 i 30 dies a enviar-ho, així que comença avui amb una llista de reproducció i afegeix-ho més endavant.",
         "title": "El teu historial de Spotify"
       }
     },
@@ -1358,10 +1470,6 @@
       "title": "Importa el teu historial",
       "truncated": "Aquest fitxer sembla incomplet, de manera que pot ser que falti part del teu historial. Si pots, torna'l a descarregar des del correu electrònic de Spotify.",
       "waiting": "Esperant la connexió"
-    },
-    "improve": {
-      "connect": "Connecta la teva música",
-      "stale": "Connecta Spotify a ListenBrainz perquè arribin les noves escoltes"
     },
     "intro": "Explica'ns què escoltes realment i les teves seleccions milloraran molt. Cadascuna d'aquestes opcions se suma a les altres.",
     "lastfm": {
@@ -1500,7 +1608,15 @@
     "title": "Connecta la teva música",
     "connected": "Connectat",
     "back": "Enrere",
-    "alreadyImported": "Ja has importat aquest fitxer, així que no hi havia res de nou per afegir."
+    "alreadyImported": "Ja has importat aquest fitxer, així que no hi havia res de nou per afegir.",
+    "sections": {
+      "history": "El teu historial complet",
+      "quick": "Ràpid"
+    },
+    "actions": {
+      "add": "Afegeix",
+      "connect": "Connecta"
+    }
   },
   "permissions": {
     "microphone": "Nomad Karaoke utilitza el micròfon per mesurar el teu rang vocal. Si decideixes gravar-te en una sessió de veu, la gravació es penja i es guarda de manera privada (només tu i l'equip de Nomad Karaoke la podeu escoltar), i la pots eliminar en qualsevol moment des de Jo."
@@ -1538,7 +1654,7 @@
     "registerMiddle": "Veu mitjana",
     "resultTitle": "El teu rang",
     "saveSignIn": "Inicia la sessió per desar-ho al teu perfil.",
-    "saved": "Desat. Descobreix ho farà servir per trobar cançons que s'adaptin a la teva veu.",
+    "saved": "S'ha desat al teu perfil.",
     "selfBody": "Tria la més propera. Pots fer la prova del micròfon en qualsevol moment per a una coincidència més exacta.",
     "selfTitle": "Quin és el teu tipus de veu?",
     "singHint": "Opcional. Qualsevol cançó que coneguis ajuda a trobar el teu registre mitjà més còmode.",
@@ -1574,11 +1690,14 @@
     "highFalsettoNo": "No",
     "highFalsettoSkip": "Omet",
     "highFalsettoUnsure": "No n'estic segur",
-    "highFalsettoYes": "Sí"
+    "highFalsettoYes": "Sí",
+    "cantSing": "Ara no puc cantar",
+    "levelLabel": "Nivell del micròfon",
+    "probablyShort": "Probablement {type}",
+    "seeSongs": "Descobreix cançons fetes per a tu"
   },
   "fit": {
     "fits": "S'adapta a la teva veu",
-    "improveVoice": "Troba cançons que s'adaptin a la teva veu",
     "keysDown": "{n, plural, one {Prova-la # semitò més greu} other {Prova-la # semitons més greus}}",
     "keysUp": "{n, plural, one {Prova-la # semitò més agut} other {Prova-la # semitons més aguts}}",
     "octaveDown": "S'adapta una octava més greu",
@@ -1701,7 +1820,11 @@
       "keys": "Teclat que mostra la nota que cantes",
       "recording": "Enregistrant",
       "ribbon": "Mostra les meves notes",
-      "stopEarly": "Atura abans"
+      "stopEarly": "Atura abans",
+      "stopBody": "El que has cantat fins ara continua comptant. Després, podràs dir com t'has sentit.",
+      "stopCancel": "Continua cantant",
+      "stopTitle": "Vols aturar aquesta cançó?",
+      "stopConfirm": "Atura"
     },
     "progress": "Cançó {n}",
     "quiz": {
@@ -1737,7 +1860,6 @@
         "too_low": "Massa greu"
       },
       "prefill": "La teva nota mantinguda més aguda ha estat {high}, la més greu {low}",
-      "required": "Les dues primeres són necessàries. Pots saltar-te la resta si vols.",
       "sing": {
         "q": "La cantaries al karaoke?",
         "yes_other_key": "Sí, en un altre to",
@@ -1771,7 +1893,10 @@
         "q": "Funcionaria si…?",
         "warmer": "Haguessis escalfat més"
       },
-      "next": "Següent"
+      "next": "Següent",
+      "more": "Afegeix més detalls",
+      "moreHint": "Opcional. Ens ajuda a triar millors cançons per a tu.",
+      "needBoth": "Respon a totes dues preguntes per continuar."
     },
     "reason": {
       "comfortable_start": "Una de fàcil per començar",
@@ -1792,7 +1917,7 @@
       "keys": "Teclat que mostra el teu rang i la teva zona còmoda",
       "loved": "Cançons que t'han encantat",
       "more": "Continua",
-      "partial": "D'una sessió curta, així que pren-t'ho com una primera aproximació.",
+      "partial": "Encara no n'estem segurs, així que pren-t'ho com una primera estimació.",
       "probably": "Probablement {type}, però necessitem més cançons per confirmar-ho",
       "range": "{range}, zona còmoda {comfort}",
       "saved": "S'ha desat al teu perfil musical.",
@@ -1804,7 +1929,9 @@
       "comfortMeasured": "Mesurat a partir de les cançons que t'han resultat còmodes",
       "falsetto": "Falset fins a {note}",
       "adopt": "Utilitza aquesta com a la meva veu",
-      "adoptFailed": "No s'ha pogut desar com a la teva veu. Comprova la connexió i torna-ho a provar."
+      "adoptFailed": "No s'ha pogut desar com a la teva veu. Comprova la connexió i torna-ho a provar.",
+      "basedOn": "{n, plural, one {Basat en # cançó} other {Basat en # cançons}}. Si en cantes més, el resultat pot variar.",
+      "noEvidence": "Encara no podem determinar el teu tipus de veu. Canta unes quantes cançons que coneguis bé."
     },
     "setup": {
       "bit_warm": "Una mica escalfada",
@@ -1912,11 +2039,12 @@
       "cap": "Pots tornar-ho a demanar el {date}",
       "failed": "No s'ha pogut demanar ara mateix. Torna-ho a provar d'aquí a un minut.",
       "nothingToAdd": "Ja tenim les teves cançons preferides. Torna-ho a provar quan hagis escoltat més música.",
-      "paused": "Ara mateix estem ocupats, torna-ho a provar demà",
+      "paused": "Aquest mes hem preparat tantes cançons com hem pogut. Pots tornar-ho a demanar el {date}.",
       "preparing": "{total, plural, one {S'està preparant # de les teves cançons…} other {S'estan preparant # de les teves cançons…}}",
       "ready": "{ready, plural, one {# de les teves cançons està a punt — troba la teva veu} other {# de les teves cançons estan a punt — troba la teva veu}}",
       "request": "Prepara les meves cançons",
-      "title": "Analitza la meva música"
+      "title": "Analitza la meva música",
+      "pausedNoDate": "Aquest mes hem preparat tantes cançons com hem pogut. Pots tornar-ho a demanar el mes que ve."
     }
   },
   "me": {
@@ -2180,6 +2308,9 @@
     "retryPartWay": "S'ha produït un error a mig camí. Torna-ho a provar: el procés d'eliminació es reprendrà on s'havia quedat.",
     "row": "Elimina el compte",
     "signedOutBody": "S'ha tancat la teva sessió. Si acabes d'eliminar el teu compte, ja no existeix. Si no, inicia la sessió i torna-ho a provar.",
-    "title": "Elimina el teu compte"
+    "title": "Elimina el teu compte",
+    "askBody": "Això no es pot desfer.",
+    "askBodyCredits": "{count, plural, one {Perdràs # crèdit. Això no es pot desfer.} other {Perdràs # crèdits. Això no es pot desfer.}}",
+    "askTitle": "Vols eliminar el teu compte?"
   }
 }

@@ -1,3 +1,4 @@
+import { useNextStepStore } from '../discover/nextStep';
 import type { QueryClient } from '@tanstack/react-query';
 import * as Notifications from 'expo-notifications';
 
@@ -55,6 +56,7 @@ export async function wipeLocal(opts: { queryClient?: QueryClient } = {}): Promi
   await step('query cache', () => queryClient?.clear());
   await step('observability', resetObservability);
   for (const storage of ALL_STORAGES) await step('storage', () => storage.clearAll());
+  await step('next step', () => useNextStepStore.getState().reload());
   // Again, last: a gen 401 during the delete signs out through the client's onUnauthorized before step 1, and the push
   // sign-out listener then writes a pending unregister (SecureStore) for the dead session; never leave it behind.
   await step('push pending', forgetPushLocally);

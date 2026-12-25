@@ -58,21 +58,30 @@
     "artistsRemoveA11y": "Ta bort {artist}",
     "artistsRemoveGlyph": "×",
     "artistsSeeAll": "{count, plural, one {Visa alla (#)} other {Visa alla (#)}}",
-    "artistsSearch": "Hitta en artist"
+    "artistsSearch": "Hitta en artist",
+    "signedOutHistory": "En historik över vad du har sjungit och hur det gick.",
+    "signedOutPicks": "Låtval som passar din smak och din röst.",
+    "signedOutSetlists": "Spellistor redo för din nästa utekväll.",
+    "signedOutTitle": "Spara varje låt du sjunger"
   },
   "common": {
     "error": "Något gick fel.",
     "retry": "Försök igen",
     "loading": "Laddar…",
     "cancel": "Avbryt",
-    "continue": "Fortsätt"
+    "continue": "Fortsätt",
+    "dismiss": "Avfärda"
   },
   "find": {
     "karaokeVersions": "{count, plural, =0 {Inga karaokeversioner ännu} one {# karaokeversion} other {# karaokeversioner}}",
     "makeAnySong": "Hittar du den inte? Skapa vilken låt som helst",
-    "noResults": "Inga låtar hittades för ”{query}”.",
+    "noResults": "Inga låtar hittades för ”{query}”",
     "popularHeading": "Populärt för karaoke",
-    "searchPlaceholder": "Sök låtar eller artister"
+    "searchPlaceholder": "Sök låtar eller artister",
+    "clearSearch": "Rensa sökning",
+    "describeIt": "Beskriv den",
+    "noResultsLibrary": "Sökningen gjordes endast i {library}.",
+    "searchAllLibraries": "Sök i alla bibliotek"
   },
   "signIn": {
     "codeHelp": "Vi har skickat en 6-siffrig kod till {email}.",
@@ -105,15 +114,26 @@
     "tooManyCodes": "För många koder har begärts, försök igen om en liten stund",
     "resend": "Skicka en ny kod",
     "sheetTitleGeneric": "Logga in på Nomad Karaoke",
-    "or": "eller"
+    "or": "eller",
+    "appleRelayToast": "Du valde att dölja din e-postadress via Apple, så detta är ett nytt konto. Det är inte kopplat till något befintligt nomadkaraoke.com-konto.",
+    "reason": {
+      "creditsBody": "Samma konto och krediter som på nomadkaraoke.com.",
+      "genericBody": "Samma konto som på nomadkaraoke.com.",
+      "makeTitle": "Logga in för att göra karaokevideor",
+      "meBody": "Din historik, dina spellistor och din röstprofil – på alla dina enheter.",
+      "meTitle": "Logga in för att spara dina låtar",
+      "picksBody": "Vi kommer ihåg vad du gillar och vad du har sjungit.",
+      "tonightBody": "Önska låtar och få reda på när det är din tur. Varje låt du sjunger sparas åt dig.",
+      "tonightTitle": "Logga in för att vara med ikväll",
+      "creditsTitle": "Logga in för att köpa krediter",
+      "picksTitle": "Logga in för att få dina låtförslag"
+    },
+    "close": "Stäng"
   },
   "song": {
     "artistLabel": "Artist",
     "titleLabel": "Låttitel",
-    "hasKaraoke": "Det finns karaokeversioner",
     "makeIt": "Skapa · 1 kredit",
-    "noKaraoke": "Hittade ingen karaokeversion",
-    "hasKaraokeHint": "Du kan fortfarande göra en egen, utifrån ljudet du väljer.",
     "noKaraokeHint": "Gör en egen karaokevideo av den, redo att sjungas till och delas.",
     "offlineMissing": "Du är offline och den här låten finns inte i låtlistan som sparats på den här telefonen.",
     "offlineNote": "Offline · från låtlistan som sparats på den här telefonen",
@@ -139,16 +159,51 @@
     "markSung": "Markera som sjungen",
     "crowd": {
       "bucket": {
-        "alto": "{share, number, percent} av altarna tyckte att tonarten var bekväm",
-        "baritone": "{share, number, percent} av barytonerna tyckte att tonarten var bekväm",
-        "bass": "{share, number, percent} av basarna tyckte att tonarten var bekväm",
-        "mezzo": "{share, number, percent} av mezzosopranerna tyckte att tonarten var bekväm",
-        "soprano": "{share, number, percent} av sopranerna tyckte att tonarten var bekväm",
-        "tenor": "{share, number, percent} av tenorerna tyckte att tonarten var bekväm"
+        "alto": {
+          "few": "Få altar tyckte att tonarten kändes bekväm",
+          "half": "Ungefär hälften av altarna tyckte att tonarten kändes bekväm",
+          "most": "De flesta altar tyckte att tonarten kändes bekväm"
+        },
+        "baritone": {
+          "few": "Få barytoner tyckte att tonarten kändes bekväm",
+          "half": "Ungefär hälften av barytonerna tyckte att tonarten kändes bekväm",
+          "most": "De flesta barytoner tyckte att tonarten kändes bekväm"
+        },
+        "bass": {
+          "few": "Få basar tyckte att tonarten kändes bekväm",
+          "half": "Ungefär hälften av basarna tyckte att tonarten kändes bekväm",
+          "most": "De flesta basar tyckte att tonarten kändes bekväm"
+        },
+        "mezzo": {
+          "few": "Få mezzosopraner tyckte att tonarten kändes bekväm",
+          "half": "Ungefär hälften av mezzosopranerna tyckte att tonarten kändes bekväm",
+          "most": "De flesta mezzosopraner tyckte att tonarten kändes bekväm"
+        },
+        "soprano": {
+          "few": "Få sopraner tyckte att tonarten kändes bekväm",
+          "half": "Ungefär hälften av sopranerna tyckte att tonarten kändes bekväm",
+          "most": "De flesta sopraner tyckte att tonarten kändes bekväm"
+        },
+        "tenor": {
+          "few": "Få tenorer tyckte att tonarten kändes bekväm",
+          "half": "Ungefär hälften av tenorerna tyckte att tonarten kändes bekväm",
+          "most": "De flesta tenorer tyckte att tonarten kändes bekväm"
+        }
       },
       "mostlyHigh": "De flesta sångare tyckte att den var lite hög",
-      "overall": "{comfortable, number} av {singers, plural, one {# sångare} other {# sångare}} tyckte att tonarten var bekväm"
-    }
+      "overall": {
+        "few": "Få sångare tyckte att tonarten kändes bekväm",
+        "half": "Ungefär hälften av sångarna tyckte att tonarten kändes bekväm",
+        "most": "De flesta sångare tyckte att tonarten kändes bekväm"
+      }
+    },
+    "makeOwnHint": "Du kan också skapa din egen karaokevideo av den här låten.",
+    "playBest": "Spela bästa versionen",
+    "sungShort": "Sjungen",
+    "noVersion": "Ingen karaokeversion än",
+    "saveShort": "Spara",
+    "setlistShort": "Setlist",
+    "share": "Dela"
   },
   "tabs": {
     "discover": "Upptäck",
@@ -239,7 +294,9 @@
     "release": "Utgåva:",
     "titleMatch": "Titelmatchning",
     "youtubeFallbackHint": "Hittade du låten på YouTube? Klistra in länken så gör vi karaokevideon från den.",
-    "categoryCount": "{label} ({count})"
+    "categoryCount": "{label} ({count})",
+    "pickDetails": "Detaljer",
+    "pickDetailsHide": "Dölj detaljer"
   },
   "makeTab": {
     "emptyTitle": "Inget skapat ännu",
@@ -249,7 +306,10 @@
     "loadFailed": "Kunde inte läsa in dina låtar.",
     "findSong": "Hitta en låt",
     "refreshFailed": "Kunde inte uppdatera. Dra nedåt för att försöka igen.",
-    "loading": "Laddar dina låtar…"
+    "loading": "Laddar dina låtar…",
+    "signedOutBody": "Välj en låt så skapar vi videon, med texten på skärmen och leadsången borttagen.",
+    "signedOutFree": "Din första är gratis.",
+    "signedOutTitle": "Förvandla vilken låt som helst till en karaokevideo"
   },
   "tonight": {
     "title": "I kväll",
@@ -305,7 +365,7 @@
       "namePlaceholder": "Ditt förnamn",
       "nameTitle": "Vad ska värden kalla dig?",
       "notStarted": "Kvällens omgång har inte startat ännu. Försök igen så fort värden öppnar för önskemål.",
-      "signIn": "Logga in för att gå med i kvällens omgång.",
+      "signIn": "Logga in för att vara med ikväll.",
       "switchBody": "Du är redan med i en annan kväll. Vill du lämna den och gå med i den här?",
       "switchConfirm": "Byt till den här kvällen",
       "switchKeep": "Stanna kvar där jag är",
@@ -793,7 +853,11 @@
     },
     "store": {
       "awaitingApproval": "Väntar på godkännande. Dina krediter visas så fort köpet har godkänts."
-    }
+    },
+    "eachSave": "{price} styck · Spara {percent} %",
+    "needForSong": "Du behöver {needed, plural, one {# kredit} other {# krediter}} för att skapa {title}",
+    "needGeneric": "Du behöver {needed, plural, one {# kredit} other {# krediter}} för att skapa en video",
+    "negativeBalance": "Ditt saldo är {balance} eftersom ett köp återbetalades efter att krediterna hade förbrukats. Köp {needed} eller fler krediter för att göra en ny video."
   },
   "duration": {
     "body": "Det här spåret är {duration} långt, så det kostar totalt {total, plural, one {# kredit} other {# krediter}} ({extra} extra).",
@@ -834,7 +898,26 @@
     "keepTrying": "Fortsätt försöka",
     "stalledBody": "Källan för det här spåret kan vara offline just nu. Den brukar komma tillbaka snart: vi kan fortsätta försöka i upp till en timme, eller så kan du välja ett annat ljud på webbplatsen.",
     "stalledBodyExtended": "Vi fortsatte försöka, men spårets källa är fortfarande offline. Du kan försöka igen, eller välja ett annat ljud på webbplatsen.",
-    "stalledTitle": "Vi försöker fortfarande nå ljudkällan"
+    "stalledTitle": "Vi försöker fortfarande nå ljudkällan",
+    "canClose": "Du kan stänga appen. Vi meddelar dig när den är klar.",
+    "canCloseNoPush": "Du kan stänga appen. Titta in här igen för att se när den är klar.",
+    "loading": "Laddar låten…",
+    "makingTitle": "Skapar din video",
+    "mayAskLyrics": "Vi kan be dig kontrollera låttexten innan den är klar.",
+    "stepOf": "Steg {step} av {total} · {label}",
+    "stepState": {
+      "current": "{label}, pågår",
+      "done": "{label}, klar",
+      "todo": "{label}, inte påbörjad"
+    },
+    "stepsDone": {
+      "lyrics": "Synkade låttexten",
+      "video": "Skapade videon",
+      "youtube": "Publicerade på YouTube",
+      "audio": "Ljudet har hämtats",
+      "separated": "Separerade sången"
+    },
+    "starting": "Startar…"
   },
   "ready": {
     "archived": "Den här videon har arkiverats. Du kan be om att få den återskapad via webbplatsen.",
@@ -851,7 +934,9 @@
     "saved": "Sparad i Bilder",
     "share": "Dela",
     "savedGallery": "Sparat i ditt galleri",
-    "notReady": "Den här videon är inte klar än. Du hittar den under fliken {tab} när den är klar."
+    "notReady": "Den här videon är inte klar än. Du hittar den under fliken {tab} när den är klar.",
+    "giveToKj": "Ge den här länken till din KJ.",
+    "heading": "Din karaokevideo är klar"
   },
   "discover": {
     "describeLabel": "Beskriv låten",
@@ -968,7 +1053,6 @@
         "shortest": "Kortast först",
         "fit": "Passar min röst"
       },
-      "apply": "Tillämpa",
       "chipGenre": "Genre",
       "chipMore": "Mer…",
       "chipSort": "Sortera",
@@ -983,16 +1067,18 @@
         "d2010s": "2010-tal",
         "d2020s": "2020-tal"
       },
-      "explicit": "Dölj explicit"
+      "explicit": "Dölj explicit",
+      "chipLabelValue": "{label}: {value}",
+      "chipLibrary": "Bibliotek: {value}",
+      "chipValueMore": "{value} +{count}",
+      "showSongs": "Visa låtar"
     },
     "hiddenToast": "Dold från dina låtförslag",
     "improveArtists": "Lägg till artister och låtar du älskar",
-    "improveTitle": "Förbättra dina förslag",
     "libraryInfo": "KaraFun / Karaoke Version-katalog",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Ställets låtbibliotek",
     "loved": "Favoriter",
-    "menuLoveIt": "Spara till Mina låtar",
     "menuNotForMe": "Inte för mig",
     "menuOpen": "Fler alternativ för {title}",
     "offlinePicks": "Offline: visar dina senaste låtförslag",
@@ -1000,7 +1086,6 @@
     "picksEmpty": "Inga låtförslag matchar dessa filter",
     "picksError": "Det gick inte att hämta dina låtförslag just nu.",
     "picksLoading": "Laddar dina förslag…",
-    "picksNone": "Inga låtförslag än. Lägg till artister och låtar du älskar för att få förslag.",
     "picksOffline": "Du är offline och inga tidigare förslag har sparats på den här telefonen.",
     "picksWarming": "Förbereder dina låtförslag…",
     "quizCardBody": "Välj några genrer och artister du älskar.",
@@ -1036,12 +1121,38 @@
     "signInForPicksBody": "Berätta vad du gillar så väljer vi karaokelåtar du kommer att älska att sjunga.",
     "libraryAny": "Vilken som helst",
     "libraryCommunity": "Community",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Försök igen",
     "signInForPicksAction": "Logga in",
-    "menuSaved": "Sparad",
-    "menuAddToSetlist": "Lägg till i setlist",
-    "menuMarkSung": "Markera som sjungen"
+    "signInCardAction": "Hämta mina låtval",
+    "signInCardBody": "Berätta vad du gillar så väljer vi ut låtar åt dig.",
+    "signInCardTitle": "Hitta låtar du kommer älska att sjunga",
+    "libraryBoth": "Community, KaraFun",
+    "linkCopied": "Länken har kopierats",
+    "menuOpenSong": "Öppna låt",
+    "nextStep": {
+      "connect": {
+        "body": "Dina förslag blir bättre när vi vet vad du lyssnar på.",
+        "title": "Anslut din musik"
+      },
+      "session": {
+        "body": "Sjung några låtar du kan för en mer träffsäker rösttyp.",
+        "title": "Hitta din röst"
+      },
+      "stale": {
+        "body": "Koppla Spotify till ListenBrainz så att nya lyssningar registreras.",
+        "title": "Din lyssningshistorik uppdateras inte längre"
+      },
+      "voice": {
+        "body": "Gör ett kort rösttest för att se vilka låtar som passar ditt röstomfång.",
+        "title": "Hitta låtar som passar din röst"
+      }
+    },
+    "picksAllLibraries": "Visa alla bibliotek",
+    "picksEmptyLibrary": "Bara låtar från {library} visas.",
+    "picksNoneBody": "Lägg till artister och låtar du gillar för att få förslag.",
+    "picksNoneTitle": "Inga förslag ännu",
+    "shareLink": "Dela länk",
+    "copyLink": "Kopiera länk"
   },
   "review": {
     "discard": "Ignorera mina ändringar",
@@ -1279,7 +1390,8 @@
     "skip": "Hoppa över",
     "songSearchLabel": "Hitta en låt",
     "songValue": "{title} · {artist}",
-    "suggestionsNone": "Inga förslag just nu. Sök efter en artist ovanför, eller hoppa över det här steget."
+    "suggestionsNone": "Inga förslag just nu. Sök efter en artist ovanför, eller hoppa över det här steget.",
+    "close": "Stäng"
   },
   "connect": {
     "appleExport": "Inget Apple Music-abonnemang? Importera din lyssningshistorik istället",
@@ -1302,7 +1414,7 @@
         "title": "Last.fm"
       },
       "listenbrainz": {
-        "detail": "Håller dina låtförslag uppdaterade medan du lyssnar",
+        "detail": "En gratistjänst som sparar det du lyssnar på, så att dina förslag alltid hålls uppdaterade",
         "title": "ListenBrainz"
       },
       "playlist": {
@@ -1314,7 +1426,7 @@
         "title": "Ta en skärmdump av din musikapp"
       },
       "spotifyExport": {
-        "detail": "Hela din lyssningshistorik · tar 5–30 dagar för Spotify",
+        "detail": "Allt du har lyssnat på. Det tar 5–30 dagar för Spotify att skicka det, så börja med en spellista idag och lägg till detta senare.",
         "title": "Din Spotify-historik"
       }
     },
@@ -1358,10 +1470,6 @@
       "title": "Importera din historik",
       "truncated": "Den här filen verkar ofullständig, så en del av din historik kan saknas. Ladda gärna ner den igen från Spotifys mejl om du kan.",
       "waiting": "Väntar på anslutning"
-    },
-    "improve": {
-      "connect": "Anslut din musik",
-      "stale": "Anslut Spotify till ListenBrainz så att nya lyssningar kommer in"
     },
     "intro": "Berätta vad du verkligen lyssnar på så blir dina låtförslag mycket bättre. Varje anslutning kompletterar de andra.",
     "lastfm": {
@@ -1500,7 +1608,15 @@
     "title": "Anslut din musik",
     "connected": "Ansluten",
     "back": "Tillbaka",
-    "alreadyImported": "Du har redan importerat den här filen, så det fanns inget nytt att lägga till."
+    "alreadyImported": "Du har redan importerat den här filen, så det fanns inget nytt att lägga till.",
+    "sections": {
+      "history": "Hela din historik",
+      "quick": "Snabbalternativ"
+    },
+    "actions": {
+      "add": "Lägg till",
+      "connect": "Anslut"
+    }
   },
   "permissions": {
     "microphone": "Nomad Karaoke använder mikrofonen för att mäta ditt röstomfång. Om du väljer att spela in dig själv under en röstsession laddas inspelningen upp och sparas privat (endast du och Nomad Karaoke-teamet kan lyssna på den), och du kan när som helst ta bort den under Jag."
@@ -1538,7 +1654,7 @@
     "registerMiddle": "Mellanläge",
     "resultTitle": "Ditt omfång",
     "saveSignIn": "Logga in för att spara det på din profil.",
-    "saved": "Sparat. Discover kommer att använda det för att hitta låtar som passar din röst.",
+    "saved": "Sparat i din profil.",
     "selfBody": "Välj det som passar bäst. Du kan göra mikrofontestet när som helst för en mer exakt matchning.",
     "selfTitle": "Vilken är din rösttyp?",
     "singHint": "Valfritt. Vilken låt som helst som du kan hjälper till att hitta ditt bekväma mellanläge.",
@@ -1574,11 +1690,14 @@
     "highFalsettoNo": "Nej",
     "highFalsettoSkip": "Hoppa över",
     "highFalsettoUnsure": "Inte säker",
-    "highFalsettoYes": "Ja"
+    "highFalsettoYes": "Ja",
+    "cantSing": "Kan inte sjunga nu",
+    "levelLabel": "Mikrofonnivå",
+    "probablyShort": "Förmodligen {type}",
+    "seeSongs": "Se låtar som passar dig"
   },
   "fit": {
     "fits": "Passar din röst",
-    "improveVoice": "Hitta låtar som passar din röst",
     "keysDown": "{n, plural, one {Prova # halvton ner} other {Prova # halvtoner ner}}",
     "keysUp": "{n, plural, one {Prova # halvton upp} other {Prova # halvtoner upp}}",
     "octaveDown": "Passar en oktav ner",
@@ -1701,7 +1820,11 @@
       "keys": "Klaviatur som visar tonen du sjunger",
       "recording": "Spelar in",
       "ribbon": "Visa mina toner",
-      "stopEarly": "Avsluta i förtid"
+      "stopEarly": "Avsluta i förtid",
+      "stopBody": "Det du har sjungit hittills räknas fortfarande. Därefter får du berätta hur det kändes.",
+      "stopCancel": "Fortsätt sjunga",
+      "stopTitle": "Vill du avbryta den här låten?",
+      "stopConfirm": "Stopp"
     },
     "progress": "Låt {n}",
     "quiz": {
@@ -1737,7 +1860,6 @@
         "too_low": "För låg"
       },
       "prefill": "Din högsta hållna ton var {high}, lägsta {low}",
-      "required": "De två första krävs. Hoppa över resten om du vill.",
       "sing": {
         "q": "Skulle du sjunga den på karaoke?",
         "yes_other_key": "Ja, i en annan tonart",
@@ -1771,7 +1893,10 @@
         "q": "Skulle det fungera om…?",
         "warmer": "Du var mer uppvärmd"
       },
-      "next": "Nästa"
+      "next": "Nästa",
+      "more": "Lägg till fler detaljer",
+      "moreHint": "Valfritt. Det hjälper oss att välja bättre låtar för dig.",
+      "needBoth": "Svara på båda frågorna för att fortsätta."
     },
     "reason": {
       "comfortable_start": "En enkel låt att börja med",
@@ -1792,7 +1917,7 @@
       "keys": "Klaviatur som visar ditt röstomfång och dess bekväma mellanregister",
       "loved": "Låtar du älskade",
       "more": "Fortsätt",
-      "partial": "Från en kort session, så se det som en första gissning.",
+      "partial": "Vi är inte helt säkra ännu, så se detta som en första gissning.",
       "probably": "Förmodligen {type}, men vi behöver fler låtar för att vara säkra",
       "range": "{range}, bekvämt {comfort}",
       "saved": "Sparat i din musikprofil.",
@@ -1804,7 +1929,9 @@
       "comfortMeasured": "Mätt utifrån de låtar du tyckte kändes bekväma",
       "falsetto": "Falsett upp till {note}",
       "adopt": "Använd som min röst",
-      "adoptFailed": "Det gick inte att spara som din röst. Kontrollera anslutningen och försök igen."
+      "adoptFailed": "Det gick inte att spara som din röst. Kontrollera anslutningen och försök igen.",
+      "basedOn": "{n, plural, one {Baserat på # låt} other {Baserat på # låtar}}. Fler låtar kan ändra detta.",
+      "noEvidence": "Vi kan inte avgöra din rösttyp ännu. Sjung några låtar du kan väl."
     },
     "setup": {
       "bit_warm": "Lite uppvärmd",
@@ -1912,11 +2039,12 @@
       "cap": "Du kan göra en ny förfrågan den {date}",
       "failed": "Kunde inte skicka förfrågan just nu. Försök igen om en minut.",
       "nothingToAdd": "Vi har redan dina topplåtar. Försök igen när du har lyssnat på mer musik.",
-      "paused": "Upptaget just nu, försök igen i morgon",
+      "paused": "Vi har förberett så många låtar vi kan den här månaden. Du kan fråga igen den {date}.",
       "preparing": "{total, plural, one {Förbereder # av dina låtar…} other {Förbereder # av dina låtar…}}",
       "ready": "{ready, plural, one {# av dina låtar är klar — hitta din röst} other {# av dina låtar är klara — hitta din röst}}",
       "request": "Förbered mina låtar",
-      "title": "Analysera min musik"
+      "title": "Analysera min musik",
+      "pausedNoDate": "Vi har förberett så många låtar vi kan den här månaden. Du kan fråga igen nästa månad."
     }
   },
   "me": {
@@ -2180,6 +2308,9 @@
     "retryPartWay": "Något gick fel halvvägs. Försök igen – borttagningen fortsätter där den avbröts.",
     "row": "Radera konto",
     "signedOutBody": "Du har loggats ut. Om du nyss tog bort ditt konto är det borta. Logga annars in och försök igen.",
-    "title": "Radera ditt konto"
+    "title": "Radera ditt konto",
+    "askBody": "Detta går inte att ångra.",
+    "askBodyCredits": "{count, plural, one {Du blir av med # kredit. Detta går inte att ångra.} other {Du blir av med # krediter. Detta går inte att ångra.}}",
+    "askTitle": "Vill du ta bort ditt konto?"
   }
 }

@@ -58,21 +58,30 @@
     "artistsRemoveA11y": "移除 {artist}",
     "artistsRemoveGlyph": "×",
     "artistsSeeAll": "{count, plural, other {查看全部 (#)}}",
-    "artistsSearch": "查找歌手"
+    "artistsSearch": "查找歌手",
+    "signedOutHistory": "记录你唱过的每首歌以及现场表现。",
+    "signedOutPicks": "精选契合你品味与音色的歌曲。",
+    "signedOutSetlists": "为你下一次欢唱之夜准备好的歌单。",
+    "signedOutTitle": "留存你唱过的每一首歌"
   },
   "common": {
     "error": "出错了。",
     "retry": "重试",
     "loading": "正在加载…",
     "cancel": "取消",
-    "continue": "继续"
+    "continue": "继续",
+    "dismiss": "忽略"
   },
   "find": {
     "karaokeVersions": "{count, plural, =0 {暂无卡拉OK版本} one {# 个卡拉OK版本} other {# 个卡拉OK版本}}",
     "makeAnySong": "没找到？制作任意歌曲",
-    "noResults": "未找到与“{query}”相关的歌曲。",
+    "noResults": "未找到与“{query}”相关的歌曲",
     "popularHeading": "热门卡拉OK推荐",
-    "searchPlaceholder": "搜索歌曲或歌手"
+    "searchPlaceholder": "搜索歌曲或歌手",
+    "clearSearch": "清除搜索",
+    "describeIt": "描述你想找的歌",
+    "noResultsLibrary": "仅在 {library} 曲库中进行了搜索。",
+    "searchAllLibraries": "搜索所有曲库"
   },
   "signIn": {
     "codeHelp": "我们已向 {email} 发送了 6 位数验证码。",
@@ -105,15 +114,26 @@
     "tooManyCodes": "获取验证码过于频繁，请稍后再试",
     "resend": "重新发送验证码",
     "sheetTitleGeneric": "登录 Nomad Karaoke",
-    "or": "或"
+    "or": "或",
+    "appleRelayToast": "你通过 Apple 隐藏了真实邮箱，因此系统创建了新账号。该账号未与现有的 nomadkaraoke.com 账号绑定。",
+    "reason": {
+      "creditsBody": "与 nomadkaraoke.com 账号及积分通用。",
+      "genericBody": "与 nomadkaraoke.com 账号通用。",
+      "makeTitle": "登录以制作卡拉OK视频",
+      "meBody": "在任意设备上查看你的记录、歌单和声音档案。",
+      "meTitle": "登录以保存你的歌曲",
+      "picksBody": "我们会记住你的偏好以及唱过的歌曲。",
+      "tonightBody": "点歌并在轮到你演唱时收到提醒。你唱过的每首歌都会为你保存。",
+      "tonightTitle": "登录以加入今晚的活动",
+      "creditsTitle": "登录以购买积分",
+      "picksTitle": "登录以获取专属精选"
+    },
+    "close": "关闭"
   },
   "song": {
     "artistLabel": "歌手",
     "titleLabel": "歌曲名称",
-    "hasKaraoke": "已有卡拉OK版本",
     "makeIt": "制作 · 1 点积分",
-    "noKaraoke": "未找到卡拉OK版本",
-    "hasKaraokeHint": "你仍然可以用自己挑选的音频来制作专属版本。",
     "noKaraokeHint": "为这首歌制作专属的卡拉OK视频，随时开唱与分享。",
     "offlineMissing": "您当前处于离线状态，且本设备保存的歌单中未包含这首歌曲。",
     "offlineNote": "离线 · 来自保存在本设备上的歌单",
@@ -139,16 +159,51 @@
     "markSung": "标记为已唱",
     "crowd": {
       "bucket": {
-        "alto": "{share, number, percent}的女低音觉得这个调很舒服",
-        "baritone": "{share, number, percent}的男中音觉得这个调很舒服",
-        "bass": "{share, number, percent}的男低音觉得这个调很舒服",
-        "mezzo": "{share, number, percent}的女中音觉得这个调很舒服",
-        "soprano": "{share, number, percent}的女高音觉得这个调很舒服",
-        "tenor": "{share, number, percent}的男高音觉得这个调很舒服"
+        "alto": {
+          "few": "极少数女低音觉得这个调舒服",
+          "half": "约半数女低音觉得这个调舒服",
+          "most": "大多数女低音觉得这个调舒服"
+        },
+        "baritone": {
+          "few": "极少数男中音觉得这个调舒服",
+          "half": "约半数男中音觉得这个调舒服",
+          "most": "大多数男中音觉得这个调舒服"
+        },
+        "bass": {
+          "few": "极少数男低音觉得这个调舒服",
+          "half": "约半数男低音觉得这个调舒服",
+          "most": "大多数男低音觉得这个调舒服"
+        },
+        "mezzo": {
+          "few": "极少数女中音觉得这个调舒服",
+          "half": "约半数女中音觉得这个调舒服",
+          "most": "大多数女中音觉得这个调舒服"
+        },
+        "soprano": {
+          "few": "极少数女高音觉得这个调舒服",
+          "half": "约半数女高音觉得这个调舒服",
+          "most": "大多数女高音觉得这个调舒服"
+        },
+        "tenor": {
+          "few": "极少数男高音觉得这个调舒服",
+          "half": "约半数男高音觉得这个调舒服",
+          "most": "大多数男高音觉得这个调舒服"
+        }
       },
       "mostlyHigh": "大多数演唱者觉得音调偏高",
-      "overall": "{singers, plural, one {# 位演唱者} other {# 位演唱者}}中有 {comfortable, number} 位觉得这个调很合适"
-    }
+      "overall": {
+        "few": "极少数演唱者觉得这个调舒服",
+        "half": "约半数演唱者觉得这个调舒服",
+        "most": "大多数演唱者觉得这个调舒服"
+      }
+    },
+    "makeOwnHint": "你也可以为这首歌制作专属于你的卡拉OK视频。",
+    "playBest": "播放最佳版本",
+    "sungShort": "已唱过",
+    "noVersion": "暂无伴奏版本",
+    "saveShort": "保存",
+    "setlistShort": "歌单",
+    "share": "分享"
   },
   "tabs": {
     "discover": "发现",
@@ -239,7 +294,9 @@
     "release": "发行：",
     "titleMatch": "标题匹配",
     "youtubeFallbackHint": "在 YouTube 上找到了这首歌？粘贴链接，我们将用它来制作卡拉OK视频。",
-    "categoryCount": "{label}（{count}）"
+    "categoryCount": "{label}（{count}）",
+    "pickDetails": "详情",
+    "pickDetailsHide": "隐藏详情"
   },
   "makeTab": {
     "emptyTitle": "尚未制作任何歌曲",
@@ -249,7 +306,10 @@
     "loadFailed": "无法加载您的歌曲。",
     "findSong": "查找歌曲",
     "refreshFailed": "刷新失败。下拉即可重试。",
-    "loading": "正在加载您的歌…"
+    "loading": "正在加载您的歌…",
+    "signedOutBody": "挑选一首歌，我们将为你制作视频：屏幕同步显示歌词，并消除主唱人声。",
+    "signedOutFree": "首支视频免费制作。",
+    "signedOutTitle": "将任意歌曲制作成卡拉OK视频"
   },
   "tonight": {
     "title": "今晚",
@@ -793,7 +853,11 @@
     },
     "store": {
       "awaitingApproval": "等待审核。购买审核通过后，点数将显示在您的账户中。"
-    }
+    },
+    "eachSave": "每点 {price} · 省 {percent}%",
+    "needForSong": "制作《{title}》需要 {needed, plural, one {# 点积分} other {# 点积分}}",
+    "needGeneric": "制作视频需要 {needed, plural, one {# 点积分} other {# 点积分}}",
+    "negativeBalance": "你的余额为 {balance}，因为某笔订单在积分使用后办理了退款。请购买 {needed} 点或更多积分以制作新视频。"
   },
   "duration": {
     "body": "这首曲目时长为 {duration}，因此总共需要 {total, plural, one {# 点积分} other {# 点积分}}（需额外支付 {extra} 点）。",
@@ -834,7 +898,26 @@
     "keepTrying": "继续尝试",
     "stalledBody": "该曲目的音频源当前可能处于离线状态。通常很快就会恢复：我们可以继续尝试最多 1 小时，或者您也可以在网站上选择其他音频。",
     "stalledBodyExtended": "我们一直在尝试，但该曲目的音频源仍处于离线状态。您可以继续重试，也可以在网站上选择其他音频。",
-    "stalledTitle": "我们仍在尝试连接音频源"
+    "stalledTitle": "我们仍在尝试连接音频源",
+    "canClose": "你可以关闭应用。制作完成后我们会通知你。",
+    "canCloseNoPush": "你可以关闭应用。稍后回到此处查看制作进度。",
+    "loading": "正在加载这首歌…",
+    "makingTitle": "正在制作你的视频",
+    "mayAskLyrics": "在完成之前，我们可能会请你核对歌词。",
+    "stepOf": "第 {step} 步，共 {total} 步 · {label}",
+    "stepState": {
+      "current": "{label}，进行中",
+      "done": "{label}，已完成",
+      "todo": "{label}，未开始"
+    },
+    "stepsDone": {
+      "lyrics": "已同步歌词",
+      "video": "已制作视频",
+      "youtube": "已发布至 YouTube",
+      "audio": "已获取音频",
+      "separated": "已分离伴奏与人声"
+    },
+    "starting": "正在启动…"
   },
   "ready": {
     "archived": "此视频已归档。如需重新制作，请前往网站申请。",
@@ -851,7 +934,9 @@
     "saved": "已保存到“照片”",
     "share": "分享",
     "savedGallery": "已保存至您的作品库",
-    "notReady": "该视频尚未准备就绪。制作完成后，您可以在“{tab}”标签页中找到它。"
+    "notReady": "该视频尚未准备就绪。制作完成后，您可以在“{tab}”标签页中找到它。",
+    "giveToKj": "把此链接提供给你的 KJ。",
+    "heading": "你的卡拉OK视频已制作完成"
   },
   "discover": {
     "describeLabel": "描述这首歌",
@@ -968,7 +1053,6 @@
         "shortest": "时长最短优先",
         "fit": "适合我的声线"
       },
-      "apply": "应用",
       "chipGenre": "类型",
       "chipMore": "更多…",
       "chipSort": "排序",
@@ -983,16 +1067,18 @@
         "d2010s": "2010年代",
         "d2020s": "2020年代"
       },
-      "explicit": "隐藏露骨内容"
+      "explicit": "隐藏露骨内容",
+      "chipLabelValue": "{label}：{value}",
+      "chipLibrary": "曲库：{value}",
+      "chipValueMore": "{value} +{count}",
+      "showSongs": "显示歌曲"
     },
     "hiddenToast": "已从你的精选中隐藏",
     "improveArtists": "添加你喜爱的歌手和歌曲",
-    "improveTitle": "优化你的精选推荐",
     "libraryInfo": "KaraFun / Karaoke Version 曲库",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "场地曲库",
     "loved": "特别喜爱",
-    "menuLoveIt": "保存到我的歌曲",
     "menuNotForMe": "不合口味",
     "menuOpen": "查看《{title}》的更多选项",
     "offlinePicks": "离线状态：显示上次的精选",
@@ -1000,7 +1086,6 @@
     "picksEmpty": "没有符合这些筛选条件的精选歌曲",
     "picksError": "目前无法加载你的精选歌曲。",
     "picksLoading": "正在加载你的精选歌曲…",
-    "picksNone": "暂无精选推荐。添加你喜爱的歌手和歌曲即可获取。",
     "picksOffline": "你处于离线状态，此手机上未保存最近的精选内容。",
     "picksWarming": "正在为你准备精选歌曲…",
     "quizCardBody": "挑选几个你喜爱的音乐流派和歌手。",
@@ -1036,12 +1121,38 @@
     "signInForPicksBody": "告诉我们你的喜好，我们会为你精选你会爱唱的卡拉OK歌曲。",
     "libraryAny": "任意",
     "libraryCommunity": "社区版",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "重试",
     "signInForPicksAction": "登录",
-    "menuSaved": "已保存",
-    "menuAddToSetlist": "添加到歌单",
-    "menuMarkSung": "标记为已唱"
+    "signInCardAction": "获取我的专属推荐",
+    "signInCardBody": "告诉我们你的喜好，我们将为你推荐歌曲。",
+    "signInCardTitle": "发现你爱唱的歌曲",
+    "libraryBoth": "Community、KaraFun",
+    "linkCopied": "链接已复制",
+    "menuOpenSong": "打开歌曲",
+    "nextStep": {
+      "connect": {
+        "body": "当我们了解你听什么歌时，为你推荐的精选曲目会更合适。",
+        "title": "连接你的音乐服务"
+      },
+      "session": {
+        "body": "唱几首你熟悉的歌曲，以获得更准确的声部类型判定。",
+        "title": "测测你的声音特质"
+      },
+      "stale": {
+        "body": "将 Spotify 关联到 ListenBrainz，以便同步最新的收听记录。",
+        "title": "你的收听历史记录已停止更新"
+      },
+      "voice": {
+        "body": "进行简单的声乐测试，看看哪些歌曲适合你的音域。",
+        "title": "查找适合你声线的歌曲"
+      }
+    },
+    "picksAllLibraries": "显示所有曲库",
+    "picksEmptyLibrary": "当前仅显示来自 {library} 的歌曲。",
+    "picksNoneBody": "添加你喜爱的艺人和歌曲来获取推荐。",
+    "picksNoneTitle": "暂无精选推荐",
+    "shareLink": "分享链接",
+    "copyLink": "复制链接"
   },
   "review": {
     "discard": "放弃我的修改",
@@ -1279,7 +1390,8 @@
     "skip": "跳过",
     "songSearchLabel": "查找歌曲",
     "songValue": "{title} · {artist}",
-    "suggestionsNone": "目前没有推荐。请在上方搜索歌手，或跳过此步骤。"
+    "suggestionsNone": "目前没有推荐。请在上方搜索歌手，或跳过此步骤。",
+    "close": "关闭"
   },
   "connect": {
     "appleExport": "没有订阅 Apple Music？改为导入播放记录",
@@ -1302,7 +1414,7 @@
         "title": "Last.fm"
       },
       "listenbrainz": {
-        "detail": "随听随更，精选推荐保持最新",
+        "detail": "一项记录你播放内容的免费服务，让你的精选推荐始终保持常新",
         "title": "ListenBrainz"
       },
       "playlist": {
@@ -1314,7 +1426,7 @@
         "title": "截图你的音乐应用"
       },
       "spotifyExport": {
-        "detail": "完整收听历史记录 · Spotify 处理需 5–30 天",
+        "detail": "包含你播放过的所有内容。Spotify 需要 5 到 30 天来发送数据，因此你可以先从歌单开始，稍后再添加此项。",
         "title": "你的 Spotify 历史记录"
       }
     },
@@ -1358,10 +1470,6 @@
       "title": "导入历史记录",
       "truncated": "该文件似乎不完整，部分历史记录可能缺失。如果可以，请从 Spotify 的邮件中重新下载。",
       "waiting": "正在等待连接"
-    },
-    "improve": {
-      "connect": "连接你的音乐服务",
-      "stale": "将 Spotify 连接至 ListenBrainz 以同步最新收听动态"
     },
     "intro": "告诉我们你常听什么，精选推荐会更懂你。连接得越多，推荐越精准。",
     "lastfm": {
@@ -1500,7 +1608,15 @@
     "title": "连接你的音乐服务",
     "connected": "已连接",
     "back": "返回",
-    "alreadyImported": "您已经导入过此文件，因此没有可添加的新内容。"
+    "alreadyImported": "您已经导入过此文件，因此没有可添加的新内容。",
+    "sections": {
+      "history": "你的完整历史记录",
+      "quick": "快速"
+    },
+    "actions": {
+      "add": "添加",
+      "connect": "连接"
+    }
   },
   "permissions": {
     "microphone": "Nomad Karaoke 需要使用麦克风来测定您的音域。如果您选择在语音测试中录音，录音将被上传并设为私密保存（仅您和 Nomad Karaoke 团队可以收听），您可以随时在“我的”页面中将其删除。"
@@ -1538,7 +1654,7 @@
     "registerMiddle": "中等音色",
     "resultTitle": "你的音域",
     "saveSignIn": "登录以保存至个人资料。",
-    "saved": "已保存。“发现”页面将据此为你推荐适合你声音的歌曲。",
+    "saved": "已保存到你的个人资料。",
     "selfBody": "选择最接近的一项。你可以随时进行麦克风测试，获取更精准的匹配。",
     "selfTitle": "你的声部类型是什么？",
     "singHint": "选填。任何你熟悉的歌，都有助于找到你最舒适的中音区。",
@@ -1574,11 +1690,14 @@
     "highFalsettoNo": "否",
     "highFalsettoSkip": "跳过",
     "highFalsettoUnsure": "不确定",
-    "highFalsettoYes": "是"
+    "highFalsettoYes": "是",
+    "cantSing": "现在不方便唱",
+    "levelLabel": "麦克风音量",
+    "probablyShort": "可能为 {type}",
+    "seeSongs": "查看适合你的歌曲"
   },
   "fit": {
     "fits": "适合你的声线",
-    "improveVoice": "查找适合你声线的歌曲",
     "keysDown": "{n, plural, one {尝试降 # 个半音} other {尝试降 # 个半音}}",
     "keysUp": "{n, plural, one {尝试升 # 个半音} other {尝试升 # 个半音}}",
     "octaveDown": "降一个八度合适",
@@ -1701,7 +1820,11 @@
       "keys": "显示你演唱音高的键盘",
       "recording": "正在录音",
       "ribbon": "显示我的音高",
-      "stopEarly": "提前结束"
+      "stopEarly": "提前结束",
+      "stopBody": "你目前唱过的部分仍然有效。接下来，请说说你的感受。",
+      "stopCancel": "继续唱",
+      "stopTitle": "要停止这首歌吗？",
+      "stopConfirm": "停止"
     },
     "progress": "第 {n} 首歌",
     "quiz": {
@@ -1737,7 +1860,6 @@
         "too_low": "太低了"
       },
       "prefill": "你唱出的最高长音为 {high}，最低为 {low}",
-      "required": "前两题为必填项。其余题目可直接跳过。",
       "sing": {
         "q": "去唱卡拉OK时你会点这首歌吗？",
         "yes_other_key": "会，但需要换个调",
@@ -1771,7 +1893,10 @@
         "q": "如果做些调整会更好唱吗…？",
         "warmer": "嗓子开得更充分一些"
       },
-      "next": "下一页"
+      "next": "下一页",
+      "more": "添加更多详情",
+      "moreHint": "选填。这有助于我们为你推荐更适合的歌曲。",
+      "needBoth": "回答全部两个问题即可继续。"
     },
     "reason": {
       "comfortable_start": "一首轻松的开场曲",
@@ -1792,7 +1917,7 @@
       "keys": "显示你的音域及舒适音区的键盘",
       "loved": "你喜爱的歌曲",
       "more": "继续演唱",
-      "partial": "由于测试歌曲较少，此结果仅供初步参考。",
+      "partial": "我们目前还无法完全确定，因此这仅作为初步推测。",
       "probably": "大概率属于 {type}，但需要唱更多歌才能确认",
       "range": "{range}，舒适音区 {comfort}",
       "saved": "已保存至你的音乐档案。",
@@ -1804,7 +1929,9 @@
       "comfortMeasured": "根据您唱着最舒适的歌曲测得",
       "falsetto": "假音最高可达 {note}",
       "adopt": "将此设为我的音域",
-      "adoptFailed": "无法保存为您的音域。请检查网络连接后重试。"
+      "adoptFailed": "无法保存为您的音域。请检查网络连接后重试。",
+      "basedOn": "{n, plural, other {基于 # 首歌}}。演唱更多歌曲可能会改变此结果。",
+      "noEvidence": "我们目前还无法确定你的声部类型。请唱几首你很熟悉的歌曲。"
     },
     "setup": {
       "bit_warm": "稍稍开嗓",
@@ -1912,11 +2039,12 @@
       "cap": "您可以在 {date} 再次申请",
       "failed": "刚刚提交失败，请稍后重试。",
       "nothingToAdd": "我们已经收录了您最常听的歌曲。多听听新歌后再来试试吧！",
-      "paused": "目前繁忙，请明天再试",
+      "paused": "我们本月准备的歌曲已达上限。你可以在 {date} 再次发起申请。",
       "preparing": "{total, plural, one {正在为您准备 # 首歌曲…} other {正在为您准备 # 首歌曲…}}",
       "ready": "{ready, plural, one {您的 # 首歌曲已准备就绪 — 快来一展歌喉} other {您的 # 首歌曲已准备就绪 — 快来一展歌喉}}",
       "request": "准备我的歌曲",
-      "title": "分析我的音乐"
+      "title": "分析我的音乐",
+      "pausedNoDate": "我们本月准备的歌曲已达上限。你可以在下个月再次发起申请。"
     }
   },
   "me": {
@@ -2180,6 +2308,9 @@
     "retryPartWay": "处理过程中出了点问题。请重试——删除流程将从中断处继续。",
     "row": "注销账户",
     "signedOutBody": "您已退出登录。如果您刚刚注销了账户，该账户已被成功删除。否则，请重新登录并重试。",
-    "title": "注销您的账户"
+    "title": "注销您的账户",
+    "askBody": "此操作无法撤销。",
+    "askBodyCredits": "{count, plural, one {你将失去 # 点积分。此操作无法撤销。} other {你将失去 # 点积分。此操作无法撤销。}}",
+    "askTitle": "删除你的账号？"
   }
 }

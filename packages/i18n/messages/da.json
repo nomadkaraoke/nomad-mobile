@@ -58,21 +58,30 @@
     "artistsRemoveA11y": "Fjern {artist}",
     "artistsRemoveGlyph": "×",
     "artistsSeeAll": "{count, plural, one {Se alle (#)} other {Se alle (#)}}",
-    "artistsSearch": "Find en kunstner"
+    "artistsSearch": "Find en kunstner",
+    "signedOutHistory": "En historik over hvad du har sunget, og hvordan det gik.",
+    "signedOutPicks": "Sangforslag, der passer til din smag og din stemme.",
+    "signedOutSetlists": "Sætlister klar til din næste bytur.",
+    "signedOutTitle": "Gem hver sang, du synger"
   },
   "common": {
     "error": "Der gik noget galt.",
     "retry": "Prøv igen",
     "loading": "Indlæser…",
     "cancel": "Annuller",
-    "continue": "Fortsæt"
+    "continue": "Fortsæt",
+    "dismiss": "Afvis"
   },
   "find": {
     "karaokeVersions": "{count, plural, =0 {Ingen karaokeversioner endnu} one {# karaokeversion} other {# karaokeversioner}}",
     "makeAnySong": "Kan du ikke finde den? Lav en hvilken som helst sang",
-    "noResults": "Ingen sange fundet for “{query}”.",
+    "noResults": "Ingen sange fundet for ”{query}”",
     "popularHeading": "Populært til karaoke",
-    "searchPlaceholder": "Søg efter sange eller kunstnere"
+    "searchPlaceholder": "Søg efter sange eller kunstnere",
+    "clearSearch": "Ryd søgning",
+    "describeIt": "Beskriv den",
+    "noResultsLibrary": "Der blev kun søgt i sange fra {library}.",
+    "searchAllLibraries": "Søg i alle biblioteker"
   },
   "signIn": {
     "codeHelp": "Vi har sendt en 6-cifret kode til {email}.",
@@ -105,15 +114,26 @@
     "tooManyCodes": "Der er anmodet om for mange koder. Prøv igen om lidt",
     "resend": "Send en ny kode",
     "sheetTitleGeneric": "Log ind på Nomad Karaoke",
-    "or": "eller"
+    "or": "eller",
+    "appleRelayToast": "Du skjulte din e-mail med Apple, så dette er en ny konto. Den er ikke knyttet til en eksisterende nomadkaraoke.com-konto.",
+    "reason": {
+      "creditsBody": "Samme konto og kreditter som på nomadkaraoke.com.",
+      "genericBody": "Samme konto som på nomadkaraoke.com.",
+      "makeTitle": "Log ind for at lave karaokevideoer",
+      "meBody": "Din historik, sætlister og stemme – på enhver enhed.",
+      "meTitle": "Log ind for at gemme dine sange",
+      "picksBody": "Vi husker, hvad du kan lide, og hvad du har sunget.",
+      "tonightBody": "Ønsk sange, og få besked, når det er din tur. Hver sang, du synger, bliver gemt for dig.",
+      "tonightTitle": "Log ind for at være med i aften",
+      "creditsTitle": "Log ind for at købe credits",
+      "picksTitle": "Log ind for at få dine anbefalinger"
+    },
+    "close": "Luk"
   },
   "song": {
     "artistLabel": "Kunstner",
     "titleLabel": "Sangtitel",
-    "hasKaraoke": "Der findes karaoke-versioner",
     "makeIt": "Lav den · 1 kredit",
-    "noKaraoke": "Ingen karaoke-version fundet",
-    "hasKaraokeHint": "Du kan stadig lave din egen ud fra den lydfil, du vælger.",
     "noKaraokeHint": "Lav din egen karaokevideo af den, klar til at synge og dele.",
     "offlineMissing": "Du er offline, og denne sang findes ikke i sanglisten, der er gemt på denne telefon.",
     "offlineNote": "Offline · fra sanglisten gemt på denne telefon",
@@ -139,16 +159,51 @@
     "markSung": "Markér som sunget",
     "crowd": {
       "bucket": {
-        "alto": "{share, number, percent} af alterne fandt tonearten behagelig",
-        "baritone": "{share, number, percent} af barytonerne fandt tonearten behagelig",
-        "bass": "{share, number, percent} af basserne fandt tonearten behagelig",
-        "mezzo": "{share, number, percent} af mezzosopranerne fandt tonearten behagelig",
-        "soprano": "{share, number, percent} af sopranerne fandt tonearten behagelig",
-        "tenor": "{share, number, percent} af tenorerne fandt tonearten behagelig"
+        "alto": {
+          "few": "Få alter fandt tonearten behagelig",
+          "half": "Cirka halvdelen af alterne fandt tonearten behagelig",
+          "most": "De fleste alter fandt tonearten behagelig"
+        },
+        "baritone": {
+          "few": "Få barytoner fandt tonearten behagelig",
+          "half": "Cirka halvdelen af barytonerne fandt tonearten behagelig",
+          "most": "De fleste barytoner fandt tonearten behagelig"
+        },
+        "bass": {
+          "few": "Få basser fandt tonearten behagelig",
+          "half": "Cirka halvdelen af basserne fandt tonearten behagelig",
+          "most": "De fleste basser fandt tonearten behagelig"
+        },
+        "mezzo": {
+          "few": "Få mezzosopraner fandt tonearten behagelig",
+          "half": "Cirka halvdelen af mezzosopranerne fandt tonearten behagelig",
+          "most": "De fleste mezzosopraner fandt tonearten behagelig"
+        },
+        "soprano": {
+          "few": "Få sopraner fandt tonearten behagelig",
+          "half": "Cirka halvdelen af sopranerne fandt tonearten behagelig",
+          "most": "De fleste sopraner fandt tonearten behagelig"
+        },
+        "tenor": {
+          "few": "Få tenorer fandt tonearten behagelig",
+          "half": "Cirka halvdelen af tenorerne fandt tonearten behagelig",
+          "most": "De fleste tenorer fandt tonearten behagelig"
+        }
       },
       "mostlyHigh": "De fleste sangere syntes, den var lidt høj",
-      "overall": "{comfortable, number} ud af {singers, plural, one {# sanger} other {# sangere}} fandt tonearten behagelig"
-    }
+      "overall": {
+        "few": "Få sangere fandt tonearten behagelig",
+        "half": "Cirka halvdelen af sangerne fandt tonearten behagelig",
+        "most": "De fleste sangere fandt tonearten behagelig"
+      }
+    },
+    "makeOwnHint": "Du kan også lave din egen karaokevideo af denne sang.",
+    "playBest": "Afspil den bedste version",
+    "sungShort": "Sunget",
+    "noVersion": "Ingen karaokeversion endnu",
+    "saveShort": "Gem",
+    "setlistShort": "Setliste",
+    "share": "Del"
   },
   "tabs": {
     "discover": "Udforsk",
@@ -239,7 +294,9 @@
     "release": "Udgivelse:",
     "titleMatch": "Titelmatch",
     "youtubeFallbackHint": "Fandt du sangen på YouTube? Indsæt linket, så laver vi karaokevideoen ud fra det.",
-    "categoryCount": "{label} ({count})"
+    "categoryCount": "{label} ({count})",
+    "pickDetails": "Detaljer",
+    "pickDetailsHide": "Skjul detaljer"
   },
   "makeTab": {
     "emptyTitle": "Intet lavet endnu",
@@ -249,7 +306,10 @@
     "loadFailed": "Kunne ikke indlæse dine sange.",
     "findSong": "Find en sang",
     "refreshFailed": "Kunne ikke opdatere. Træk ned for at prøve igen.",
-    "loading": "Indlæser dine sange…"
+    "loading": "Indlæser dine sange…",
+    "signedOutBody": "Vælg en sang, så laver vi videoen med teksten på skærmen og vokalen fjernet.",
+    "signedOutFree": "Den første er gratis.",
+    "signedOutTitle": "Gør enhver sang til en karaokevideo"
   },
   "tonight": {
     "title": "I aften",
@@ -793,7 +853,11 @@
     },
     "store": {
       "awaitingApproval": "Afventer godkendelse. Dine kreditter vises, så snart købet er godkendt."
-    }
+    },
+    "eachSave": "{price} pr. stk. · Spar {percent}%",
+    "needForSong": "Du skal bruge {needed, plural, one {# kredit} other {# kreditter}} for at lave {title}",
+    "needGeneric": "Du skal bruge {needed, plural, one {# kredit} other {# kreditter}} for at lave en video",
+    "negativeBalance": "Din saldo er {balance}, fordi et køb blev refunderet, efter kreditterne var blevet brugt. Køb {needed} eller flere kreditter for at lave en ny video."
   },
   "duration": {
     "body": "Dette nummer varer {duration}, så det koster {total, plural, one {# kredit} other {# kreditter}} i alt ({extra} mere).",
@@ -834,7 +898,26 @@
     "keepTrying": "Bliv ved med at prøve",
     "stalledBody": "Dette spors kilde er muligvis offline lige nu. Den kommer ofte hurtigt tilbage: Vi kan blive ved med at prøve i op til en time, eller du kan vælge en anden lydfil på hjemmesiden.",
     "stalledBodyExtended": "Vi blev ved med at prøve, men dette spors kilde er stadig offline. Du kan lade os blive ved med at prøve, eller vælge en anden lydfil på hjemmesiden.",
-    "stalledTitle": "Vi forsøger stadig at få kontakt til lydkilden"
+    "stalledTitle": "Vi forsøger stadig at få kontakt til lydkilden",
+    "canClose": "Du kan bare lukke appen. Vi giver dig besked, når den er klar.",
+    "canCloseNoPush": "Du kan bare lukke appen. Kig forbi her igen for at se, hvornår den er klar.",
+    "loading": "Indlæser sangen…",
+    "makingTitle": "Laver din video",
+    "mayAskLyrics": "Vi beder dig måske om at tjekke teksten, før den er færdig.",
+    "stepOf": "Trin {step} af {total} · {label}",
+    "stepState": {
+      "current": "{label}, i gang",
+      "done": "{label}, færdig",
+      "todo": "{label}, ikke startet"
+    },
+    "stepsDone": {
+      "lyrics": "Synkroniserede teksten",
+      "video": "Lavede videoen",
+      "youtube": "Udgivet på YouTube",
+      "audio": "Lyden er hentet",
+      "separated": "Vokalen er adskilt"
+    },
+    "starting": "Starter…"
   },
   "ready": {
     "archived": "Denne video er blevet arkiveret. Anmod om at få den lavet igen via hjemmesiden.",
@@ -851,7 +934,9 @@
     "saved": "Gemt i Fotos",
     "share": "Del",
     "savedGallery": "Gemt i dit galleri",
-    "notReady": "Denne video er ikke klar endnu. Du finder den under fanen {tab}, når den er færdig."
+    "notReady": "Denne video er ikke klar endnu. Du finder den under fanen {tab}, når den er færdig.",
+    "giveToKj": "Giv dette link til din KJ.",
+    "heading": "Din karaokevideo er klar"
   },
   "discover": {
     "describeLabel": "Beskriv sangen",
@@ -968,7 +1053,6 @@
         "shortest": "Korteste først",
         "fit": "Passer til min stemme"
       },
-      "apply": "Anvend",
       "chipGenre": "Genre",
       "chipMore": "Mere…",
       "chipSort": "Sortér",
@@ -983,16 +1067,18 @@
         "d2010s": "2010'erne",
         "d2020s": "2020'erne"
       },
-      "explicit": "Skjul eksplicit"
+      "explicit": "Skjul eksplicit",
+      "chipLabelValue": "{label}: {value}",
+      "chipLibrary": "Bibliotek: {value}",
+      "chipValueMore": "{value} +{count}",
+      "showSongs": "Vis sange"
     },
     "hiddenToast": "Skjult fra dine anbefalinger",
     "improveArtists": "Tilføj kunstnere og sange, du elsker",
-    "improveTitle": "Gør dine anbefalinger bedre",
     "libraryInfo": "KaraFun / Karaoke Version-katalog",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Stedets sangkatalog",
     "loved": "Favoritter",
-    "menuLoveIt": "Gem i Mine sange",
     "menuNotForMe": "Ikke noget for mig",
     "menuOpen": "Flere muligheder for {title}",
     "offlinePicks": "Offline: viser dine seneste anbefalinger",
@@ -1000,7 +1086,6 @@
     "picksEmpty": "Ingen anbefalinger matcher disse filtre",
     "picksError": "Kunne ikke indlæse dine anbefalinger lige nu.",
     "picksLoading": "Indlæser dine anbefalinger…",
-    "picksNone": "Ingen anbefalinger endnu. Tilføj kunstnere og sange, du elsker, for at få nogen.",
     "picksOffline": "Du er offline, og der er ingen nylige anbefalinger gemt på denne telefon.",
     "picksWarming": "Gør dine anbefalinger klar…",
     "quizCardBody": "Vælg et par genrer og kunstnere, du elsker.",
@@ -1036,12 +1121,38 @@
     "signInForPicksBody": "Fortæl os, hvad du kan lide, så finder vi karaokesange, du vil elske at synge.",
     "libraryAny": "Hvilken som helst",
     "libraryCommunity": "Fællesskab",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Prøv igen",
     "signInForPicksAction": "Log ind",
-    "menuSaved": "Gemt",
-    "menuAddToSetlist": "Tilføj til setliste",
-    "menuMarkSung": "Markér som sunget"
+    "signInCardAction": "Få mine sangforslag",
+    "signInCardBody": "Fortæl os, hvad du kan lide, så finder vi sange til dig.",
+    "signInCardTitle": "Find sange, du vil elske at synge",
+    "libraryBoth": "Fællesskab, KaraFun",
+    "linkCopied": "Link kopieret",
+    "menuOpenSong": "Åbn sang",
+    "nextStep": {
+      "connect": {
+        "body": "Dine anbefalinger bliver bedre, når vi ved, hvad du lytter til.",
+        "title": "Forbind din musik"
+      },
+      "session": {
+        "body": "Syng et par sange, du kender, for at få en mere præcis stemmetype.",
+        "title": "Find din stemme"
+      },
+      "stale": {
+        "body": "Forbind Spotify til ListenBrainz, så nye afspilninger kommer med.",
+        "title": "Din lyttehistorik opdateres ikke længere"
+      },
+      "voice": {
+        "body": "Tag en kort stemmetest for at se, hvilke sange der passer til dit stemmeleje.",
+        "title": "Find sange, der passer til din stemme"
+      }
+    },
+    "picksAllLibraries": "Vis alle biblioteker",
+    "picksEmptyLibrary": "Viser kun sange fra {library}.",
+    "picksNoneBody": "Tilføj kunstnere og sange, du er vild med, for at få nogen.",
+    "picksNoneTitle": "Ingen anbefalinger endnu",
+    "shareLink": "Del link",
+    "copyLink": "Kopiér link"
   },
   "review": {
     "discard": "Kassér mine ændringer",
@@ -1279,7 +1390,8 @@
     "skip": "Spring over",
     "songSearchLabel": "Find en sang",
     "songValue": "{title} · {artist}",
-    "suggestionsNone": "Ingen forslag lige nu. Søg efter en kunstner ovenfor, eller spring dette trin over."
+    "suggestionsNone": "Ingen forslag lige nu. Søg efter en kunstner ovenfor, eller spring dette trin over.",
+    "close": "Luk"
   },
   "connect": {
     "appleExport": "Intet Apple Music-abonnement? Importer din afspilningshistorik i stedet",
@@ -1302,7 +1414,7 @@
         "title": "Last.fm"
       },
       "listenbrainz": {
-        "detail": "Holder dine anbefalinger opdaterede, mens du lytter",
+        "detail": "En gratis tjeneste, der holder styr på, hvad du lytter til, så dine anbefalinger altid er opdaterede.",
         "title": "ListenBrainz"
       },
       "playlist": {
@@ -1314,7 +1426,7 @@
         "title": "Tag et screenshot af din musikapp"
       },
       "spotifyExport": {
-        "detail": "Hele din lyttehistorik · tager Spotify 5–30 dage",
+        "detail": "Alt, hvad du har afspillet. Spotify tager 5–30 dage om at sende det, så start med en spilleliste i dag, og tilføj dette senere.",
         "title": "Din Spotify-historik"
       }
     },
@@ -1358,10 +1470,6 @@
       "title": "Importer din historik",
       "truncated": "Denne fil ser ufuldstændig ud, så noget af din historik mangler muligvis. Hvis du kan, så download den igen fra e-mailen fra Spotify.",
       "waiting": "Venter på forbindelse"
-    },
-    "improve": {
-      "connect": "Forbind din musik",
-      "stale": "Forbind Spotify til ListenBrainz, så nye afspilninger kommer med"
     },
     "intro": "Fortæl os, hvad du virkelig lytter til, så bliver dine anbefalinger meget bedre. Hver kilde bygger oven på de andre.",
     "lastfm": {
@@ -1500,7 +1608,15 @@
     "title": "Forbind din musik",
     "connected": "Forbundet",
     "back": "Tilbage",
-    "alreadyImported": "Du har allerede importeret denne fil, så der var ikke noget nyt at tilføje."
+    "alreadyImported": "Du har allerede importeret denne fil, så der var ikke noget nyt at tilføje.",
+    "sections": {
+      "history": "Hele din historik",
+      "quick": "Hurtig"
+    },
+    "actions": {
+      "add": "Tilføj",
+      "connect": "Forbind"
+    }
   },
   "permissions": {
     "microphone": "Nomad Karaoke bruger mikrofonen til at måle dit stemmeomfang. Hvis du vælger at optage dig selv i en stemmesession, uploades og gemmes optagelsen privat (kun du og Nomad Karaoke-teamet kan lytte til den), og du kan til enhver tid slette den under Mig."
@@ -1538,7 +1654,7 @@
     "registerMiddle": "Mellemdyb stemme",
     "resultTitle": "Dit stemmeomfang",
     "saveSignIn": "Log ind for at gemme det på din profil.",
-    "saved": "Gemt. Discover vil bruge det til at finde sange, der passer til din stemme.",
+    "saved": "Gemt på din profil.",
     "selfBody": "Vælg den, der passer bedst. Du kan altid tage mikrofontesten for et mere præcist match.",
     "selfTitle": "Hvad er din stemmetype?",
     "singHint": "Valgfrit. En hvilken som helst sang, du kender, hjælper med at finde dit behagelige mellemniveau.",
@@ -1574,11 +1690,14 @@
     "highFalsettoNo": "Nej",
     "highFalsettoSkip": "Spring over",
     "highFalsettoUnsure": "Ikke sikker",
-    "highFalsettoYes": "Ja"
+    "highFalsettoYes": "Ja",
+    "cantSing": "Kan ikke synge lige nu",
+    "levelLabel": "Mikrofonniveau",
+    "probablyShort": "Sandsynligvis {type}",
+    "seeSongs": "Se sange, der passer til dig"
   },
   "fit": {
     "fits": "Passer til din stemme",
-    "improveVoice": "Find sange, der passer til din stemme",
     "keysDown": "{n, plural, one {Prøv den # halvtone ned} other {Prøv den # halvtoner ned}}",
     "keysUp": "{n, plural, one {Prøv den # halvtone op} other {Prøv den # halvtoner op}}",
     "octaveDown": "Passer en oktav lavere",
@@ -1701,7 +1820,11 @@
       "keys": "Klaviatur, der viser den tone, du synger",
       "recording": "Optager",
       "ribbon": "Vis mine toner",
-      "stopEarly": "Stop før tid"
+      "stopEarly": "Stop før tid",
+      "stopBody": "Det, du har sunget indtil videre, tæller stadig med. Bagefter skal du fortælle, hvordan det føltes.",
+      "stopCancel": "Syng videre",
+      "stopTitle": "Vil du stoppe denne sang?",
+      "stopConfirm": "Stop"
     },
     "progress": "Sang {n}",
     "quiz": {
@@ -1737,7 +1860,6 @@
         "too_low": "For dyb"
       },
       "prefill": "Din højeste holdte tone var {high}, laveste {low}",
-      "required": "De to første er påkrævede. Spring resten over, hvis du vil.",
       "sing": {
         "q": "Ville du synge den til karaoke?",
         "yes_other_key": "Ja, i en anden toneart",
@@ -1771,7 +1893,10 @@
         "q": "Ville det fungere, hvis…?",
         "warmer": "Du var mere opvarmet"
       },
-      "next": "Næste"
+      "next": "Næste",
+      "more": "Tilføj flere detaljer",
+      "moreHint": "Valgfrit. Det hjælper os med at finde bedre sange til dig.",
+      "needBoth": "Svar på begge spørgsmål for at fortsætte."
     },
     "reason": {
       "comfortable_start": "En nem sang at starte på",
@@ -1792,7 +1917,7 @@
       "keys": "Klaviatur, der viser dit toneomfang og dit behagelige midterleje",
       "loved": "Sange du elskede",
       "more": "Fortsæt",
-      "partial": "Fra en kort session, så tag det som et indledende gæt.",
+      "partial": "Vi er ikke helt sikre endnu, så tag dette som et første gæt.",
       "probably": "Sandsynligvis {type}, men vi skal bruge flere sange for at være sikre",
       "range": "{range}, behageligt {comfort}",
       "saved": "Gemt på din musikprofil.",
@@ -1804,7 +1929,9 @@
       "comfortMeasured": "Målt ud fra de sange, der føles rare at synge",
       "falsetto": "Falset op til {note}",
       "adopt": "Brug dette som min stemme",
-      "adoptFailed": "Kunne ikke gemme som din stemme. Tjek din internetforbindelse, og prøv igen."
+      "adoptFailed": "Kunne ikke gemme som din stemme. Tjek din internetforbindelse, og prøv igen.",
+      "basedOn": "{n, plural, one {Baseret på # sang} other {Baseret på # sange}}. Flere sange kan ændre dette.",
+      "noEvidence": "Vi kan ikke bestemme din stemmetype endnu. Syng et par sange, du kender godt."
     },
     "setup": {
       "bit_warm": "Lidt opvarmet",
@@ -1912,11 +2039,12 @@
       "cap": "Du kan anmode igen den {date}",
       "failed": "Kunne ikke anmode lige nu. Prøv igen om et øjeblik.",
       "nothingToAdd": "Vi har allerede dine mest spillede sange. Prøv igen, når du har lyttet til mere musik.",
-      "paused": "Der er travlt lige nu, prøv igen i morgen",
+      "paused": "Vi har klargjort så mange sange, vi kan i denne måned. Du kan bede om flere igen den {date}.",
       "preparing": "{total, plural, one {Klargør # af dine sange…} other {Klargør # af dine sange…}}",
       "ready": "{ready, plural, one {# af dine sange er klar – find din stemme} other {# af dine sange er klar – find din stemme}}",
       "request": "Klargør mine sange",
-      "title": "Analysér min musik"
+      "title": "Analysér min musik",
+      "pausedNoDate": "Vi har klargjort så mange sange, vi kan i denne måned. Du kan bede om flere igen i næste måned."
     }
   },
   "me": {
@@ -2180,6 +2308,9 @@
     "retryPartWay": "Der gik noget galt undervejs. Prøv venligst igen – sletningen fortsætter, hvor den slap.",
     "row": "Slet konto",
     "signedOutBody": "Du er blevet logget ud. Hvis du lige har slettet din konto, er den væk. Ellers skal du logge ind og prøve igen.",
-    "title": "Slet din konto"
+    "title": "Slet din konto",
+    "askBody": "Dette kan ikke fortrydes.",
+    "askBodyCredits": "{count, plural, one {Du mister # kredit. Dette kan ikke fortrydes.} other {Du mister # kreditter. Dette kan ikke fortrydes.}}",
+    "askTitle": "Slet din konto?"
   }
 }

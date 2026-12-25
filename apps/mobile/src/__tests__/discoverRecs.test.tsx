@@ -38,7 +38,14 @@ jest.mock('@nomad/api-decide', () => ({
 jest.mock('@nomad/api-gen', () => ({
   ...jest.requireActual('@nomad/api-gen'),
   getMe: jest.fn(),
+  exchangeAppleToken: jest.fn(),
 }));
+jest.mock('../config', () => ({
+  ...jest.requireActual('../config'),
+  APPLE_SIGNIN_ENABLED: true,
+  fakeSocialEnabled: jest.fn(() => false),
+}));
+const config = jest.requireMock('../config') as { fakeSocialEnabled: jest.Mock };
 
 const api = decide as jest.Mocked<typeof decide>;
 const searchSongs = decide.searchSongs as jest.Mock;
@@ -123,6 +130,7 @@ beforeEach(async () => {
   jest.clearAllMocks();
   resetSearchCacheForTests();
   resetQuizAutoOpen();
+  config.fakeSocialEnabled.mockReturnValue(false);
   appStorage.getAllKeys().filter((k) => k.startsWith('discover.quizAutoOpened')).forEach((k) => appStorage.remove(k));
   clearRecsSnapshot(); // each test starts with no last picks to show while loading
   await useAuth.getState().signOut();
@@ -186,6 +194,55 @@ describe('discoverRecs', () => {
       await signIn();
       await screen.findByTestId('discover-quiz-card');
       await act(async () => void jest.advanceTimersByTime(900));
+      expect(app.getPathname()).toBe('/discover');
+    });
+
+    it('an open cancelled before it happened is not used up: the next sign-in from the card opens the quiz', async () => {
+      getRecs.mockResolvedValue(recs([], { has_profile: false }));
+      const app = renderRouter(quizRoutes(), { initialUrl: '/discover' });
+      await screen.findByTestId('discover-signin-card');
+      noteSignInFinished('/discover');
+      await signIn();
+      await screen.findByTestId('discover-quiz-card');
+      // Signing out inside the delay cancels the timer.
+      await act(() => useAuth.getState().signOut());
+      await screen.findByTestId('discover-signin-card');
+      await act(async () => void jest.advanceTimersByTime(900));
+      expect(app.getPathname()).toBe('/discover');
+      noteSignInFinished('/discover');
+      await signIn();
+      expect(await screen.findByTestId('quiz-stub', {}, { timeout: 3000 })).toBeTruthy();
+    });
+
+    /** Through the real sheet, as someone who hid their email with Apple. */
+    const appleRelaySignInFromCard = async () => {
+      config.fakeSocialEnabled.mockReturnValue(true);
+      gen.exchangeAppleToken.mockResolvedValueOnce(session('x1@privaterelay.appleid.com'));
+      fireEvent.press(await screen.findByTestId('discover-signin'));
+      fireEvent.changeText(await screen.findByTestId('signin-fake-email'), 'tester@example.com');
+      const apple = await screen.findByTestId('signin-apple');
+      await act(async () => fireEvent.press(apple));
+    };
+
+    it("Apple's hidden-email note waits until the quiz has closed (the quiz would cover it)", async () => {
+      getRecs.mockResolvedValue(recs([], { has_profile: false }));
+      const app = renderRouter(quizRoutes(), { initialUrl: '/discover' });
+      await appleRelaySignInFromCard();
+      await screen.findByTestId('discover-quiz-card');
+      // Not while the quiz is on its way, nor while it is open.
+      expect(screen.queryByTestId('signin-relay-note')).toBeNull();
+      expect(await screen.findByTestId('quiz-stub', {}, { timeout: 3000 })).toBeTruthy();
+      expect(screen.queryByTestId('signin-relay-note')).toBeNull();
+      act(() => router.back());
+      await waitFor(() => expect(app.getPathname()).toBe('/discover'));
+      expect(await screen.findByTestId('signin-relay-note')).toHaveTextContent(/not linked to an existing nomadkaraoke.com account/);
+    });
+
+    it("Apple's hidden-email note shows at once on Discover when no quiz is opening", async () => {
+      const app = renderRouter(quizRoutes(), { initialUrl: '/discover' });
+      await appleRelaySignInFromCard();
+      await screen.findByTestId('rec-section-songs_you_know');
+      expect(await screen.findByTestId('signin-relay-note')).toBeTruthy();
       expect(app.getPathname()).toBe('/discover');
     });
 

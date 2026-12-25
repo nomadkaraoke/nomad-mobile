@@ -1,22 +1,21 @@
 import { isolate, useTranslations } from '@nomad/i18n';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, GoogleLogo, Screen, SocialButton, Tappable, Text, TextField, useToast } from '@nomad/ui';
+import { colors, GoogleLogo, Screen, SocialButton, Tappable, Text, TextField } from '@nomad/ui';
 import { router, useLocalSearchParams } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 
+import { useShowRelayNote } from '../../auth/relayNote';
 import { isApplePrivateRelay, signInReason, type SignInReason } from '../../auth/signInReason';
 import { finishSignIn, useSignInErrorText, type SignInParams } from '../../auth/signInUi';
 import { appleAvailable, signInWithApple, signInWithGoogle, type SocialResult } from '../../auth/social';
 import { useAuth } from '../../auth/store';
 import { fakeSocialEnabled } from '../../config';
+import { holdRelayNoteForQuiz } from '../../discover/quizAutoOpen';
 import { PRIVACY_URL } from '../../legal';
 import { isFreshIntent, useMakeIntent } from '../../make/intentStore';
 
-
-/** Long enough to read two lines; it only shows to people who hid their email with Apple. */
-const RELAY_NOTE_MS = 10_000;
 
 /** Title and body keys per reason (`makeSong` takes the song's title). */
 const COPY: Record<SignInReason, { title: string; body: string }> = {
@@ -44,7 +43,7 @@ export default function SignInSheet() {
   const [error, setError] = useState<string | undefined>();
   const [fakeEmail, setFakeEmail] = useState('');
   const fake = fakeSocialEnabled();
-  const toast = useToast();
+  const showRelayNote = useShowRelayNote();
   const hasSong = isFreshIntent(intent);
   const copy = COPY[signInReason(returnTo, hasSong)];
   const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
@@ -67,9 +66,8 @@ export default function SignInSheet() {
       await signInWithSession(result, provider);
       finishSignIn(returnTo);
       // Only for the people it applies to, once they have chosen to hide their email (not a caveat on the sheet).
-      if (provider === 'apple' && isApplePrivateRelay(result.email)) {
-        toast.show({ message: t('appleRelayToast'), duration: RELAY_NOTE_MS, testID: 'signin-relay-note' });
-      }
+      // After a sign-in from Discover's card the quiz may open over the toast, so Discover shows it instead.
+      if (provider === 'apple' && isApplePrivateRelay(result.email) && !holdRelayNoteForQuiz(returnTo)) showRelayNote();
     } catch (e) {
       setError(errorText(e, provider));
     } finally {

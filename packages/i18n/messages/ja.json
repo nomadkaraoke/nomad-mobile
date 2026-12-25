@@ -58,21 +58,30 @@
     "artistsRemoveA11y": "{artist}を削除",
     "artistsRemoveGlyph": "×",
     "artistsSeeAll": "{count, plural, other {すべて表示 (#)}}",
-    "artistsSearch": "アーティストを探す"
+    "artistsSearch": "アーティストを探す",
+    "signedOutHistory": "歌った曲の履歴や、その時の様子を記録。",
+    "signedOutPicks": "あなたの好みや声にぴったりの選曲。",
+    "signedOutSetlists": "次のカラオケですぐ使えるセットリスト。",
+    "signedOutTitle": "歌った曲をすべて保存"
   },
   "common": {
     "error": "問題が発生しました。",
     "retry": "もう一度試す",
     "loading": "読み込み中…",
     "cancel": "キャンセル",
-    "continue": "続ける"
+    "continue": "続ける",
+    "dismiss": "閉じる"
   },
   "find": {
     "karaokeVersions": "{count, plural, =0 {カラオケバージョンはまだありません} one {#件のカラオケバージョン} other {#件のカラオケバージョン}}",
     "makeAnySong": "見つかりませんか？ どんな曲でも作成できます",
-    "noResults": "「{query}」に一致する曲は見つかりませんでした。",
+    "noResults": "「{query}」に一致する曲は見つかりませんでした",
     "popularHeading": "カラオケの人気曲",
-    "searchPlaceholder": "曲名やアーティスト名で検索"
+    "searchPlaceholder": "曲名やアーティスト名で検索",
+    "clearSearch": "検索をクリア",
+    "describeIt": "特徴を入力",
+    "noResultsLibrary": "{library}の曲のみ検索されました。",
+    "searchAllLibraries": "すべてのライブラリを検索"
   },
   "signIn": {
     "codeHelp": "{email} に6桁の確認コードを送信しました。",
@@ -105,15 +114,26 @@
     "tooManyCodes": "コードの送信リクエストが上限に達しました。しばらく経ってからもう一度お試しください。",
     "resend": "新しいコードを送信する",
     "sheetTitleGeneric": "Nomad Karaokeにサインイン",
-    "or": "または"
+    "or": "または",
+    "appleRelayToast": "Appleでメールを非公開にしたため、新規アカウントが作成されました。既存のnomadkaraoke.comアカウントにはリンクされていません。",
+    "reason": {
+      "creditsBody": "nomadkaraoke.comと同じアカウントとクレジットをご利用いただけます。",
+      "genericBody": "nomadkaraoke.comと同じアカウントです。",
+      "makeTitle": "ログインしてカラオケ動画を作成",
+      "meBody": "履歴やセットリスト、あなたのキー・声をどの端末からでも。",
+      "meTitle": "ログインして曲を保存",
+      "picksBody": "あなたの好みや歌った曲を記録します。",
+      "tonightBody": "曲をリクエストして、出番が来たら通知でお知らせ。歌った曲はすべて保存されます。",
+      "tonightTitle": "ログインして今夜のイベントに参加",
+      "creditsTitle": "クレジットを購入するにはサインインしてください",
+      "picksTitle": "サインインしておすすめを表示"
+    },
+    "close": "閉じる"
   },
   "song": {
     "artistLabel": "アーティスト",
     "titleLabel": "曲名",
-    "hasKaraoke": "カラオケ音源あり",
     "makeIt": "作成する · 1クレジット",
-    "noKaraoke": "カラオケ音源が見つかりません",
-    "hasKaraokeHint": "お好みの音源から、自分だけのカラオケ動画を作成することもできます。",
     "noKaraokeHint": "自分だけのカラオケ動画を作成して、歌ったりシェアしたりしましょう。",
     "offlineMissing": "オフラインです。この曲はこの端末に保存された曲リストに含まれていません。",
     "offlineNote": "オフライン · この端末に保存された曲リストより",
@@ -139,16 +159,51 @@
     "markSung": "歌った曲として記録",
     "crowd": {
       "bucket": {
-        "alto": "アルトの{share, number, percent}が「ちょうどいいキー」と回答しました",
-        "baritone": "バリトンの{share, number, percent}が「ちょうどいいキー」と回答しました",
-        "bass": "バスの{share, number, percent}が「ちょうどいいキー」と回答しました",
-        "mezzo": "メゾソプラノの{share, number, percent}が「ちょうどいいキー」と回答しました",
-        "soprano": "ソプラノの{share, number, percent}が「ちょうどいいキー」と回答しました",
-        "tenor": "テノールの{share, number, percent}が「ちょうどいいキー」と回答しました"
+        "alto": {
+          "few": "このキーを歌いやすいと感じたアルトはごくわずかです",
+          "half": "約半数のアルトがこのキーを歌いやすいと感じています",
+          "most": "ほとんどのアルトがこのキーを歌いやすいと感じています"
+        },
+        "baritone": {
+          "few": "このキーを歌いやすいと感じたバリトンはごくわずかです",
+          "half": "約半数のバリトンがこのキーを歌いやすいと感じています",
+          "most": "ほとんどのバリトンがこのキーを歌いやすいと感じています"
+        },
+        "bass": {
+          "few": "このキーを歌いやすいと感じたバスはごくわずかです",
+          "half": "約半数のバスがこのキーを歌いやすいと感じています",
+          "most": "ほとんどのバスがこのキーを歌いやすいと感じています"
+        },
+        "mezzo": {
+          "few": "このキーを歌いやすいと感じたメゾソプラノはごくわずかです",
+          "half": "約半数のメゾソプラノがこのキーを歌いやすいと感じています",
+          "most": "ほとんどのメゾソプラノがこのキーを歌いやすいと感じています"
+        },
+        "soprano": {
+          "few": "このキーを歌いやすいと感じたソプラノはごくわずかです",
+          "half": "約半数のソプラノがこのキーを歌いやすいと感じています",
+          "most": "ほとんどのソプラノがこのキーを歌いやすいと感じています"
+        },
+        "tenor": {
+          "few": "このキーを歌いやすいと感じたテノールはごくわずかです",
+          "half": "約半数のテノールがこのキーを歌いやすいと感じています",
+          "most": "ほとんどのテノールがこのキーを歌いやすいと感じています"
+        }
       },
       "mostlyHigh": "ほとんどの人が少し高めだと感じました",
-      "overall": "{singers, plural, one {#人} other {#人}}中{comfortable, number}人が「ちょうどいいキー」と回答しました"
-    }
+      "overall": {
+        "few": "このキーを歌いやすいと感じた人はごくわずかです",
+        "half": "約半数の人がこのキーを歌いやすいと感じています",
+        "most": "ほとんどの人がこのキーを歌いやすいと感じています"
+      }
+    },
+    "makeOwnHint": "この曲のカラオケ動画をご自身で作成することもできます。",
+    "playBest": "おすすめのバージョンを再生",
+    "sungShort": "歌唱済み",
+    "noVersion": "まだカラオケ音源がありません",
+    "saveShort": "保存",
+    "setlistShort": "セットリスト",
+    "share": "共有"
   },
   "tabs": {
     "discover": "見つける",
@@ -239,7 +294,9 @@
     "release": "リリース:",
     "titleMatch": "タイトル一致",
     "youtubeFallbackHint": "YouTubeで曲を見つけましたか？リンクを貼り付けていただければ、そこからカラオケ動画を作成します。",
-    "categoryCount": "{label}（{count}）"
+    "categoryCount": "{label}（{count}）",
+    "pickDetails": "詳細",
+    "pickDetailsHide": "詳細を非表示"
   },
   "makeTab": {
     "emptyTitle": "作成した曲はまだありません",
@@ -249,7 +306,10 @@
     "loadFailed": "曲を読み込めませんでした。",
     "findSong": "曲を探す",
     "refreshFailed": "更新できませんでした。下に引っ張って再度お試しください。",
-    "loading": "あなたの曲を読み込み中…"
+    "loading": "あなたの曲を読み込み中…",
+    "signedOutBody": "曲を選ぶだけで、メインボーカルを除去して歌詞を画面に表示した動画を作成します。",
+    "signedOutFree": "初回は無料です。",
+    "signedOutTitle": "どんな曲でもカラオケ動画に"
   },
   "tonight": {
     "title": "今夜",
@@ -305,7 +365,7 @@
       "namePlaceholder": "お名前（ファーストネームなど）",
       "nameTitle": "お呼び出しする際のお名前を入力してください",
       "notStarted": "今夜のイベントはまだ始まっていません。ホストがリクエストの受付を開始したらもう一度お試しください。",
-      "signIn": "今夜のイベントに参加するにはサインインしてください。",
+      "signIn": "ログインして今夜のイベントに参加しましょう。",
       "switchBody": "すでに別のイベントに参加しています。そちらを退出してこのイベントに参加しますか？",
       "switchConfirm": "このイベントに切り替える",
       "switchKeep": "現在のイベントに残る",
@@ -793,7 +853,11 @@
     },
     "store": {
       "awaitingApproval": "承認待ちです。購入が承認されるとクレジットが反映されます。"
-    }
+    },
+    "eachSave": "1回あたり{price} · {percent}%お得",
+    "needForSong": "{title}の作成には{needed, plural, one {#クレジット} other {#クレジット}}必要です",
+    "needGeneric": "動画を作成するには{needed, plural, one {#クレジット} other {#クレジット}}必要です",
+    "negativeBalance": "クレジット使用後に購入の返金が行われたため、残高が{balance}となっています。新しい動画を作成するには、{needed}クレジット以上をご購入ください。"
   },
   "duration": {
     "body": "この曲の長さは{duration}のため、合計{total, plural, one {#クレジット} other {#クレジット}}（追加で{extra}）が必要です。",
@@ -834,7 +898,26 @@
     "keepTrying": "再試行を続ける",
     "stalledBody": "このトラックの音源が現在オフラインになっている可能性があります。通常はすぐに復旧します。最大1時間再試行を続けるか、ウェブサイトで別の音源をお選びいただくこともできます。",
     "stalledBodyExtended": "再試行を続けましたが、このトラックの音源はまだオフラインのままです。もう一度再試行するか、ウェブサイトで別の音源をお選びいただけます。",
-    "stalledTitle": "音源への接続を再試行しています"
+    "stalledTitle": "音源への接続を再試行しています",
+    "canClose": "アプリを閉じても大丈夫です。準備ができたら通知でお知らせします。",
+    "canCloseNoPush": "アプリを閉じても大丈夫です。準備ができたか後でここを確認してください。",
+    "loading": "曲を読み込み中…",
+    "makingTitle": "動画を作成中",
+    "mayAskLyrics": "完成前に歌詞の確認をお願いする場合があります。",
+    "stepOf": "ステップ {step} / {total} · {label}",
+    "stepState": {
+      "current": "{label}、進行中",
+      "done": "{label}、完了",
+      "todo": "{label}、未着手"
+    },
+    "stepsDone": {
+      "lyrics": "歌詞を同期しました",
+      "video": "動画を作成しました",
+      "youtube": "YouTubeに投稿しました",
+      "audio": "音声を取得しました",
+      "separated": "ボーカルを分離しました"
+    },
+    "starting": "開始中…"
   },
   "ready": {
     "archived": "この動画はアーカイブされました。再作成をご希望の場合はウェブサイトからリクエストしてください。",
@@ -851,7 +934,9 @@
     "saved": "「写真」に保存しました",
     "share": "共有",
     "savedGallery": "ギャラリーに保存しました",
-    "notReady": "この動画はまだ準備ができていません。完了すると{tab}タブに表示されます。"
+    "notReady": "この動画はまだ準備ができていません。完了すると{tab}タブに表示されます。",
+    "giveToKj": "このリンクをKJに渡してください。",
+    "heading": "カラオケ動画が完成しました"
   },
   "discover": {
     "describeLabel": "曲の特徴を入力",
@@ -968,7 +1053,6 @@
         "shortest": "短い順",
         "fit": "声に合う順"
       },
-      "apply": "適用",
       "chipGenre": "ジャンル",
       "chipMore": "もっと見る…",
       "chipSort": "並べ替え",
@@ -983,16 +1067,18 @@
         "d2010s": "2010年代",
         "d2020s": "2020年代"
       },
-      "explicit": "露骨な表現を隠す"
+      "explicit": "露骨な表現を隠す",
+      "chipLabelValue": "{label}: {value}",
+      "chipLibrary": "ライブラリ: {value}",
+      "chipValueMore": "{value} +{count}",
+      "showSongs": "曲を表示"
     },
     "hiddenToast": "おすすめから非表示にしました",
     "improveArtists": "大好きなアーティストや曲を追加する",
-    "improveTitle": "おすすめの精度を上げる",
     "libraryInfo": "KaraFun / Karaoke Version カタログ",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "店舗ライブラリ",
     "loved": "お気に入り",
-    "menuLoveIt": "マイソングに保存",
     "menuNotForMe": "好みに合わない",
     "menuOpen": "「{title}」のその他のオプション",
     "offlinePicks": "オフライン: 前回のおすすめを表示中",
@@ -1000,7 +1086,6 @@
     "picksEmpty": "条件に一致するおすすめ曲がありません",
     "picksError": "おすすめ曲を読み込めませんでした。",
     "picksLoading": "おすすめ曲を読み込み中…",
-    "picksNone": "おすすめ曲がまだありません。大好きなアーティストや曲を追加してみましょう。",
     "picksOffline": "オフラインです。この端末には最近のおすすめが保存されていません。",
     "picksWarming": "おすすめ曲を準備中…",
     "quizCardBody": "大好きなジャンルやアーティストをいくつか選んでください。",
@@ -1036,12 +1121,38 @@
     "signInForPicksBody": "好みを教えていただければ、歌いたくなるカラオケ曲をお選びします。",
     "libraryAny": "どれでも",
     "libraryCommunity": "コミュニティ",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "もう一度試す",
     "signInForPicksAction": "サインイン",
-    "menuSaved": "保存済み",
-    "menuAddToSetlist": "セットリストに追加",
-    "menuMarkSung": "歌った曲として記録"
+    "signInCardAction": "おすすめの曲を見る",
+    "signInCardBody": "好みを教えていただければ、あなたにぴったりの曲をお選びします。",
+    "signInCardTitle": "歌いたくなるお気に入りの曲を見つけよう",
+    "libraryBoth": "コミュニティ、KaraFun",
+    "linkCopied": "リンクをコピーしました",
+    "menuOpenSong": "曲を開く",
+    "nextStep": {
+      "connect": {
+        "body": "普段聴いている音楽がわかると、おすすめの精度が上がります。",
+        "title": "音楽を連携する"
+      },
+      "session": {
+        "body": "知っている曲を何曲か歌うと、声のタイプがより正確にわかります。",
+        "title": "自分の声を見つける"
+      },
+      "stale": {
+        "body": "新しい再生履歴が反映されるよう、SpotifyをListenBrainzに接続してください。",
+        "title": "再生履歴の更新が停止しています"
+      },
+      "voice": {
+        "body": "簡単な声のテストを受けて、あなたの音域にぴったりの曲を見つけましょう。",
+        "title": "あなたの声に合う曲を見つける"
+      }
+    },
+    "picksAllLibraries": "すべてのライブラリを表示",
+    "picksEmptyLibrary": "{library}の曲のみ表示しています。",
+    "picksNoneBody": "お気に入りのアーティストや曲を追加すると、おすすめが表示されます。",
+    "picksNoneTitle": "おすすめはまだありません",
+    "shareLink": "リンクを共有",
+    "copyLink": "リンクをコピー"
   },
   "review": {
     "discard": "編集内容を破棄",
@@ -1279,7 +1390,8 @@
     "skip": "スキップ",
     "songSearchLabel": "曲を探す",
     "songValue": "{title} · {artist}",
-    "suggestionsNone": "現在おすすめはありません。上の検索バーからアーティストを検索するか、このステップをスキップしてください。"
+    "suggestionsNone": "現在おすすめはありません。上の検索バーからアーティストを検索するか、このステップをスキップしてください。",
+    "close": "閉じる"
   },
   "connect": {
     "appleExport": "Apple Musicのサブスクリプションをお持ちでないですか？代わりに再生履歴をインポートできます",
@@ -1302,7 +1414,7 @@
         "title": "Last.fm"
       },
       "listenbrainz": {
-        "detail": "聴いた曲に合わせておすすめを常に最新に",
+        "detail": "再生履歴を記録し、おすすめを常に最新の状態に保つ無料サービスです",
         "title": "ListenBrainz"
       },
       "playlist": {
@@ -1314,7 +1426,7 @@
         "title": "音楽アプリのスクリーンショット"
       },
       "spotifyExport": {
-        "detail": "すべての再生履歴 · Spotify側で5〜30日かかります",
+        "detail": "これまでに再生したすべてのデータです。Spotifyからの送付には5〜30日かかるため、まずはプレイリストから始めて後で追加することをおすすめします。",
         "title": "Spotifyの履歴"
       }
     },
@@ -1358,10 +1470,6 @@
       "title": "履歴をインポート",
       "truncated": "このファイルは不完全な可能性があるため、履歴の一部が不足している場合があります。可能であれば、Spotifyからのメールから再度ダウンロードしてください。",
       "waiting": "接続を待機中"
-    },
-    "improve": {
-      "connect": "音楽サービスを連携",
-      "stale": "SpotifyをListenBrainzに連携して、新しい再生履歴を反映させましょう"
     },
     "intro": "普段聴いている音楽を連携すると、おすすめの選曲精度が大幅にアップします。連携するサービスを増やすほど、さらに精度が上がります。",
     "lastfm": {
@@ -1500,7 +1608,15 @@
     "title": "音楽を連携する",
     "connected": "接続済み",
     "back": "戻る",
-    "alreadyImported": "このファイルはすでにインポートされているため、新しく追加されたものはありません。"
+    "alreadyImported": "このファイルはすでにインポートされているため、新しく追加されたものはありません。",
+    "sections": {
+      "history": "すべての履歴",
+      "quick": "クイック"
+    },
+    "actions": {
+      "add": "追加",
+      "connect": "連携する"
+    }
   },
   "permissions": {
     "microphone": "Nomad Karaokeは音域を測定するためにマイクを使用します。ボイスセッションでご自身の声を録音した場合、録音データはアップロードされて非公開で保存され（ご自身とNomad Karaokeチームのみが聴くことができます）、「マイページ」からいつでも削除できます。"
@@ -1538,7 +1654,7 @@
     "registerMiddle": "中間の声",
     "resultTitle": "あなたの音域",
     "saveSignIn": "サインインしてプロフィールに保存しましょう。",
-    "saved": "保存しました。「見つける（Discover）」であなたの声に合う曲を探す際に使用されます。",
+    "saved": "プロフィールに保存しました。",
     "selfBody": "一番近いものを選択してください。いつでもマイクテストを行って、より正確に合わせることができます。",
     "selfTitle": "あなたの声のタイプは？",
     "singHint": "スキップ可能。知っている曲なら何でも、歌いやすい中音域を見つける手がかりになります。",
@@ -1574,11 +1690,14 @@
     "highFalsettoNo": "いいえ",
     "highFalsettoSkip": "スキップ",
     "highFalsettoUnsure": "わからない",
-    "highFalsettoYes": "はい"
+    "highFalsettoYes": "はい",
+    "cantSing": "今は歌えない",
+    "levelLabel": "マイク音量",
+    "probablyShort": "おそらく{type}",
+    "seeSongs": "あなたに合う曲を見る"
   },
   "fit": {
     "fits": "あなたの声にぴったり",
-    "improveVoice": "あなたの声に合う曲を見つける",
     "keysDown": "{n, plural, other {#キー下げてみましょう}}",
     "keysUp": "{n, plural, other {#キー上げてみましょう}}",
     "octaveDown": "1オクターブ下げるとぴったり",
@@ -1701,7 +1820,11 @@
       "keys": "歌っている音を表示する鍵盤",
       "recording": "録音中",
       "ribbon": "音程を表示",
-      "stopEarly": "途中で終了する"
+      "stopEarly": "途中で終了する",
+      "stopBody": "ここまで歌った分も記録されます。次に、歌いやすかったかどうかをお伺いします。",
+      "stopCancel": "歌い続ける",
+      "stopTitle": "この曲を終了しますか？",
+      "stopConfirm": "停止"
     },
     "progress": "曲 {n}",
     "quiz": {
@@ -1737,7 +1860,6 @@
         "too_low": "低すぎた"
       },
       "prefill": "最も高くキープできた音は{high}、最も低い音は{low}でした",
-      "required": "最初の2問は必須です。残りはスキップしても構いません。",
       "sing": {
         "q": "カラオケで歌いたいですか？",
         "yes_other_key": "はい（キーを変えて）",
@@ -1771,7 +1893,10 @@
         "q": "どうすれば歌いやすくなりそうですか？",
         "warmer": "もっと声が温まっていれば"
       },
-      "next": "次へ"
+      "next": "次へ",
+      "more": "詳細を追加",
+      "moreHint": "任意項目です。入力すると、よりぴったりの曲を提案できるようになります。",
+      "needBoth": "続けるには両方の質問にお答えください。"
     },
     "reason": {
       "comfortable_start": "スタートにぴったりな歌いやすい曲",
@@ -1792,7 +1917,7 @@
       "keys": "あなたの音域と、無理なく歌える真ん中の音域を示す鍵盤",
       "loved": "気に入った曲",
       "more": "もっと続ける",
-      "partial": "短いセッションに基づいているため、大まかな目安として参考にしてください。",
+      "partial": "まだデータが少ないため、最初の大まかな目安として参考にしてください。",
       "probably": "おそらく{type}ですが、確実に判断するにはもう少し曲数が必要です",
       "range": "{range}（無理なく歌える音域: {comfort}）",
       "saved": "音楽プロフィールに保存されました。",
@@ -1804,7 +1929,9 @@
       "comfortMeasured": "歌いやすいと感じた曲から測定",
       "falsetto": "裏声（ファルセット）：最高 {note}",
       "adopt": "これを自分の声として設定",
-      "adoptFailed": "声のプロファイルを保存できませんでした。接続を確認してもう一度お試しください。"
+      "adoptFailed": "声のプロファイルを保存できませんでした。接続を確認してもう一度お試しください。",
+      "basedOn": "{n, plural, other {#曲に基づいた判定}}。歌う曲数が増えると結果が変わる場合があります。",
+      "noEvidence": "まだ声のタイプを判定できません。よく知っている曲を何曲か歌ってみてください。"
     },
     "setup": {
       "bit_warm": "少し温まっている",
@@ -1912,11 +2039,12 @@
       "cap": "{date}以降に再度リクエストできます",
       "failed": "リクエストを送信できませんでした。少し時間をおいてから再度お試しください。",
       "nothingToAdd": "すでによく聴く曲はすべて追加されています。もっと音楽を聴いてから再度お試しください。",
-      "paused": "現在混み合っています。明日もう一度お試しください",
+      "paused": "今月ご用意できる曲数の上限に達しました。{date}以降に再度お試しください。",
       "preparing": "{total, plural, one {あなたの曲（#曲）を準備中…} other {あなたの曲（#曲）を準備中…}}",
       "ready": "{ready, plural, one {#曲の準備ができました — 声を出してみましょう} other {#曲の準備ができました — 声を出してみましょう}}",
       "request": "曲を準備する",
-      "title": "音楽を分析する"
+      "title": "音楽を分析する",
+      "pausedNoDate": "今月ご用意できる曲数の上限に達しました。来月に再度お試しください。"
     }
   },
   "me": {
@@ -2180,6 +2308,9 @@
     "retryPartWay": "途中で問題が発生しました。もう一度お試しください。削除は中断したところから再開されます。",
     "row": "アカウントの削除",
     "signedOutBody": "サインアウトされました。直前にアカウント削除を行った場合は、すでに削除が完了しています。そうでない場合は、サインインしてもう一度お試しください。",
-    "title": "アカウントの削除"
+    "title": "アカウントの削除",
+    "askBody": "この操作は取り消せません。",
+    "askBodyCredits": "{count, plural, one {#クレジットが失われます。この操作は取り消せません。} other {#クレジットが失われます。この操作は取り消せません。}}",
+    "askTitle": "アカウントを削除しますか？"
   }
 }

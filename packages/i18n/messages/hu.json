@@ -58,21 +58,30 @@
     "artistsRemoveA11y": "{artist} eltávolítása",
     "artistsRemoveGlyph": "×",
     "artistsSeeAll": "{count, plural, one {Összes megtekintése (#)} other {Összes megtekintése (#)}}",
-    "artistsSearch": "Keress előadót"
+    "artistsSearch": "Keress előadót",
+    "signedOutHistory": "Előzmények arról, mit énekeltél, és hogyan sikerült.",
+    "signedOutPicks": "Dalajánlások, amelyek passzolnak az ízlésedhez és a hangodhoz.",
+    "signedOutSetlists": "Kész setlistek a következő bulidhoz.",
+    "signedOutTitle": "Őrizz meg minden elénekelt dalt"
   },
   "common": {
     "error": "Valami hiba történt.",
     "retry": "Próbáld újra",
     "loading": "Betöltés…",
     "cancel": "Mégse",
-    "continue": "Folytatás"
+    "continue": "Folytatás",
+    "dismiss": "Elvetés"
   },
   "find": {
     "karaokeVersions": "{count, plural, =0 {Még nincs karaoke verzió} one {# karaoke verzió} other {# karaoke verzió}}",
     "makeAnySong": "Nem találod? Készíts el bármilyen dalt",
-    "noResults": "Nincs találat a következőre: „{query}”.",
+    "noResults": "Nincs találat erre: „{query}”",
     "popularHeading": "Népszerű karaoke dalok",
-    "searchPlaceholder": "Dalok vagy előadók keresése"
+    "searchPlaceholder": "Dalok vagy előadók keresése",
+    "clearSearch": "Keresés törlése",
+    "describeIt": "Írd le",
+    "noResultsLibrary": "A keresés csak a(z) {library} könyvtár dalaira terjedt ki.",
+    "searchAllLibraries": "Keresés az összes könyvtárban"
   },
   "signIn": {
     "codeHelp": "Elküldtünk egy 6 számjegyű kódot a(z) {email} címre.",
@@ -105,15 +114,26 @@
     "tooManyCodes": "Túl sok kódot kértél le, próbáld újra egy kicsit később",
     "resend": "Új kód küldése",
     "sheetTitleGeneric": "Jelentkezz be a Nomad Karaoke-ba",
-    "or": "vagy"
+    "or": "vagy",
+    "appleRelayToast": "Elrejtetted az e-mail-címedet az Apple-lel, így ez egy új fiók. Nincs összekapcsolva meglévő nomadkaraoke.com fiókkal.",
+    "reason": {
+      "creditsBody": "Ugyanaz a fiók és ugyanazok a kreditek, mint a nomadkaraoke.com oldalon.",
+      "genericBody": "Ugyanaz a fiók, mint a nomadkaraoke.com oldalon.",
+      "makeTitle": "Jelentkezz be karaoke videók készítéséhez",
+      "meBody": "Előzményeid, setlistjeid és a hangod bármelyik eszközön.",
+      "meTitle": "Jelentkezz be a dalaid megőrzéséhez",
+      "picksBody": "Megjegyezzük, mit szeretsz és mit énekeltél már.",
+      "tonightBody": "Kérj dalokat, és szólunk, mikor te következel. Minden elénekelt dalodat elmentjük.",
+      "tonightTitle": "Jelentkezz be, és csatlakozz ma este",
+      "creditsTitle": "Jelentkezz be kreditek vásárlásához",
+      "picksTitle": "Jelentkezz be az ajánlatokért"
+    },
+    "close": "Bezárás"
   },
   "song": {
     "artistLabel": "Előadó",
     "titleLabel": "Dal címe",
-    "hasKaraoke": "Létezik hozzá karaoke verzió",
     "makeIt": "Készítsd el · 1 kredit",
-    "noKaraoke": "Nem található hozzá karaoke verzió",
-    "hasKaraokeHint": "Ettől függetlenül elkészítheted a sajátodat az általad választott hanganyagból.",
     "noKaraokeHint": "Készíts belőle saját karaoke videót, készen az éneklésre és megosztásra.",
     "offlineMissing": "Offline módban vagy, és ez a dal nem szerepel az erre a telefonra mentett dallistában.",
     "offlineNote": "Offline · az erre a telefonra mentett dallistából",
@@ -139,16 +159,51 @@
     "markSung": "Megjelölés elénekeltként",
     "crowd": {
       "bucket": {
-        "alto": "Az alt énekesek {share, number, percent}-a találta kényelmesnek a hangnemet",
-        "baritone": "A bariton énekesek {share, number, percent}-a találta kényelmesnek a hangnemet",
-        "bass": "A basszus énekesek {share, number, percent}-a találta kényelmesnek a hangnemet",
-        "mezzo": "A mezzoszoprán énekesek {share, number, percent}-a találta kényelmesnek a hangnemet",
-        "soprano": "A szoprán énekesek {share, number, percent}-a találta kényelmesnek a hangnemet",
-        "tenor": "A tenor énekesek {share, number, percent}-a találta kényelmesnek a hangnemet"
+        "alto": {
+          "few": "Kevés alt énekes találta kényelmesnek a hangnemet",
+          "half": "Az alt énekesek körülbelül fele találta kényelmesnek a hangnemet",
+          "most": "A legtöbb alt énekes kényelmesnek találta a hangnemet"
+        },
+        "baritone": {
+          "few": "Kevés bariton találta kényelmesnek a hangnemet",
+          "half": "A baritonok körülbelül fele találta kényelmesnek a hangnemet",
+          "most": "A legtöbb bariton kényelmesnek találta a hangnemet"
+        },
+        "bass": {
+          "few": "Kevés basszus találta kényelmesnek a hangnemet",
+          "half": "A basszusok körülbelül fele találta kényelmesnek a hangnemet",
+          "most": "A legtöbb basszus kényelmesnek találta a hangnemet"
+        },
+        "mezzo": {
+          "few": "Kevés mezzoszoprán találta kényelmesnek a hangnemet",
+          "half": "A mezzoszopránok körülbelül fele találta kényelmesnek a hangnemet",
+          "most": "A legtöbb mezzoszoprán kényelmesnek találta a hangnemet"
+        },
+        "soprano": {
+          "few": "Kevés szoprán találta kényelmesnek a hangnemet",
+          "half": "A szopránok körülbelül fele találta kényelmesnek a hangnemet",
+          "most": "A legtöbb szoprán kényelmesnek találta a hangnemet"
+        },
+        "tenor": {
+          "few": "Kevés tenor találta kényelmesnek a hangnemet",
+          "half": "A tenorok körülbelül fele találta kényelmesnek a hangnemet",
+          "most": "A legtöbb tenor kényelmesnek találta a hangnemet"
+        }
       },
       "mostlyHigh": "A legtöbb énekes kissé magasnak találta",
-      "overall": "{singers, plural, one {# énekesből {comfortable, number}} other {# énekesből {comfortable, number}}} találta kényelmesnek a hangnemet"
-    }
+      "overall": {
+        "few": "Kevés énekes találta kényelmesnek a hangnemet",
+        "half": "Az énekesek körülbelül fele találta kényelmesnek a hangnemet",
+        "most": "A legtöbb énekes kényelmesnek találta a hangnemet"
+      }
+    },
+    "makeOwnHint": "Elkészítheted a saját karaoke videódat is ebből a dalból.",
+    "playBest": "Legjobb verzió lejátszása",
+    "sungShort": "Elénekelve",
+    "noVersion": "Még nincs karaoke verzió",
+    "saveShort": "Mentés",
+    "setlistShort": "Dallista",
+    "share": "Megosztás"
   },
   "tabs": {
     "discover": "Felfedezés",
@@ -239,7 +294,9 @@
     "release": "Kiadás:",
     "titleMatch": "Címegyezés",
     "youtubeFallbackHint": "Megtaláltad a dalt a YouTube-on? Illeszd be a linket, és abból elkészítjük a karaoke videót.",
-    "categoryCount": "{label} ({count})"
+    "categoryCount": "{label} ({count})",
+    "pickDetails": "Részletek",
+    "pickDetailsHide": "Részletek elrejtése"
   },
   "makeTab": {
     "emptyTitle": "Még nem készült semmi",
@@ -249,7 +306,10 @@
     "loadFailed": "Nem sikerült betölteni a dalaidat.",
     "findSong": "Keress egy dalt",
     "refreshFailed": "Nem sikerült frissíteni. Húzd lefelé az újbóli próbálkozáshoz.",
-    "loading": "Dalaid betöltése…"
+    "loading": "Dalaid betöltése…",
+    "signedOutBody": "Válassz egy dalt, és elkészítjük a videót képernyőn megjelenő dalszöveggel, az éneksáv nélkül.",
+    "signedOutFree": "Az első ingyenes.",
+    "signedOutTitle": "Alakíts bármilyen dalt karaoke videóvá"
   },
   "tonight": {
     "title": "Ma este",
@@ -305,7 +365,7 @@
       "namePlaceholder": "A keresztneved",
       "nameTitle": "Hogyan szólítson a műsorvezető?",
       "notStarted": "A mai est még nem kezdődött el. Próbáld újra, amint a műsorvezető megnyitja a kéréseket.",
-      "signIn": "Jelentkezz be a mai esthez való csatlakozáshoz.",
+      "signIn": "Jelentkezz be a mai csatlakozáshoz.",
       "switchBody": "Már csatlakoztál egy másik esthez. Kilépsz belőle, és csatlakozol ehhez?",
       "switchConfirm": "Váltás erre az estre",
       "switchKeep": "Maradok a jelenlegiben",
@@ -793,7 +853,11 @@
     },
     "store": {
       "awaitingApproval": "Jóváhagyásra vár. A kreditjeid megjelennek, amint a vásárlást jóváhagyták."
-    }
+    },
+    "eachSave": "{price} / db · {percent}% megtakarítás",
+    "needForSong": "{needed, plural, one {# kreditre} other {# kreditre}} van szükséged a(z) {title} elkészítéséhez",
+    "needGeneric": "{needed, plural, one {# kreditre} other {# kreditre}} van szükséged egy videó elkészítéséhez",
+    "negativeBalance": "Az egyenleged {balance}, mert egy vásárlást visszatérítettünk a kreditek felhasználása után. Vásárolj legalább {needed} kreditet egy új videó készítéséhez."
   },
   "duration": {
     "body": "Ez a szám {duration} hosszú, így összesen {total, plural, one {# kreditbe} other {# kreditbe}} kerül (még {extra}).",
@@ -834,7 +898,26 @@
     "keepTrying": "Próbáljuk tovább",
     "stalledBody": "Lehet, hogy a szám forrása jelenleg offline. Gyakran hamar helyreáll: legfeljebb egy órán át próbálkozhatunk még, vagy választhatsz másik hanganyagot a weboldalon.",
     "stalledBodyExtended": "Tovább próbálkoztunk, de a szám forrása még mindig offline. Megpróbálhatjuk újra, vagy választhatsz másik hanganyagot a weboldalon.",
-    "stalledTitle": "Még mindig próbáljuk elérni a hangforrást"
+    "stalledTitle": "Még mindig próbáljuk elérni a hangforrást",
+    "canClose": "Bezárhatod az alkalmazást. Értesítünk, amint elkészül.",
+    "canCloseNoPush": "Bezárhatod az alkalmazást. Nézz vissza ide, hogy lásd, mikor készül el.",
+    "loading": "Dal betöltése…",
+    "makingTitle": "Videód készítése",
+    "mayAskLyrics": "Lehet, hogy a befejezés előtt megkérünk a dalszöveg ellenőrzésére.",
+    "stepOf": "{step}. / {total} lépés · {label}",
+    "stepState": {
+      "current": "{label}, folyamatban",
+      "done": "{label}, kész",
+      "todo": "{label}, még nem indult el"
+    },
+    "stepsDone": {
+      "lyrics": "Dalszöveg szinkronizálva",
+      "video": "Videó elkészítve",
+      "youtube": "Feltöltve a YouTube-ra",
+      "audio": "Hanganyag betöltve",
+      "separated": "Éneksáv leválasztva"
+    },
+    "starting": "Indítás…"
   },
   "ready": {
     "archived": "Ez a videó archiválva lett. Kérd az újbóli elkészítését a weboldalon.",
@@ -851,7 +934,9 @@
     "saved": "Mentve a Fotók közé",
     "share": "Megosztás",
     "savedGallery": "Elmentve a galériádba",
-    "notReady": "Ez a videó még nincs kész. Amint elkészül, a(z) {tab} fülön találod majd."
+    "notReady": "Ez a videó még nincs kész. Amint elkészül, a(z) {tab} fülön találod majd.",
+    "giveToKj": "Add át ezt a linket a KJ-nek.",
+    "heading": "A karaoke videód elkészült"
   },
   "discover": {
     "describeLabel": "Írd le a dalt",
@@ -968,7 +1053,6 @@
         "shortest": "Legrövidebb elöl",
         "fit": "Illik a hangomhoz"
       },
-      "apply": "Alkalmaz",
       "chipGenre": "Műfaj",
       "chipMore": "Továbbiak…",
       "chipSort": "Rendezés",
@@ -983,16 +1067,18 @@
         "d2010s": "2010-es évek",
         "d2020s": "2020-as évek"
       },
-      "explicit": "Szókimondó elrejtése"
+      "explicit": "Szókimondó elrejtése",
+      "chipLabelValue": "{label}: {value}",
+      "chipLibrary": "Könyvtár: {value}",
+      "chipValueMore": "{value} +{count}",
+      "showSongs": "Dalok megjelenítése"
     },
     "hiddenToast": "Elrejtve az ajánlataid közül",
     "improveArtists": "Adj hozzá kedvenc előadóidat és dalaidat",
-    "improveTitle": "Tedd pontosabbá az ajánlataidat",
     "libraryInfo": "KaraFun / Karaoke Version katalógus",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Helyszín zenei könyvtára",
     "loved": "Kedvenc",
-    "menuLoveIt": "Mentés a Dalaim közé",
     "menuNotForMe": "Nem nekem való",
     "menuOpen": "További lehetőségek ehhez: {title}",
     "offlinePicks": "Offline: legutóbbi ajánlataid megjelenítése",
@@ -1000,7 +1086,6 @@
     "picksEmpty": "Nincs a szűrőknek megfelelő ajánlat",
     "picksError": "Jelenleg nem sikerült betölteni az ajánlataidat.",
     "picksLoading": "Ajánlataid betöltése…",
-    "picksNone": "Még nincsenek ajánlatok. Adj hozzá kedvenc előadókat és dalokat a kezdéshez.",
     "picksOffline": "Offline vagy, és nincsenek legutóbbi ajánlatok mentve ezen a telefonon.",
     "picksWarming": "Ajánlataid előkészítése…",
     "quizCardBody": "Válassz néhány műfajt és előadót, akiket szeretsz.",
@@ -1036,12 +1121,38 @@
     "signInForPicksBody": "Mondd el, mit szeretsz, és mi olyan karaoke dalokat választunk, amiket imádni fogsz énekelni.",
     "libraryAny": "Bármilyen",
     "libraryCommunity": "Közösségi",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Próbáld újra",
     "signInForPicksAction": "Bejelentkezés",
-    "menuSaved": "Mentve",
-    "menuAddToSetlist": "Hozzáadás a dallistához",
-    "menuMarkSung": "Megjelölés elénekeltként"
+    "signInCardAction": "Kérem az ajánlásaimat",
+    "signInCardBody": "Mondd el, mit szeretsz, és válogatunk neked dalokat.",
+    "signInCardTitle": "Találj olyan dalokat, amelyeket imádsz majd énekelni",
+    "libraryBoth": "Közösségi, KaraFun",
+    "linkCopied": "Hivatkozás másolva",
+    "menuOpenSong": "Dal megnyitása",
+    "nextStep": {
+      "connect": {
+        "body": "Jobb ajánlásokat kapsz, ha tudjuk, mit szoktál hallgatni.",
+        "title": "Csatlakoztasd a zenéidet"
+      },
+      "session": {
+        "body": "Énekelj el pár dalt, amit ismersz, a pontosabb hangtípus-meghatározáshoz.",
+        "title": "Találd meg a hangod"
+      },
+      "stale": {
+        "body": "Kapcsold össze a Spotify-t a ListenBrainz-zel, hogy az új lejátszások is megjelenjenek.",
+        "title": "A zenehallgatási előzményeid frissítése leállt"
+      },
+      "voice": {
+        "body": "Végezz el egy rövid hangtesztet, hogy lásd, mely dalok illenek a hangterjedelmedhez.",
+        "title": "Keress a hangodhoz illő dalokat"
+      }
+    },
+    "picksAllLibraries": "Minden könyvtár megjelenítése",
+    "picksEmptyLibrary": "Csak {library} dalok jelennek meg.",
+    "picksNoneBody": "Adj hozzá kedvenc előadókat és dalokat, hogy ajánlásokat kaphass.",
+    "picksNoneTitle": "Még nincsenek ajánlások",
+    "shareLink": "Hivatkozás megosztása",
+    "copyLink": "Link másolása"
   },
   "review": {
     "discard": "Módosításaim elvetése",
@@ -1279,7 +1390,8 @@
     "skip": "Kihagyás",
     "songSearchLabel": "Keress egy dalt",
     "songValue": "{title} · {artist}",
-    "suggestionsNone": "Jelenleg nincsenek javaslatok. Keress egy előadóra fent, vagy ugord át ezt a lépést."
+    "suggestionsNone": "Jelenleg nincsenek javaslatok. Keress egy előadóra fent, vagy ugord át ezt a lépést.",
+    "close": "Bezárás"
   },
   "connect": {
     "appleExport": "Nincs Apple Music-előfizetésed? Importáld inkább a lejátszási előzményeidet",
@@ -1302,7 +1414,7 @@
         "title": "Last.fm"
       },
       "listenbrainz": {
-        "detail": "Frissen tartja az ajánlataidat zenehallgatás közben",
+        "detail": "Egy ingyenes szolgáltatás, amely nyilvántartja, mit hallgatsz, így az ajánlásaid mindig frissek maradnak",
         "title": "ListenBrainz"
       },
       "playlist": {
@@ -1314,7 +1426,7 @@
         "title": "Készíts képernyőképet a zenei appodról"
       },
       "spotifyExport": {
-        "detail": "A teljes hallgatási előzményed · a Spotify-nak 5–30 napba telik",
+        "detail": "Minden, amit valaha hallgattál. A Spotify-nak 5–30 napba telik elküldeni, ezért kezdj egy lejátszási listával még ma, és ezt add hozzá később.",
         "title": "A Spotify-előzményeid"
       }
     },
@@ -1358,10 +1470,6 @@
       "title": "Előzmények importálása",
       "truncated": "Ez a fájl hiányosnak tűnik, így előfordulhat, hogy az előzményeid egy része hiányzik. Ha teheted, töltsd le újra a Spotify e-mailjéből.",
       "waiting": "Várakozás a kapcsolatra"
-    },
-    "improve": {
-      "connect": "Csatlakoztasd a zenéidet",
-      "stale": "Csatlakoztasd a Spotify-t a ListenBrainz-hez, hogy megérkezzenek az új meghallgatások"
     },
     "intro": "Mondd el nekünk, mit hallgatsz valójában, és az ajánlataid sokkal jobbak lesznek. Mindegyik kiegészíti a többit.",
     "lastfm": {
@@ -1500,7 +1608,15 @@
     "title": "Csatlakoztasd a zenéidet",
     "connected": "Csatlakoztatva",
     "back": "Vissza",
-    "alreadyImported": "Ezt a fájlt már importáltad, így nem volt új hozzáadnivaló."
+    "alreadyImported": "Ezt a fájlt már importáltad, így nem volt új hozzáadnivaló.",
+    "sections": {
+      "history": "Teljes előzményeid",
+      "quick": "Gyors"
+    },
+    "actions": {
+      "add": "Hozzáadás",
+      "connect": "Csatlakoztatás"
+    }
   },
   "permissions": {
     "microphone": "A Nomad Karaoke a mikrofont a hangterjedelmed mérésére használja. Ha úgy döntesz, hogy hangfelvételt készítesz magadról egy énekes felmérés során, a felvételt feltöltjük és bizalmasan kezeljük (csak te és a Nomad Karaoke csapata hallgathatja meg), és bármikor törölheted a Me menüpontban."
@@ -1538,7 +1654,7 @@
     "registerMiddle": "Középfekvésű hang",
     "resultTitle": "A hangterjedelmed",
     "saveSignIn": "Jelentkezz be, hogy elmentsd a profilodba.",
-    "saved": "Elmentve. A Felfedezés ezt használja majd a hangodhoz illő dalok kereséséhez.",
+    "saved": "Elmentve a profilodba.",
     "selfBody": "Válaszd ki a legközelebbit. Bármikor elvégezheted a mikrofontesztet a pontosabb találatért.",
     "selfTitle": "Milyen a hangtípusod?",
     "singHint": "Nem kötelező. Bármelyik dal, amit ismersz, segít megtalálni a kényelmes középtartományt.",
@@ -1574,11 +1690,14 @@
     "highFalsettoNo": "Nem",
     "highFalsettoSkip": "Kihagyás",
     "highFalsettoUnsure": "Nem vagyok biztos benne",
-    "highFalsettoYes": "Igen"
+    "highFalsettoYes": "Igen",
+    "cantSing": "Most nem tudok énekelni",
+    "levelLabel": "Mikrofonszint",
+    "probablyShort": "Valószínűleg {type}",
+    "seeSongs": "Nézd meg a hozzád illő dalokat"
   },
   "fit": {
     "fits": "Illik a hangodhoz",
-    "improveVoice": "Keress a hangodhoz illő dalokat",
     "keysDown": "{n, plural, one {Próbáld meg # félhanggal lejjebb} other {Próbáld meg # félhanggal lejjebb}}",
     "keysUp": "{n, plural, one {Próbáld meg # félhanggal feljebb} other {Próbáld meg # félhanggal feljebb}}",
     "octaveDown": "Egy oktávval lejjebb illik hozzád",
@@ -1701,7 +1820,11 @@
       "keys": "Billentyűzet, amely mutatja az énekelt hangot",
       "recording": "Felvétel",
       "ribbon": "Hangjaim megjelenítése",
-      "stopEarly": "Befejezés most"
+      "stopEarly": "Befejezés most",
+      "stopBody": "Amit eddig énekeltél, az is számít. Utána elmondhatod, milyen volt.",
+      "stopCancel": "Éneklés folytatása",
+      "stopTitle": "Megállítod ezt a dalt?",
+      "stopConfirm": "Leállítás"
     },
     "progress": "{n}. dal",
     "quiz": {
@@ -1737,7 +1860,6 @@
         "too_low": "Túl mély"
       },
       "prefill": "A legmagasabb kitartott hangod {high}, a legmélyebb {low} volt",
-      "required": "Az első kettő megadása kötelező. A többit kihagyhatod, ha szeretnéd.",
       "sing": {
         "q": "Elénekelnéd karaokén?",
         "yes_other_key": "Igen, más hangnemben",
@@ -1771,7 +1893,10 @@
         "q": "Működne, ha…?",
         "warmer": "Jobban be lennél melegedve"
       },
-      "next": "Következő"
+      "next": "Következő",
+      "more": "További részletek megadása",
+      "moreHint": "Nem kötelező. Segít, hogy még jobb dalokat válogathassunk neked.",
+      "needBoth": "A folytatáshoz válaszolj mindkét kérdésre."
     },
     "reason": {
       "comfortable_start": "Egy könnyű dal kezdésnek",
@@ -1792,7 +1917,7 @@
       "keys": "Billentyűzet, amely mutatja a hangterjedelmedet és a kényelmes középtartományt",
       "loved": "Dalok, amiket szerettél",
       "more": "Folytatás",
-      "partial": "Rövid munkamenetből származik, így tekintsd előzetes becslésnek.",
+      "partial": "Még nem vagyunk biztosak benne, úgyhogy tekintsd ezt egy első tippnek.",
       "probably": "Valószínűleg {type}, de több dalra van szükség, hogy biztosak lehessünk benne",
       "range": "{range}, kényelmes: {comfort}",
       "saved": "Elmentve a zenei profilodba.",
@@ -1804,7 +1929,9 @@
       "comfortMeasured": "A számodra kényelmesnek jelölt dalok alapján mérve",
       "falsetto": "Falzett egészen eddig: {note}",
       "adopt": "Használd ezt hangprofilként",
-      "adoptFailed": "Nem sikerült elmenteni a hangprofilodként. Ellenőrizd a kapcsolatot, és próbáld újra."
+      "adoptFailed": "Nem sikerült elmenteni a hangprofilodként. Ellenőrizd a kapcsolatot, és próbáld újra.",
+      "basedOn": "{n, plural, one {# dal alapján} other {# dal alapján}}. Több dallal ez még változhat.",
+      "noEvidence": "Még nem tudjuk megállapítani a hangtípusodat. Énekelj el pár dalt, amit jól ismersz."
     },
     "setup": {
       "bit_warm": "Kissé bemelegedett",
@@ -1912,11 +2039,12 @@
       "cap": "Legközelebb ekkor kérheted: {date}",
       "failed": "Most nem sikerült elküldeni a kérést. Próbáld újra egy perc múlva.",
       "nothingToAdd": "A kedvenc dalaid már megvannak nálunk. Próbáld újra, ha több zenét hallgattál.",
-      "paused": "Jelenleg túl sok a kérés, próbáld újra holnap",
+      "paused": "Ebben a hónapban annyi dalt készítettünk elő, amennyit csak tudtunk. Legközelebb ekkor kérhetsz újakat: {date}.",
       "preparing": "{total, plural, one {# dalodat készítjük elő…} other {# dalodat készítjük elő…}}",
       "ready": "{ready, plural, one {# dalod elkészült — találd meg a hangod} other {# dalod elkészült — találd meg a hangod}}",
       "request": "Dalaim előkészítése",
-      "title": "Zenéim elemzése"
+      "title": "Zenéim elemzése",
+      "pausedNoDate": "Ebben a hónapban annyi dalt készítettünk elő, amennyit csak tudtunk. A következő hónapban kérhetsz újakat."
     }
   },
   "me": {
@@ -2180,6 +2308,9 @@
     "retryPartWay": "Hiba történt a folyamat közben. Kérjük, próbáld újra — a törlés onnan folytatódik, ahol abbamaradt.",
     "row": "Fiók törlése",
     "signedOutBody": "Kijelentkeztél. Ha épp az imént törölted a fiókodat, az már meg is szűnt. Ellenkező esetben jelentkezz be, és próbáld újra.",
-    "title": "Fiók törlése"
+    "title": "Fiók törlése",
+    "askBody": "Ez a művelet nem vonható vissza.",
+    "askBodyCredits": "{count, plural, one {Elveszítesz # kreditet. Ez a művelet nem vonható vissza.} other {Elveszítesz # kreditet. Ez a művelet nem vonható vissza.}}",
+    "askTitle": "Törlöd a fiókodat?"
   }
 }

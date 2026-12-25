@@ -58,21 +58,30 @@
     "artistsRemoveA11y": "{artist} entfernen",
     "artistsRemoveGlyph": "×",
     "artistsSeeAll": "{count, plural, one {Alle anzeigen (#)} other {Alle anzeigen (#)}}",
-    "artistsSearch": "Künstler finden"
+    "artistsSearch": "Künstler finden",
+    "signedOutHistory": "Ein Verlauf dessen, was du gesungen hast und wie es gelaufen ist.",
+    "signedOutPicks": "Song-Empfehlungen, die zu deinem Geschmack und deiner Stimme passen.",
+    "signedOutSetlists": "Setlists bereit für deinen nächsten Karaoke-Abend.",
+    "signedOutTitle": "Behalte jeden Song, den du singst"
   },
   "common": {
     "error": "Etwas ist schiefgelaufen.",
     "retry": "Erneut versuchen",
     "loading": "Lade…",
     "cancel": "Abbrechen",
-    "continue": "Weiter"
+    "continue": "Weiter",
+    "dismiss": "Ausblenden"
   },
   "find": {
     "karaokeVersions": "{count, plural, =0 {Noch keine Karaoke-Versionen} one {# Karaoke-Version} other {# Karaoke-Versionen}}",
     "makeAnySong": "Nicht gefunden? Erstelle jeden Song",
-    "noResults": "Keine Songs für „{query}“ gefunden.",
+    "noResults": "Keine Songs für „{query}“ gefunden",
     "popularHeading": "Beliebt für Karaoke",
-    "searchPlaceholder": "Songs oder Interpreten suchen"
+    "searchPlaceholder": "Songs oder Interpreten suchen",
+    "clearSearch": "Suche löschen",
+    "describeIt": "Beschreibe es",
+    "noResultsLibrary": "Es wurden nur Songs aus {library} durchsucht.",
+    "searchAllLibraries": "Alle Bibliotheken durchsuchen"
   },
   "signIn": {
     "codeHelp": "Wir haben einen 6-stelligen Code an {email} gesendet.",
@@ -105,15 +114,26 @@
     "tooManyCodes": "Zu viele Codes angefordert. Versuche es gleich noch einmal.",
     "resend": "Neuen Code senden",
     "sheetTitleGeneric": "Melde dich bei Nomad Karaoke an",
-    "or": "oder"
+    "or": "oder",
+    "appleRelayToast": "Du hast deine E-Mail-Adresse über Apple verborgen, daher ist dies ein neues Konto. Es ist nicht mit einem bestehenden nomadkaraoke.com-Konto verknüpft.",
+    "reason": {
+      "creditsBody": "Dasselbe Konto und Guthaben wie auf nomadkaraoke.com.",
+      "genericBody": "Dasselbe Konto wie auf nomadkaraoke.com.",
+      "makeTitle": "Melde dich an, um Karaoke-Videos zu erstellen",
+      "meBody": "Dein Verlauf, deine Setlists und deine Stimme – auf jedem Gerät.",
+      "meTitle": "Melde dich an, um deine Songs zu behalten",
+      "picksBody": "Wir merken uns, was dir gefällt und was du gesungen hast.",
+      "tonightBody": "Wünsche dir Songs und erfahre, wann du dran bist. Jeder Song, den du singst, wird für dich gespeichert.",
+      "tonightTitle": "Melde dich an, um heute Abend mitzumachen",
+      "creditsTitle": "Melde dich an, um Guthaben zu kaufen",
+      "picksTitle": "Melde dich an, um deine Empfehlungen zu erhalten"
+    },
+    "close": "Schließen"
   },
   "song": {
     "artistLabel": "Künstler",
     "titleLabel": "Songtitel",
-    "hasKaraoke": "Karaoke-Versionen vorhanden",
     "makeIt": "Erstellen · 1 Guthaben",
-    "noKaraoke": "Keine Karaoke-Version gefunden",
-    "hasKaraokeHint": "Du kannst trotzdem dein eigenes erstellen – aus der Audiodatei, die du auswählst.",
     "noKaraokeHint": "Erstelle dein eigenes Karaoke-Video davon – bereit zum Mitsingen und Teilen.",
     "offlineMissing": "Du bist offline und dieser Song ist nicht in der auf diesem Smartphone gespeicherten Songliste enthalten.",
     "offlineNote": "Offline · aus der auf diesem Smartphone gespeicherten Songliste",
@@ -139,16 +159,51 @@
     "markSung": "Als gesungen markieren",
     "crowd": {
       "bucket": {
-        "alto": "{share, number, percent} der Altstimmen fanden die Tonart angenehm",
-        "baritone": "{share, number, percent} der Baritone fanden die Tonart angenehm",
-        "bass": "{share, number, percent} der Bässe fanden die Tonart angenehm",
-        "mezzo": "{share, number, percent} der Mezzosoprane fanden die Tonart angenehm",
-        "soprano": "{share, number, percent} der Soprane fanden die Tonart angenehm",
-        "tenor": "{share, number, percent} der Tenöre fanden die Tonart angenehm"
+        "alto": {
+          "few": "Nur wenige Alt-Stimmen fanden die Tonart angenehm",
+          "half": "Etwa die Hälfte der Alt-Stimmen fand die Tonart angenehm",
+          "most": "Die meisten Alt-Stimmen fanden die Tonart angenehm"
+        },
+        "baritone": {
+          "few": "Nur wenige Baritone fanden die Tonart angenehm",
+          "half": "Etwa die Hälfte der Baritone fand die Tonart angenehm",
+          "most": "Die meisten Baritone fanden die Tonart angenehm"
+        },
+        "bass": {
+          "few": "Nur wenige Bässe fanden die Tonart angenehm",
+          "half": "Etwa die Hälfte der Bässe fand die Tonart angenehm",
+          "most": "Die meisten Bässe fanden die Tonart angenehm"
+        },
+        "mezzo": {
+          "few": "Nur wenige Mezzosoprane fanden die Tonart angenehm",
+          "half": "Etwa die Hälfte der Mezzosoprane fand die Tonart angenehm",
+          "most": "Die meisten Mezzosoprane fanden die Tonart angenehm"
+        },
+        "soprano": {
+          "few": "Nur wenige Soprane fanden die Tonart angenehm",
+          "half": "Etwa die Hälfte der Soprane fand die Tonart angenehm",
+          "most": "Die meisten Soprane fanden die Tonart angenehm"
+        },
+        "tenor": {
+          "few": "Nur wenige Tenöre fanden die Tonart angenehm",
+          "half": "Etwa die Hälfte der Tenöre fand die Tonart angenehm",
+          "most": "Die meisten Tenöre fanden die Tonart angenehm"
+        }
       },
       "mostlyHigh": "Die meisten Sänger fanden es etwas zu hoch",
-      "overall": "{comfortable, number} von {singers, plural, one {# Sänger} other {# Sängern}} fanden die Tonart angenehm"
-    }
+      "overall": {
+        "few": "Nur wenige Sänger fanden die Tonart angenehm",
+        "half": "Etwa die Hälfte der Sänger fand die Tonart angenehm",
+        "most": "Die meisten Sänger fanden die Tonart angenehm"
+      }
+    },
+    "makeOwnHint": "Du kannst für diesen Song auch dein eigenes Karaoke-Video erstellen.",
+    "playBest": "Beste Version abspielen",
+    "sungShort": "Gesungen",
+    "noVersion": "Noch keine Karaoke-Version verfügbar",
+    "saveShort": "Speichern",
+    "setlistShort": "Setlist",
+    "share": "Teilen"
   },
   "tabs": {
     "discover": "Entdecken",
@@ -239,7 +294,9 @@
     "release": "Veröffentlichung:",
     "titleMatch": "Titelübereinstimmung",
     "youtubeFallbackHint": "Hast du den Song auf YouTube gefunden? Füge den Link ein und wir machen daraus das Karaoke-Video.",
-    "categoryCount": "{label} ({count})"
+    "categoryCount": "{label} ({count})",
+    "pickDetails": "Details",
+    "pickDetailsHide": "Details ausblenden"
   },
   "makeTab": {
     "emptyTitle": "Noch nichts erstellt",
@@ -249,7 +306,10 @@
     "loadFailed": "Deine Songs konnten nicht geladen werden.",
     "findSong": "Song suchen",
     "refreshFailed": "Konnte nicht aktualisiert werden. Zum erneuten Versuchen nach unten ziehen.",
-    "loading": "Lade deine Songs…"
+    "loading": "Lade deine Songs…",
+    "signedOutBody": "Wähle einen Song aus und wir erstellen das Video – mit dem Text auf dem Bildschirm und ohne den Hauptgesang.",
+    "signedOutFree": "Dein erstes ist kostenlos.",
+    "signedOutTitle": "Verwandle jeden Song in ein Karaoke-Video"
   },
   "tonight": {
     "title": "Heute Abend",
@@ -305,7 +365,7 @@
       "namePlaceholder": "Dein Vorname",
       "nameTitle": "Wie soll der Host dich nennen?",
       "notStarted": "Der heutige Abend hat noch nicht begonnen. Versuche es erneut, sobald der Host Songwünsche öffnet.",
-      "signIn": "Melde dich an, um dem heutigen Abend beizutreten.",
+      "signIn": "Melde dich an, um heute Abend mitzumachen.",
       "switchBody": "Du nimmst bereits an einem anderen Abend teil. Möchtest du ihn verlassen und diesem beitreten?",
       "switchConfirm": "Zu diesem Abend wechseln",
       "switchKeep": "Dort bleiben, wo ich bin",
@@ -793,7 +853,11 @@
     },
     "store": {
       "awaitingApproval": "Wartet auf Genehmigung. Dein Guthaben wird angezeigt, sobald der Kauf genehmigt wurde."
-    }
+    },
+    "eachSave": "Je {price} · Spare {percent}%",
+    "needForSong": "Du brauchst {needed, plural, one {# Guthaben} other {# Guthaben}}, um {title} zu erstellen",
+    "needGeneric": "Du brauchst {needed, plural, one {# Guthaben} other {# Guthaben}}, um ein Video zu erstellen",
+    "negativeBalance": "Dein Guthaben beträgt {balance}, da ein Kauf erstattet wurde, nachdem das Guthaben bereits verbraucht war. Kaufe {needed} oder mehr Guthaben, um ein neues Video zu erstellen."
   },
   "duration": {
     "body": "Dieser Titel ist {duration} lang, daher kostet er insgesamt {total, plural, one {# Guthaben} other {# Guthaben}} ({extra} mehr).",
@@ -834,7 +898,26 @@
     "keepTrying": "Weiter versuchen",
     "stalledBody": "Die Quelle dieses Titels ist möglicherweise gerade offline. Oft ist sie bald wieder da: Wir können es bis zu eine Stunde lang weiter versuchen, oder du wählst eine andere Audiodatei auf der Website.",
     "stalledBodyExtended": "Wir haben es weiter versucht, aber die Quelle dieses Titels ist immer noch offline. Du kannst es noch einmal versuchen oder eine andere Audiodatei auf der Website wählen.",
-    "stalledTitle": "Wir versuchen weiterhin, die Audioquelle zu erreichen"
+    "stalledTitle": "Wir versuchen weiterhin, die Audioquelle zu erreichen",
+    "canClose": "Du kannst die App schließen. Wir benachrichtigen dich, sobald es fertig ist.",
+    "canCloseNoPush": "Du kannst die App schließen. Schau später hier vorbei, um zu sehen, wann es fertig ist.",
+    "loading": "Dieser Song wird geladen…",
+    "makingTitle": "Dein Video wird erstellt",
+    "mayAskLyrics": "Möglicherweise bitten wir dich zur Textüberprüfung, bevor es fertiggestellt wird.",
+    "stepOf": "Schritt {step} von {total} · {label}",
+    "stepState": {
+      "current": "{label}, in Bearbeitung",
+      "done": "{label}, fertig",
+      "todo": "{label}, noch nicht gestartet"
+    },
+    "stepsDone": {
+      "lyrics": "Text synchronisiert",
+      "video": "Video erstellt",
+      "youtube": "Auf YouTube veröffentlicht",
+      "audio": "Audio erhalten",
+      "separated": "Gesang getrennt"
+    },
+    "starting": "Wird gestartet…"
   },
   "ready": {
     "archived": "Dieses Video wurde archiviert. Du kannst auf der Website anfordern, dass es neu erstellt wird.",
@@ -851,7 +934,9 @@
     "saved": "In Fotos gespeichert",
     "share": "Teilen",
     "savedGallery": "In deiner Galerie gespeichert",
-    "notReady": "Dieses Video ist noch nicht fertig. Du findest es im Tab „{tab}“, sobald es bereit ist."
+    "notReady": "Dieses Video ist noch nicht fertig. Du findest es im Tab „{tab}“, sobald es bereit ist.",
+    "giveToKj": "Gib diesen Link deinem KJ.",
+    "heading": "Dein Karaoke-Video ist fertig"
   },
   "discover": {
     "describeLabel": "Beschreibe den Song",
@@ -968,7 +1053,6 @@
         "shortest": "Kürzeste zuerst",
         "fit": "Passt zu meiner Stimme"
       },
-      "apply": "Anwenden",
       "chipGenre": "Genre",
       "chipMore": "Mehr…",
       "chipSort": "Sortieren",
@@ -983,16 +1067,18 @@
         "d2010s": "2010s",
         "d2020s": "2020s"
       },
-      "explicit": "Explizite ausblenden"
+      "explicit": "Explizite ausblenden",
+      "chipLabelValue": "{label}: {value}",
+      "chipLibrary": "Bibliothek: {value}",
+      "chipValueMore": "{value} +{count}",
+      "showSongs": "Songs anzeigen"
     },
     "hiddenToast": "Aus deinen Empfehlungen ausgeblendet",
     "improveArtists": "Füge Künstler und Songs hinzu, die du liebst",
-    "improveTitle": "Empfehlungen verbessern",
     "libraryInfo": "KaraFun / Karaoke Version Katalog",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Katalog der Location",
     "loved": "Favoriten",
-    "menuLoveIt": "In „Meine Songs“ speichern",
     "menuNotForMe": "Nicht mein Fall",
     "menuOpen": "Mehr Optionen für {title}",
     "offlinePicks": "Offline: deine letzten Empfehlungen werden angezeigt",
@@ -1000,7 +1086,6 @@
     "picksEmpty": "Keine Empfehlungen passen zu diesen Filtern",
     "picksError": "Deine Empfehlungen konnten gerade nicht geladen werden.",
     "picksLoading": "Deine Empfehlungen werden geladen…",
-    "picksNone": "Noch keine Empfehlungen. Füge Künstler und Songs hinzu, die du liebst, um welche zu erhalten.",
     "picksOffline": "Du bist offline und auf diesem Smartphone sind keine aktuellen Empfehlungen gespeichert.",
     "picksWarming": "Deine Empfehlungen werden vorbereitet…",
     "quizCardBody": "Wähle ein paar Genres und Künstler aus, die du liebst.",
@@ -1036,12 +1121,38 @@
     "signInForPicksBody": "Verrate uns, was du magst, und wir suchen Karaoke-Songs aus, die du mit Begeisterung singen wirst.",
     "libraryAny": "Egal",
     "libraryCommunity": "Community",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Erneut versuchen",
     "signInForPicksAction": "Anmelden",
-    "menuSaved": "Gespeichert",
-    "menuAddToSetlist": "Zur Setlist hinzufügen",
-    "menuMarkSung": "Als gesungen markieren"
+    "signInCardAction": "Meine Empfehlungen holen",
+    "signInCardBody": "Verrate uns, was dir gefällt, und wir suchen passende Songs für dich aus.",
+    "signInCardTitle": "Finde Songs, die du lieben wirst zu singen",
+    "libraryBoth": "Community, KaraFun",
+    "linkCopied": "Link kopiert",
+    "menuOpenSong": "Song öffnen",
+    "nextStep": {
+      "connect": {
+        "body": "Deine Auswahl wird besser, wenn wir wissen, was du gerne hörst.",
+        "title": "Verbinde deine Musik"
+      },
+      "session": {
+        "body": "Singe ein paar Songs, die du kennst, um deinen Stimmtyp genauer zu bestimmen.",
+        "title": "Finde deine Stimme"
+      },
+      "stale": {
+        "body": "Verbinde Spotify mit ListenBrainz, damit neu gehörte Songs ankommen.",
+        "title": "Dein Hörverlauf wird nicht mehr aktualisiert"
+      },
+      "voice": {
+        "body": "Mach einen kurzen Stimmtest, um zu sehen, welche Songs zu deinem Stimmumfang passen.",
+        "title": "Finde Songs, die zu deiner Stimme passen"
+      }
+    },
+    "picksAllLibraries": "Alle Bibliotheken anzeigen",
+    "picksEmptyLibrary": "Es werden nur Songs aus {library} angezeigt.",
+    "picksNoneBody": "Füge Künstler und Songs hinzu, die du liebst, um Vorschläge zu erhalten.",
+    "picksNoneTitle": "Noch keine Auswahl vorhanden",
+    "shareLink": "Link teilen",
+    "copyLink": "Link kopieren"
   },
   "review": {
     "discard": "Meine Änderungen verwerfen",
@@ -1279,7 +1390,8 @@
     "skip": "Überspringen",
     "songSearchLabel": "Song suchen",
     "songValue": "{title} · {artist}",
-    "suggestionsNone": "Aktuell keine Vorschläge. Suche oben nach einem Künstler oder überspringe diesen Schritt."
+    "suggestionsNone": "Aktuell keine Vorschläge. Suche oben nach einem Künstler oder überspringe diesen Schritt.",
+    "close": "Schließen"
   },
   "connect": {
     "appleExport": "Kein Apple Music-Abo? Importiere stattdessen deinen Hörverlauf",
@@ -1302,7 +1414,7 @@
         "title": "Last.fm"
       },
       "listenbrainz": {
-        "detail": "Hält deine Auswahl aktuell, während du Musik hörst",
+        "detail": "Ein kostenloser Dienst, der aufzeichnet, was du hörst, damit deine Auswahl immer aktuell bleibt",
         "title": "ListenBrainz"
       },
       "playlist": {
@@ -1314,7 +1426,7 @@
         "title": "Screenshot deiner Musik-App machen"
       },
       "spotifyExport": {
-        "detail": "Dein kompletter Hörverlauf · dauert bei Spotify 5–30 Tage",
+        "detail": "Alles, was du je abgespielt hast. Spotify braucht 5–30 Tage für die Bereitstellung; fang also heute mit einer Playlist an und füge dies später hinzu.",
         "title": "Dein Spotify-Verlauf"
       }
     },
@@ -1358,10 +1470,6 @@
       "title": "Verlauf importieren",
       "truncated": "Diese Datei scheint unvollständig zu sein, daher fehlt möglicherweise ein Teil deines Verlaufs. Lade sie nach Möglichkeit noch einmal aus der E-Mail von Spotify herunter.",
       "waiting": "Warten auf Verbindung"
-    },
-    "improve": {
-      "connect": "Verbinde deine Musik",
-      "stale": "Verbinde Spotify mit ListenBrainz, damit neue Songs erfasst werden"
     },
     "intro": "Verrate uns, was du wirklich hörst, und deine Songauswahl wird deutlich besser. Jede Quelle ergänzt die anderen.",
     "lastfm": {
@@ -1500,7 +1608,15 @@
     "title": "Verbinde deine Musik",
     "connected": "Verbunden",
     "back": "Zurück",
-    "alreadyImported": "Du hast diese Datei bereits importiert, daher gab es nichts Neues hinzuzufügen."
+    "alreadyImported": "Du hast diese Datei bereits importiert, daher gab es nichts Neues hinzuzufügen.",
+    "sections": {
+      "history": "Deine vollständige Historie",
+      "quick": "Schnell"
+    },
+    "actions": {
+      "add": "Hinzufügen",
+      "connect": "Verbinden"
+    }
   },
   "permissions": {
     "microphone": "Nomad Karaoke nutzt das Mikrofon, um deinen Stimmumfang zu messen. Wenn du dich entscheidest, dich in einer Gesangssitzung aufzunehmen, wird die Aufnahme hochgeladen und vertraulich gespeichert (nur du und das Team von Nomad Karaoke können sie anhören). Du kannst sie jederzeit unter „Ich“ löschen."
@@ -1538,7 +1654,7 @@
     "registerMiddle": "Mittlere Stimme",
     "resultTitle": "Dein Tonumfang",
     "saveSignIn": "Melde dich an, um ihn in deinem Profil zu speichern.",
-    "saved": "Gespeichert. Discover nutzt dies, um Songs zu finden, die zu deiner Stimme passen.",
+    "saved": "In deinem Profil gespeichert.",
     "selfBody": "Wähle die passendste Option. Du kannst den Mikrofontest jederzeit für ein genaueres Ergebnis machen.",
     "selfTitle": "Was ist deine Stimmlage?",
     "singHint": "Optional. Jeder Song, den du kennst, hilft dabei, deinen Wohlfühlbereich zu finden.",
@@ -1574,11 +1690,14 @@
     "highFalsettoNo": "Nein",
     "highFalsettoSkip": "Überspringen",
     "highFalsettoUnsure": "Nicht sicher",
-    "highFalsettoYes": "Ja"
+    "highFalsettoYes": "Ja",
+    "cantSing": "Kann gerade nicht singen",
+    "levelLabel": "Mikrofonpegel",
+    "probablyShort": "Wahrscheinlich {type}",
+    "seeSongs": "Passende Songs anzeigen"
   },
   "fit": {
     "fits": "Passt zu deiner Stimme",
-    "improveVoice": "Finde Songs, die zu deiner Stimme passen",
     "keysDown": "{n, plural, one {Versuche es # Halbton tiefer} other {Versuche es # Halbtöne tiefer}}",
     "keysUp": "{n, plural, one {Versuche es # Halbton höher} other {Versuche es # Halbtöne höher}}",
     "octaveDown": "Passt eine Oktave tiefer",
@@ -1701,7 +1820,11 @@
       "keys": "Klaviatur zeigt den Ton an, den du singst",
       "recording": "Aufnahme läuft",
       "ribbon": "Meine Töne anzeigen",
-      "stopEarly": "Vorzeitig beenden"
+      "stopEarly": "Vorzeitig beenden",
+      "stopBody": "Was du bisher gesungen hast, zählt trotzdem. Als Nächstes kannst du angeben, wie es sich angefühlt hat.",
+      "stopCancel": "Weitersingen",
+      "stopTitle": "Diesen Song abbrechen?",
+      "stopConfirm": "Stopp"
     },
     "progress": "Song {n}",
     "quiz": {
@@ -1737,7 +1860,6 @@
         "too_low": "Zu tief"
       },
       "prefill": "Dein höchster gehaltener Ton war {high}, der tiefste {low}",
-      "required": "Die ersten beiden sind Pflicht. Den Rest kannst du überspringen, wenn du möchtest.",
       "sing": {
         "q": "Würdest du ihn beim Karaoke singen?",
         "yes_other_key": "Ja, in einer anderen Tonart",
@@ -1771,7 +1893,10 @@
         "q": "Würde es klappen, wenn…?",
         "warmer": "Du besser aufgewärmt wärst"
       },
-      "next": "Weiter"
+      "next": "Weiter",
+      "more": "Mehr Details hinzufügen",
+      "moreHint": "Optional. Es hilft uns, bessere Songs für dich auszuwählen.",
+      "needBoth": "Beantworte beide Fragen, um fortzufahren."
     },
     "reason": {
       "comfortable_start": "Ein leichter zum Einstieg",
@@ -1792,7 +1917,7 @@
       "keys": "Klaviatur zeigt deinen Stimmumfang und dessen angenehme Mitte",
       "loved": "Songs, die du geliebt hast",
       "more": "Weitermachen",
-      "partial": "Aus einer kurzen Session – nimm es als erste Einschätzung.",
+      "partial": "Wir sind uns noch nicht sicher, nimm dies also als erste Schätzung.",
       "probably": "Wahrscheinlich {type}, aber wir brauchen noch mehr Songs, um sicher zu sein",
       "range": "{range}, angenehm {comfort}",
       "saved": "In deinem Musikprofil gespeichert.",
@@ -1804,7 +1929,9 @@
       "comfortMeasured": "Gemessen anhand der Songs, die für dich angenehm waren",
       "falsetto": "Falsett bis {note}",
       "adopt": "Als meine Stimme verwenden",
-      "adoptFailed": "Konnte nicht als deine Stimme gespeichert werden. Überprüfe deine Verbindung und versuche es erneut."
+      "adoptFailed": "Konnte nicht als deine Stimme gespeichert werden. Überprüfe deine Verbindung und versuche es erneut.",
+      "basedOn": "{n, plural, one {Basierend auf # Song} other {Basierend auf # Songs}}. Weitere Songs können dieses Ergebnis ändern.",
+      "noEvidence": "Wir können deinen Stimmtyp noch nicht bestimmen. Singe ein paar Songs, die du gut kennst."
     },
     "setup": {
       "bit_warm": "Ein bisschen aufgewärmt",
@@ -1912,11 +2039,12 @@
       "cap": "Du kannst am {date} wieder anfragen",
       "failed": "Anfrage konnte gerade nicht gestellt werden. Versuch es in einer Minute noch einmal.",
       "nothingToAdd": "Wir haben deine Top-Songs bereits. Versuch es wieder, wenn du mehr Musik gehört hast.",
-      "paused": "Gerade viel zu tun, versuch es morgen noch einmal",
+      "paused": "Wir haben für diesen Monat so viele Songs wie möglich vorbereitet. Du kannst am {date} wieder anfragen.",
       "preparing": "{total, plural, one {# deiner Songs wird vorbereitet…} other {# deiner Songs werden vorbereitet…}}",
       "ready": "{ready, plural, one {# deiner Songs ist bereit – finde deine Stimme} other {# deiner Songs sind bereit – finde deine Stimme}}",
       "request": "Meine Songs vorbereiten",
-      "title": "Meine Musik analysieren"
+      "title": "Meine Musik analysieren",
+      "pausedNoDate": "Wir haben für diesen Monat so viele Songs wie möglich vorbereitet. Du kannst nächsten Monat wieder anfragen."
     }
   },
   "me": {
@@ -2180,6 +2308,9 @@
     "retryPartWay": "Mittendrin ist etwas schiefgelaufen. Bitte versuche es erneut – die Löschung wird dort fortgesetzt, wo sie unterbrochen wurde.",
     "row": "Konto löschen",
     "signedOutBody": "Du wurdest abgemeldet. Wenn du dein Konto gerade gelöscht hast, ist es jetzt weg. Andernfalls melde dich an und versuche es erneut.",
-    "title": "Konto löschen"
+    "title": "Konto löschen",
+    "askBody": "Dies kann nicht rückgängig gemacht werden.",
+    "askBodyCredits": "{count, plural, one {Du verlierst # Guthaben. Dies kann nicht rückgängig gemacht werden.} other {Du verlierst # Guthaben. Dies kann nicht rückgängig gemacht werden.}}",
+    "askTitle": "Konto löschen?"
   }
 }

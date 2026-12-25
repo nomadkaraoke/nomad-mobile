@@ -180,6 +180,14 @@ function WebHandoffAction({ id, label, testID, variant }: WebHandoffActionProps)
   );
 }
 
+/** After a retry: the list, and the job screen's own copy (it doesn't poll a failed job, so it would stay "failed"). */
+function refreshJob(queryClient: QueryClient, id: string) {
+  return Promise.all([
+    queryClient.invalidateQueries({ queryKey: ['jobs'] }),
+    queryClient.invalidateQueries({ queryKey: ['job', id] }),
+  ]);
+}
+
 /**
  * A failed job whose torrent never started (its only source was offline): no raw error, just
  * Keep trying (gen waits up to an hour) or choose different audio on the website.
@@ -191,7 +199,7 @@ function StalledDownload({ job }: { job: JobSummary }) {
   const keepTrying = useMutation({
     mutationFn: () => retryJob(id, { keepTrying: true }),
     onError: (e) => void sendToCreditsOn402(e, job, queryClient),
-    onSettled: () => queryClient.invalidateQueries({ queryKey: ['jobs'] }),
+    onSettled: () => refreshJob(queryClient, id),
   });
   return (
     <>
@@ -229,7 +237,7 @@ function Failed({ job }: { job: JobSummary }) {
   const retry = useMutation({
     mutationFn: () => retryJob(id),
     onError: (e) => void sendToCreditsOn402(e, job, queryClient),
-    onSettled: () => queryClient.invalidateQueries({ queryKey: ['jobs'] }),
+    onSettled: () => refreshJob(queryClient, id),
   });
   return (
     <>
