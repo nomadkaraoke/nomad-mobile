@@ -108,10 +108,8 @@
       }
     },
     "improveArtists": "Add artists and songs you love",
-    "menuTitle": "{title} · {artist}",
     "menuOpen": "More options for {title}",
     "menuNotForMe": "Not for me",
-    "menuLoveIt": "Save to My songs",
     "loved": "Loved",
     "hiddenToast": "Hidden from your picks",
     "reason": {
@@ -237,12 +235,10 @@
         "make": "Make it"
       }
     },
-    "menuSaved": "Saved",
-    "menuAddToSetlist": "Add to setlist",
-    "menuMarkSung": "Mark as sung",
     "signInCardTitle": "Find songs you'll love singing",
     "signInCardBody": "Tell us what you like and we'll pick songs for you.",
-    "signInCardAction": "Get my picks"
+    "signInCardAction": "Get my picks",
+    "menuOpenSong": "Open song"
   },
   "song": {
     "artistLabel": "Artist",
@@ -285,7 +281,9 @@
       },
       "overall": "{comfortable, number} of {singers, plural, one {# singer} other {# singers}} found the key comfortable",
       "mostlyHigh": "Most singers found it a bit high"
-    }
+    },
+    "saveShort": "Save",
+    "share": "Share"
   },
   "signIn": {
     "emailTitle": "Sign in",

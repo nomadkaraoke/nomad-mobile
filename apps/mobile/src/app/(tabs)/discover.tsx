@@ -817,6 +817,7 @@ export default function DiscoverScreen() {
         saved={menuSong ? feedback.loved.has(menuSong.song_key) : false}
         onAddToSetlist={(song) => setSetlistSong(song)}
         onMarkSung={(song) => setSungSong(song)}
+        onOpen={(song) => openSong(song.song_key)}
         disabled={recs.offlineSnapshot}
       />
       <AddToSetlistSheet song={setlistSong} onClose={() => setSetlistSong(null)} />

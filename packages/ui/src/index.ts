@@ -39,3 +39,4 @@ export { useReduceMotion } from './useReduceMotion';
 export { LevelMeter, litBars, type LevelMeterProps } from './LevelMeter';
 export { StepProgress, type StepProgressProps } from './StepProgress';
 export { SONG_ROW_ART, SONG_ROW_MAX_META, SongRow, type SongRowMenu, type SongRowMeta, type SongRowProps } from './SongRow';
+export { ActionTile, MenuRow, type ActionTileProps, type MenuRowProps } from './Actions';
