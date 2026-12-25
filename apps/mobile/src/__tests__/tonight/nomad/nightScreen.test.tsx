@@ -1,6 +1,6 @@
 import * as kjbox from '@nomad/api-kjbox';
 import { CancelledError } from '@tanstack/react-query';
-import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 import { Linking } from 'react-native';
 
 import { useAuth } from '../../../auth/store';
@@ -264,4 +264,146 @@ it('dismissing a host-removed song hides it for the rest of the night', async ()
   show();
   await screen.findByTestId('tonight-song-r10');
   expect(screen.queryByTestId('tonight-song-r9')).toBeNull();
+});
+
+describe('night home layout (Phase 7)', () => {
+  /** The order the listed testIDs come in, reading the rendered tree top to bottom. */
+  const orderOf = (ids: string[]) => {
+    const seen = screen.UNSAFE_root.findAll((n) => typeof n.props.testID === 'string').map((n) => n.props.testID as string);
+    return [...ids].sort((a, b) => seen.indexOf(a) - seen.indexOf(b));
+  };
+
+  it('reads: status hero, now on stage, Your songs, the rotation, then options, sung and venue', async () => {
+    api.getMe.mockResolvedValue(
+      me({
+        songs: [song({ request: { song_title: 'Starlight' }, estimate: at(4, 900) })],
+        sung_tonight: [song({ performed: true, request: { song_title: 'Earlier' } })],
+      }),
+    );
+    api.getNight.mockResolvedValue(nightOpen({ footer_message: 'Be kind' }));
+    show();
+    await screen.findByTestId('tonight-venue');
+    await screen.findByTestId('tonight-rotation-502');
+    const ids = ['tonight-status-tile', 'tonight-stage-tile', 'tonight-your-songs', 'tonight-rotation', 'tonight-rotation-502', 'tonight-my-night', 'tonight-sung', 'tonight-venue'];
+    expect(orderOf(ids)).toEqual(ids);
+  });
+
+  it('the hero and the first row do not repeat each other: the row has the title, the hero the status', async () => {
+    const first = song({ request: { song_title: 'Starlight', linked_entry_id: 77 }, estimate: at(4, 900) });
+    const second = song({ request: { song_title: 'Uprising' }, estimate: at(9, 2400) });
+    api.getMe.mockResolvedValue(me({ songs: [first, second], next: { entry_id: 77, position: 4, eta_s: 900, range_low_s: 0, range_high_s: 1200 } }));
+    show();
+    expect(await screen.findByTestId('tonight-status-place')).toHaveTextContent('#4');
+    expect(screen.getByTestId('tonight-status-wait')).toHaveTextContent('about 15 min');
+    expect(screen.queryByTestId('tonight-status-song')).toBeNull();
+    expect(screen.getAllByText(by('Starlight'))).toHaveLength(1);
+    expect(screen.queryByTestId(`tonight-song-status-r${first.request.id}`)).toBeNull();
+    expect(screen.queryByText(/#4 in line/)).toBeNull();
+    expect(screen.getByTestId(`tonight-song-status-r${second.request.id}`)).toHaveTextContent(/#9 in line/);
+  });
+
+  it('a make-it keeps its own longer status under the hero', async () => {
+    const making = song({ make: 'review', gen_job_id: 'j1', request: { song_title: 'Starlight', source_type: 'make', linked_entry_id: null } });
+    api.getMe.mockResolvedValue(me({ songs: [making], next: null }));
+    show();
+    expect(await screen.findByTestId('tonight-status-making')).toBeTruthy();
+    expect(screen.getByTestId(`tonight-song-status-r${making.request.id}`)).toHaveTextContent(/lyrics sync review/);
+    expect(screen.getByTestId('tonight-status-song')).toHaveTextContent(by('Starlight'));
+  });
+
+  it('"Request a song" is pinned under the list (not in it), and hidden while reordering or read-only', async () => {
+    const onRequest = jest.fn();
+    api.getMe.mockResolvedValue(me({ songs: [song({ estimate: at(3) }), song({ estimate: at(5) })] }));
+    renderTonight(<NightScreen night={night} focused onRequest={onRequest} />);
+    const request = await screen.findByTestId('tonight-request');
+    const list = screen.getByTestId('tonight-night-list');
+    let n: { parent: unknown } | null = request as unknown as { parent: unknown };
+    let inList = false;
+    while (n) {
+      if (n === (list as unknown)) inList = true;
+      n = n.parent as { parent: unknown } | null;
+    }
+    expect(inList).toBe(false);
+    fireEvent.press(request);
+    expect(onRequest).toHaveBeenCalled();
+
+    fireEvent.press(screen.getByTestId('tonight-reorder'));
+    expect(await screen.findByTestId('tonight-reorder-save')).toBeTruthy();
+    expect(screen.queryByTestId('tonight-request')).toBeNull();
+    fireEvent.press(screen.getByTestId('tonight-reorder-cancel'));
+    expect(await screen.findByTestId('tonight-request')).toBeTruthy();
+  });
+
+  it('no pinned Request while the box is unreachable or requests are paused', async () => {
+    nightPoll.meMs = 30;
+    api.getMe.mockResolvedValueOnce(me({ songs: [song({ estimate: at(4) })] }));
+    api.getMe.mockRejectedValue(unreachable());
+    show();
+    expect(await screen.findByTestId('tonight-unreachable')).toBeTruthy();
+    expect(screen.queryByTestId('tonight-request')).toBeNull();
+  });
+
+  it('the options are flat labelled rows in one group, none of them a primary button', async () => {
+    show();
+    const group = await screen.findByTestId('tonight-my-night');
+    expect(screen.getByText('Your night')).toBeTruthy();
+    for (const id of ['tonight-edit-name', 'tonight-phone-add', 'tonight-friend-open']) {
+      const row = screen.getByTestId(id);
+      expect(row.props.accessibilityRole).toBe('button');
+      expect(row.props.className).not.toContain('bg-primary');
+      expect(row.props.className).toContain('min-h-12');
+    }
+    expect(screen.getByTestId('tonight-phone-add')).toHaveTextContent("Text me when I'm up");
+    expect(screen.getByTestId('tonight-friend-open')).toHaveTextContent('Song for a friend');
+    expect(group).toBeTruthy();
+  });
+
+  it('shows no "Updated" line while the data is fresh, and Refresh sits in the title row', async () => {
+    show();
+    await screen.findByTestId('tonight-your-songs');
+    expect(screen.queryByTestId('tonight-freshness')).toBeNull();
+    const titleRow = within(screen.getByTestId('tonight-title-row'));
+    expect(titleRow.getByTestId('tonight-night-title')).toBeTruthy();
+    const refresh = titleRow.getByTestId('tonight-refresh');
+    api.getMe.mockClear();
+    fireEvent.press(refresh);
+    await waitFor(() => expect(api.getMe).toHaveBeenCalled());
+  });
+});
+
+describe('keep the screen awake near the turn (never all night)', () => {
+  const awake = jest.requireMock<{ activateKeepAwakeAsync: jest.Mock; deactivateKeepAwake: jest.Mock }>('expo-keep-awake');
+  const far = () => me({ songs: [song({ estimate: at(8, 2400) })], next: { entry_id: 1, position: 8, eta_s: 2400, range_low_s: 0, range_high_s: 3000 } });
+  const near = (position = 3) => me({ songs: [song({ estimate: at(position, 300) })], next: { entry_id: 1, position, eta_s: 300, range_low_s: 0, range_high_s: 600 } });
+
+  it('stays off further back in line', async () => {
+    api.getMe.mockResolvedValue(far());
+    show();
+    await screen.findByTestId('tonight-status-tile');
+    await sleep(20);
+    expect(awake.activateKeepAwakeAsync).not.toHaveBeenCalled();
+  });
+
+  it('turns on at 3 or fewer from the mic while the tab is focused, and lets go when it loses focus', async () => {
+    api.getMe.mockResolvedValue(near(3));
+    const view = show();
+    await screen.findByTestId('tonight-status-tile');
+    await waitFor(() => expect(awake.activateKeepAwakeAsync).toHaveBeenCalledTimes(1));
+    expect(awake.deactivateKeepAwake).not.toHaveBeenCalled();
+    view.rerender(<NightScreen night={night} focused={false} />);
+    await waitFor(() => expect(awake.deactivateKeepAwake).toHaveBeenCalledTimes(1));
+    expect(awake.activateKeepAwakeAsync.mock.calls[0]![0]).toBe(awake.deactivateKeepAwake.mock.calls[0]![0]);
+  });
+
+  it('on stage counts; an unfocused tab never holds the screen', async () => {
+    api.getMe.mockResolvedValue(me({ songs: [song({ estimate: at(1, 0, true) })] }));
+    const view = show(false);
+    await screen.findByTestId('tonight-status-tile');
+    await sleep(20);
+    expect(awake.activateKeepAwakeAsync).not.toHaveBeenCalled();
+    view.rerender(<NightScreen night={night} focused />);
+    await waitFor(() => expect(awake.activateKeepAwakeAsync).toHaveBeenCalledTimes(1));
+    view.unmount();
+    await waitFor(() => expect(awake.deactivateKeepAwake).toHaveBeenCalledTimes(1));
+  });
 });

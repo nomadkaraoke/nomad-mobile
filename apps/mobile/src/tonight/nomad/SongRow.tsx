@@ -27,6 +27,8 @@ export type SongRowProps = SongRowActions & {
   onDismiss?: (song: Song) => void;
   /** Someone is singing now: place 2 is "right after this song" (the status tile's wording, turnSummary). */
   someoneOnStage?: boolean;
+  /** The hero above already says this row's status (it is the singer's next song): don't say it twice. */
+  hideStatus?: boolean;
 };
 
 function RowButton({ testID, label, onPress, tone = 'default' }: { testID: string; label: string; onPress: () => void; tone?: 'default' | 'primary' }) {
@@ -36,9 +38,10 @@ function RowButton({ testID, label, onPress, tone = 'default' }: { testID: strin
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={onPress}
-      className={`min-h-11 justify-center rounded-md px-3 ${tone === 'primary' ? 'bg-primary' : 'border border-border'}`}
+      // The row's own next step is the stronger neutral: pink is the screen's one Request a song.
+      className={`min-h-11 justify-center rounded-md px-3 ${tone === 'primary' ? 'border border-border-strong bg-surface-raised' : 'border border-border'}`}
     >
-      <Text className={tone === 'primary' ? 'font-bold text-primary-fg' : 'font-semibold'}>{label}</Text>
+      <Text className={tone === 'primary' ? 'font-bold' : 'font-semibold'}>{label}</Text>
     </Tappable>
   );
 }
@@ -46,7 +49,7 @@ function RowButton({ testID, label, onPress, tone = 'default' }: { testID: strin
 const REVIEWABLE = new Set(['review', 'review_self', 'review_host']);
 
 /** One Your-songs row (spec §4.1 Your songs + Make-its, A.3, A.50–A.54, A.70, A.75). */
-export function SongRow({ song, readOnly, onDismiss, someoneOnStage, ...actions }: SongRowProps) {
+export function SongRow({ song, readOnly, onDismiss, someoneOnStage, hideStatus, ...actions }: SongRowProps) {
   const t = useTranslations('tonight.night');
   const key = songKey(song);
   const { title, artist } = songParts(song.request);
@@ -130,9 +133,11 @@ export function SongRow({ song, readOnly, onDismiss, someoneOnStage, ...actions 
         </Text>
       ) : null}
       {withLine ? <Text variant="muted">{withLine}</Text> : null}
-      <Text testID={`tonight-song-status-${key}`} className={onStage ? 'font-bold text-success' : ''}>
-        {status}
-      </Text>
+      {hideStatus ? null : (
+        <Text testID={`tonight-song-status-${key}`} className={onStage ? 'font-bold text-success' : ''}>
+          {status}
+        </Text>
+      )}
       {quick && live && !song.performed ? <Text variant="muted">{quick}</Text> : null}
       <ConsentToggle song={song} />
       {shown.length ? (

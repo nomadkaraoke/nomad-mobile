@@ -16,8 +16,18 @@ describe('StatusTile', () => {
 
     rerender(<StatusTile me={withNext(4, 5280)} now={nowResult()} />);
     expect(screen.queryByTestId('tonight-status-urgent')).toBeNull();
-    // Waits read "1h 28m" (A.47).
-    expect(screen.getByTestId('tonight-status-summary')).toHaveTextContent('#4 in line · about 1h 28m');
+    // The place and the wait are the hero's large type; waits read "1h 28m" (A.47).
+    expect(screen.getByTestId('tonight-status-place')).toHaveTextContent('#4');
+    expect(screen.getByTestId('tonight-status-place').props.className).toContain('text-display');
+    expect(screen.getByTestId('tonight-status-wait')).toHaveTextContent('about 1h 28m');
+    // A screen reader (and E2E) gets it as one sentence.
+    expect(screen.getByTestId('tonight-status-summary').props.accessibilityLabel).toBe('#4 in line · about 1h 28m');
+  });
+
+  it('showSong={false} leaves the title to the row below (it is on screen once)', () => {
+    renderTonight(<StatusTile me={withNext(4, 5280)} now={nowResult()} showSong={false} />);
+    expect(screen.queryByTestId('tonight-status-song')).toBeNull();
+    expect(screen.getByTestId('tonight-status-place')).toHaveTextContent('#4');
   });
 
   it('says so when the singer is on stage, without the "Nearly your turn" pill (UX review: it is their turn)', () => {
@@ -25,6 +35,8 @@ describe('StatusTile', () => {
     renderTonight(<StatusTile me={me({ songs: [s] })} />);
     expect(screen.queryByTestId('tonight-status-urgent')).toBeNull();
     expect(screen.getByTestId('tonight-status-summary')).toHaveTextContent("You're up. Head to the stage!");
+    expect(screen.getByTestId('tonight-status-summary').props.className).toContain('text-title');
+    expect(screen.queryByTestId('tonight-status-place')).toBeNull();
     expect(screen.getByTestId('tonight-status-onStage')).toBeTruthy();
   });
 
@@ -44,7 +56,8 @@ describe('StatusTile', () => {
     );
     expect(screen.getByTestId('tonight-status-song')).toHaveTextContent(by('Mine'));
     expect(screen.getByText('Your next song (of 2)')).toBeTruthy();
-    expect(screen.getByTestId('tonight-status-summary')).toHaveTextContent('#5 in line · about 20 min');
+    expect(screen.getByTestId('tonight-status-place')).toHaveTextContent('#5');
+    expect(screen.getByTestId('tonight-status-wait')).toHaveTextContent('about 20 min');
   });
 
   it('shows "waiting for the host" for a pending song with no place yet, and nothing without live songs', () => {

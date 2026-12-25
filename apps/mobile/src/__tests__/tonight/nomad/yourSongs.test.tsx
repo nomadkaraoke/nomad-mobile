@@ -94,17 +94,25 @@ describe('row actions (ruling E4-R4: placeholders wired by E5–E7, shown only w
     expect(screen.queryByTestId('tonight-reorder')).toBeNull();
   });
 
-  it('request and reorder buttons call their props (reorder only with two or more songs)', () => {
-    const onRequest = jest.fn();
+  it('the reorder button calls its prop (only with two or more songs); Request a song is the night screen\'s pinned button, not a row here', () => {
     const onReorder = jest.fn();
-    const { rerender } = renderTonight(<YourSongs songs={[song()]} onRequest={onRequest} onReorder={onReorder} />);
+    const { rerender } = renderTonight(<YourSongs songs={[song()]} onReorder={onReorder} />);
     expect(screen.queryByTestId('tonight-reorder')).toBeNull();
-    fireEvent.press(screen.getByTestId('tonight-request'));
-    expect(onRequest).toHaveBeenCalled();
-    rerender(<YourSongs songs={[song({ estimate: at(3) }), song({ estimate: at(5) })]} onRequest={onRequest} onReorder={onReorder} />);
+    expect(screen.queryByTestId('tonight-request')).toBeNull();
+    rerender(<YourSongs songs={[song({ estimate: at(3) }), song({ estimate: at(5) })]} onReorder={onReorder} />);
     fireEvent.press(screen.getByTestId('tonight-reorder'));
     expect(onReorder).toHaveBeenCalled();
   });
+});
+
+it('the hero\'s row drops its status line and keeps its title and actions; other rows keep theirs', () => {
+  const first = song({ estimate: at(4, 600) });
+  const second = song({ estimate: at(9, 1800) });
+  renderTonight(<YourSongs songs={[first, second]} heroKey={`r${first.request.id}`} />);
+  expect(screen.getByTestId(`tonight-song-title-r${first.request.id}`)).toBeTruthy();
+  expect(screen.queryByTestId(`tonight-song-status-r${first.request.id}`)).toBeNull();
+  expect(screen.getByTestId(`tonight-song-cancel-r${first.request.id}`)).toBeTruthy();
+  expect(screen.getByTestId(`tonight-song-status-r${second.request.id}`)).toBeTruthy();
 });
 
 it('place 2 reads "right after this song" while someone is on stage, as the status tile does', () => {

@@ -15,24 +15,37 @@ export type YourSongsProps = SongRowActions & {
   someoneOnStage?: boolean;
   readOnly?: boolean;
   onDismiss?: (song: Song) => void;
-  /** E5: open the request flow. */
-  onRequest?: () => void;
+  /** The row the hero above already speaks for (its status line is dropped), by `songKey`. */
+  heroKey?: string | null;
   /** E6: enter reorder mode (shown with two or more songs). */
   onReorder?: () => void;
 };
 
-/** Your songs (spec §4.1): own, friend, host- and partner-added rows in the box's queue order. */
-export function YourSongs({ songs, readOnly, onDismiss, onRequest, onReorder, someoneOnStage, ...actions }: YourSongsProps) {
+/**
+ * Your songs (spec §4.1): own, friend, host- and partner-added rows in the box's queue order. "Request a song" is
+ * the night screen's pinned button, not a row here.
+ */
+export function YourSongs({ songs, readOnly, onDismiss, heroKey, onReorder, someoneOnStage, ...actions }: YourSongsProps) {
   const t = useTranslations('tonight.night');
   return (
     <View testID="tonight-your-songs" className="gap-2">
-      <Text className="text-lg font-bold">{t('songs.title')}</Text>
+      <Text variant="subtitle">{t('songs.title')}</Text>
       {songs.length === 0 ? (
         <Text testID="tonight-songs-empty" variant="muted">
           {t('songs.empty')}
         </Text>
       ) : (
-        songs.map((s) => <SongRow key={songKey(s)} song={s} readOnly={readOnly} onDismiss={onDismiss} someoneOnStage={someoneOnStage} {...actions} />)
+        songs.map((s) => (
+          <SongRow
+            key={songKey(s)}
+            song={s}
+            readOnly={readOnly}
+            onDismiss={onDismiss}
+            someoneOnStage={someoneOnStage}
+            hideStatus={heroKey === songKey(s)}
+            {...actions}
+          />
+        ))
       )}
       {/* Photo consent is asked here, once a song of the singer's own is in (it was on the confirm step). */}
       <NightConsentCard songs={songs} />
@@ -41,7 +54,6 @@ export function YourSongs({ songs, readOnly, onDismiss, onRequest, onReorder, so
       {!readOnly && reorderable(songs).length > 1 ? (
         <Button testID="tonight-reorder" variant="secondary" label={t('songs.reorder')} onPress={() => onReorder?.()} />
       ) : null}
-      {!readOnly ? <Button testID="tonight-request" label={t('songs.request')} onPress={() => onRequest?.()} /> : null}
     </View>
   );
 }

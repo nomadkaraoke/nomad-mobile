@@ -1,6 +1,6 @@
 import type { RotationEntry, Song } from '@nomad/api-kjbox';
 import { useTranslations } from '@nomad/i18n';
-import { Button, List, Screen, Text } from '@nomad/ui';
+import { Button, List, Screen, Text, useToastLift } from '@nomad/ui';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Linking, View } from 'react-native';
 
@@ -17,14 +17,15 @@ import { useNightStore, type NomadNight } from '../nightStore';
 import { PreviewSheet } from '../preview/PreviewSheet';
 import { usePreviewStore, type PreviewTarget } from '../preview/previewStore';
 import { useEditingStore } from './editingStore';
-import { Freshness, useTick } from './Freshness';
-import { entryIdOf, isLive, songKey, songParts } from './model';
+import { RefreshButton, StaleLine, useTick } from './Freshness';
+import { entryIdOf, isLive, nextSong, songKey, songParts, turnSummary } from './model';
 import {
   isNightOver,
   isNotOpen,
   isUnreachable,
   nightGone,
   nightPaused,
+  useAppForeground,
   useMe,
   useNightInfo,
   useNow,
@@ -33,10 +34,11 @@ import {
 } from './queries';
 import { RotationHeader, RotationRow, visibleRotation } from './RotationList';
 import type { SongRowActions } from './SongRow';
-import { StageTile, StatusTile } from './StatusTile';
+import { heroCoversRow, StageTile, StatusTile } from './StatusTile';
 import { SungTonight } from './SungTonight';
 import { TurnBanner } from './TurnBanner';
 import { Unreachable } from './Unreachable';
+import { useKeepAwakeNearTurn } from './useKeepAwakeNearTurn';
 import { useTurnAlerts } from './useTurnAlerts';
 import { VenueInfo } from './VenueInfo';
 import { YourSongs } from './YourSongs';
@@ -67,8 +69,13 @@ function loadDismissed(key: string): Set<string> {
   }
 }
 
+/** Space between the pinned Request button and a toast above it (the screen's own bottom padding). */
+const FOOTER_GAP = 16;
+
 /**
- * The Nomad-night home (spec §4.1): status tile, Your songs, sung tonight, now on stage, the rotation and venue info.
+ * The Nomad-night home (spec §4.1), in the order a singer asks about it: the status hero ("when am I up?"), who is on
+ * stage, Your songs, the rotation, then Your night options, what's been sung and venue info. "Request a song" is
+ * pinned above the tab bar (hidden while reordering or read-only).
  * Paints cached data first and refreshes in place; polls only while visible; ends the night on night_changed or a
  * code that stopped working (rulings E4-R1, E4-R6); while requests are paused, keeps the night with the host's
  * message and watches GET /night every 60 s; keeps the last-known songs read-only when the box is unreachable (E4-R2).
@@ -160,7 +167,11 @@ export function NightScreen({ night, focused, onRequest, onReorder, onPreviewEnt
   const sheetOpen = useEditingStore((s) => s.sheets > 0);
   const [manual, setManual] = useState<SurveyTarget | null>(null);
   const auto = useSurveyTrigger(me.data?.sung_tonight, focused && !editing && !sheetOpen && !manual, night.nightId);
-  const survey = manual ?? auto;
+  // The automatic survey stays on its song until it closes: its first tap saves at once, which marks the song
+  // surveyed and would otherwise swap the open sheet to the next song (state adjusted during render).
+  const [latched, setLatched] = useState<SurveyTarget | null>(null);
+  if (auto && !latched && !manual) setLatched(auto);
+  const survey = manual ?? latched;
   const previous = useLogStore((s) => (survey ? s.entries[survey.entryId]?.survey : undefined));
   const openSurvey = (song: Song) => {
     if (!song.history_id) return;
@@ -169,9 +180,18 @@ export function NightScreen({ night, focused, onRequest, onReorder, onPreviewEnt
     setManual(target);
   };
 
-  // Turn awareness (spec §4.4, ruling E10-R3): haptic + banner at "up next" and "you're on", foreground only.
+  // Turn awareness (spec §4.4, ruling E10-R3): a haptic and one line at "up next", a buzz pattern and the full-screen
+  // takeover at "you're on" (never over the survey), foreground only.
   const someoneOnStage = Boolean(now.data?.now_singing);
-  const turn = useTurnAlerts(me.data, me.dataUpdatedAt, userKey, night.nightId, someoneOnStage);
+  const turn = useTurnAlerts(me.data, me.dataUpdatedAt, userKey, night.nightId, someoneOnStage, survey !== null);
+  // Near the turn (3 or fewer from the mic, or on stage) the screen stays on while this tab is in front.
+  const foreground = useAppForeground();
+  const nearTurn = me.data ? turnSummary(me.data, someoneOnStage).urgent && me.data.songs.some((s) => s.owner !== 'friend' && isLive(s)) : false;
+  useKeepAwakeNearTurn(focused && foreground && nearTurn);
+  // The "up next" line lies over the list just under the title row, so nothing moves when it appears.
+  const [titleRowHeight, setTitleRowHeight] = useState(44);
+  // A toast ("Sent: …" with Undo) sits above the pinned Request button, not on it.
+  const [footerHeight, setFooterHeight] = useState(0);
 
   // Previews (spec §4.1 Preview, ruling E10-R1/R2): Your songs ▶, the quick version ▶ and rotation ▶ open the sheet.
   const preview = (target: Omit<PreviewTarget, 'owner'>) =>
@@ -198,14 +218,17 @@ export function NightScreen({ night, focused, onRequest, onReorder, onPreviewEnt
   const elapsedS = rotationData ? Math.max(0, Math.floor((tick - rotationData.receivedAt) / 1000)) : 0;
   const entries = useMemo(() => visibleRotation(rotationData?.result.entries ?? []), [rotationData]);
 
-  if (over) return <Screen testID="tonight-night">{null}</Screen>;
-
   const unreachable = isUnreachable(me.error);
   const data = me.data;
   const songs = (data?.songs ?? []).filter((s) => !dismissed.has(songKey(s)) && !hidden.has(songKey(s)));
   const nightInfo = info.data?.open ? info.data : null;
   const closed = pausedInfo;
   const readOnly = unreachable || pausedByError || closed !== null;
+  const showRequest = Boolean(data) && !readOnly && !reordering && !over;
+  useToastLift(footerHeight + FOOTER_GAP, focused && showRequest && footerHeight > 0);
+
+  if (over) return <Screen testID="tonight-night">{null}</Screen>;
+
   const manage = {
     night,
     userKey,
@@ -216,13 +239,24 @@ export function NightScreen({ night, focused, onRequest, onReorder, onPreviewEnt
     notify,
   };
   const hasOwnSongs = songs.some((s) => s.owner === 'me' && isLive(s));
+  // The hero speaks for the singer's next song. When that song is the first row of Your songs, the hero leaves its
+  // title to the row and the row leaves its status to the hero: each is on screen once.
+  const shownMe = data ? { ...data, songs } : null;
+  const heroSong = shownMe ? nextSong(shownMe) : null;
+  const heroKind = shownMe ? turnSummary(shownMe, someoneOnStage).summary.kind : null;
+  const heroIsFirstRow = !reordering && heroSong !== null && songs[0] !== undefined && songKey(songs[0]) === songKey(heroSong);
+  const heroKey = heroIsFirstRow && heroKind && heroCoversRow(heroKind) ? songKey(heroSong) : null;
 
   const header = (
     <View className="gap-4 pb-2">
-      {/* The tab's heading, as on the empty state (UX review: the screen opened on "Updated just now"). */}
-      <Text testID="tonight-night-title" variant="title">
-        {tTonight('title')}
-      </Text>
+      {/* The tab's heading with Refresh beside it (not at the far end: the dev menu's floating button sits there). */}
+      <View testID="tonight-title-row" className="flex-row items-center gap-1" onLayout={(e) => setTitleRowHeight(e.nativeEvent.layout.height)}>
+        <Text testID="tonight-night-title" variant="title">
+          {tTonight('title')}
+        </Text>
+        <RefreshButton onRefresh={() => void refresh()} refreshing={refreshing} disabled={reordering} />
+      </View>
+      {data ? <StaleLine updatedAt={me.dataUpdatedAt} /> : null}
       {unreachable ? <Unreachable hasSongs={songs.length > 0} /> : null}
       {closed ? (
         <View testID="tonight-closed" className="gap-1 rounded-xl border border-border bg-card p-4">
@@ -230,9 +264,10 @@ export function NightScreen({ night, focused, onRequest, onReorder, onPreviewEnt
           {closed.footer_message ? <Text variant="muted">{closed.footer_message}</Text> : null}
         </View>
       ) : null}
-      {data ? (
+      {data && shownMe ? (
         <>
-          <StatusTile me={{ ...data, songs }} now={now.data} />
+          <StatusTile me={shownMe} now={now.data} showSong={heroKey === null} />
+          {now.data ? <StageTile now={now.data} /> : null}
           {!readOnly && data.unlinked_identity_entries > 0 ? (
             <View testID="tonight-unlinked-hint" className="gap-2 rounded-xl border border-border bg-card p-4">
               <Text>{t('unlinked.message')}</Text>
@@ -244,7 +279,6 @@ export function NightScreen({ night, focused, onRequest, onReorder, onPreviewEnt
               />
             </View>
           ) : null}
-          <Freshness updatedAt={me.dataUpdatedAt} onRefresh={() => void refresh()} refreshing={refreshing} disabled={reordering} />
           <NoticeLine notice={notice} />
           {reordering && !readOnly ? (
             <ReorderList
@@ -262,25 +296,14 @@ export function NightScreen({ night, focused, onRequest, onReorder, onPreviewEnt
               readOnly={readOnly}
               onDismiss={dismiss}
               someoneOnStage={someoneOnStage}
-              onRequest={onRequest}
+              heroKey={heroKey}
               onReorder={onReorder ?? (() => setReordering(true))}
               {...actions}
             />
           )}
-          {!readOnly && !reordering ? (
-            <MyNightPanel
-              night={night}
-              userKey={userKey}
-              profile={data.me}
-              hasOwnSongs={hasOwnSongs}
-              tips={Boolean(nightInfo?.features.tips)}
-              notify={notify}
-            />
-          ) : null}
-          <SungTonight songs={data.sung_tonight} onSurvey={openSurvey} />
         </>
       ) : me.isPending ? (
-        // Same size as the status tile, so nothing jumps when the first read lands (A.44).
+        // Same size as the status hero, so nothing jumps when the first read lands (A.44).
         <View testID="tonight-loading" className="h-28 rounded-xl border border-border bg-card" />
       ) : !unreachable && !pausedByError ? (
         <View testID="tonight-error" className="gap-2">
@@ -288,16 +311,32 @@ export function NightScreen({ night, focused, onRequest, onReorder, onPreviewEnt
           <Button testID="tonight-retry" variant="secondary" label={t('retry')} onPress={() => void refresh()} />
         </View>
       ) : null}
-      {now.data ? <StageTile now={now.data} /> : null}
+      {!data && now.data ? <StageTile now={now.data} /> : null}
       {rotationData ? <RotationHeader empty={entries.length === 0} /> : null}
+    </View>
+  );
+
+  // Under the rotation: the options a singer rarely needs, what's been sung, and the venue.
+  const footer = (
+    <View className="gap-4">
+      {data && !readOnly && !reordering ? (
+        <MyNightPanel
+          night={night}
+          userKey={userKey}
+          profile={data.me}
+          hasOwnSongs={hasOwnSongs}
+          tips={Boolean(nightInfo?.features.tips)}
+          notify={notify}
+        />
+      ) : null}
+      {data ? <SungTonight songs={data.sung_tonight} onSurvey={openSurvey} /> : null}
+      {nightInfo ? <VenueInfo night={nightInfo} /> : null}
     </View>
   );
 
   return (
     <ManageProvider value={manage}>
       <Screen testID="tonight-night">
-        {/* Above the list, not in its header: the banner must show however far down the singer has scrolled. */}
-        {turn.alert ? <TurnBanner alert={turn.alert} onDismiss={turn.dismiss} /> : null}
         <List
           testID="tonight-night-list"
           data={entries}
@@ -305,10 +344,23 @@ export function NightScreen({ night, focused, onRequest, onReorder, onPreviewEnt
           renderItem={(e) => <RotationRow entry={e} elapsedS={elapsedS} onPreview={previewEntry} />}
           extraData={elapsedS}
           ListHeaderComponent={header}
-          ListFooterComponent={nightInfo ? <VenueInfo night={nightInfo} /> : undefined}
+          ListFooterComponent={footer}
           refreshing={refreshing}
           onRefresh={reordering ? undefined : () => void refresh()}
         />
+        {/* The night's main action, always in thumb reach: it never scrolls away or moves as songs are added. */}
+        {showRequest ? (
+          <View onLayout={(e) => setFooterHeight(e.nativeEvent.layout.height)}>
+            <Button testID="tonight-request" label={t('songs.request')} onPress={() => onRequest?.()} />
+          </View>
+        ) : null}
+        {/* Over the list, not in it or above it: it shows however far down the singer has scrolled, and nothing
+            shifts under a thumb when it appears. */}
+        {turn.alert && !survey ? (
+          <View testID="tonight-turn-banner-layer" pointerEvents="box-none" className="absolute end-4 start-4" style={{ top: 16 + titleRowHeight + 8 }}>
+            <TurnBanner alert={turn.alert} onDismiss={turn.dismiss} />
+          </View>
+        ) : null}
         <PreviewSheet owner="night" focused={focused} />
         {makeRow.sheet}
         <SurveySheet
@@ -316,7 +368,10 @@ export function NightScreen({ night, focused, onRequest, onReorder, onPreviewEnt
           artist={survey?.artist ?? ''}
           title={survey?.title ?? ''}
           initial={previous ?? undefined}
-          onDone={() => setManual(null)}
+          onDone={() => {
+            setManual(null);
+            setLatched(null);
+          }}
         />
       </Screen>
     </ManageProvider>

@@ -3,6 +3,7 @@ import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import { toast } from '@nomad/ui';
 import { renderRouter } from 'expo-router/testing-library';
+import { Platform } from 'react-native';
 
 import * as tipsRoute from '../../../app/tonight/tips';
 import { useAuth } from '../../../auth/store';
@@ -10,6 +11,7 @@ import { appStorage } from '../../../storage';
 import { sortedSingers } from '../../../tonight/manage/DuetPicker';
 import { consentFields, loadNightConsent, sanitizeInstagram, saveNightConsent } from '../../../tonight/manage/NightConsent';
 import { usePhoneStore } from '../../../tonight/manage/PhoneSheet';
+import { tipsAvailable } from '../../../tonight/manage/tipsAvailable';
 import { useNightStore } from '../../../tonight/nightStore';
 import { nightPoll } from '../../../tonight/nomad/queries';
 import { requestSignature, useRequestStore } from '../../../tonight/request/requestStore';
@@ -187,11 +189,54 @@ describe('duet partners (A.1, A.113, ruling E6-R7)', () => {
   });
 });
 
-it('"Tip the host" (when tips are on) opens the tips route', async () => {
-  api.getTips.mockResolvedValue({ api_version: '1.0', enabled: true, threshold: 0, kj_name: 'Andrew', methods: [] });
-  renderRouter({ ...requestRoutes(), 'tonight/tips': tipsRoute }, { initialUrl: '/tonight' });
-  fireEvent.press(await screen.findByTestId('tonight-tips-open'));
-  expect(await screen.findByTestId('tonight-tips-claim')).toBeTruthy();
+describe('"Tip the host" (Android only in the first release: App Review)', () => {
+  const realOS = Platform.OS;
+  afterEach(() => {
+    Platform.OS = realOS;
+  });
+
+  it('the rule itself', () => {
+    expect(tipsAvailable('android')).toBe(true);
+    expect(tipsAvailable('ios')).toBe(false);
+    Platform.OS = 'ios';
+    expect(tipsAvailable()).toBe(false);
+    Platform.OS = 'android';
+    expect(tipsAvailable()).toBe(true);
+  });
+
+  it('Android: the row (when the host has tips on) opens the tips route', async () => {
+    Platform.OS = 'android';
+    api.getTips.mockResolvedValue({ api_version: '1.0', enabled: true, threshold: 0, kj_name: 'Andrew', methods: [] });
+    renderRouter({ ...requestRoutes(), 'tonight/tips': tipsRoute }, { initialUrl: '/tonight' });
+    fireEvent.press(await screen.findByTestId('tonight-tips-open'));
+    expect(await screen.findByTestId('tonight-tips-claim')).toBeTruthy();
+  });
+
+  it('iOS: no row, and a link to the tips route goes back to Tonight', async () => {
+    Platform.OS = 'ios';
+    api.getTips.mockResolvedValue({ api_version: '1.0', enabled: true, threshold: 0, kj_name: 'Andrew', methods: [] });
+    const first = renderRouter({ ...requestRoutes(), 'tonight/tips': tipsRoute }, { initialUrl: '/tonight' });
+    expect(await screen.findByTestId('tonight-friend-open')).toBeTruthy();
+    await waitFor(() => expect(api.getNight).toHaveBeenCalled());
+    expect(screen.queryByTestId('tonight-tips-open')).toBeNull();
+    first.unmount();
+
+    const { getPathname } = renderRouter({ ...requestRoutes(), 'tonight/tips': tipsRoute }, { initialUrl: '/tonight/tips' });
+    await waitFor(() => expect(getPathname()).toBe('/tonight'));
+    expect(screen.queryByTestId('tonight-tips-claim')).toBeNull();
+    expect(api.getTips).not.toHaveBeenCalled();
+  });
+
+  it('Android: hidden when the host has tips off', async () => {
+    Platform.OS = 'android';
+    api.getNight.mockResolvedValue(
+      nightOpen({ night_id: NIGHT, features: { make: true, simple_mode: false, ask_photo_consent: false, quick_version: true, tips: false } }),
+    );
+    renderRouter(requestRoutes(), { initialUrl: '/tonight' });
+    expect(await screen.findByTestId('tonight-friend-open')).toBeTruthy();
+    await waitFor(() => expect(api.getNight).toHaveBeenCalled());
+    expect(screen.queryByTestId('tonight-tips-open')).toBeNull();
+  });
 });
 
 describe('once-per-night photo consent + Instagram, asked in Your songs (ruling E6-R8, A.92; moved off the confirm step)', () => {

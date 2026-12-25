@@ -363,7 +363,9 @@
         "position": "#{position} in line · about {wait}",
         "making": "Being made for you",
         "pending": "Waiting for the host…",
-        "queued": "In the queue"
+        "queued": "In the queue",
+        "place": "#{position}",
+        "waitAbout": "about {wait}"
       },
       "wait": "{hours, plural, =0 {{minutes} min} other {{hours}h {minutes}m}}",
       "songByArtist": "{title} by {artist}",
@@ -423,8 +425,6 @@
         "preview": "Preview {song}"
       },
       "freshness": {
-        "now": "Updated just now",
-        "seconds": "Updated {count}s ago",
         "minutes": "{count, plural, one {Updated 1 min ago} other {Updated # min ago}}",
         "refresh": "Refresh"
       },
@@ -474,7 +474,9 @@
         "onStageNoSong": "You're on! Head to the stage.",
         "song": "{title} by {artist}",
         "dismiss": "Dismiss this message",
-        "ok": "OK"
+        "ok": "OK",
+        "takeoverTitle": "You're on!",
+        "takeoverHint": "Head to the stage."
       }
     },
     "request": {
@@ -604,7 +606,7 @@
       },
       "notesLabel": "Notes (optional)",
       "notesPlaceholder": "Anything to remember next time?",
-      "save": "Save",
+      "done": "Done",
       "skip": "Not now"
     },
     "ideas": {
@@ -647,7 +649,6 @@
       "friend": {
         "banner": "Picking a song for {name}",
         "cancel": "Cancel: it's for me",
-        "open": "🎤 Song for a friend",
         "title": "Song for a friend",
         "nameLabel": "Your friend's name",
         "hint": "The song goes in under your friend's name. You can still cancel it or move it from your phone.",
@@ -681,7 +682,6 @@
         "required": "Type your name first."
       },
       "phone": {
-        "add": "📱 Text me when I'm up",
         "title": "Text me when I'm up",
         "label": "Mobile number",
         "example": "For example: {example}",
@@ -706,7 +706,6 @@
       "tips": {
         "methodPage": "Tip by card, Venmo, Cash App and more",
         "methodCard": "Card",
-        "open": "💜 Tip the host",
         "title": "Tip the host",
         "sub": "Tips go straight to your host and help keep the show going.",
         "perk": "Tip {amount} or more and the host moves your next song up a little.",
@@ -748,6 +747,9 @@
         "no": "Not now",
         "chosen": "You'll sing the quick version of {title}.",
         "reviewNotReady": "{title} isn't ready to review yet. Try again in a minute."
+      },
+      "options": {
+        "title": "Your night"
       }
     },
     "make": {

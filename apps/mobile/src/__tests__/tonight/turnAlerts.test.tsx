@@ -1,14 +1,15 @@
 import * as kjbox from '@nomad/api-kjbox';
-import { act, fireEvent, renderHook, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, renderHook, screen, waitFor, within } from '@testing-library/react-native';
 import * as Haptics from 'expo-haptics';
-import { AppState, type AppStateStatus } from 'react-native';
+import { AccessibilityInfo, AppState, type AppStateStatus } from 'react-native';
 
 import { useAuth } from '../../auth/store';
 import { appStorage } from '../../storage';
 import { useNightStore, type NomadNight } from '../../tonight/nightStore';
 import { NightScreen } from '../../tonight/nomad/NightScreen';
 import { nightPoll } from '../../tonight/nomad/queries';
-import { turnAlertTiming, turnOf, useTurnAlerts } from '../../tonight/nomad/useTurnAlerts';
+import { TurnTakeoverHost } from '../../tonight/nomad/TurnTakeover';
+import { turnAlertTiming, turnOf, useTurnAlerts, useTurnStore } from '../../tonight/nomad/useTurnAlerts';
 import { at, me, nightOpen, nowResult, renderTonight, rotationResult, song } from '../../test-utils/tonightFixtures';
 
 jest.mock('@nomad/api-kjbox', () => ({
@@ -40,7 +41,8 @@ beforeEach(() => {
   jest.clearAllMocks();
   appStorage.clearAll();
   (AppState as { currentState: AppStateStatus }).currentState = 'active';
-  turnAlertTiming.bannerMs = 10_000;
+  Object.assign(turnAlertTiming, { bannerMs: 10_000, buzzes: 3, buzzGapMs: 450 });
+  useTurnStore.setState({ banner: null, takeover: null, held: false, name: null });
 });
 
 type Props = { m: kjbox.MeResult | undefined; at?: number };
@@ -65,11 +67,16 @@ describe('useTurnAlerts', () => {
 
     rerender({ m: me({ songs: [mine(501, 'Starlight', at(1, 0, true))], next: null }) });
     expect(haptic).toHaveBeenCalledTimes(2);
-    expect(result.current.alert?.state).toBe('now_singing');
+    // "You're on" is the takeover, not the one-line banner.
+    expect(result.current.takeover).toEqual({ state: 'now_singing', title: 'Starlight', artist: 'Muse' });
+    expect(result.current.alert).toBeNull();
 
     // Back to "up next" for the same entry (a host shuffle) doesn't alert twice.
     rerender({ m: me({ songs: [mine(501, 'Starlight', at(1))], next: next(1) }) });
     expect(haptic).toHaveBeenCalledTimes(2);
+
+    // No longer on stage: the takeover goes with the state.
+    expect(result.current.takeover).toBeNull();
 
     // The next song (another entry) alerts again.
     rerender({ m: me({ songs: [mine(777, 'Uprising', at(1))], next: next(1, 777) }) });
@@ -138,6 +145,21 @@ describe('useTurnAlerts', () => {
     await waitFor(() => expect(result.current.alert === null).toBe(true));
   });
 
+  it('"you\'re on" buzzes three times, "up next" once; the takeover stays until OK', async () => {
+    Object.assign(turnAlertTiming, { buzzGapMs: 20 });
+    const { result } = hook(me({ songs: [mine(501, 'Starlight', at(1, 0, true))], next: null }));
+    expect(haptic).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(haptic).toHaveBeenCalledTimes(3));
+    await act(() => new Promise<void>((r) => setTimeout(r, 80)));
+    expect(haptic).toHaveBeenCalledTimes(3);
+    // Unlike the banner, it does not time out.
+    turnAlertTiming.bannerMs = 10;
+    await act(() => new Promise<void>((r) => setTimeout(r, 40)));
+    expect(result.current.takeover?.state).toBe('now_singing');
+    act(() => result.current.dismissTakeover());
+    expect(result.current.takeover).toBeNull();
+  });
+
   it('a haptics failure never breaks the alert', () => {
     haptic.mockRejectedValueOnce(new Error('no engine'));
     const { result } = hook(me({ songs: [mine()], next: next(1) }));
@@ -167,7 +189,7 @@ describe('night screen banner', () => {
     await waitFor(() => expect(screen.queryByTestId('tonight-turn-banner') === null).toBe(true));
   });
 
-  it('the banner stays on screen above the list, not inside it (it never scrolls away; UX review)', async () => {
+  it('the banner stays on screen, not inside the list (it never scrolls away; UX review)', async () => {
     api.getMe.mockResolvedValue(me({ songs: [mine()], next: next(1) }));
     renderTonight(<NightScreen night={night} focused />);
     const banner = await screen.findByTestId('tonight-turn-banner');
@@ -179,6 +201,61 @@ describe('night screen banner', () => {
       n = n.parent as { parent: unknown } | null;
     }
     expect(inList).toBe(false);
+  });
+
+  it('the banner lies over the screen and takes no room in the layout (nothing moves when it appears)', async () => {
+    api.getMe.mockResolvedValue(me({ songs: [mine()], next: next(1) }));
+    renderTonight(<NightScreen night={night} focused />);
+    await screen.findByTestId('tonight-turn-banner');
+    const layer = screen.getByTestId('tonight-turn-banner-layer');
+    expect(layer.props.className).toContain('absolute');
+    expect(within(layer).getByTestId('tonight-turn-banner')).toBeTruthy();
+  });
+
+  it('"You\'re on" takes the whole screen with the song and the name, is announced, and stays until OK', async () => {
+    const announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => {});
+    api.getMe.mockResolvedValue(me({ me: { name: 'Sam', phone: null, photo_consent: null, instagram: null }, songs: [mine(501, 'Starlight', at(1, 0, true))], next: null }));
+    renderTonight(
+      <>
+        <NightScreen night={night} focused />
+        <TurnTakeoverHost />
+      </>,
+    );
+    const takeover = await screen.findByTestId('tonight-takeover');
+    expect(takeover.props.accessibilityRole).toBe('alert');
+    expect(takeover.props.accessibilityViewIsModal).toBe(true);
+    expect(takeover.props.className).toContain('absolute inset-0');
+    expect(screen.getByTestId('tonight-takeover-title')).toHaveTextContent("You're on!");
+    expect(screen.getByTestId('tonight-takeover-song')).toHaveTextContent('Starlight');
+    expect(screen.getByTestId('tonight-takeover-name')).toHaveTextContent(/Singing as .*Sam/);
+    expect(announce).toHaveBeenCalledWith(expect.stringMatching(/You're on! Time to sing .*Starlight/));
+    // Not the one-line banner, and not a Modal.
+    expect(screen.queryByTestId('tonight-turn-banner', { includeHiddenElements: true })).toBeNull();
+    await act(() => new Promise<void>((r) => setTimeout(r, 60)));
+    expect(screen.getByTestId('tonight-takeover')).toBeTruthy();
+    fireEvent.press(screen.getByTestId('tonight-takeover-ok'));
+    expect(screen.queryByTestId('tonight-takeover')).toBeNull();
+    announce.mockRestore();
+  });
+
+  it('the takeover goes when the singer is no longer on stage, and never shows while the survey is open', async () => {
+    api.getMe.mockResolvedValue(me({ songs: [mine(501, 'Starlight', at(1, 0, true))], next: null }));
+    const view = renderTonight(
+      <>
+        <NightScreen night={night} focused />
+        <TurnTakeoverHost />
+      </>,
+    );
+    expect(await screen.findByTestId('tonight-takeover')).toBeTruthy();
+    act(() => useTurnStore.setState({ held: true }));
+    expect(screen.queryByTestId('tonight-takeover')).toBeNull();
+    act(() => useTurnStore.setState({ held: false }));
+    expect(screen.getByTestId('tonight-takeover')).toBeTruthy();
+    // The song ends: /me no longer has the singer on stage.
+    api.getMe.mockResolvedValue(me({ songs: [] }));
+    await act(async () => view.client.invalidateQueries());
+    // (A generous wait: with every suite running in parallel the refetched /me took over a second to reach the screen.)
+    await waitFor(() => expect(screen.queryByTestId('tonight-takeover')).toBeNull(), { timeout: 5000 });
   });
 
   it('no banner while further back in line', async () => {

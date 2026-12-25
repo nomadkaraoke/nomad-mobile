@@ -33,6 +33,6 @@ export {
   type StateAction,
   type StateIcon,
 } from './States';
-export { TOAST_MS, toast, ToastHost, useToast, useToastBottomOffset, type ToastAction, type ToastOptions } from './Toast';
+export { TOAST_MS, toast, ToastHost, useToast, useToastBottomOffset, useToastLift, type ToastAction, type ToastOptions } from './Toast';
 export { announce, useAnnounce, type AnnounceOptions } from './useAnnounce';
 export { useReduceMotion } from './useReduceMotion';

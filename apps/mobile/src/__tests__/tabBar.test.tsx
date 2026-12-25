@@ -125,6 +125,7 @@ describe('Tonight badge', () => {
 
   it('says "on stage" while the singer is singing', async () => {
     await openTonight({ songs: [song({ request: { id: 1, song_title: 'Hello' }, estimate: at(1, 0, true) })] });
+    fireEvent.press(await screen.findByTestId('tonight-takeover-ok'));
     await waitFor(() => expect(label('tonight')).toMatch(/^Tonight, You're on stage/));
   });
 
@@ -137,6 +138,8 @@ describe('Tonight badge', () => {
 
   it('drops the badge once the last answer is too old to trust (the tab only polls while it is showing)', async () => {
     await openTonight({ songs: [song({ request: { id: 1, song_title: 'Hello' }, estimate: at(1, 0, true) })] });
+    // "You're on" covers the tabs until OK.
+    fireEvent.press(await screen.findByTestId('tonight-takeover-ok'));
     await waitFor(() => expect(label('tonight')).toMatch(/on stage/));
     fireEvent.press(screen.getByTestId('tab-discover'));
     await act(() => jest.advanceTimersByTimeAsync(TONIGHT_BADGE_FRESH_MS + 1000));

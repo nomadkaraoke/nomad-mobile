@@ -2,7 +2,7 @@ import { act, fireEvent, render, renderHook, screen } from '@testing-library/rea
 import { AccessibilityInfo, Platform, StyleSheet } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 
-import { toast, TOAST_MS, ToastHost, useToast, useToastBottomOffset } from '../Toast';
+import { toast, TOAST_MS, ToastHost, useToast, useToastBottomOffset, useToastLift } from '../Toast';
 import { announce, useAnnounce } from '../useAnnounce';
 
 let announced: jest.SpyInstance;
@@ -16,6 +16,7 @@ beforeEach(() => {
 afterEach(() => {
   act(() => toast.hide());
   toast.setBottomOffset(0);
+  toast.setLift(0);
   jest.useRealTimers();
   jest.restoreAllMocks();
 });
@@ -117,6 +118,31 @@ it('sits on the raised surface, above the safe area and the tab bar', () => {
     </SafeAreaInsetsContext.Provider>,
   );
   expect(bottom()).toBe(34 + 8);
+});
+
+it('a screen with a pinned footer lifts the toast above it, on top of the tab bar offset, only while active', () => {
+  const insets = { top: 0, left: 0, right: 0, bottom: 34 };
+  function Page({ footer, active }: { footer: number; active: boolean }) {
+    useToastBottomOffset(49);
+    useToastLift(footer, active);
+    return null;
+  }
+  const tree = (footer: number, active: boolean) => (
+    <SafeAreaInsetsContext.Provider value={insets}>
+      <Page footer={footer} active={active} />
+      <ToastHost />
+    </SafeAreaInsetsContext.Provider>
+  );
+  const { rerender, unmount } = render(tree(64, true));
+  show({ message: 'Sent: Hello' });
+  const bottom = () => StyleSheet.flatten(screen.getByTestId('toast').parent!.parent!.props.style).bottom;
+  expect(bottom()).toBe(34 + 49 + 64 + 8);
+  rerender(tree(64, false));
+  expect(bottom()).toBe(34 + 49 + 8);
+  rerender(tree(80, true));
+  expect(bottom()).toBe(34 + 49 + 80 + 8);
+  unmount();
+  toast.setBottomOffset(0);
 });
 
 it('lets touches through around the bar', () => {

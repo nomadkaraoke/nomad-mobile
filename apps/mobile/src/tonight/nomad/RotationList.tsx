@@ -13,7 +13,7 @@ export function RotationHeader({ empty }: { empty: boolean }) {
   const t = useTranslations('tonight.night');
   return (
     <View testID="tonight-rotation" className="gap-1 pt-2">
-      <Text className="text-lg font-bold">{t('rotation.title')}</Text>
+      <Text variant="subtitle">{t('rotation.title')}</Text>
       <Text variant="muted">{t('rotation.caveat')}</Text>
       {empty ? (
         <Text testID="tonight-rotation-empty" variant="muted">
