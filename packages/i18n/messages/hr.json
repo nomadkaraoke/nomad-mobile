@@ -69,14 +69,19 @@
     "retry": "Pokušaj ponovno",
     "loading": "Učitavam…",
     "cancel": "Odustani",
-    "continue": "Nastavi"
+    "continue": "Nastavi",
+    "dismiss": "Odbaci"
   },
   "find": {
     "karaokeVersions": "{count, plural, =0 {Još nema karaoke verzija} one {# karaoke verzija} few {# karaoke verzije} other {# karaoke verzija}}",
     "makeAnySong": "Ne možeš pronaći? Stvori bilo koju pjesmu",
-    "noResults": "Nije pronađena nijedna pjesma za „{query}”.",
+    "noResults": "Nema pronađenih pjesama za „{query}”",
     "popularHeading": "Popularno za karaoke",
-    "searchPlaceholder": "Pretraži pjesme ili izvođače"
+    "searchPlaceholder": "Pretraži pjesme ili izvođače",
+    "clearSearch": "Očisti pretragu",
+    "describeIt": "Opiši je",
+    "noResultsLibrary": "Pretražene su samo pjesme iz biblioteke {library}.",
+    "searchAllLibraries": "Pretraži sve biblioteke"
   },
   "signIn": {
     "codeHelp": "Poslali smo šesteroznamenkasti kod na {email}.",
@@ -157,16 +162,51 @@
     "markSung": "Označi kao otpjevano",
     "crowd": {
       "bucket": {
-        "alto": "{share, number, percent} altova smatralo je tonalitet ugodnim",
-        "baritone": "{share, number, percent} baritona smatralo je tonalitet ugodnim",
-        "bass": "{share, number, percent} basova smatralo je tonalitet ugodnim",
-        "mezzo": "{share, number, percent} mecosoprana smatralo je tonalitet ugodnim",
-        "soprano": "{share, number, percent} soprana smatralo je tonalitet ugodnim",
-        "tenor": "{share, number, percent} tenora smatralo je tonalitet ugodnim"
+        "alto": {
+          "few": "Rijetkim altovima je tonalitet bio ugodan",
+          "half": "Otprilike polovici altova je tonalitet bio ugodan",
+          "most": "Većini altova je tonalitet bio ugodan"
+        },
+        "baritone": {
+          "few": "Rijetkim baritonima je tonalitet bio ugodan",
+          "half": "Otprilike polovici baritona je tonalitet bio ugodan",
+          "most": "Većini baritona je tonalitet bio ugodan"
+        },
+        "bass": {
+          "few": "Rijetkim basovima je tonalitet bio ugodan",
+          "half": "Otprilike polovici basova je tonalitet bio ugodan",
+          "most": "Većini basova je tonalitet bio ugodan"
+        },
+        "mezzo": {
+          "few": "Rijetkim mezzosopranima je tonalitet bio ugodan",
+          "half": "Otprilike polovici mezzosoprana je tonalitet bio ugodan",
+          "most": "Većini mezzosoprana je tonalitet bio ugodan"
+        },
+        "soprano": {
+          "few": "Rijetkim sopranima je tonalitet bio ugodan",
+          "half": "Otprilike polovici soprana je tonalitet bio ugodan",
+          "most": "Većini soprana je tonalitet bio ugodan"
+        },
+        "tenor": {
+          "few": "Rijetkim tenorima je tonalitet bio ugodan",
+          "half": "Otprilike polovici tenora je tonalitet bio ugodan",
+          "most": "Većini tenora je tonalitet bio ugodan"
+        }
       },
       "mostlyHigh": "Većini pjevača bilo je malo previsoko",
-      "overall": "{comfortable, number} od {singers, plural, one {# pjevača} few {# pjevača} other {# pjevača}} smatralo je tonalitet ugodnim"
-    }
+      "overall": {
+        "few": "Rijetkim pjevačima je tonalitet bio ugodan",
+        "half": "Otprilike polovici pjevača je tonalitet bio ugodan",
+        "most": "Većini pjevača je tonalitet bio ugodan"
+      }
+    },
+    "makeOwnHint": "Možeš i samostalno izraditi vlastiti karaoke video za ovu pjesmu.",
+    "playBest": "Pusti najbolju verziju",
+    "sungShort": "Otpjevano",
+    "noVersion": "Još nema karaoke verzije",
+    "saveShort": "Spremi",
+    "setlistShort": "Setlista",
+    "share": "Podijeli"
   },
   "tabs": {
     "discover": "Otkrij",
@@ -1031,7 +1071,11 @@
         "d2010s": "2010-e",
         "d2020s": "2020-e"
       },
-      "explicit": "Sakrij eksplicitno"
+      "explicit": "Sakrij eksplicitno",
+      "chipLabelValue": "{label}: {value}",
+      "chipLibrary": "Biblioteka: {value}",
+      "chipValueMore": "{value} +{count}",
+      "showSongs": "Prikaži pjesme"
     },
     "hiddenToast": "Skriveno iz tvojih preporuka",
     "improveArtists": "Dodaj izvođače i pjesme koje voliš",
@@ -1092,7 +1136,34 @@
     "menuMarkSung": "Označi kao otpjevano",
     "signInCardAction": "Prikaži moje prijedloge",
     "signInCardBody": "Reci nam što voliš i predložit ćemo ti pjesme.",
-    "signInCardTitle": "Pronađi pjesme koje ćeš voljeti pjevati"
+    "signInCardTitle": "Pronađi pjesme koje ćeš voljeti pjevati",
+    "libraryBoth": "Community, KaraFun",
+    "linkCopied": "Poveznica kopirana",
+    "menuOpenSong": "Otvori pjesmu",
+    "nextStep": {
+      "connect": {
+        "body": "Tvoji prijedlozi postaju bolji kada znamo što slušaš.",
+        "title": "Poveži svoju glazbu"
+      },
+      "session": {
+        "body": "Otpjevaj nekoliko pjesama koje znaš za točnije određivanje glasa.",
+        "title": "Pronađi svoj glas"
+      },
+      "stale": {
+        "body": "Poveži Spotify s ListenBrainzom kako bi se bilježila nova slušanja.",
+        "title": "Tvoja povijest slušanja prestala se ažurirati"
+      },
+      "voice": {
+        "body": "Isprobaj kratki test glasa da vidiš koje pjesme odgovaraju tvom rasponu.",
+        "title": "Pronađi pjesme koje odgovaraju tvom glasu"
+      }
+    },
+    "picksAllLibraries": "Prikaži sve biblioteke",
+    "picksEmptyLibrary": "Prikazuju se samo pjesme iz biblioteke {library}.",
+    "picksNoneBody": "Dodaj izvođače i pjesme koje voliš kako bi dobio prijedloge.",
+    "picksNoneTitle": "Još nema prijedloga",
+    "shareLink": "Podijeli poveznicu",
+    "copyLink": "Kopiraj poveznicu"
   },
   "review": {
     "discard": "Odbaci moje izmjene",
@@ -1354,7 +1425,7 @@
         "title": "Last.fm"
       },
       "listenbrainz": {
-        "detail": "Održava tvoje preporuke svježima dok slušaš",
+        "detail": "Besplatna usluga koja bilježi što slušaš, kako bi tvoji prijedlozi uvijek bili svježi",
         "title": "ListenBrainz"
       },
       "playlist": {
@@ -1366,7 +1437,7 @@
         "title": "Snimi zaslon glazbene aplikacije"
       },
       "spotifyExport": {
-        "detail": "Cijela tvoja povijest slušanja · Spotifyju treba 5–30 dana",
+        "detail": "Sve što si ikad slušao. Spotifyju treba 5–30 dana da to pošalje, pa danas započni s playlistom, a ovo dodaj kasnije.",
         "title": "Tvoja Spotify povijest"
       }
     },
@@ -1552,7 +1623,15 @@
     "title": "Poveži svoju glazbu",
     "connected": "Povezano",
     "back": "Natrag",
-    "alreadyImported": "Već si uvezao ovu datoteku, pa nije bilo ničeg novog za dodavanje."
+    "alreadyImported": "Već si uvezao ovu datoteku, pa nije bilo ničeg novog za dodavanje.",
+    "sections": {
+      "history": "Tvoja cjelokupna povijest",
+      "quick": "Brzo"
+    },
+    "actions": {
+      "add": "Dodaj",
+      "connect": "Poveži"
+    }
   },
   "permissions": {
     "microphone": "Nomad Karaoke koristi mikrofon za mjerenje tvog vokalnog raspona. Ako se odlučiš snimati tijekom glasovne sesije, snimka se prenosi i čuva privatno (možete je slušati samo ti i tim Nomad Karaoke), a možeš je izbrisati u bilo kojem trenutku u odjeljku Ja."
@@ -1590,7 +1669,7 @@
     "registerMiddle": "Srednji glas",
     "resultTitle": "Tvoj raspon",
     "saveSignIn": "Prijavi se kako bi se spremilo na tvoj profil.",
-    "saved": "Spremljeno. Značajka Otkrij koristit će ovo za pronalaženje pjesama koje odgovaraju tvom glasu.",
+    "saved": "Spremljeno na tvoj profil.",
     "selfBody": "Odaberi najsličniji. Uvijek možeš riješiti test mikrofonom za preciznije rezultate.",
     "selfTitle": "Koja je tvoja vrsta glasa?",
     "singHint": "Nije obavezno. Bilo koja pjesma koju znaš pomaže u pronalaženju tvoje ugodne sredine.",
@@ -1626,7 +1705,11 @@
     "highFalsettoNo": "Ne",
     "highFalsettoSkip": "Preskoči",
     "highFalsettoUnsure": "Nisam siguran/na",
-    "highFalsettoYes": "Da"
+    "highFalsettoYes": "Da",
+    "cantSing": "Ne mogu sad pjevati",
+    "levelLabel": "Razina mikrofona",
+    "probablyShort": "Vjerojatno {type}",
+    "seeSongs": "Pogledaj pjesme koje ti odgovaraju"
   },
   "fit": {
     "fits": "Odgovara tvom glasu",
@@ -1753,7 +1836,11 @@
       "keys": "Klavijatura koja prikazuje notu koju pjevaš",
       "recording": "Snimanje",
       "ribbon": "Prikaži moje note",
-      "stopEarly": "Završi ranije"
+      "stopEarly": "Završi ranije",
+      "stopBody": "Ono što si dosad otpjevao i dalje se računa. Zatim ćeš opisati kakav je bio osjećaj.",
+      "stopCancel": "Nastavi pjevati",
+      "stopTitle": "Prekinuti ovu pjesmu?",
+      "stopConfirm": "Zaustavi"
     },
     "progress": "Pjesma {n}",
     "quiz": {
@@ -1823,7 +1910,10 @@
         "q": "Bi li funkcioniralo da…?",
         "warmer": "Ti je glas bolje zagrijan"
       },
-      "next": "Sljedeće"
+      "next": "Sljedeće",
+      "more": "Dodaj više pojedinosti",
+      "moreHint": "Neobavezno. Pomaže nam odabrati bolje pjesme za tebe.",
+      "needBoth": "Odgovori na oba pitanja za nastavak."
     },
     "reason": {
       "comfortable_start": "Jedna lagana za početak",
@@ -1844,7 +1934,7 @@
       "keys": "Klavijatura koja prikazuje tvoj raspon i njegov ugodan srednji dio",
       "loved": "Pjesme koje su ti se svidjele",
       "more": "Nastavi dalje",
-      "partial": "Na temelju kratke sesije, pa ovo uzmi samo kao prvu procjenu.",
+      "partial": "Još nismo sigurni, pa ovo uzmi kao početnu procjenu.",
       "probably": "Vjerojatno {type}, ali treba nam još pjesama za sigurnu procjenu",
       "range": "{range}, ugodno {comfort}",
       "saved": "Spremljeno u tvoj glazbeni profil.",
@@ -1856,7 +1946,9 @@
       "comfortMeasured": "Izmjereno na temelju pjesama koje su ti bile ugodne",
       "falsetto": "Falset do {note}",
       "adopt": "Postavi ovo kao moj glas",
-      "adoptFailed": "Spremanje glasa nije uspjelo. Provjeri vezu i pokušaj ponovno."
+      "adoptFailed": "Spremanje glasa nije uspjelo. Provjeri vezu i pokušaj ponovno.",
+      "basedOn": "{n, plural, one {Na temelju # pjesme} few {Na temelju # pjesme} other {Na temelju # pjesama}}. Više pjesama može ovo promijeniti.",
+      "noEvidence": "Još ne možemo odrediti tvoj tip glasa. Otpjevaj nekoliko pjesama koje dobro znaš."
     },
     "setup": {
       "bit_warm": "Djelomično zagrijan",
@@ -1964,11 +2056,12 @@
       "cap": "Možeš ponovno zatražiti {date}",
       "failed": "Slanje upita trenutno nije uspjelo. Pokušaj ponovno za minutu.",
       "nothingToAdd": "Već imamo tvoje najslušanije pjesme. Pokušaj ponovno nakon što poslušaš još glazbe.",
-      "paused": "Trenutno je gužva, pokušaj ponovno sutra",
+      "paused": "Pripremili smo onoliko pjesama koliko smo mogli za ovaj mjesec. Možeš ponovno zatražiti {date}.",
       "preparing": "{total, plural, one {Priprema se # tvoja pjesma…} few {Pripremaju se # tvoje pjesme…} other {Priprema se # tvojih pjesama…}}",
       "ready": "{ready, plural, one {# tvoja pjesma je spremna — pronađi svoj glas} few {# tvoje pjesme su spremne — pronađi svoj glas} other {# tvojih pjesama je spremno — pronađi svoj glas}}",
       "request": "Pripremi moje pjesme",
-      "title": "Analiziraj moju glazbu"
+      "title": "Analiziraj moju glazbu",
+      "pausedNoDate": "Pripremili smo onoliko pjesama koliko smo mogli za ovaj mjesec. Možeš ponovno zatražiti sljedeći mjesec."
     }
   },
   "me": {

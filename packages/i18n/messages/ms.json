@@ -69,14 +69,19 @@
     "retry": "Cuba lagi",
     "loading": "Memuatkan…",
     "cancel": "Batal",
-    "continue": "Teruskan"
+    "continue": "Teruskan",
+    "dismiss": "Tolak"
   },
   "find": {
     "karaokeVersions": "{count, plural, =0 {Belum ada versi karaoke} other {# versi karaoke}}",
     "makeAnySong": "Tidak jumpa? Cipta sebarang lagu",
-    "noResults": "Tiada lagu ditemui untuk “{query}”.",
+    "noResults": "Tiada lagu ditemui untuk “{query}”",
     "popularHeading": "Popular untuk karaoke",
-    "searchPlaceholder": "Cari lagu atau artis"
+    "searchPlaceholder": "Cari lagu atau artis",
+    "clearSearch": "Kosongkan carian",
+    "describeIt": "Huraikannya",
+    "noResultsLibrary": "Hanya lagu {library} yang dicari.",
+    "searchAllLibraries": "Cari semua pustaka"
   },
   "signIn": {
     "codeHelp": "Kami telah menghantar kod 6 digit ke {email}.",
@@ -157,16 +162,51 @@
     "markSung": "Tandakan sebagai pernah dinyanyikan",
     "crowd": {
       "bucket": {
-        "alto": "{share, number, percent} penyanyi alto mendapati nada kuncinya selesa",
-        "baritone": "{share, number, percent} penyanyi bariton mendapati nada kuncinya selesa",
-        "bass": "{share, number, percent} penyanyi bes mendapati nada kuncinya selesa",
-        "mezzo": "{share, number, percent} penyanyi mezzo-soprano mendapati nada kuncinya selesa",
-        "soprano": "{share, number, percent} penyanyi soprano mendapati nada kuncinya selesa",
-        "tenor": "{share, number, percent} penyanyi tenor mendapati nada kuncinya selesa"
+        "alto": {
+          "few": "Segelintir penyanyi alto mendapati nadanya selesa",
+          "half": "Kira-kira separuh penyanyi alto mendapati nadanya selesa",
+          "most": "Kebanyakan penyanyi alto mendapati nadanya selesa"
+        },
+        "baritone": {
+          "few": "Segelintir penyanyi bariton mendapati nadanya selesa",
+          "half": "Kira-kira separuh penyanyi bariton mendapati nadanya selesa",
+          "most": "Kebanyakan penyanyi bariton mendapati nadanya selesa"
+        },
+        "bass": {
+          "few": "Segelintir penyanyi bes mendapati nadanya selesa",
+          "half": "Kira-kira separuh penyanyi bes mendapati nadanya selesa",
+          "most": "Kebanyakan penyanyi bes mendapati nadanya selesa"
+        },
+        "mezzo": {
+          "few": "Segelintir penyanyi mezzo-soprano mendapati nadanya selesa",
+          "half": "Kira-kira separuh penyanyi mezzo-soprano mendapati nadanya selesa",
+          "most": "Kebanyakan penyanyi mezzo-soprano mendapati nadanya selesa"
+        },
+        "soprano": {
+          "few": "Segelintir penyanyi soprano mendapati nadanya selesa",
+          "half": "Kira-kira separuh penyanyi soprano mendapati nadanya selesa",
+          "most": "Kebanyakan penyanyi soprano mendapati nadanya selesa"
+        },
+        "tenor": {
+          "few": "Segelintir penyanyi tenor mendapati nadanya selesa",
+          "half": "Kira-kira separuh penyanyi tenor mendapati nadanya selesa",
+          "most": "Kebanyakan penyanyi tenor mendapati nadanya selesa"
+        }
       },
       "mostlyHigh": "Kebanyakan penyanyi mendapatinya agak tinggi",
-      "overall": "{comfortable, number} daripada {singers, plural, one {# orang penyanyi} other {# orang penyanyi}} mendapati nada kuncinya selesa"
-    }
+      "overall": {
+        "few": "Segelintir penyanyi mendapati nadanya selesa",
+        "half": "Kira-kira separuh penyanyi mendapati nadanya selesa",
+        "most": "Kebanyakan penyanyi mendapati nadanya selesa"
+      }
+    },
+    "makeOwnHint": "Anda juga boleh mencipta video karaoke anda sendiri untuk lagu ini.",
+    "playBest": "Mainkan versi terbaik",
+    "sungShort": "Dinyanyikan",
+    "noVersion": "Belum ada versi karaoke",
+    "saveShort": "Simpan",
+    "setlistShort": "Setlist",
+    "share": "Kongsi"
   },
   "tabs": {
     "discover": "Teroka",
@@ -1031,7 +1071,11 @@
         "d2010s": "2010-an",
         "d2020s": "2020-an"
       },
-      "explicit": "Sembunyikan eksplisit"
+      "explicit": "Sembunyikan eksplisit",
+      "chipLabelValue": "{label}: {value}",
+      "chipLibrary": "Pustaka: {value}",
+      "chipValueMore": "{value} +{count}",
+      "showSongs": "Tunjukkan lagu"
     },
     "hiddenToast": "Disembunyikan daripada pilihan anda",
     "improveArtists": "Tambah artis dan lagu kegemaran anda",
@@ -1092,7 +1136,34 @@
     "menuMarkSung": "Tandakan sebagai pernah dinyanyikan",
     "signInCardAction": "Dapatkan pilihan saya",
     "signInCardBody": "Beritahu kami lagu kegemaran anda dan kami akan pilihkan lagu khas untuk anda.",
-    "signInCardTitle": "Cari lagu yang pasti anda gemar nyanyikan"
+    "signInCardTitle": "Cari lagu yang pasti anda gemar nyanyikan",
+    "libraryBoth": "Komuniti, KaraFun",
+    "linkCopied": "Pautan disalin",
+    "menuOpenSong": "Buka lagu",
+    "nextStep": {
+      "connect": {
+        "body": "Pilihan lagu anda akan jadi lebih baik apabila kami tahu apa yang anda dengar.",
+        "title": "Sambungkan muzik anda"
+      },
+      "session": {
+        "body": "Nyanyikan beberapa lagu yang anda tahu untuk menentukan jenis suara yang lebih tepat.",
+        "title": "Cari suara anda"
+      },
+      "stale": {
+        "body": "Sambungkan Spotify ke ListenBrainz supaya lagu baharu yang didengar dapat dikesan.",
+        "title": "Sejarah pendengaran anda telah berhenti dikemas kini"
+      },
+      "voice": {
+        "body": "Ambil ujian suara ringkas untuk melihat lagu yang sesuai dengan julat vokal anda.",
+        "title": "Cari lagu yang sesuai dengan suara anda"
+      }
+    },
+    "picksAllLibraries": "Tunjukkan semua pustaka",
+    "picksEmptyLibrary": "Hanya lagu {library} yang dipaparkan.",
+    "picksNoneBody": "Tambah artis dan lagu kegemaran anda untuk mendapatkan cadangan.",
+    "picksNoneTitle": "Tiada pilihan lagi",
+    "shareLink": "Kongsi pautan",
+    "copyLink": "Salin pautan"
   },
   "review": {
     "discard": "Buang suntingan saya",
@@ -1354,7 +1425,7 @@
         "title": "Last.fm"
       },
       "listenbrainz": {
-        "detail": "Memastikan pilihan anda sentiasa segar mengikut apa yang anda dengar",
+        "detail": "Perkhidmatan percuma yang menyimpan rekod lagu yang anda mainkan, agar pilihan lagu anda sentiasa terkini",
         "title": "ListenBrainz"
       },
       "playlist": {
@@ -1366,7 +1437,7 @@
         "title": "Tangkapan skrin aplikasi muzik anda"
       },
       "spotifyExport": {
-        "detail": "Keseluruhan sejarah pendengaran anda · mengambil masa 5–30 hari dari Spotify",
+        "detail": "Semua lagu yang pernah anda mainkan. Spotify mengambil masa 5–30 hari untuk menghantarnya, jadi mulakan dengan senarai main hari ini dan tambahkannya kemudian.",
         "title": "Sejarah Spotify anda"
       }
     },
@@ -1552,7 +1623,15 @@
     "title": "Sambungkan muzik anda",
     "connected": "Disambungkan",
     "back": "Kembali",
-    "alreadyImported": "Anda sudah mengimport fail ini, jadi tiada apa-apa yang baharu untuk ditambah."
+    "alreadyImported": "Anda sudah mengimport fail ini, jadi tiada apa-apa yang baharu untuk ditambah.",
+    "sections": {
+      "history": "Sejarah penuh anda",
+      "quick": "Pantas"
+    },
+    "actions": {
+      "add": "Tambah",
+      "connect": "Sambung"
+    }
   },
   "permissions": {
     "microphone": "Nomad Karaoke menggunakan mikrofon untuk mengukur julat vokal anda. Jika anda memilih untuk merakam suara anda dalam sesi suara, rakaman tersebut akan dimuat naik dan disimpan secara peribadi (hanya anda dan pasukan Nomad Karaoke yang boleh mendengarnya), dan anda boleh memadamkannya pada bila-bila masa di bahagian Saya."
@@ -1590,7 +1669,7 @@
     "registerMiddle": "Suara pertengahan",
     "resultTitle": "Julat vokal anda",
     "saveSignIn": "Log masuk untuk menyimpannya ke profil anda.",
-    "saved": "Disimpan. Discover akan menggunakannya untuk mencari lagu yang sesuai dengan suara anda.",
+    "saved": "Disimpan ke profil anda.",
     "selfBody": "Pilih yang paling hampir. Anda boleh mengambil ujian mikrofon pada bila-bila masa untuk padanan yang lebih tepat.",
     "selfTitle": "Apakah jenis suara anda?",
     "singHint": "Pilihan. Mana-mana lagu yang anda tahu membantu mencari nada pertengahan yang selesa.",
@@ -1626,7 +1705,11 @@
     "highFalsettoNo": "Tidak",
     "highFalsettoSkip": "Langkau",
     "highFalsettoUnsure": "Tidak pasti",
-    "highFalsettoYes": "Ya"
+    "highFalsettoYes": "Ya",
+    "cantSing": "Tidak boleh menyanyi sekarang",
+    "levelLabel": "Tahap mikrofon",
+    "probablyShort": "Mungkin {type}",
+    "seeSongs": "Lihat lagu yang sesuai untuk anda"
   },
   "fit": {
     "fits": "Sesuai dengan suara anda",
@@ -1753,7 +1836,11 @@
       "keys": "Papan nada menunjukkan nada yang anda nyanyikan",
       "recording": "Merakam",
       "ribbon": "Tunjukkan nada saya",
-      "stopEarly": "Berhenti awal"
+      "stopEarly": "Berhenti awal",
+      "stopBody": "Apa yang telah anda nyanyikan setakat ini masih dikira. Selepas ini, anda boleh nyatakan keselesaannya.",
+      "stopCancel": "Teruskan menyanyi",
+      "stopTitle": "Hentikan lagu ini?",
+      "stopConfirm": "Berhenti"
     },
     "progress": "Lagu {n}",
     "quiz": {
@@ -1823,7 +1910,10 @@
         "q": "Adakah ia akan sesuai jika…?",
         "warmer": "Suara anda lebih bersedia"
       },
-      "next": "Seterusnya"
+      "next": "Seterusnya",
+      "more": "Tambah butiran lanjut",
+      "moreHint": "Pilihan. Ini membantu kami memilih lagu yang lebih baik untuk anda.",
+      "needBoth": "Jawab kedua-dua soalan untuk meneruskan."
     },
     "reason": {
       "comfortable_start": "Lagu yang mudah sebagai permulaan",
@@ -1844,7 +1934,7 @@
       "keys": "Papan nada menunjukkan julat anda dan bahagian tengah yang selesa",
       "loved": "Lagu yang anda suka",
       "more": "Teruskan",
-      "partial": "Daripada sesi yang singkat, jadi ini hanya anggaran awal.",
+      "partial": "Kami belum pasti lagi, jadi anggaplah ini sebagai tekaan awal.",
       "probably": "Kemungkinan {type}, tetapi kami memerlukan lebih banyak lagu untuk memastikannya",
       "range": "{range}, selesa {comfort}",
       "saved": "Disimpan pada profil muzik anda.",
@@ -1856,7 +1946,9 @@
       "comfortMeasured": "Diukur daripada lagu-lagu yang anda rasa selesa",
       "falsetto": "Falsetto sehingga {note}",
       "adopt": "Gunakan ini sebagai suara saya",
-      "adoptFailed": "Tidak dapat menyimpannya sebagai suara anda. Semak sambungan anda dan cuba lagi."
+      "adoptFailed": "Tidak dapat menyimpannya sebagai suara anda. Semak sambungan anda dan cuba lagi.",
+      "basedOn": "{n, plural, other {Berdasarkan # lagu}}. Lebih banyak lagu boleh mengubahnya.",
+      "noEvidence": "Kami belum dapat menentukan jenis suara anda. Nyanyikan beberapa lagu yang anda tahu dengan baik."
     },
     "setup": {
       "bit_warm": "Sedikit bersedia",
@@ -1964,11 +2056,12 @@
       "cap": "Anda boleh memohon lagi pada {date}",
       "failed": "Gagal memohon sebentar tadi. Cuba lagi sebentar lagi.",
       "nothingToAdd": "Kami sudah mempunyai lagu-lagu popular anda. Cuba lagi selepas anda mendengar lebih banyak muzik.",
-      "paused": "Sistem sedang sibuk, cuba lagi esok",
+      "paused": "Kami telah menyediakan sebanyak mungkin lagu untuk bulan ini. Anda boleh meminta lagi pada {date}.",
       "preparing": "{total, plural, other {Menyediakan # daripada lagu anda…}}",
       "ready": "{ready, plural, other {# daripada lagu anda sudah sedia — temui suara anda}}",
       "request": "Sediakan lagu saya",
-      "title": "Analisis muzik saya"
+      "title": "Analisis muzik saya",
+      "pausedNoDate": "Kami telah menyediakan sebanyak mungkin lagu untuk bulan ini. Anda boleh meminta lagi bulan depan."
     }
   },
   "me": {

@@ -69,14 +69,19 @@
     "retry": "Tekrar dene",
     "loading": "Yükleniyor…",
     "cancel": "İptal",
-    "continue": "Devam Et"
+    "continue": "Devam Et",
+    "dismiss": "Kapat"
   },
   "find": {
     "karaokeVersions": "{count, plural, =0 {Henüz karaoke versiyonu yok} one {# karaoke versiyonu} other {# karaoke versiyonu}}",
     "makeAnySong": "Bulamadın mı? İstediğin şarkıyı yap",
-    "noResults": "“{query}” için şarkı bulunamadı.",
+    "noResults": "“{query}” için şarkı bulunamadı",
     "popularHeading": "Karaokede popüler",
-    "searchPlaceholder": "Şarkı veya sanatçı ara"
+    "searchPlaceholder": "Şarkı veya sanatçı ara",
+    "clearSearch": "Aramayı temizle",
+    "describeIt": "Nasıl bir şey olduğunu tarif et",
+    "noResultsLibrary": "Yalnızca {library} şarkıları arandı.",
+    "searchAllLibraries": "Tüm kitaplıklarda ara"
   },
   "signIn": {
     "codeHelp": "{email} adresine 6 haneli bir kod gönderdik.",
@@ -157,16 +162,51 @@
     "markSung": "Söylendi olarak işaretle",
     "crowd": {
       "bucket": {
-        "alto": "Altoların {share, number, percent} kadarı tonu rahat buldu",
-        "baritone": "Baritonların {share, number, percent} kadarı tonu rahat buldu",
-        "bass": "Basların {share, number, percent} kadarı tonu rahat buldu",
-        "mezzo": "Mezzo-sopranoların {share, number, percent} kadarı tonu rahat buldu",
-        "soprano": "Sopranoların {share, number, percent} kadarı tonu rahat buldu",
-        "tenor": "Tenorların {share, number, percent} kadarı tonu rahat buldu"
+        "alto": {
+          "few": "Az sayıda alto bu tonu rahat buldu",
+          "half": "Altoların yaklaşık yarısı bu tonu rahat buldu",
+          "most": "Altoların çoğu bu tonu rahat buldu"
+        },
+        "baritone": {
+          "few": "Az sayıda bariton bu tonu rahat buldu",
+          "half": "Baritonların yaklaşık yarısı bu tonu rahat buldu",
+          "most": "Baritonların çoğu bu tonu rahat buldu"
+        },
+        "bass": {
+          "few": "Az sayıda bas bu tonu rahat buldu",
+          "half": "Basların yaklaşık yarısı bu tonu rahat buldu",
+          "most": "Basların çoğu bu tonu rahat buldu"
+        },
+        "mezzo": {
+          "few": "Az sayıda mezzo-soprano bu tonu rahat buldu",
+          "half": "Mezzo-sopranoların yaklaşık yarısı bu tonu rahat buldu",
+          "most": "Mezzo-sopranoların çoğu bu tonu rahat buldu"
+        },
+        "soprano": {
+          "few": "Az sayıda soprano bu tonu rahat buldu",
+          "half": "Sopranoların yaklaşık yarısı bu tonu rahat buldu",
+          "most": "Sopranoların çoğu bu tonu rahat buldu"
+        },
+        "tenor": {
+          "few": "Az sayıda tenor bu tonu rahat buldu",
+          "half": "Tenorların yaklaşık yarısı bu tonu rahat buldu",
+          "most": "Tenorların çoğu bu tonu rahat buldu"
+        }
       },
       "mostlyHigh": "Şarkı söyleyenlerin çoğu tonu biraz tiz buldu",
-      "overall": "{singers, plural, one {# şarkıcıdan} other {# şarkıcıdan}} {comfortable, number} tanesi tonu rahat buldu"
-    }
+      "overall": {
+        "few": "Az sayıda şarkıcı bu tonu rahat buldu",
+        "half": "Şarkıcıların yaklaşık yarısı bu tonu rahat buldu",
+        "most": "Şarkıcıların çoğu bu tonu rahat buldu"
+      }
+    },
+    "makeOwnHint": "Bu şarkının kendi karaoke videosunu da yapabilirsin.",
+    "playBest": "En iyi versiyonu çal",
+    "sungShort": "Söylendi",
+    "noVersion": "Henüz karaoke versiyonu yok",
+    "saveShort": "Kaydet",
+    "setlistShort": "Çalma Listesi",
+    "share": "Paylaş"
   },
   "tabs": {
     "discover": "Keşfet",
@@ -1031,7 +1071,11 @@
         "d2010s": "2010'lar",
         "d2020s": "2020'ler"
       },
-      "explicit": "Müstehcenleri gizle"
+      "explicit": "Müstehcenleri gizle",
+      "chipLabelValue": "{label}: {value}",
+      "chipLibrary": "Kitaplık: {value}",
+      "chipValueMore": "{value} +{count}",
+      "showSongs": "Şarkıları göster"
     },
     "hiddenToast": "Seçimlerinden gizlendi",
     "improveArtists": "Sevdiğin sanatçıları ve şarkıları ekle",
@@ -1092,7 +1136,34 @@
     "menuMarkSung": "Söylendi olarak işaretle",
     "signInCardAction": "Önerilerimi getir",
     "signInCardBody": "Nelerden hoşlandığını anlat, senin için şarkılar seçelim.",
-    "signInCardTitle": "Söylemeyi seveceğin şarkıları bul"
+    "signInCardTitle": "Söylemeyi seveceğin şarkıları bul",
+    "libraryBoth": "Topluluk, KaraFun",
+    "linkCopied": "Bağlantı kopyalandı",
+    "menuOpenSong": "Şarkıyı aç",
+    "nextStep": {
+      "connect": {
+        "body": "Neler dinlediğini bildiğimizde önerilerin daha iyi olur.",
+        "title": "Müziğini bağla"
+      },
+      "session": {
+        "body": "Ses türünü daha doğru belirlemek için bildiğin birkaç şarkıyı söyle.",
+        "title": "Sesini keşfet"
+      },
+      "stale": {
+        "body": "Yeni dinlemelerinin gelmesi için Spotify'ı ListenBrainz'e bağla.",
+        "title": "Dinleme geçmişin güncellenmeyi durdurdu"
+      },
+      "voice": {
+        "body": "Hangi şarkıların ses aralığına uygun olduğunu görmek için kısa bir ses testi yap.",
+        "title": "Sesine uygun şarkıları bul"
+      }
+    },
+    "picksAllLibraries": "Tüm kitaplıkları göster",
+    "picksEmptyLibrary": "Yalnızca {library} şarkıları gösteriliyor.",
+    "picksNoneBody": "Öneri almak için sevdiğin sanatçıları ve şarkıları ekle.",
+    "picksNoneTitle": "Henüz öneri yok",
+    "shareLink": "Bağlantıyı paylaş",
+    "copyLink": "Bağlantıyı kopyala"
   },
   "review": {
     "discard": "Düzenlemelerimi sil",
@@ -1354,7 +1425,7 @@
         "title": "Last.fm"
       },
       "listenbrainz": {
-        "detail": "Sen dinledikçe seçimlerini güncel tutar",
+        "detail": "Dinlediklerinin kaydını tutan ve böylece önerilerinin her zaman güncel kalmasını sağlayan ücretsiz bir hizmet",
         "title": "ListenBrainz"
       },
       "playlist": {
@@ -1366,7 +1437,7 @@
         "title": "Müzik uygulamasının ekran görüntüsünü al"
       },
       "spotifyExport": {
-        "detail": "Tüm dinleme geçmişin · Spotify'ın hazırlaması 5–30 gün sürer",
+        "detail": "Şimdiye kadar dinlediğin her şey. Spotify'ın bunu göndermesi 5–30 gün sürer; bu yüzden bugün bir çalma listesiyle başla ve bunu daha sonra ekle.",
         "title": "Spotify geçmişin"
       }
     },
@@ -1552,7 +1623,15 @@
     "title": "Müziğini bağla",
     "connected": "Bağlandı",
     "back": "Geri",
-    "alreadyImported": "Bu dosyayı zaten içe aktardın, bu yüzden eklenecek yeni bir şey yoktu."
+    "alreadyImported": "Bu dosyayı zaten içe aktardın, bu yüzden eklenecek yeni bir şey yoktu.",
+    "sections": {
+      "history": "Tüm geçmişin",
+      "quick": "Hızlı"
+    },
+    "actions": {
+      "add": "Ekle",
+      "connect": "Bağla"
+    }
   },
   "permissions": {
     "microphone": "Nomad Karaoke, ses aralığını ölçmek için mikrofonu kullanır. Bir ses oturumunda kendini kaydetmeyi seçersen, kayıt yüklenir ve gizli olarak saklanır (yalnızca sen ve Nomad Karaoke ekibi dinleyebilir); kaydı Ben sekmesinden dilediğin zaman silebilirsin."
@@ -1590,7 +1669,7 @@
     "registerMiddle": "Orta ses",
     "resultTitle": "Ses aralığın",
     "saveSignIn": "Profiline kaydetmek için giriş yap.",
-    "saved": "Kaydedildi. Discover, bunu sesine uygun şarkıları bulmak için kullanacak.",
+    "saved": "Profiline kaydedildi.",
     "selfBody": "En yakın olanı seç. Daha doğru bir eşleşme için mikrofon testini istediğin zaman yapabilirsin.",
     "selfTitle": "Ses türün ne?",
     "singHint": "İsteğe bağlı. Bildiğin herhangi bir şarkı, rahat ettiğin orta aralığı bulmaya yardımcı olur.",
@@ -1626,7 +1705,11 @@
     "highFalsettoNo": "Hayır",
     "highFalsettoSkip": "Geç",
     "highFalsettoUnsure": "Emin değilim",
-    "highFalsettoYes": "Evet"
+    "highFalsettoYes": "Evet",
+    "cantSing": "Şu an söyleyemem",
+    "levelLabel": "Mikrofon seviyesi",
+    "probablyShort": "Muhtemelen {type}",
+    "seeSongs": "Sana uygun şarkıları gör"
   },
   "fit": {
     "fits": "Sesine uygun",
@@ -1753,7 +1836,11 @@
       "keys": "Söylediğin notayı gösteren klavye",
       "recording": "Kaydediliyor",
       "ribbon": "Notalarımı göster",
-      "stopEarly": "Erken bitir"
+      "stopEarly": "Erken bitir",
+      "stopBody": "Şimdiye kadar söylediklerin yine de hesaba katılır. Sonrasında nasıl hissettiğini belirteceksin.",
+      "stopCancel": "Söylemeye devam et",
+      "stopTitle": "Bu şarkı durdurulsun mu?",
+      "stopConfirm": "Durdur"
     },
     "progress": "Şarkı {n}",
     "quiz": {
@@ -1823,7 +1910,10 @@
         "q": "Şöyle olsa uyar mıydı…?",
         "warmer": "Sesin daha iyi ısınmış olsaydı"
       },
-      "next": "İleri"
+      "next": "İleri",
+      "more": "Daha fazla ayrıntı ekle",
+      "moreHint": "İsteğe bağlı. Senin için daha iyi şarkılar seçmemize yardımcı olur.",
+      "needBoth": "Devam etmek için her iki soruyu da yanıtla."
     },
     "reason": {
       "comfortable_start": "Başlangıç için kolay bir şarkı",
@@ -1844,7 +1934,7 @@
       "keys": "Ses aralığını ve rahat hissettiğin orta tonları gösteren klavye",
       "loved": "Sevdiğin şarkılar",
       "more": "Devam et",
-      "partial": "Kısa bir seanstan alındı, bu yüzden ilk tahmin olarak değerlendir.",
+      "partial": "Henüz emin değiliz, o yüzden bunu bir ilk tahmin olarak gör.",
       "probably": "Muhtemelen {type}, ancak emin olmak için daha fazla şarkıya ihtiyacımız var",
       "range": "{range}, rahat {comfort}",
       "saved": "Müzik profiline kaydedildi.",
@@ -1856,7 +1946,9 @@
       "comfortMeasured": "Söylerken rahat ettiğin şarkılardan ölçüldü",
       "falsetto": "{note} notasına kadar falseto",
       "adopt": "Bunu sesim olarak kullan",
-      "adoptFailed": "Sesin olarak kaydedilemedi. Bağlantını kontrol et ve tekrar dene."
+      "adoptFailed": "Sesin olarak kaydedilemedi. Bağlantını kontrol et ve tekrar dene.",
+      "basedOn": "{n, plural, one {# şarkıya dayanıyor} other {# şarkıya dayanıyor}}. Daha fazla şarkı bunu değiştirebilir.",
+      "noEvidence": "Ses türünü henüz belirleyemiyoruz. İyi bildiğin birkaç şarkı söyle."
     },
     "setup": {
       "bit_warm": "Biraz ısınmış",
@@ -1964,11 +2056,12 @@
       "cap": "{date} tarihinde tekrar talep edebilirsin",
       "failed": "Şu anda istek gönderilemedi. Bir dakika sonra tekrar dene.",
       "nothingToAdd": "En çok dinlediğin şarkıları zaten aldık. Biraz daha müzik dinledikten sonra tekrar dene.",
-      "paused": "Şu anda yoğunluk var, yarın tekrar dene",
+      "paused": "Bu ay hazırlayabileceğimiz maksimum sayıda şarkı hazırladık. {date} tarihinde tekrar talep edebilirsin.",
       "preparing": "{total, plural, one {Şarkılarından # tanesi hazırlanıyor…} other {Şarkılarından # tanesi hazırlanıyor…}}",
       "ready": "{ready, plural, one {Şarkılarından # tanesi hazır — kendi sesini keşfet} other {Şarkılarından # tanesi hazır — kendi sesini keşfet}}",
       "request": "Şarkılarımı hazırla",
-      "title": "Müziğimi analiz et"
+      "title": "Müziğimi analiz et",
+      "pausedNoDate": "Bu ay hazırlayabileceğimiz maksimum sayıda şarkı hazırladık. Gelecek ay tekrar talep edebilirsin."
     }
   },
   "me": {

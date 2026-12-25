@@ -69,14 +69,19 @@
     "retry": "Încearcă din nou",
     "loading": "Se încarcă…",
     "cancel": "Anulează",
-    "continue": "Continuă"
+    "continue": "Continuă",
+    "dismiss": "Închide"
   },
   "find": {
     "karaokeVersions": "{count, plural, =0 {Nicio versiune karaoke încă} one {# versiune karaoke} few {# versiuni karaoke} other {# de versiuni karaoke}}",
     "makeAnySong": "Nu găsești piesa? Creează orice melodie",
-    "noResults": "Nu am găsit nicio melodie pentru „{query}”.",
+    "noResults": "Nu am găsit nicio melodie pentru „{query}”",
     "popularHeading": "Populare pentru karaoke",
-    "searchPlaceholder": "Caută melodii sau artiști"
+    "searchPlaceholder": "Caută melodii sau artiști",
+    "clearSearch": "Șterge căutarea",
+    "describeIt": "Descrie-o",
+    "noResultsLibrary": "Au fost căutate melodii doar în {library}.",
+    "searchAllLibraries": "Caută în toate bibliotecile"
   },
   "signIn": {
     "codeHelp": "Am trimis un cod din 6 cifre la {email}.",
@@ -157,16 +162,51 @@
     "markSung": "Marchează ca fiind cântată",
     "crowd": {
       "bucket": {
-        "alto": "{share, number, percent} dintre altiști au considerat tonalitatea confortabilă",
-        "baritone": "{share, number, percent} dintre baritoni au considerat tonalitatea confortabilă",
-        "bass": "{share, number, percent} dintre bași au considerat tonalitatea confortabilă",
-        "mezzo": "{share, number, percent} dintre mezzosoprane au considerat tonalitatea confortabilă",
-        "soprano": "{share, number, percent} dintre soprane au considerat tonalitatea confortabilă",
-        "tenor": "{share, number, percent} dintre tenori au considerat tonalitatea confortabilă"
+        "alto": {
+          "few": "Puține voci de alto au considerat tonalitatea confortabilă",
+          "half": "Aproximativ jumătate dintre vocile de alto au considerat tonalitatea confortabilă",
+          "most": "Majoritatea vocilor de alto au considerat tonalitatea confortabilă"
+        },
+        "baritone": {
+          "few": "Puțini baritoni au considerat tonalitatea confortabilă",
+          "half": "Aproximativ jumătate dintre baritoni au considerat tonalitatea confortabilă",
+          "most": "Majoritatea baritonilor au considerat tonalitatea confortabilă"
+        },
+        "bass": {
+          "few": "Puțini bași au considerat tonalitatea confortabilă",
+          "half": "Aproximativ jumătate dintre bași au considerat tonalitatea confortabilă",
+          "most": "Majoritatea bașilor au considerat tonalitatea confortabilă"
+        },
+        "mezzo": {
+          "few": "Puține mezzosoprane au considerat tonalitatea confortabilă",
+          "half": "Aproximativ jumătate dintre mezzosoprane au considerat tonalitatea confortabilă",
+          "most": "Majoritatea mezzosopranelor au considerat tonalitatea confortabilă"
+        },
+        "soprano": {
+          "few": "Puține soprane au considerat tonalitatea confortabilă",
+          "half": "Aproximativ jumătate dintre soprane au considerat tonalitatea confortabilă",
+          "most": "Majoritatea sopranelor au considerat tonalitatea confortabilă"
+        },
+        "tenor": {
+          "few": "Puțini tenori au considerat tonalitatea confortabilă",
+          "half": "Aproximativ jumătate dintre tenori au considerat tonalitatea confortabilă",
+          "most": "Majoritatea tenorilor au considerat tonalitatea confortabilă"
+        }
       },
       "mostlyHigh": "Majoritatea cântăreților au considerat-o puțin cam înaltă",
-      "overall": "{comfortable, number} din {singers, plural, one {# cântăreț} few {# cântăreți} other {# de cântăreți}} au considerat tonalitatea confortabilă"
-    }
+      "overall": {
+        "few": "Puțini cântăreți au considerat tonalitatea confortabilă",
+        "half": "Aproximativ jumătate dintre cântăreți au considerat tonalitatea confortabilă",
+        "most": "Majoritatea cântăreților au considerat tonalitatea confortabilă"
+      }
+    },
+    "makeOwnHint": "Poți crea și propriul tău videoclip de karaoke pentru această melodie.",
+    "playBest": "Redă cea mai bună versiune",
+    "sungShort": "Cântat",
+    "noVersion": "Nu există încă o versiune karaoke",
+    "saveShort": "Salvează",
+    "setlistShort": "Setlist",
+    "share": "Distribuie"
   },
   "tabs": {
     "discover": "Descoperă",
@@ -1031,7 +1071,11 @@
         "d2010s": "2010s",
         "d2020s": "2020s"
       },
-      "explicit": "Ascunde explicite"
+      "explicit": "Ascunde explicite",
+      "chipLabelValue": "{label}: {value}",
+      "chipLibrary": "Bibliotecă: {value}",
+      "chipValueMore": "{value} +{count}",
+      "showSongs": "Afișează melodiile"
     },
     "hiddenToast": "Ascunsă din recomandările tale",
     "improveArtists": "Adaugă artiști și piese pe care le iubești",
@@ -1092,7 +1136,34 @@
     "menuMarkSung": "Marchează ca fiind cântată",
     "signInCardAction": "Vezi recomandările mele",
     "signInCardBody": "Spune-ne ce îți place și noi vom alege melodii pentru tine.",
-    "signInCardTitle": "Găsește melodii pe care vei adora să le cânți"
+    "signInCardTitle": "Găsește melodii pe care vei adora să le cânți",
+    "libraryBoth": "Comunitate, KaraFun",
+    "linkCopied": "Link copiat",
+    "menuOpenSong": "Deschide melodia",
+    "nextStep": {
+      "connect": {
+        "body": "Recomandările tale devin mai bune atunci când știm ce asculți.",
+        "title": "Conectează-ți muzica"
+      },
+      "session": {
+        "body": "Cântă câteva melodii pe care le cunoști pentru a stabili mai precis tipul tău de voce.",
+        "title": "Găsește-ți vocea"
+      },
+      "stale": {
+        "body": "Conectează Spotify la ListenBrainz pentru a primi noile ascultări.",
+        "title": "Istoricul tău de ascultare nu se mai actualizează"
+      },
+      "voice": {
+        "body": "Fă un scurt test vocal pentru a vedea ce melodii se potrivesc cu ambitusul tău.",
+        "title": "Găsește melodii care se potrivesc cu vocea ta"
+      }
+    },
+    "picksAllLibraries": "Afișează toate bibliotecile",
+    "picksEmptyLibrary": "Se afișează doar melodii din {library}.",
+    "picksNoneBody": "Adaugă artiști și melodii care îți plac pentru a primi recomandări.",
+    "picksNoneTitle": "Nicio recomandare încă",
+    "shareLink": "Distribuie linkul",
+    "copyLink": "Copiază linkul"
   },
   "review": {
     "discard": "Renunță la modificările mele",
@@ -1354,7 +1425,7 @@
         "title": "Last.fm"
       },
       "listenbrainz": {
-        "detail": "Îți menține recomandările actualizate pe măsură ce asculți",
+        "detail": "Un serviciu gratuit care ține evidența a ceea ce asculți, pentru ca recomandările tale să fie mereu actualizate",
         "title": "ListenBrainz"
       },
       "playlist": {
@@ -1366,7 +1437,7 @@
         "title": "Fă o captură de ecran a aplicației tale de muzică"
       },
       "spotifyExport": {
-        "detail": "Întregul tău istoric de ascultare · durează 5–30 de zile la Spotify",
+        "detail": "Tot ce ai ascultat vreodată. Spotify are nevoie de 5–30 de zile pentru a trimite datele, așa că începe azi cu un playlist și adaugă istoricul mai târziu.",
         "title": "Istoricul tău Spotify"
       }
     },
@@ -1552,7 +1623,15 @@
     "title": "Conectează-ți muzica",
     "connected": "Conectat",
     "back": "Înapoi",
-    "alreadyImported": "Ai importat deja acest fișier, așa că nu a fost nimic nou de adăugat."
+    "alreadyImported": "Ai importat deja acest fișier, așa că nu a fost nimic nou de adăugat.",
+    "sections": {
+      "history": "Istoricul tău complet",
+      "quick": "Rapid"
+    },
+    "actions": {
+      "add": "Adaugă",
+      "connect": "Conectează"
+    }
   },
   "permissions": {
     "microphone": "Nomad Karaoke folosește microfonul pentru a-ți măsura ambitusul vocal. Dacă alegi să te înregistrezi într-o sesiune vocală, înregistrarea este încărcată și păstrată în mod confidențial (doar tu și echipa Nomad Karaoke o puteți asculta) și o poți șterge oricând din secțiunea Eu."
@@ -1590,7 +1669,7 @@
     "registerMiddle": "Voce medie",
     "resultTitle": "Întinderea ta vocală",
     "saveSignIn": "Conectează-te pentru a o salva în profilul tău.",
-    "saved": "Salvat. Discover o va folosi pentru a găsi melodii potrivite pentru vocea ta.",
+    "saved": "Salvat în profilul tău.",
     "selfBody": "Alege-o pe cea mai apropiată. Poți face oricând testul cu microfonul pentru o potrivire mai exactă.",
     "selfTitle": "Care este tipul tău de voce?",
     "singHint": "Opțional. Orice melodie pe care o știi ajută la găsirea registrului tău mediu confortabil.",
@@ -1626,7 +1705,11 @@
     "highFalsettoNo": "Nu",
     "highFalsettoSkip": "Sari",
     "highFalsettoUnsure": "Nu știu sigur",
-    "highFalsettoYes": "Da"
+    "highFalsettoYes": "Da",
+    "cantSing": "Nu pot cânta acum",
+    "levelLabel": "Nivel microfon",
+    "probablyShort": "Probabil {type}",
+    "seeSongs": "Vezi melodiile care ți se potrivesc"
   },
   "fit": {
     "fits": "Se potrivește cu vocea ta",
@@ -1753,7 +1836,11 @@
       "keys": "Claviatură care arată nota pe care o cânți",
       "recording": "Înregistrare",
       "ribbon": "Arată notele mele",
-      "stopEarly": "Oprește mai devreme"
+      "stopEarly": "Oprește mai devreme",
+      "stopBody": "Ceea ce ai cântat până acum contează în continuare. În pasul următor, vei spune cum te-ai simțit.",
+      "stopCancel": "Continuă să cânți",
+      "stopTitle": "Oprești această melodie?",
+      "stopConfirm": "Oprește"
     },
     "progress": "Melodia {n}",
     "quiz": {
@@ -1823,7 +1910,10 @@
         "q": "Ar merge dacă…?",
         "warmer": "Ai fi mai încălzit(ă)"
       },
-      "next": "Următorul"
+      "next": "Următorul",
+      "more": "Adaugă mai multe detalii",
+      "moreHint": "Opțional. Ne ajută să îți alegem melodii mai potrivite.",
+      "needBoth": "Răspunde la ambele întrebări pentru a continua."
     },
     "reason": {
       "comfortable_start": "Una ușoară pentru început",
@@ -1844,7 +1934,7 @@
       "keys": "Claviatură care îți arată ambitusul și zona de mijloc confortabilă",
       "loved": "Melodii care ți-au plăcut la nebunie",
       "more": "Continuă",
-      "partial": "Dintr-o sesiune scurtă, deci consider-o o primă estimare.",
+      "partial": "Nu suntem încă siguri, așa că ia acest rezultat ca pe o primă estimare.",
       "probably": "Probabil {type}, dar avem nevoie de mai multe melodii pentru a fi siguri",
       "range": "{range}, confortabil {comfort}",
       "saved": "Salvat în profilul tău muzical.",
@@ -1856,7 +1946,9 @@
       "comfortMeasured": "Măsurat pe baza melodiilor care ți s-au părut confortabile",
       "falsetto": "Falset până la {note}",
       "adopt": "Folosește ca vocea mea",
-      "adoptFailed": "Nu s-a putut salva ca vocea ta. Verifică-ți conexiunea și încearcă din nou."
+      "adoptFailed": "Nu s-a putut salva ca vocea ta. Verifică-ți conexiunea și încearcă din nou.",
+      "basedOn": "{n, plural, one {Pe baza a # melodie} few {Pe baza a # melodii} other {Pe baza a # de melodii}}. Mai multe melodii pot schimba acest rezultat.",
+      "noEvidence": "Nu putem stabili încă tipul tău de voce. Cântă câteva melodii pe care le cunoști bine."
     },
     "setup": {
       "bit_warm": "Puțin încălzit(ă)",
@@ -1964,11 +2056,12 @@
       "cap": "Poți solicita din nou pe {date}",
       "failed": "Nu am putut trimite solicitarea acum. Încearcă din nou într-un minut.",
       "nothingToAdd": "Avem deja melodiile tale preferate. Încearcă din nou după ce asculți mai multă muzică.",
-      "paused": "Sistemul este ocupat acum, încearcă din nou mâine",
+      "paused": "Am pregătit numărul maxim de melodii posibile pentru această lună. Poți solicita din nou pe {date}.",
       "preparing": "{total, plural, one {Se pregătește # dintre melodiile tale…} few {Se pregătesc # dintre melodiile tale…} other {Se pregătesc # de melodii dintre ale tale…}}",
       "ready": "{ready, plural, one {# dintre melodiile tale este gata — găsește-ți vocea} few {# dintre melodiile tale sunt gata — găsește-ți vocea} other {# de melodii dintre ale tale sunt gata — găsește-ți vocea}}",
       "request": "Pregătește-mi melodiile",
-      "title": "Analizează-mi muzica"
+      "title": "Analizează-mi muzica",
+      "pausedNoDate": "Am pregătit numărul maxim de melodii posibile pentru această lună. Poți solicita din nou luna viitoare."
     }
   },
   "me": {

@@ -69,14 +69,19 @@
     "retry": "Probeer opnieuw",
     "loading": "Laden…",
     "cancel": "Annuleren",
-    "continue": "Doorgaan"
+    "continue": "Doorgaan",
+    "dismiss": "Sluiten"
   },
   "find": {
     "karaokeVersions": "{count, plural, =0 {Nog geen karaokeversies} one {# karaokeversie} other {# karaokeversies}}",
     "makeAnySong": "Niet gevonden? Maak elk nummer",
-    "noResults": "Geen nummers gevonden voor “{query}”.",
+    "noResults": "Geen nummers gevonden voor “{query}”",
     "popularHeading": "Populair voor karaoke",
-    "searchPlaceholder": "Zoek op nummers of artiesten"
+    "searchPlaceholder": "Zoek op nummers of artiesten",
+    "clearSearch": "Zoekopdracht wissen",
+    "describeIt": "Beschrijf het",
+    "noResultsLibrary": "Er is alleen gezocht in nummers uit {library}.",
+    "searchAllLibraries": "In alle bibliotheken zoeken"
   },
   "signIn": {
     "codeHelp": "We hebben een 6-cijferige code gestuurd naar {email}.",
@@ -157,16 +162,51 @@
     "markSung": "Markeren als gezongen",
     "crowd": {
       "bucket": {
-        "alto": "{share, number, percent} van de alten vond de toonsoort prettig",
-        "baritone": "{share, number, percent} van de baritons vond de toonsoort prettig",
-        "bass": "{share, number, percent} van de bassen vond de toonsoort prettig",
-        "mezzo": "{share, number, percent} van de mezzosopranen vond de toonsoort prettig",
-        "soprano": "{share, number, percent} van de sopranen vond de toonsoort prettig",
-        "tenor": "{share, number, percent} van de tenoren vond de toonsoort prettig"
+        "alto": {
+          "few": "Weinig alten vonden de toonsoort fijn",
+          "half": "Ongeveer de helft van de alten vond de toonsoort fijn",
+          "most": "De meeste alten vonden de toonsoort fijn"
+        },
+        "baritone": {
+          "few": "Weinig baritons vonden de toonsoort fijn",
+          "half": "Ongeveer de helft van de baritons vond de toonsoort fijn",
+          "most": "De meeste baritons vonden de toonsoort fijn"
+        },
+        "bass": {
+          "few": "Weinig bassen vonden de toonsoort fijn",
+          "half": "Ongeveer de helft van de bassen vond de toonsoort fijn",
+          "most": "De meeste bassen vonden de toonsoort fijn"
+        },
+        "mezzo": {
+          "few": "Weinig mezzosopranen vonden de toonsoort fijn",
+          "half": "Ongeveer de helft van de mezzosopranen vond de toonsoort fijn",
+          "most": "De meeste mezzosopranen vonden de toonsoort fijn"
+        },
+        "soprano": {
+          "few": "Weinig sopranen vonden de toonsoort fijn",
+          "half": "Ongeveer de helft van de sopranen vond de toonsoort fijn",
+          "most": "De meeste sopranen vonden de toonsoort fijn"
+        },
+        "tenor": {
+          "few": "Weinig tenoren vonden de toonsoort fijn",
+          "half": "Ongeveer de helft van de tenoren vond de toonsoort fijn",
+          "most": "De meeste tenoren vonden de toonsoort fijn"
+        }
       },
       "mostlyHigh": "De meeste zangers vonden het aan de hoge kant",
-      "overall": "{comfortable, number} van de {singers, plural, one {# zanger} other {# zangers}} vond de toonsoort prettig"
-    }
+      "overall": {
+        "few": "Weinig zangers vonden de toonsoort fijn",
+        "half": "Ongeveer de helft van de zangers vond de toonsoort fijn",
+        "most": "De meeste zangers vonden de toonsoort fijn"
+      }
+    },
+    "makeOwnHint": "Je kunt van dit nummer ook je eigen karaokevideo maken.",
+    "playBest": "Beste versie afspelen",
+    "sungShort": "Gezongen",
+    "noVersion": "Nog geen karaokeversie",
+    "saveShort": "Opslaan",
+    "setlistShort": "Setlist",
+    "share": "Delen"
   },
   "tabs": {
     "discover": "Ontdekken",
@@ -1031,7 +1071,11 @@
         "d2010s": "2010s",
         "d2020s": "2020s"
       },
-      "explicit": "Verberg expliciet"
+      "explicit": "Verberg expliciet",
+      "chipLabelValue": "{label}: {value}",
+      "chipLibrary": "Bibliotheek: {value}",
+      "chipValueMore": "{value} +{count}",
+      "showSongs": "Nummers tonen"
     },
     "hiddenToast": "Verborgen uit je selectie",
     "improveArtists": "Voeg artiesten en nummers toe waar je van houdt",
@@ -1092,7 +1136,34 @@
     "menuMarkSung": "Markeren als gezongen",
     "signInCardAction": "Bekijk mijn suggesties",
     "signInCardBody": "Vertel ons wat je leuk vindt en wij kiezen nummers voor je uit.",
-    "signInCardTitle": "Vind nummers die je geweldig vindt om te zingen"
+    "signInCardTitle": "Vind nummers die je geweldig vindt om te zingen",
+    "libraryBoth": "Community, KaraFun",
+    "linkCopied": "Link gekopieerd",
+    "menuOpenSong": "Nummer openen",
+    "nextStep": {
+      "connect": {
+        "body": "Je aanbevelingen worden beter als we weten waar je naar luistert.",
+        "title": "Verbind je muziek"
+      },
+      "session": {
+        "body": "Zing een paar nummers die je kent voor een nauwkeuriger stemtype.",
+        "title": "Vind je stem"
+      },
+      "stale": {
+        "body": "Koppel Spotify aan ListenBrainz zodat nieuw geluisterde nummers binnenkomen.",
+        "title": "Je luistergeschiedenis wordt niet meer bijgewerkt"
+      },
+      "voice": {
+        "body": "Doe een korte stemtest om te zien welke nummers bij je bereik passen.",
+        "title": "Vind nummers die bij je stem passen"
+      }
+    },
+    "picksAllLibraries": "Alle bibliotheken tonen",
+    "picksEmptyLibrary": "Alleen nummers uit {library} worden getoond.",
+    "picksNoneBody": "Voeg je favoriete artiesten en nummers toe om aanbevelingen te krijgen.",
+    "picksNoneTitle": "Nog geen aanbevelingen",
+    "shareLink": "Link delen",
+    "copyLink": "Link kopiëren"
   },
   "review": {
     "discard": "Mijn bewerkingen wissen",
@@ -1354,7 +1425,7 @@
         "title": "Last.fm"
       },
       "listenbrainz": {
-        "detail": "Houdt je suggesties actueel terwijl je luistert",
+        "detail": "Een gratis dienst die bijhoudt wat je luistert, zodat je aanbevelingen actueel blijven",
         "title": "ListenBrainz"
       },
       "playlist": {
@@ -1366,7 +1437,7 @@
         "title": "Maak een screenshot van je muziek-app"
       },
       "spotifyExport": {
-        "detail": "Je hele luistergeschiedenis · duurt 5–30 dagen bij Spotify",
+        "detail": "Alles wat je hebt geluisterd. Spotify heeft 5–30 dagen nodig om dit te sturen, dus begin vandaag met een afspeellijst en voeg dit later toe.",
         "title": "Je Spotify-geschiedenis"
       }
     },
@@ -1552,7 +1623,15 @@
     "title": "Verbind je muziek",
     "connected": "Verbonden",
     "back": "Terug",
-    "alreadyImported": "Je hebt dit bestand al geïmporteerd, dus er viel niets nieuws toe te voegen."
+    "alreadyImported": "Je hebt dit bestand al geïmporteerd, dus er viel niets nieuws toe te voegen.",
+    "sections": {
+      "history": "Je volledige geschiedenis",
+      "quick": "Snel"
+    },
+    "actions": {
+      "add": "Toevoegen",
+      "connect": "Verbinden"
+    }
   },
   "permissions": {
     "microphone": "Nomad Karaoke gebruikt de microfoon om je stembereik te meten. Als je ervoor kiest om jezelf op te nemen in een stemsessie, wordt de opname geüpload en privé bewaard (alleen jij en het Nomad Karaoke-team kunnen deze beluisteren). Je kunt deze op elk moment verwijderen in 'Ik'."
@@ -1590,7 +1669,7 @@
     "registerMiddle": "Middenstem",
     "resultTitle": "Je bereik",
     "saveSignIn": "Log in om dit op te slaan in je profiel.",
-    "saved": "Opgeslagen. Ontdekken gebruikt dit om nummers te vinden die bij je stem passen.",
+    "saved": "Opgeslagen in je profiel.",
     "selfBody": "Kies degene die het dichtst in de buurt komt. Je kunt de microfoontest altijd doen voor een nauwkeuriger resultaat.",
     "selfTitle": "Wat is je stemtype?",
     "singHint": "Optioneel. Elk nummer dat je kent helpt om je comfortabele middenbereik te vinden.",
@@ -1626,7 +1705,11 @@
     "highFalsettoNo": "Nee",
     "highFalsettoSkip": "Overslaan",
     "highFalsettoUnsure": "Niet zeker",
-    "highFalsettoYes": "Ja"
+    "highFalsettoYes": "Ja",
+    "cantSing": "Kan nu niet zingen",
+    "levelLabel": "Microfoonniveau",
+    "probablyShort": "Waarschijnlijk {type}",
+    "seeSongs": "Bekijk nummers die bij je passen"
   },
   "fit": {
     "fits": "Past bij je stem",
@@ -1753,7 +1836,11 @@
       "keys": "Toetsenbord dat de noot toont die je zingt",
       "recording": "Opnemen",
       "ribbon": "Toon mijn noten",
-      "stopEarly": "Eerder stoppen"
+      "stopEarly": "Eerder stoppen",
+      "stopBody": "Wat je tot nu toe hebt gezongen telt nog steeds mee. Hierna kun je aangeven hoe het voelde.",
+      "stopCancel": "Verder zingen",
+      "stopTitle": "Stoppen met dit nummer?",
+      "stopConfirm": "Stoppen"
     },
     "progress": "Nummer {n}",
     "quiz": {
@@ -1823,7 +1910,10 @@
         "q": "Zou het werken als…?",
         "warmer": "Je beter opgewarmd was"
       },
-      "next": "Volgende"
+      "next": "Volgende",
+      "more": "Voeg meer details toe",
+      "moreHint": "Optioneel. Hiermee kunnen we betere nummers voor je kiezen.",
+      "needBoth": "Beantwoord beide vragen om verder te gaan."
     },
     "reason": {
       "comfortable_start": "Een makkelijk nummer om mee te beginnen",
@@ -1844,7 +1934,7 @@
       "keys": "Toetsenbord dat je bereik en het comfortabele midden toont",
       "loved": "Nummers die je geweldig vond",
       "more": "Doorgaan",
-      "partial": "Gebaseerd op een korte sessie, dus zie het als een eerste inschatting.",
+      "partial": "We weten het nog niet zeker, dus zie dit als een eerste inschatting.",
       "probably": "Waarschijnlijk {type}, maar we hebben meer nummers nodig om het zeker te weten",
       "range": "{range}, comfortabel {comfort}",
       "saved": "Opgeslagen in je muziekprofiel.",
@@ -1856,7 +1946,9 @@
       "comfortMeasured": "Gemeten aan de hand van de nummers die je prettig vond om te zingen",
       "falsetto": "Falset tot {note}",
       "adopt": "Gebruik dit als mijn stem",
-      "adoptFailed": "Kon dit niet opslaan als je stem. Controleer je verbinding en probeer het opnieuw."
+      "adoptFailed": "Kon dit niet opslaan als je stem. Controleer je verbinding en probeer het opnieuw.",
+      "basedOn": "{n, plural, one {Gebaseerd op # nummer} other {Gebaseerd op # nummers}}. Meer nummers kunnen dit veranderen.",
+      "noEvidence": "We kunnen je stemtype nog niet bepalen. Zing een paar nummers die je goed kent."
     },
     "setup": {
       "bit_warm": "Een beetje opgewarmd",
@@ -1964,11 +2056,12 @@
       "cap": "Je kunt het opnieuw aanvragen op {date}",
       "failed": "Aanvragen is nu niet gelukt. Probeer het over een minuutje opnieuw.",
       "nothingToAdd": "We hebben je topnummers al. Probeer het opnieuw als je naar meer muziek hebt geluisterd.",
-      "paused": "Het is momenteel druk, probeer het morgen opnieuw",
+      "paused": "We hebben deze maand zoveel mogelijk nummers voorbereid. Je kunt het op {date} opnieuw proberen.",
       "preparing": "{total, plural, one {# van je nummers wordt voorbereid…} other {# van je nummers worden voorbereid…}}",
       "ready": "{ready, plural, one {# van je nummers is klaar — ontdek je stem} other {# van je nummers zijn klaar — ontdek je stem}}",
       "request": "Mijn nummers voorbereiden",
-      "title": "Mijn muziek analyseren"
+      "title": "Mijn muziek analyseren",
+      "pausedNoDate": "We hebben deze maand zoveel mogelijk nummers voorbereid. Je kunt het volgende maand opnieuw proberen."
     }
   },
   "me": {

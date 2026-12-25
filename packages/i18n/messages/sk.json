@@ -69,14 +69,19 @@
     "retry": "Skúsiť znova",
     "loading": "Načítavam…",
     "cancel": "Zrušiť",
-    "continue": "Pokračovať"
+    "continue": "Pokračovať",
+    "dismiss": "Zavrieť"
   },
   "find": {
     "karaokeVersions": "{count, plural, =0 {Zatiaľ žiadne karaoke verzie} one {# karaoke verzia} few {# karaoke verzie} other {# karaoke verzií}}",
     "makeAnySong": "Nevieš to nájsť? Vytvor si akúkoľvek skladbu",
-    "noResults": "Pre výraz „{query}“ sa nenašli žiadne skladby.",
+    "noResults": "Pre „{query}“ sa nenašli žiadne skladby",
     "popularHeading": "Populárne na karaoke",
-    "searchPlaceholder": "Hľadať skladby alebo interpretov"
+    "searchPlaceholder": "Hľadať skladby alebo interpretov",
+    "clearSearch": "Vymazať vyhľadávanie",
+    "describeIt": "Opíš to",
+    "noResultsLibrary": "Prehľadávali sa iba skladby z knižnice {library}.",
+    "searchAllLibraries": "Prehľadávať všetky knižnice"
   },
   "signIn": {
     "codeHelp": "Na {email} sme ti poslali 6-miestny kód.",
@@ -157,16 +162,51 @@
     "markSung": "Označiť ako odspievané",
     "crowd": {
       "bucket": {
-        "alto": "{share, number, percent} altistiek považovalo túto tóninu za pohodlnú",
-        "baritone": "{share, number, percent} barytonistov považovalo túto tóninu za pohodlnú",
-        "bass": "{share, number, percent} basistov považovalo túto tóninu za pohodlnú",
-        "mezzo": "{share, number, percent} mezzosopranistiek považovalo túto tóninu za pohodlnú",
-        "soprano": "{share, number, percent} sopranistiek považovalo túto tóninu za pohodlnú",
-        "tenor": "{share, number, percent} tenoristov považovalo túto tóninu za pohodlnú"
+        "alto": {
+          "few": "Máloktorým altom vyhovovala táto tónina",
+          "half": "Približne polovici altov vyhovovala táto tónina",
+          "most": "Väčšine altov vyhovovala táto tónina"
+        },
+        "baritone": {
+          "few": "Máloktorým barytónom vyhovovala táto tónina",
+          "half": "Približne polovici barytónov vyhovovala táto tónina",
+          "most": "Väčšine barytónov vyhovovala táto tónina"
+        },
+        "bass": {
+          "few": "Máloktorým basom vyhovovala táto tónina",
+          "half": "Približne polovici basov vyhovovala táto tónina",
+          "most": "Väčšine basov vyhovovala táto tónina"
+        },
+        "mezzo": {
+          "few": "Máloktorým mezzosopránom vyhovovala táto tónina",
+          "half": "Približne polovici mezzosopránov vyhovovala táto tónina",
+          "most": "Väčšine mezzosopránov vyhovovala táto tónina"
+        },
+        "soprano": {
+          "few": "Máloktorým sopránom vyhovovala táto tónina",
+          "half": "Približne polovici sopránov vyhovovala táto tónina",
+          "most": "Väčšine sopránov vyhovovala táto tónina"
+        },
+        "tenor": {
+          "few": "Máloktorým tenorom vyhovovala táto tónina",
+          "half": "Približne polovici tenorov vyhovovala táto tónina",
+          "most": "Väčšine tenorov vyhovovala táto tónina"
+        }
       },
       "mostlyHigh": "Väčšine spevákov sa zdala trochu privysoká",
-      "overall": "{comfortable, number} z {singers, plural, one {# speváka} few {# spevákov} many {# speváka} other {# spevákov}} považovalo túto tóninu za pohodlnú"
-    }
+      "overall": {
+        "few": "Máloktorým spevákom vyhovovala táto tónina",
+        "half": "Približne polovici spevákov vyhovovala táto tónina",
+        "most": "Väčšine spevákov vyhovovala táto tónina"
+      }
+    },
+    "makeOwnHint": "Pre túto skladbu si môžeš vytvoriť aj vlastné karaoke video.",
+    "playBest": "Prehrať najlepšiu verziu",
+    "sungShort": "Odspevané",
+    "noVersion": "Zatiaľ bez karaoke verzie",
+    "saveShort": "Uložiť",
+    "setlistShort": "Setlist",
+    "share": "Zdieľať"
   },
   "tabs": {
     "discover": "Objavovať",
@@ -1031,7 +1071,11 @@
         "d2010s": "2010-te roky",
         "d2020s": "2020-te roky"
       },
-      "explicit": "Skryť explicitné"
+      "explicit": "Skryť explicitné",
+      "chipLabelValue": "{label}: {value}",
+      "chipLibrary": "Knižnica: {value}",
+      "chipValueMore": "{value} +{count}",
+      "showSongs": "Zobraziť skladby"
     },
     "hiddenToast": "Skryté z tvojich tipov",
     "improveArtists": "Pridaj interpretov a skladby, ktoré miluješ",
@@ -1092,7 +1136,34 @@
     "menuMarkSung": "Označiť ako odspievané",
     "signInCardAction": "Získať odporúčania",
     "signInCardBody": "Povedz nám, čo sa ti páči, a my ti vyberieme piesne na mieru.",
-    "signInCardTitle": "Nájdi piesne, ktoré budeš milovať spievať"
+    "signInCardTitle": "Nájdi piesne, ktoré budeš milovať spievať",
+    "libraryBoth": "Komunita, KaraFun",
+    "linkCopied": "Odkaz bol skopírovaný",
+    "menuOpenSong": "Otvoriť skladbu",
+    "nextStep": {
+      "connect": {
+        "body": "Tvoje odporúčania budú lepšie, keď budeme vedieť, čo počúvaš.",
+        "title": "Pripoj svoju hudbu"
+      },
+      "session": {
+        "body": "Zaspievaj niekoľko skladieb, ktoré poznáš, pre presnejšie určenie typu hlasu.",
+        "title": "Nájdi svoj hlas"
+      },
+      "stale": {
+        "body": "Prepoj Spotify so službou ListenBrainz, aby sa načítali nové vypočutia.",
+        "title": "Tvoja história počúvania sa prestala aktualizovať"
+      },
+      "voice": {
+        "body": "Urob si krátky hlasový test a zisti, ktoré skladby sedia tvojmu rozsahu.",
+        "title": "Nájdi skladby, ktoré sedia k tvojmu hlasu"
+      }
+    },
+    "picksAllLibraries": "Zobraziť všetky knižnice",
+    "picksEmptyLibrary": "Zobrazujú sa iba skladby z knižnice {library}.",
+    "picksNoneBody": "Pridaj interpretov a skladby, ktoré máš rád, a získaj odporúčania.",
+    "picksNoneTitle": "Zatiaľ žiadne odporúčania",
+    "shareLink": "Zdieľať odkaz",
+    "copyLink": "Kopírovať odkaz"
   },
   "review": {
     "discard": "Zahodiť moje úpravy",
@@ -1354,7 +1425,7 @@
         "title": "Last.fm"
       },
       "listenbrainz": {
-        "detail": "Udržiava tvoj výber aktuálny podľa toho, čo počúvaš",
+        "detail": "Bezplatná služba, ktorá uchováva záznam o tom, čo počúvaš, aby tvoje odporúčania zostali aktuálne",
         "title": "ListenBrainz"
       },
       "playlist": {
@@ -1366,7 +1437,7 @@
         "title": "Urob snímku obrazovky hudobnej aplikácie"
       },
       "spotifyExport": {
-        "detail": "Celá tvoja história počúvania · Spotify to trvá 5–30 dní",
+        "detail": "Všetko, čo si si prehral. Odoslanie zo Spotify trvá 5–30 dní, takže dnes začni s playlistom a toto pridaj neskôr.",
         "title": "Tvoja história Spotify"
       }
     },
@@ -1552,7 +1623,15 @@
     "title": "Pripoj svoju hudbu",
     "connected": "Pripojené",
     "back": "Späť",
-    "alreadyImported": "Tento súbor si už importoval/a, takže nebolo čo nové pridať."
+    "alreadyImported": "Tento súbor si už importoval/a, takže nebolo čo nové pridať.",
+    "sections": {
+      "history": "Tvoja kompletná história",
+      "quick": "Rýchle"
+    },
+    "actions": {
+      "add": "Pridať",
+      "connect": "Pripojiť"
+    }
   },
   "permissions": {
     "microphone": "Nomad Karaoke používa mikrofón na meranie tvojho hlasového rozsahu. Ak sa rozhodneš nahrať svoj hlas v hlasovej relácii, nahrávka sa nahrá a uchová ako súkromná (môžeš si ju vypočuť len ty a tím Nomad Karaoke) a kedykoľvek ju môžeš vymazať v sekcii Ja."
@@ -1590,7 +1669,7 @@
     "registerMiddle": "Stredný hlas",
     "resultTitle": "Tvoj rozsah",
     "saveSignIn": "Prihlás sa, aby sa ti uložil do profilu.",
-    "saved": "Uložené. Karta Discover to použije na vyhľadanie skladieb, ktoré sedia tvojmu hlasu.",
+    "saved": "Uložené do tvojho profilu.",
     "selfBody": "Vyber ten najpodobnejší. Kedykoľvek si môžeš spraviť test s mikrofónom pre presnejší výsledok.",
     "selfTitle": "Aký je tvoj typ hlasu?",
     "singHint": "Voliteľné. Akákoľvek pieseň, ktorú poznáš, pomôže nájsť tvoj prirodzený stred.",
@@ -1626,7 +1705,11 @@
     "highFalsettoNo": "Nie",
     "highFalsettoSkip": "Preskočiť",
     "highFalsettoUnsure": "Neviem isto",
-    "highFalsettoYes": "Áno"
+    "highFalsettoYes": "Áno",
+    "cantSing": "Teraz nemôžem spievať",
+    "levelLabel": "Úroveň mikrofónu",
+    "probablyShort": "Pravdepodobne {type}",
+    "seeSongs": "Pozrieť skladby, ktoré ti sedia"
   },
   "fit": {
     "fits": "Sedí k tvojmu hlasu",
@@ -1753,7 +1836,11 @@
       "keys": "Klávesnica zobrazujúca tón, ktorý spievaš",
       "recording": "Nahráva sa",
       "ribbon": "Ukázať moje tóny",
-      "stopEarly": "Ukončiť skôr"
+      "stopEarly": "Ukončiť skôr",
+      "stopBody": "To, čo si doteraz zaspieval, sa stále počíta. Ďalej uvedieš, aký si mal z toho pocit.",
+      "stopCancel": "Pokračovať v spievaní",
+      "stopTitle": "Zastaviť túto skladbu?",
+      "stopConfirm": "Zastaviť"
     },
     "progress": "Pieseň {n}",
     "quiz": {
@@ -1823,7 +1910,10 @@
         "q": "Šlo by to, ak by…?",
         "warmer": "Si bol/a lepšie rozospievaný/á"
       },
-      "next": "Ďalej"
+      "next": "Ďalej",
+      "more": "Pridať viac podrobností",
+      "moreHint": "Voliteľné. Pomôže nám to vybrať pre teba lepšie skladby.",
+      "needBoth": "Ak chceš pokračovať, odpovedz na obe otázky."
     },
     "reason": {
       "comfortable_start": "Nenáročná na rozbeh",
@@ -1844,7 +1934,7 @@
       "keys": "Klávesnica zobrazujúca tvoj rozsah a jeho pohodlný stred",
       "loved": "Piesne, ktoré si si zamiloval/a",
       "more": "Pokračovať",
-      "partial": "Z krátkej relácie, takže to ber len ako prvý odhad.",
+      "partial": "Zatiaľ si nie sme istí, takže to ber ako prvotný odhad.",
       "probably": "Pravdepodobne {type}, ale potrebujeme viac piesní, aby sme si boli istí",
       "range": "{range}, pohodlný {comfort}",
       "saved": "Uložené do tvojho hudobného profilu.",
@@ -1856,7 +1946,9 @@
       "comfortMeasured": "Zmerané z piesní, ktoré sa ti spievali pohodlne",
       "falsetto": "Falzet až po {note}",
       "adopt": "Použiť ako môj hlas",
-      "adoptFailed": "Nepodarilo sa uložiť ako tvoj hlas. Skontroluj pripojenie a skús to znova."
+      "adoptFailed": "Nepodarilo sa uložiť ako tvoj hlas. Skontroluj pripojenie a skús to znova.",
+      "basedOn": "{n, plural, one {Na základe # skladby} few {Na základe # skladieb} other {Na základe # skladieb}}. Viac skladieb to môže zmeniť.",
+      "noEvidence": "Zatiaľ nevieme určiť tvoj typ hlasu. Zaspievaj niekoľko skladieb, ktoré dobre poznáš."
     },
     "setup": {
       "bit_warm": "Trochu rozospievaný",
@@ -1964,11 +2056,12 @@
       "cap": "Znova môžeš požiadať {date}",
       "failed": "Práve teraz sa to nepodarilo odoslať. Skús to znova o minútu.",
       "nothingToAdd": "Tvoje najobľúbenejšie skladby už máme. Skús to znova, keď si vypočuješ viac hudby.",
-      "paused": "Momentálne máme plno, skús to znova zajtra",
+      "paused": "Na tento mesiac sme pripravili maximum skladieb, čo vieme. Znova môžeš požiadať {date}.",
       "preparing": "{total, plural, one {Pripravuje sa # z tvojich skladieb…} few {Pripravujú sa # z tvojich skladieb…} other {Pripravuje sa # z tvojich skladieb…}}",
       "ready": "{ready, plural, one {# z tvojich skladieb je pripravená — objav svoj hlas} few {# z tvojich skladieb sú pripravené — objav svoj hlas} other {# z tvojich skladieb je pripravených — objav svoj hlas}}",
       "request": "Pripraviť moje skladby",
-      "title": "Analyzovať moju hudbu"
+      "title": "Analyzovať moju hudbu",
+      "pausedNoDate": "Na tento mesiac sme pripravili maximum skladieb, čo vieme. Znova môžeš požiadať na budúci mesiac."
     }
   },
   "me": {

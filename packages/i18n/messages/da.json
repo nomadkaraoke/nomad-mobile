@@ -69,14 +69,19 @@
     "retry": "Prøv igen",
     "loading": "Indlæser…",
     "cancel": "Annuller",
-    "continue": "Fortsæt"
+    "continue": "Fortsæt",
+    "dismiss": "Afvis"
   },
   "find": {
     "karaokeVersions": "{count, plural, =0 {Ingen karaokeversioner endnu} one {# karaokeversion} other {# karaokeversioner}}",
     "makeAnySong": "Kan du ikke finde den? Lav en hvilken som helst sang",
-    "noResults": "Ingen sange fundet for “{query}”.",
+    "noResults": "Ingen sange fundet for ”{query}”",
     "popularHeading": "Populært til karaoke",
-    "searchPlaceholder": "Søg efter sange eller kunstnere"
+    "searchPlaceholder": "Søg efter sange eller kunstnere",
+    "clearSearch": "Ryd søgning",
+    "describeIt": "Beskriv den",
+    "noResultsLibrary": "Der blev kun søgt i sange fra {library}.",
+    "searchAllLibraries": "Søg i alle biblioteker"
   },
   "signIn": {
     "codeHelp": "Vi har sendt en 6-cifret kode til {email}.",
@@ -157,16 +162,51 @@
     "markSung": "Markér som sunget",
     "crowd": {
       "bucket": {
-        "alto": "{share, number, percent} af alterne fandt tonearten behagelig",
-        "baritone": "{share, number, percent} af barytonerne fandt tonearten behagelig",
-        "bass": "{share, number, percent} af basserne fandt tonearten behagelig",
-        "mezzo": "{share, number, percent} af mezzosopranerne fandt tonearten behagelig",
-        "soprano": "{share, number, percent} af sopranerne fandt tonearten behagelig",
-        "tenor": "{share, number, percent} af tenorerne fandt tonearten behagelig"
+        "alto": {
+          "few": "Få alter fandt tonearten behagelig",
+          "half": "Cirka halvdelen af alterne fandt tonearten behagelig",
+          "most": "De fleste alter fandt tonearten behagelig"
+        },
+        "baritone": {
+          "few": "Få barytoner fandt tonearten behagelig",
+          "half": "Cirka halvdelen af barytonerne fandt tonearten behagelig",
+          "most": "De fleste barytoner fandt tonearten behagelig"
+        },
+        "bass": {
+          "few": "Få basser fandt tonearten behagelig",
+          "half": "Cirka halvdelen af basserne fandt tonearten behagelig",
+          "most": "De fleste basser fandt tonearten behagelig"
+        },
+        "mezzo": {
+          "few": "Få mezzosopraner fandt tonearten behagelig",
+          "half": "Cirka halvdelen af mezzosopranerne fandt tonearten behagelig",
+          "most": "De fleste mezzosopraner fandt tonearten behagelig"
+        },
+        "soprano": {
+          "few": "Få sopraner fandt tonearten behagelig",
+          "half": "Cirka halvdelen af sopranerne fandt tonearten behagelig",
+          "most": "De fleste sopraner fandt tonearten behagelig"
+        },
+        "tenor": {
+          "few": "Få tenorer fandt tonearten behagelig",
+          "half": "Cirka halvdelen af tenorerne fandt tonearten behagelig",
+          "most": "De fleste tenorer fandt tonearten behagelig"
+        }
       },
       "mostlyHigh": "De fleste sangere syntes, den var lidt høj",
-      "overall": "{comfortable, number} ud af {singers, plural, one {# sanger} other {# sangere}} fandt tonearten behagelig"
-    }
+      "overall": {
+        "few": "Få sangere fandt tonearten behagelig",
+        "half": "Cirka halvdelen af sangerne fandt tonearten behagelig",
+        "most": "De fleste sangere fandt tonearten behagelig"
+      }
+    },
+    "makeOwnHint": "Du kan også lave din egen karaokevideo af denne sang.",
+    "playBest": "Afspil den bedste version",
+    "sungShort": "Sunget",
+    "noVersion": "Ingen karaokeversion endnu",
+    "saveShort": "Gem",
+    "setlistShort": "Setliste",
+    "share": "Del"
   },
   "tabs": {
     "discover": "Udforsk",
@@ -1031,7 +1071,11 @@
         "d2010s": "2010'erne",
         "d2020s": "2020'erne"
       },
-      "explicit": "Skjul eksplicit"
+      "explicit": "Skjul eksplicit",
+      "chipLabelValue": "{label}: {value}",
+      "chipLibrary": "Bibliotek: {value}",
+      "chipValueMore": "{value} +{count}",
+      "showSongs": "Vis sange"
     },
     "hiddenToast": "Skjult fra dine anbefalinger",
     "improveArtists": "Tilføj kunstnere og sange, du elsker",
@@ -1092,7 +1136,34 @@
     "menuMarkSung": "Markér som sunget",
     "signInCardAction": "Få mine sangforslag",
     "signInCardBody": "Fortæl os, hvad du kan lide, så finder vi sange til dig.",
-    "signInCardTitle": "Find sange, du vil elske at synge"
+    "signInCardTitle": "Find sange, du vil elske at synge",
+    "libraryBoth": "Fællesskab, KaraFun",
+    "linkCopied": "Link kopieret",
+    "menuOpenSong": "Åbn sang",
+    "nextStep": {
+      "connect": {
+        "body": "Dine anbefalinger bliver bedre, når vi ved, hvad du lytter til.",
+        "title": "Forbind din musik"
+      },
+      "session": {
+        "body": "Syng et par sange, du kender, for at få en mere præcis stemmetype.",
+        "title": "Find din stemme"
+      },
+      "stale": {
+        "body": "Forbind Spotify til ListenBrainz, så nye afspilninger kommer med.",
+        "title": "Din lyttehistorik opdateres ikke længere"
+      },
+      "voice": {
+        "body": "Tag en kort stemmetest for at se, hvilke sange der passer til dit stemmeleje.",
+        "title": "Find sange, der passer til din stemme"
+      }
+    },
+    "picksAllLibraries": "Vis alle biblioteker",
+    "picksEmptyLibrary": "Viser kun sange fra {library}.",
+    "picksNoneBody": "Tilføj kunstnere og sange, du er vild med, for at få nogen.",
+    "picksNoneTitle": "Ingen anbefalinger endnu",
+    "shareLink": "Del link",
+    "copyLink": "Kopiér link"
   },
   "review": {
     "discard": "Kassér mine ændringer",
@@ -1354,7 +1425,7 @@
         "title": "Last.fm"
       },
       "listenbrainz": {
-        "detail": "Holder dine anbefalinger opdaterede, mens du lytter",
+        "detail": "En gratis tjeneste, der holder styr på, hvad du lytter til, så dine anbefalinger altid er opdaterede.",
         "title": "ListenBrainz"
       },
       "playlist": {
@@ -1366,7 +1437,7 @@
         "title": "Tag et screenshot af din musikapp"
       },
       "spotifyExport": {
-        "detail": "Hele din lyttehistorik · tager Spotify 5–30 dage",
+        "detail": "Alt, hvad du har afspillet. Spotify tager 5–30 dage om at sende det, så start med en spilleliste i dag, og tilføj dette senere.",
         "title": "Din Spotify-historik"
       }
     },
@@ -1552,7 +1623,15 @@
     "title": "Forbind din musik",
     "connected": "Forbundet",
     "back": "Tilbage",
-    "alreadyImported": "Du har allerede importeret denne fil, så der var ikke noget nyt at tilføje."
+    "alreadyImported": "Du har allerede importeret denne fil, så der var ikke noget nyt at tilføje.",
+    "sections": {
+      "history": "Hele din historik",
+      "quick": "Hurtig"
+    },
+    "actions": {
+      "add": "Tilføj",
+      "connect": "Forbind"
+    }
   },
   "permissions": {
     "microphone": "Nomad Karaoke bruger mikrofonen til at måle dit stemmeomfang. Hvis du vælger at optage dig selv i en stemmesession, uploades og gemmes optagelsen privat (kun du og Nomad Karaoke-teamet kan lytte til den), og du kan til enhver tid slette den under Mig."
@@ -1590,7 +1669,7 @@
     "registerMiddle": "Mellemdyb stemme",
     "resultTitle": "Dit stemmeomfang",
     "saveSignIn": "Log ind for at gemme det på din profil.",
-    "saved": "Gemt. Discover vil bruge det til at finde sange, der passer til din stemme.",
+    "saved": "Gemt på din profil.",
     "selfBody": "Vælg den, der passer bedst. Du kan altid tage mikrofontesten for et mere præcist match.",
     "selfTitle": "Hvad er din stemmetype?",
     "singHint": "Valgfrit. En hvilken som helst sang, du kender, hjælper med at finde dit behagelige mellemniveau.",
@@ -1626,7 +1705,11 @@
     "highFalsettoNo": "Nej",
     "highFalsettoSkip": "Spring over",
     "highFalsettoUnsure": "Ikke sikker",
-    "highFalsettoYes": "Ja"
+    "highFalsettoYes": "Ja",
+    "cantSing": "Kan ikke synge lige nu",
+    "levelLabel": "Mikrofonniveau",
+    "probablyShort": "Sandsynligvis {type}",
+    "seeSongs": "Se sange, der passer til dig"
   },
   "fit": {
     "fits": "Passer til din stemme",
@@ -1753,7 +1836,11 @@
       "keys": "Klaviatur, der viser den tone, du synger",
       "recording": "Optager",
       "ribbon": "Vis mine toner",
-      "stopEarly": "Stop før tid"
+      "stopEarly": "Stop før tid",
+      "stopBody": "Det, du har sunget indtil videre, tæller stadig med. Bagefter skal du fortælle, hvordan det føltes.",
+      "stopCancel": "Syng videre",
+      "stopTitle": "Vil du stoppe denne sang?",
+      "stopConfirm": "Stop"
     },
     "progress": "Sang {n}",
     "quiz": {
@@ -1823,7 +1910,10 @@
         "q": "Ville det fungere, hvis…?",
         "warmer": "Du var mere opvarmet"
       },
-      "next": "Næste"
+      "next": "Næste",
+      "more": "Tilføj flere detaljer",
+      "moreHint": "Valgfrit. Det hjælper os med at finde bedre sange til dig.",
+      "needBoth": "Svar på begge spørgsmål for at fortsætte."
     },
     "reason": {
       "comfortable_start": "En nem sang at starte på",
@@ -1844,7 +1934,7 @@
       "keys": "Klaviatur, der viser dit toneomfang og dit behagelige midterleje",
       "loved": "Sange du elskede",
       "more": "Fortsæt",
-      "partial": "Fra en kort session, så tag det som et indledende gæt.",
+      "partial": "Vi er ikke helt sikre endnu, så tag dette som et første gæt.",
       "probably": "Sandsynligvis {type}, men vi skal bruge flere sange for at være sikre",
       "range": "{range}, behageligt {comfort}",
       "saved": "Gemt på din musikprofil.",
@@ -1856,7 +1946,9 @@
       "comfortMeasured": "Målt ud fra de sange, der føles rare at synge",
       "falsetto": "Falset op til {note}",
       "adopt": "Brug dette som min stemme",
-      "adoptFailed": "Kunne ikke gemme som din stemme. Tjek din internetforbindelse, og prøv igen."
+      "adoptFailed": "Kunne ikke gemme som din stemme. Tjek din internetforbindelse, og prøv igen.",
+      "basedOn": "{n, plural, one {Baseret på # sang} other {Baseret på # sange}}. Flere sange kan ændre dette.",
+      "noEvidence": "Vi kan ikke bestemme din stemmetype endnu. Syng et par sange, du kender godt."
     },
     "setup": {
       "bit_warm": "Lidt opvarmet",
@@ -1964,11 +2056,12 @@
       "cap": "Du kan anmode igen den {date}",
       "failed": "Kunne ikke anmode lige nu. Prøv igen om et øjeblik.",
       "nothingToAdd": "Vi har allerede dine mest spillede sange. Prøv igen, når du har lyttet til mere musik.",
-      "paused": "Der er travlt lige nu, prøv igen i morgen",
+      "paused": "Vi har klargjort så mange sange, vi kan i denne måned. Du kan bede om flere igen den {date}.",
       "preparing": "{total, plural, one {Klargør # af dine sange…} other {Klargør # af dine sange…}}",
       "ready": "{ready, plural, one {# af dine sange er klar – find din stemme} other {# af dine sange er klar – find din stemme}}",
       "request": "Klargør mine sange",
-      "title": "Analysér min musik"
+      "title": "Analysér min musik",
+      "pausedNoDate": "Vi har klargjort så mange sange, vi kan i denne måned. Du kan bede om flere igen i næste måned."
     }
   },
   "me": {

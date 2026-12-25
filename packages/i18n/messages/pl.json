@@ -69,14 +69,19 @@
     "retry": "Spróbuj ponownie",
     "loading": "Ładowanie…",
     "cancel": "Anuluj",
-    "continue": "Kontynuuj"
+    "continue": "Kontynuuj",
+    "dismiss": "Odrzuć"
   },
   "find": {
     "karaokeVersions": "{count, plural, =0 {Brak wersji karaoke} one {# wersja karaoke} few {# wersje karaoke} many {# wersji karaoke} other {# wersji karaoke}}",
     "makeAnySong": "Nie możesz znaleźć? Stwórz dowolną piosenkę",
-    "noResults": "Nie znaleziono piosenek dla „{query}”.",
+    "noResults": "Nie znaleziono utworów dla „{query}”",
     "popularHeading": "Popularne w karaoke",
-    "searchPlaceholder": "Szukaj piosenek lub wykonawców"
+    "searchPlaceholder": "Szukaj piosenek lub wykonawców",
+    "clearSearch": "Wyczyść wyszukiwanie",
+    "describeIt": "Opisz to",
+    "noResultsLibrary": "Przeszukano tylko utwory z: {library}.",
+    "searchAllLibraries": "Przeszukaj wszystkie biblioteki"
   },
   "signIn": {
     "codeHelp": "Wysłaliśmy 6-cyfrowy kod na adres {email}.",
@@ -157,16 +162,51 @@
     "markSung": "Oznacz jako zaśpiewane",
     "crowd": {
       "bucket": {
-        "alto": "{share, number, percent} altów uznało tę tonację za wygodną",
-        "baritone": "{share, number, percent} barytonów uznało tę tonację za wygodną",
-        "bass": "{share, number, percent} basów uznało tę tonację za wygodną",
-        "mezzo": "{share, number, percent} mezzosopranów uznało tę tonację za wygodną",
-        "soprano": "{share, number, percent} sopranów uznało tę tonację za wygodną",
-        "tenor": "{share, number, percent} tenorów uznało tę tonację za wygodną"
+        "alto": {
+          "few": "Niewielu altom ta tonacja wydała się wygodna",
+          "half": "Około połowie altów ta tonacja wydała się wygodna",
+          "most": "Większości altów ta tonacja wydała się wygodna"
+        },
+        "baritone": {
+          "few": "Niewielu barytonom ta tonacja wydała się wygodna",
+          "half": "Około połowie barytonów ta tonacja wydała się wygodna",
+          "most": "Większości barytonów ta tonacja wydała się wygodna"
+        },
+        "bass": {
+          "few": "Niewielu basom ta tonacja wydała się wygodna",
+          "half": "Około połowie basów ta tonacja wydała się wygodna",
+          "most": "Większości basów ta tonacja wydała się wygodna"
+        },
+        "mezzo": {
+          "few": "Niewielu mezzosopranom ta tonacja wydała się wygodna",
+          "half": "Około połowie mezzosopranów ta tonacja wydała się wygodna",
+          "most": "Większości mezzosopranów ta tonacja wydała się wygodna"
+        },
+        "soprano": {
+          "few": "Niewielu sopranom ta tonacja wydała się wygodna",
+          "half": "Około połowie sopranów ta tonacja wydała się wygodna",
+          "most": "Większości sopranów ta tonacja wydała się wygodna"
+        },
+        "tenor": {
+          "few": "Niewielu tenorom ta tonacja wydała się wygodna",
+          "half": "Około połowie tenorów ta tonacja wydała się wygodna",
+          "most": "Większości tenorów ta tonacja wydała się wygodna"
+        }
       },
       "mostlyHigh": "Większość wokalistów uznała ją za nieco zbyt wysoką",
-      "overall": "{comfortable, number} z {singers, plural, one {# wokalisty} few {# wokalistów} many {# wokalistów} other {# wokalistów}} uznało tę tonację za wygodną"
-    }
+      "overall": {
+        "few": "Niewielu wokalistom ta tonacja wydała się wygodna",
+        "half": "Około połowie wokalistów ta tonacja wydała się wygodna",
+        "most": "Większości wokalistów ta tonacja wydała się wygodna"
+      }
+    },
+    "makeOwnHint": "Możesz także stworzyć własne wideo karaoke do tego utworu.",
+    "playBest": "Odtwórz najlepszą wersję",
+    "sungShort": "Zaśpiewane",
+    "noVersion": "Brak jeszcze wersji karaoke",
+    "saveShort": "Zapisz",
+    "setlistShort": "Playlista",
+    "share": "Udostępnij"
   },
   "tabs": {
     "discover": "Odkrywaj",
@@ -1031,7 +1071,11 @@
         "d2010s": "Lata 2010.",
         "d2020s": "Lata 2020."
       },
-      "explicit": "Ukryj wulgarne"
+      "explicit": "Ukryj wulgarne",
+      "chipLabelValue": "{label}: {value}",
+      "chipLibrary": "Biblioteka: {value}",
+      "chipValueMore": "{value} +{count}",
+      "showSongs": "Pokaż utwory"
     },
     "hiddenToast": "Ukryto z Twoich propozycji",
     "improveArtists": "Dodaj wykonawców i utwory, które uwielbiasz",
@@ -1092,7 +1136,34 @@
     "menuMarkSung": "Oznacz jako zaśpiewane",
     "signInCardAction": "Pokaż moje propozycje",
     "signInCardBody": "Powiedz nam, co lubisz, a dobierzemy piosenki dla Ciebie.",
-    "signInCardTitle": "Odkryj piosenki, które pokochasz śpiewać"
+    "signInCardTitle": "Odkryj piosenki, które pokochasz śpiewać",
+    "libraryBoth": "Społeczność, KaraFun",
+    "linkCopied": "Skopiowano link",
+    "menuOpenSong": "Otwórz utwór",
+    "nextStep": {
+      "connect": {
+        "body": "Twoje propozycje będą lepsze, gdy dowiemy się, czego słuchasz.",
+        "title": "Połącz swoją muzykę"
+      },
+      "session": {
+        "body": "Zaśpiewaj kilka znanych Ci utworów, aby dokładniej określić Twój typ głosu.",
+        "title": "Odkryj swój głos"
+      },
+      "stale": {
+        "body": "Połącz Spotify z ListenBrainz, aby pojawiały się nowe odtworzenia.",
+        "title": "Twoja historia odtwarzania przestała się aktualizować"
+      },
+      "voice": {
+        "body": "Zrób krótki test głosu, aby sprawdzić, które utwory pasują do Twojej skali.",
+        "title": "Znajdź piosenki pasujące do Twojego głosu"
+      }
+    },
+    "picksAllLibraries": "Pokaż wszystkie biblioteki",
+    "picksEmptyLibrary": "Wyświetlane są tylko utwory z: {library}.",
+    "picksNoneBody": "Dodaj ulubionych wykonawców i utwory, aby otrzymać propozycje.",
+    "picksNoneTitle": "Brak propozycji",
+    "shareLink": "Udostępnij link",
+    "copyLink": "Kopiuj link"
   },
   "review": {
     "discard": "Odrzuć moje zmiany",
@@ -1354,7 +1425,7 @@
         "title": "Last.fm"
       },
       "listenbrainz": {
-        "detail": "Aktualizuje propozycje na bieżąco podczas słuchania",
+        "detail": "Darmowa usługa, która zapisuje to, czego słuchasz, dzięki czemu Twoje propozycje są zawsze świeże",
         "title": "ListenBrainz"
       },
       "playlist": {
@@ -1366,7 +1437,7 @@
         "title": "Zrób zrzut ekranu aplikacji muzycznej"
       },
       "spotifyExport": {
-        "detail": "Cała Twoja historia słuchania · zajmuje Spotify od 5 do 30 dni",
+        "detail": "Wszystko, co kiedykolwiek odsłuchano. Spotify potrzebuje 5–30 dni na przesłanie tych danych, więc zacznij dziś od playlisty, a to dodaj później.",
         "title": "Twoja historia Spotify"
       }
     },
@@ -1552,7 +1623,15 @@
     "title": "Połącz swoją muzykę",
     "connected": "Połączono",
     "back": "Wstecz",
-    "alreadyImported": "Ten plik został już przez Ciebie zaimportowany, więc nie ma nic nowego do dodania."
+    "alreadyImported": "Ten plik został już przez Ciebie zaimportowany, więc nie ma nic nowego do dodania.",
+    "sections": {
+      "history": "Twoja pełna historia",
+      "quick": "Szybkie"
+    },
+    "actions": {
+      "add": "Dodaj",
+      "connect": "Połącz"
+    }
   },
   "permissions": {
     "microphone": "Nomad Karaoke używa mikrofonu do pomiaru Twojej skali głosu. Jeśli zdecydujesz się nagrać swój głos podczas sesji głosowej, nagranie zostanie przesłane i zachowane jako prywatne (możesz odsłuchać je tylko Ty i zespół Nomad Karaoke), a usunąć je możesz w każdej chwili w zakładce Ja."
@@ -1590,7 +1669,7 @@
     "registerMiddle": "Średni głos",
     "resultTitle": "Twoja skala głosu",
     "saveSignIn": "Zaloguj się, aby zapisać wynik w swoim profilu.",
-    "saved": "Zapisano. Funkcja Odkrywaj użyje tego do znalezienia piosenek pasujących do Twojego głosu.",
+    "saved": "Zapisano w Twoim profilu.",
     "selfBody": "Wybierz najbardziej zbliżony. W każdej chwili możesz zrobić test mikrofonu, aby uzyskać dokładniejszy wynik.",
     "selfTitle": "Jaki masz typ głosu?",
     "singHint": "Opcjonalnie. Dowolna piosenka, którą znasz, pomoże znaleźć Twój komfortowy środek skali.",
@@ -1626,7 +1705,11 @@
     "highFalsettoNo": "Nie",
     "highFalsettoSkip": "Pomiń",
     "highFalsettoUnsure": "Nie mam pewności",
-    "highFalsettoYes": "Tak"
+    "highFalsettoYes": "Tak",
+    "cantSing": "Nie mogę teraz śpiewać",
+    "levelLabel": "Poziom mikrofonu",
+    "probablyShort": "Prawdopodobnie {type}",
+    "seeSongs": "Zobacz utwory dopasowane do Ciebie"
   },
   "fit": {
     "fits": "Pasuje do Twojego głosu",
@@ -1753,7 +1836,11 @@
       "keys": "Klawiatura pokazująca śpiewany dźwięk",
       "recording": "Nagrywanie",
       "ribbon": "Pokaż moje dźwięki",
-      "stopEarly": "Zakończ wcześniej"
+      "stopEarly": "Zakończ wcześniej",
+      "stopBody": "To, co udało Ci się zaśpiewać do tej pory, nadal się liczy. Następnie ocenisz swoje wrażenia.",
+      "stopCancel": "Śpiewaj dalej",
+      "stopTitle": "Zatrzymać ten utwór?",
+      "stopConfirm": "Zatrzymaj"
     },
     "progress": "Piosenka {n}",
     "quiz": {
@@ -1823,7 +1910,10 @@
         "q": "Czy to by zadziałało, gdyby…?",
         "warmer": "Głos był lepiej rozgrzany"
       },
-      "next": "Dalej"
+      "next": "Dalej",
+      "more": "Dodaj więcej szczegółów",
+      "moreHint": "Opcjonalnie. Pomaga nam to lepiej dobierać dla Ciebie utwory.",
+      "needBoth": "Odpowiedz na oba pytania, aby kontynuować."
     },
     "reason": {
       "comfortable_start": "Coś łatwego na start",
@@ -1844,7 +1934,7 @@
       "keys": "Klawiatura pokazująca Twoją skalę i jej komfortowy środek",
       "loved": "Piosenki, które uwielbiasz",
       "more": "Śpiewaj dalej",
-      "partial": "Na podstawie krótkiej sesji, potraktuj to jako wstępne oszacowanie.",
+      "partial": "Nie mamy jeszcze pewności, więc potraktuj to jako wstępne przypuszczenie.",
       "probably": "Prawdopodobnie {type}, ale potrzebujemy więcej piosenek, aby mieć pewność",
       "range": "{range}, komfortowo {comfort}",
       "saved": "Zapisano w Twoim profilu muzycznym.",
@@ -1856,7 +1946,9 @@
       "comfortMeasured": "Zmierzony na podstawie utworów, które były dla Ciebie komfortowe",
       "falsetto": "Falset do {note}",
       "adopt": "Ustaw jako mój głos",
-      "adoptFailed": "Nie udało się zapisać tego jako Twój głos. Sprawdź połączenie i spróbuj ponownie."
+      "adoptFailed": "Nie udało się zapisać tego jako Twój głos. Sprawdź połączenie i spróbuj ponownie.",
+      "basedOn": "{n, plural, one {Na podstawie # utworu} few {Na podstawie # utworów} many {Na podstawie # utworów} other {Na podstawie # utworów}}. Więcej utworów może to zmienić.",
+      "noEvidence": "Nie możemy jeszcze określić Twojego typu głosu. Zaśpiewaj kilka utworów, które dobrze znasz."
     },
     "setup": {
       "bit_warm": "Trochę rozgrzany",
@@ -1964,11 +2056,12 @@
       "cap": "Możesz złożyć prośbę ponownie w dniu {date}",
       "failed": "Nie udało się teraz wysłać prośby. Spróbuj ponownie za minutę.",
       "nothingToAdd": "Mamy już Twoje ulubione piosenki. Spróbuj ponownie, gdy posłuchasz więcej muzyki.",
-      "paused": "Mamy teraz dużo pracy, spróbuj ponownie jutro",
+      "paused": "Przygotowaliśmy już maksymalną liczbę utworów na ten miesiąc. Możesz zapytać ponownie {date}.",
       "preparing": "{total, plural, one {Przygotowujemy # z Twoich utworów…} few {Przygotowujemy # z Twoich utworów…} many {Przygotowujemy # z Twoich utworów…} other {Przygotowujemy # z Twoich utworów…}}",
       "ready": "{ready, plural, one {# z Twoich piosenek jest gotowa — odkryj swój głos} few {# z Twoich piosenek są gotowe — odkryj swój głos} many {# z Twoich piosenek jest gotowych — odkryj swój głos} other {# z Twoich piosenek jest gotowych — odkryj swój głos}}",
       "request": "Przygotuj moje piosenki",
-      "title": "Przeanalizuj moją muzykę"
+      "title": "Przeanalizuj moją muzykę",
+      "pausedNoDate": "Przygotowaliśmy już maksymalną liczbę utworów na ten miesiąc. Możesz zapytać ponownie w przyszłym miesiącu."
     }
   },
   "me": {

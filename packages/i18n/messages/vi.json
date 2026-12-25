@@ -69,14 +69,19 @@
     "retry": "Thử lại",
     "loading": "Đang tải…",
     "cancel": "Hủy",
-    "continue": "Tiếp tục"
+    "continue": "Tiếp tục",
+    "dismiss": "Bỏ qua"
   },
   "find": {
     "karaokeVersions": "{count, plural, =0 {Chưa có bản karaoke nào} other {# bản karaoke}}",
     "makeAnySong": "Không tìm thấy? Tạo bài hát bất kỳ",
-    "noResults": "Không tìm thấy bài hát nào cho “{query}”.",
+    "noResults": "Không tìm thấy bài hát nào cho “{query}”",
     "popularHeading": "Bài hát karaoke phổ biến",
-    "searchPlaceholder": "Tìm kiếm bài hát hoặc nghệ sĩ"
+    "searchPlaceholder": "Tìm kiếm bài hát hoặc nghệ sĩ",
+    "clearSearch": "Xóa tìm kiếm",
+    "describeIt": "Mô tả bài hát",
+    "noResultsLibrary": "Chỉ tìm kiếm trong các bài hát từ {library}.",
+    "searchAllLibraries": "Tìm kiếm tất cả thư viện"
   },
   "signIn": {
     "codeHelp": "Chúng tôi đã gửi mã gồm 6 chữ số đến {email}.",
@@ -157,16 +162,51 @@
     "markSung": "Đánh dấu đã hát",
     "crowd": {
       "bucket": {
-        "alto": "{share, number, percent} giọng nữ trầm (alto) thấy tông nhạc này vừa sức",
-        "baritone": "{share, number, percent} giọng nam trung (baritone) thấy tông nhạc này vừa sức",
-        "bass": "{share, number, percent} giọng nam trầm (bass) thấy tông nhạc này vừa sức",
-        "mezzo": "{share, number, percent} giọng nữ trung (mezzo-soprano) thấy tông nhạc này vừa sức",
-        "soprano": "{share, number, percent} giọng nữ cao (soprano) thấy tông nhạc này vừa sức",
-        "tenor": "{share, number, percent} giọng nam cao (tenor) thấy tông nhạc này vừa sức"
+        "alto": {
+          "few": "Rất ít giọng nữ trầm (alto) thấy tông này thoải mái",
+          "half": "Khoảng một nửa giọng nữ trầm (alto) thấy tông này thoải mái",
+          "most": "Hầu hết giọng nữ trầm (alto) thấy tông này thoải mái"
+        },
+        "baritone": {
+          "few": "Rất ít giọng nam trung (baritone) thấy tông này thoải mái",
+          "half": "Khoảng một nửa giọng nam trung (baritone) thấy tông này thoải mái",
+          "most": "Hầu hết giọng nam trung (baritone) thấy tông này thoải mái"
+        },
+        "bass": {
+          "few": "Rất ít giọng nam trầm (bass) thấy tông này thoải mái",
+          "half": "Khoảng một nửa giọng nam trầm (bass) thấy tông này thoải mái",
+          "most": "Hầu hết giọng nam trầm (bass) thấy tông này thoải mái"
+        },
+        "mezzo": {
+          "few": "Rất ít giọng nữ trung (mezzo-soprano) thấy tông này thoải mái",
+          "half": "Khoảng một nửa giọng nữ trung (mezzo-soprano) thấy tông này thoải mái",
+          "most": "Hầu hết giọng nữ trung (mezzo-soprano) thấy tông này thoải mái"
+        },
+        "soprano": {
+          "few": "Rất ít giọng nữ cao (soprano) thấy tông này thoải mái",
+          "half": "Khoảng một nửa giọng nữ cao (soprano) thấy tông này thoải mái",
+          "most": "Hầu hết giọng nữ cao (soprano) thấy tông này thoải mái"
+        },
+        "tenor": {
+          "few": "Rất ít giọng nam cao (tenor) thấy tông này thoải mái",
+          "half": "Khoảng một nửa giọng nam cao (tenor) thấy tông này thoải mái",
+          "most": "Hầu hết giọng nam cao (tenor) thấy tông này thoải mái"
+        }
       },
       "mostlyHigh": "Hầu hết người hát thấy tông này hơi cao",
-      "overall": "{comfortable, number} trên {singers, plural, one {# người hát} other {# người hát}} thấy tông nhạc này vừa sức"
-    }
+      "overall": {
+        "few": "Rất ít người hát thấy tông này thoải mái",
+        "half": "Khoảng một nửa người hát thấy tông này thoải mái",
+        "most": "Hầu hết người hát thấy tông này thoải mái"
+      }
+    },
+    "makeOwnHint": "Bạn cũng có thể tự tạo video karaoke cho bài hát này.",
+    "playBest": "Phát phiên bản hay nhất",
+    "sungShort": "Đã hát",
+    "noVersion": "Chưa có bản karaoke",
+    "saveShort": "Lưu",
+    "setlistShort": "Danh sách bài hát",
+    "share": "Chia sẻ"
   },
   "tabs": {
     "discover": "Khám phá",
@@ -1031,7 +1071,11 @@
         "d2010s": "Những năm 2010",
         "d2020s": "Những năm 2020"
       },
-      "explicit": "Ẩn nội dung nhạy cảm"
+      "explicit": "Ẩn nội dung nhạy cảm",
+      "chipLabelValue": "{label}: {value}",
+      "chipLibrary": "Thư viện: {value}",
+      "chipValueMore": "{value} +{count}",
+      "showSongs": "Hiển thị bài hát"
     },
     "hiddenToast": "Đã ẩn khỏi gợi ý dành cho bạn",
     "improveArtists": "Thêm nghệ sĩ và bài hát bạn yêu thích",
@@ -1092,7 +1136,34 @@
     "menuMarkSung": "Đánh dấu đã hát",
     "signInCardAction": "Xem gợi ý cho tôi",
     "signInCardBody": "Hãy cho chúng tôi biết sở thích của bạn và chúng tôi sẽ gợi ý bài hát cho bạn.",
-    "signInCardTitle": "Tìm những bài hát bạn sẽ thích hát"
+    "signInCardTitle": "Tìm những bài hát bạn sẽ thích hát",
+    "libraryBoth": "Community, KaraFun",
+    "linkCopied": "Đã sao chép liên kết",
+    "menuOpenSong": "Mở bài hát",
+    "nextStep": {
+      "connect": {
+        "body": "Các gợi ý bài hát sẽ chuẩn hơn khi chúng tôi biết bạn hay nghe gì.",
+        "title": "Kết nối âm nhạc của bạn"
+      },
+      "session": {
+        "body": "Hãy hát vài bài bạn quen thuộc để xác định chất giọng chính xác hơn.",
+        "title": "Khám phá giọng hát của bạn"
+      },
+      "stale": {
+        "body": "Kết nối Spotify với ListenBrainz để cập nhật các lượt nghe mới.",
+        "title": "Lịch sử nghe nhạc của bạn đã ngừng cập nhật"
+      },
+      "voice": {
+        "body": "Làm bài kiểm tra giọng ngắn để xem những bài hát nào phù hợp với quãng giọng của bạn.",
+        "title": "Tìm các bài hát hợp với giọng của bạn"
+      }
+    },
+    "picksAllLibraries": "Hiển thị tất cả thư viện",
+    "picksEmptyLibrary": "Chỉ hiển thị các bài hát từ {library}.",
+    "picksNoneBody": "Hãy thêm các nghệ sĩ và bài hát bạn yêu thích để nhận gợi ý.",
+    "picksNoneTitle": "Chưa có gợi ý nào",
+    "shareLink": "Chia sẻ liên kết",
+    "copyLink": "Sao chép liên kết"
   },
   "review": {
     "discard": "Bỏ các chỉnh sửa của tôi",
@@ -1354,7 +1425,7 @@
         "title": "Last.fm"
       },
       "listenbrainz": {
-        "detail": "Giữ cho gợi ý luôn mới mẻ theo những gì bạn nghe",
+        "detail": "Một dịch vụ miễn phí ghi lại những bài bạn nghe, giúp các gợi ý dành cho bạn luôn mới mẻ",
         "title": "ListenBrainz"
       },
       "playlist": {
@@ -1366,7 +1437,7 @@
         "title": "Chụp màn hình ứng dụng âm nhạc"
       },
       "spotifyExport": {
-        "detail": "Toàn bộ lịch sử nghe nhạc · Spotify cần từ 5–30 ngày",
+        "detail": "Mọi bài hát bạn từng nghe. Spotify cần 5–30 ngày để gửi dữ liệu, vì vậy hãy bắt đầu với một danh sách phát hôm nay và thêm dữ liệu này sau.",
         "title": "Lịch sử Spotify của bạn"
       }
     },
@@ -1552,7 +1623,15 @@
     "title": "Kết nối âm nhạc của bạn",
     "connected": "Đã kết nối",
     "back": "Quay lại",
-    "alreadyImported": "Bạn đã nhập tệp này rồi, nên không có nội dung mới nào để thêm."
+    "alreadyImported": "Bạn đã nhập tệp này rồi, nên không có nội dung mới nào để thêm.",
+    "sections": {
+      "history": "Toàn bộ lịch sử nghe nhạc",
+      "quick": "Nhanh"
+    },
+    "actions": {
+      "add": "Thêm",
+      "connect": "Kết nối"
+    }
   },
   "permissions": {
     "microphone": "Nomad Karaoke sử dụng micrô để đo âm vực của bạn. Nếu bạn chọn ghi âm giọng hát trong một phiên luyện giọng, bản ghi âm sẽ được tải lên và bảo mật riêng tư (chỉ bạn và đội ngũ Nomad Karaoke mới có thể nghe), và bạn có thể xóa bản ghi bất cứ lúc nào trong mục Tôi."
@@ -1590,7 +1669,7 @@
     "registerMiddle": "Giọng trung",
     "resultTitle": "Quãng giọng của bạn",
     "saveSignIn": "Đăng nhập để lưu vào hồ sơ của bạn.",
-    "saved": "Đã lưu. Mục Khám phá sẽ dùng kết quả này để tìm các bài hát phù hợp với giọng của bạn.",
+    "saved": "Đã lưu vào hồ sơ của bạn.",
     "selfBody": "Chọn loại giọng gần đúng nhất. Bạn có thể kiểm tra bằng micro bất cứ lúc nào để có kết quả chuẩn hơn.",
     "selfTitle": "Loại giọng của bạn là gì?",
     "singHint": "Không bắt buộc. Bất kỳ bài nào bạn thuộc cũng giúp tìm được quãng trung thoải mái nhất của bạn.",
@@ -1626,7 +1705,11 @@
     "highFalsettoNo": "Không",
     "highFalsettoSkip": "Bỏ qua",
     "highFalsettoUnsure": "Không chắc",
-    "highFalsettoYes": "Có"
+    "highFalsettoYes": "Có",
+    "cantSing": "Hiện không thể hát",
+    "levelLabel": "Âm lượng micro",
+    "probablyShort": "Có thể là {type}",
+    "seeSongs": "Xem các bài hát phù hợp với bạn"
   },
   "fit": {
     "fits": "Hợp với giọng của bạn",
@@ -1753,7 +1836,11 @@
       "keys": "Bàn phím hiển thị nốt bạn đang hát",
       "recording": "Đang ghi âm",
       "ribbon": "Hiển thị nốt của tôi",
-      "stopEarly": "Dừng sớm"
+      "stopEarly": "Dừng sớm",
+      "stopBody": "Những gì bạn đã hát đến lúc này vẫn được tính. Tiếp theo, bạn sẽ chia sẻ cảm nhận khi hát.",
+      "stopCancel": "Tiếp tục hát",
+      "stopTitle": "Dừng bài hát này?",
+      "stopConfirm": "Dừng"
     },
     "progress": "Bài {n}",
     "quiz": {
@@ -1823,7 +1910,10 @@
         "q": "Liệu bài này có ổn hơn nếu…?",
         "warmer": "Bạn đã khởi động giọng kỹ hơn"
       },
-      "next": "Tiếp theo"
+      "next": "Tiếp theo",
+      "more": "Thêm chi tiết",
+      "moreHint": "Không bắt buộc. Giúp chúng tôi chọn bài hát phù hợp hơn cho bạn.",
+      "needBoth": "Trả lời cả hai câu hỏi để tiếp tục."
     },
     "reason": {
       "comfortable_start": "Một bài dễ để khởi động",
@@ -1844,7 +1934,7 @@
       "keys": "Bàn phím hiển thị âm vực và khoảng cữ giọng thoải mái nhất của bạn",
       "loved": "Những bài hát bạn yêu thích",
       "more": "Hát tiếp",
-      "partial": "Kết quả từ một phiên ngắn, hãy xem đây là phỏng đoán ban đầu nhé.",
+      "partial": "Chúng tôi vẫn chưa chắc chắn, vì vậy hãy xem đây là dự đoán ban đầu.",
       "probably": "Nhiều khả năng là {type}, nhưng chúng tôi cần thêm vài bài hát để chắc chắn",
       "range": "{range}, thoải mái nhất ở {comfort}",
       "saved": "Đã lưu vào hồ sơ âm nhạc của bạn.",
@@ -1856,7 +1946,9 @@
       "comfortMeasured": "Đo từ các bài hát bạn thấy thoải mái khi hát",
       "falsetto": "Giọng giả thanh lên đến {note}",
       "adopt": "Dùng hồ sơ này làm giọng của tôi",
-      "adoptFailed": "Không thể lưu làm giọng của bạn. Vui lòng kiểm tra kết nối mạng và thử lại."
+      "adoptFailed": "Không thể lưu làm giọng của bạn. Vui lòng kiểm tra kết nối mạng và thử lại.",
+      "basedOn": "{n, plural, one {Dựa trên # bài hát} other {Dựa trên # bài hát}}. Hát thêm nhiều bài có thể thay đổi kết quả này.",
+      "noEvidence": "Chúng tôi chưa thể xác định chất giọng của bạn. Hãy hát vài bài bạn thuộc nhé."
     },
     "setup": {
       "bit_warm": "Hơi ấm giọng rồi",
@@ -1964,11 +2056,12 @@
       "cap": "Bạn có thể yêu cầu lại vào {date}",
       "failed": "Chưa thể gửi yêu cầu lúc này. Vui lòng thử lại sau một phút.",
       "nothingToAdd": "Chúng tôi đã có các bài hát bạn nghe nhiều nhất rồi. Hãy thử lại sau khi bạn nghe thêm nhạc nhé.",
-      "paused": "Hệ thống hiện đang bận, vui lòng thử lại vào ngày mai",
+      "paused": "Chúng tôi đã chuẩn bị tối đa số bài hát có thể trong tháng này. Bạn có thể yêu cầu lại vào ngày {date}.",
       "preparing": "{total, plural, one {Đang chuẩn bị # bài hát của bạn…} other {Đang chuẩn bị # bài hát của bạn…}}",
       "ready": "{ready, plural, one {# bài hát của bạn đã sẵn sàng — hãy cất cao giọng hát} other {# bài hát của bạn đã sẵn sàng — hãy cất cao giọng hát}}",
       "request": "Chuẩn bị bài hát của tôi",
-      "title": "Phân tích âm nhạc của tôi"
+      "title": "Phân tích âm nhạc của tôi",
+      "pausedNoDate": "Chúng tôi đã chuẩn bị tối đa số bài hát có thể trong tháng này. Bạn có thể yêu cầu lại vào tháng sau."
     }
   },
   "me": {
