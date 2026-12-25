@@ -12,7 +12,9 @@ import { Alert, AppState, BackHandler, type AppStateStatus } from 'react-native'
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { useAuth } from '../auth/store';
-import { ImproveCard } from '../discover/components/ImproveCard';
+import { NextStepCard } from '../discover/components/NextStepCard';
+import { userKeyFor } from '../auth/userKey';
+import { useNextStepStore } from '../discover/nextStep';
 import { appStorage } from '../storage';
 import { gen, session } from '../test-utils/genAuthMock';
 import { appRoutes } from '../test-utils/routes';
@@ -927,26 +929,32 @@ describe('voiceSessionScreens: entry points', () => {
     </QueryClientProvider>
   );
 
-  it('Discover improve card: the session entry only when session_enabled', async () => {
+  it('Discover next-step card: the session entry only when session_enabled, after the voice test step', async () => {
     await signIn();
+    const userKey = userKeyFor(session().email);
     mockApi.getVoiceFlags.mockResolvedValue(flags(false));
     const first = render(
       <Providers>
-        <ImproveCard onAddArtists={jest.fn()} />
+        <NextStepCard />
       </Providers>,
     );
     await waitFor(() => expect(mockApi.getVoiceFlags).toHaveBeenCalled());
+    // No voice on the phone: the voice test comes first. Dismissed, nothing is left while the session is off.
+    fireEvent.press(await screen.findByTestId('discover-improve-voice'));
+    fireEvent.press(screen.getByTestId('discover-next-step-dismiss'));
+    expect(screen.queryByTestId('discover-next-step')).toBeNull();
     expect(screen.queryByTestId('vs-entry-discover')).toBeNull();
     first.unmount();
 
     mockApi.getVoiceFlags.mockResolvedValue(flags(true));
     render(
       <Providers>
-        <ImproveCard onAddArtists={jest.fn()} />
+        <NextStepCard />
       </Providers>,
     );
-    expect(await screen.findByText('Find your voice (30 min)')).toBeTruthy();
+    expect(await screen.findByText('Find your voice')).toBeTruthy();
     expect(screen.getByTestId('vs-entry-discover')).toBeTruthy();
+    expect(useNextStepStore.getState().dismissed[userKey]).toEqual(['voice']);
   });
 });
 

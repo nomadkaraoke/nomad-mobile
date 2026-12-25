@@ -1,0 +1,26 @@
+# Discover's next-step card (above the picks) shows one setup step at a time: a stalled listening history, connect
+# your music, the voice test, the voice session. Dismisses the steps before the wanted one until it shows; the
+# caller taps it. Dismissals are kept per account, and every flow has its own account.
+# Env: STEP = the step's testID (discover-improve-connect, discover-improve-voice, vs-entry-discover).
+appId: com.nomadkaraoke.mobile
+---
+- extendedWaitUntil:
+    visible:
+      id: "discover-next-step"
+    timeout: 30000
+- waitForAnimationToEnd:
+    timeout: 3000
+- repeat:
+    times: 3
+    while:
+      notVisible:
+        id: "${STEP}"
+    commands:
+      - tapOn:
+          id: "discover-next-step-dismiss"
+      - waitForAnimationToEnd:
+          timeout: 3000
+- extendedWaitUntil:
+    visible:
+      id: "${STEP}"
+    timeout: 20000

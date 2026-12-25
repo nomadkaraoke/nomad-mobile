@@ -54,12 +54,12 @@ tags:
 - runFlow: ../common/connect-back-to-tabs.yaml
 - tapOn:
     id: "tab-discover"
-# The picks list is still scrolled down to the Improve card, and "Songs you know" is the first shelf.
+# The picks list is at its top (the next-step card is above it), and "Songs you know" is the first shelf.
 - scrollUntilVisible:
     element:
       id: "rec-row-songs_you_know-.*"
       text: ".*Starlight.*"
-    direction: UP
+    direction: DOWN
     centerElement: true
     timeout: 30000
 - takeScreenshot: ${SHOTS3B}/connect-3-known

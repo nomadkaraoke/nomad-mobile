@@ -9,7 +9,7 @@ import type { ReactNode } from 'react';
 import { Linking, View } from 'react-native';
 
 import { useAuth } from '../../auth/store';
-import { ImproveCard } from '../../discover/components/ImproveCard';
+import { NextStepCard } from '../../discover/components/NextStepCard';
 import { gen, session } from '../../test-utils/genAuthMock';
 import { appRoutes } from '../../test-utils/routes';
 
@@ -332,7 +332,7 @@ describe('back from a screen opened cold', () => {
   });
 });
 
-describe('Improve your picks card', () => {
+describe('the next-step card', () => {
   const renderCard = () => {
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     const wrap = ({ children }: { children: ReactNode }) => (
@@ -340,17 +340,18 @@ describe('Improve your picks card', () => {
         <IntlProvider locale="en">{children}</IntlProvider>
       </QueryClientProvider>
     );
-    return render(<ImproveCard onAddArtists={jest.fn()} />, { wrapper: wrap });
+    return render(<NextStepCard />, { wrapper: wrap });
   };
 
   it('has a Connect your music entry that opens the hub', async () => {
     const push = jest.spyOn(router, 'push').mockImplementation(() => {});
     renderCard();
 
-    fireEvent.press(screen.getByTestId('discover-improve-connect'));
+    // Only once decide says no music is connected: never a flash of "Connect your music" for someone who has.
+    expect(screen.queryByTestId('discover-improve-connect')).toBeNull();
+    fireEvent.press(await screen.findByTestId('discover-improve-connect'));
 
     expect(push).toHaveBeenCalledWith('/discover/connect');
-    await waitFor(() => expect(decide.getServicesSummary).toHaveBeenCalled());
     expect(screen.queryByTestId('discover-improve-stale')).toBeNull();
   });
 
@@ -361,7 +362,7 @@ describe('Improve your picks card', () => {
 
     fireEvent.press(await screen.findByTestId('discover-improve-stale'));
 
-    expect(screen.getByText('Connect Spotify to ListenBrainz so new listens arrive')).toBeTruthy();
+    expect(screen.getByText('Connect Spotify to ListenBrainz so new listens arrive.')).toBeTruthy();
     expect(push).toHaveBeenCalledWith('/discover/connect/listenbrainz');
   });
 });

@@ -22,7 +22,7 @@ import {
 
 import { openSignIn } from "../../auth/signInUi";
 import { useAuth } from "../../auth/store";
-import { ImproveCard } from "../../discover/components/ImproveCard";
+import { NextStepCard } from "../../discover/components/NextStepCard";
 import { PicksState } from "../../discover/components/PicksState";
 import { QuizCard } from "../../discover/components/QuizCard";
 import { shouldAutoOpenQuiz } from "../../discover/quizAutoOpen";
@@ -706,9 +706,10 @@ export default function DiscoverScreen() {
                   <PicksState kind="none" onAddArtists={() => router.push("/discover/quiz?step=3" as Href)} />
                 )
               }
+              // The one setup step worth doing next. Not over last picks shown offline: every step needs a connection.
+              ListHeaderComponent={recs.offlineSnapshot ? undefined : <NextStepCard />}
               ListFooterComponent={
-                <View className="pb-4">
-                  <ImproveCard onAddArtists={() => router.push("/discover/quiz?step=3" as Href)} />
+                <View className="py-4">
                   <Button
                     testID="discover-make-any"
                     label={t("find.makeAnySong")}

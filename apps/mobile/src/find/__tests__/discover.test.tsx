@@ -514,6 +514,18 @@ describe('Describe it', () => {
     expect(screen.getByTestId('which-one-chip-1')).toBeTruthy();
   });
 
+  it('the link shows only while the empty search field is in use, and Cancel closes the box', async () => {
+    await renderDiscover();
+    expect(screen.queryByTestId('describe-link')).toBeNull();
+    openDescribe();
+    expect(screen.queryByTestId('describe-link')).toBeNull();
+    fireEvent.changeText(screen.getByTestId('describe-input'), 'the one about');
+    fireEvent.press(screen.getByTestId('describe-cancel'));
+    expect(screen.queryByTestId('describe-input')).toBeNull();
+    fireEvent(screen.getByTestId('discover-search-input'), 'blur');
+    expect(screen.queryByTestId('describe-link')).toBeNull();
+  });
+
   it('nothing found says so', async () => {
     resolveQuery.mockResolvedValue({ kind: null, corrected: null, groups: [], alternatives: [] });
     await renderDiscover();

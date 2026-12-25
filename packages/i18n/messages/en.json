@@ -4,7 +4,8 @@
     "loading": "Loading…",
     "error": "Something went wrong.",
     "cancel": "Cancel",
-    "continue": "Continue"
+    "continue": "Continue",
+    "dismiss": "Dismiss"
   },
   "tabs": {
     "discover": "Discover",
@@ -88,7 +89,24 @@
     "picksAllLibraries": "Show all libraries",
     "picksNoneTitle": "No picks yet",
     "picksNoneBody": "Add artists and songs you love to get some.",
-    "improveTitle": "Improve your picks",
+    "nextStep": {
+      "stale": {
+        "title": "Your listening history has stopped updating",
+        "body": "Connect Spotify to ListenBrainz so new listens arrive."
+      },
+      "connect": {
+        "title": "Connect your music",
+        "body": "Your picks get better when we know what you listen to."
+      },
+      "voice": {
+        "title": "Find songs that fit your voice",
+        "body": "Take a short voice test to see which songs suit your range."
+      },
+      "session": {
+        "title": "Find your voice",
+        "body": "Sing a few songs you know for a more accurate voice type."
+      }
+    },
     "improveArtists": "Add artists and songs you love",
     "menuTitle": "{title} · {artist}",
     "menuOpen": "More options for {title}",
@@ -1398,10 +1416,6 @@
     },
     "appleExport": "No Apple Music subscription? Import your play history instead",
     "appleReading": "Reading your library…",
-    "improve": {
-      "connect": "Connect your music",
-      "stale": "Connect Spotify to ListenBrainz so new listens arrive"
-    },
     "sources": {
       "title": "Connected",
       "addMore": "Add more",
@@ -1673,7 +1687,6 @@
     "singableEmptyTitle": "No range data for these songs yet",
     "singableEmptyBody": "We're still measuring songs. Turn off Singable to see all your picks.",
     "singableOff": "Turn off Singable",
-    "improveVoice": "Find songs that fit your voice",
     "profileTitle": "Your voice",
     "profileEmpty": "No voice profile yet. Take the voice test to find songs that fit you.",
     "profileTest": "Take the voice test",

@@ -228,7 +228,6 @@ describe('discoverRecs', () => {
     expect(screen.getByTestId('rec-row-because_the-20-killers-0').props.accessibilityLabel).toContain('Like \u2068The Killers\u2069');
     expect(screen.getByTestId('rec-row-crowd_pleasers-1').props.accessibilityLabel).toContain('Crowd pleaser');
     expect(screen.getByTestId('rec-row-make_it-0').props.accessibilityLabel).toContain('No karaoke version yet');
-    expect(screen.getByTestId('discover-improve-card')).toBeTruthy();
     // With picks, the popular list makes way.
     expect(screen.queryByText('Lionel Richie')).toBeNull();
   });
@@ -459,7 +458,6 @@ describe('discoverRecs', () => {
     expect(await screen.findByTestId('discover-picks-none')).toHaveTextContent(/No picks yet/);
     expect(screen.getByTestId('discover-picks-add-artists')).toBeTruthy();
     expect(screen.queryByTestId('discover-picks-empty')).toBeNull();
-    expect(screen.getByTestId('discover-improve-card')).toBeTruthy();
     expect(screen.getByTestId('discover-make-any')).toBeTruthy();
   });
 
