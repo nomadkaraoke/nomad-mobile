@@ -81,8 +81,8 @@ export function useAskPhotoConsent(night: NomadNight | null, userKey: string | n
 }
 
 /**
- * The once-per-night question on confirm (spec §4.1 Photo / clip consent, A.92): optional, never blocks the send.
- * A yes offers an optional Instagram handle.
+ * The once-per-night question (spec §4.1 Photo / clip consent, A.92), asked in Your songs by `NightConsentCard`:
+ * optional, never blocks anything. A yes offers an optional Instagram handle.
  */
 export function NightConsentQuestion({ value, onChange }: { value: NightConsent; onChange: (v: NightConsent) => void }) {
   const t = useTranslations('tonight.manage.nightConsent');
@@ -90,7 +90,7 @@ export function NightConsentQuestion({ value, onChange }: { value: NightConsent;
     const on = value.consent === v;
     return (
       <Tappable
-        testID={`tonight-confirm-consent-${v}`}
+        testID={`tonight-night-consent-${v}`}
         accessibilityRole="radio"
         accessibilityState={{ selected: on }}
         onPress={() => onChange({ ...value, consent: v })}
@@ -101,7 +101,7 @@ export function NightConsentQuestion({ value, onChange }: { value: NightConsent;
     );
   };
   return (
-    <View testID="tonight-confirm-consent" className="gap-2 rounded-lg border border-border p-3">
+    <View testID="tonight-night-consent" className="gap-2 rounded-lg border border-border p-3">
       <Text>{t('question')}</Text>
       <Text variant="muted">{t('optional')}</Text>
       <View className="flex-row flex-wrap gap-2">
@@ -110,7 +110,7 @@ export function NightConsentQuestion({ value, onChange }: { value: NightConsent;
       </View>
       {value.consent === 'yes' ? (
         <TextField
-          testID="tonight-confirm-instagram"
+          testID="tonight-night-consent-instagram"
           label={t('instagram')}
           value={value.instagram ?? ''}
           onChangeText={(instagram) => onChange({ ...value, instagram })}

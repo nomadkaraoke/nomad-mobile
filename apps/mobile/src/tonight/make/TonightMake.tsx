@@ -20,7 +20,7 @@ import { consentFields, loadNightConsent, serverNightConsent } from '../manage/N
 import { storedPhone } from '../manage/PhoneSheet';
 import { useNightStore, type NomadNight } from '../nightStore';
 import { nightKey } from '../nomad/queries';
-import { NIGHT_ROUTE } from '../request/ConfirmScreen';
+import { NIGHT_ROUTE } from '../request/sendRequest';
 import { errorCopy } from '../request/errorCopy';
 import { newRequestId, useRequestStore } from '../request/requestStore';
 import { kjboxJudge, kjboxSearcher } from './kjboxMake';

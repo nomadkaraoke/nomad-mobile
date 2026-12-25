@@ -1,14 +1,17 @@
-import { logSearchEvent, type ArtistTitle, type SearchSong, type SearchVersion } from '@nomad/api-kjbox';
+import { logSearchEvent, type ArtistTitle, type MeResult, type SearchSong, type SearchVersion } from '@nomad/api-kjbox';
 import { isolate, useTranslations } from '@nomad/i18n';
 import { Button, colors, Tappable, Text, TextField } from '@nomad/ui';
-import { router, useFocusEffect, useIsFocused } from 'expo-router';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+import { router, useIsFocused } from 'expo-router';
+import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { IdeasPanel } from '../log/IdeasPanel';
+import { DuetPicker } from '../manage/DuetPicker';
 import { FriendBanner } from '../manage/FriendBanner';
 import { useNightStore } from '../nightStore';
+import { nightKey } from '../nomad/queries';
 import { PreviewSheet, versionPreview } from '../preview/PreviewSheet';
 import { usePreviewStore } from '../preview/previewStore';
 import { CorrectionBanner } from './CorrectionBanner';
@@ -17,6 +20,7 @@ import { MakeBar } from './MakeBar';
 import { NoKaraokeCard } from './NoKaraokeCard';
 import { defaultChoice, useRequestFlowScope, useRequestStore } from './requestStore';
 import { ResultsList } from './ResultsList';
+import { useSendRequest } from './sendRequest';
 import { confidentSong, KJBOX_MIN_QUERY, showMakeBar, songMissing, useKjboxSearch } from './useKjboxSearch';
 import { useListArm } from './useListArm';
 import { VersionInfoSheet } from './VersionInfoSheet';
@@ -48,6 +52,14 @@ export function SearchScreen({ change, friend, initialQuery }: SearchScreenProps
   const mode = useRequestStore((s) => s.mode);
   const replaces = useRequestStore((s) => s.replaces);
   const friendName = useRequestStore((s) => s.friendName);
+  // Duet partners (spec §4.1, ruling E6-R7): up to 3, picked from tonight's singers before the song is requested,
+  // since Request now sends at once. Not offered on a change (the song keeps its own singers).
+  const partners = useRequestStore((s) => s.partners);
+  const [pickingPartners, setPickingPartners] = useState(false);
+  const userKey = useNightStore((s) => s.userKey);
+  const queryClient = useQueryClient();
+  const tSong = useTranslations('tonight.night.song');
+  const tDuet = useTranslations('tonight.manage.duet');
 
   // The route params set the flow once, when the screen opens.
   const changeId = change?.id;
@@ -110,21 +122,37 @@ export function SearchScreen({ change, friend, initialQuery }: SearchScreenProps
     router.push({ pathname: MAKE_ROUTE as never, params });
   };
 
-  // One push of confirm per pick: a double tap (or a queued tap landing as the first push starts) is ignored until
-  // search has focus again.
-  const leaving = useRef(false);
-  useFocusEffect(
-    useCallback(() => {
-      leaving.current = false;
-    }, []),
-  );
-  const choose = (song: SearchSong, version: SearchVersion | 'auto') => {
-    if (leaving.current) return;
-    leaving.current = true;
-    useRequestStore.getState().pick(song, version, s.query);
+  // Request sends at once (no confirm step). One send at a time: a double tap, or a tap on another row while one is
+  // on its way, is ignored; a failure shows under the row it came from and the same tap retries.
+  const send = useSendRequest();
+  const busy = useRef(false);
+  const [sending, setSending] = useState<string | null>(null);
+  const [sendError, setSendError] = useState<{ key: string; text: string } | null>(null);
+  const choose = async (song: SearchSong, version: SearchVersion | 'auto', sendKey: string) => {
+    if (busy.current) return;
+    busy.current = true;
+    setSending(sendKey);
+    setSendError(null);
+    const pick = useRequestStore.getState().pick(song, version, s.query);
     log('request_song', { song: `${song.title} — ${song.artist}`, source_type: version === 'auto' ? 'kj_pick' : version.source });
-    router.push('/tonight/confirm');
+    const out = await send(pick);
+    if (out.ok) return; // the screen is on its way back to Tonight
+    busy.current = false;
+    setSending(null);
+    if (out.error) setSendError({ key: sendKey, text: out.error });
   };
+
+  const ownName = night?.kind === 'nomad' ? queryClient.getQueryData<MeResult>([...nightKey(night, userKey), 'me'])?.me.name : undefined;
+  const [pa = '', pb = '', ...prest] = partners.map((n) => isolate(n));
+  const withLine =
+    partners.length === 0
+      ? null
+      : partners.length === 1
+        ? tSong('with1', { a: pa })
+        : partners.length === 2
+          ? tSong('with2', { a: pa, b: pb })
+          : tSong('with3', { a: pa, b: pb, c: prest.join(', ') });
+  const offerDuet = mode !== 'change' && night?.kind === 'nomad' && (s.shown.length > 0 || partners.length > 0);
 
   const err = s.error ? errorCopy(s.error) : null;
 
@@ -194,6 +222,24 @@ export function SearchScreen({ change, friend, initialQuery }: SearchScreenProps
             )}
           </View>
         ) : null}
+        {offerDuet ? (
+          <View testID="tonight-duet-line" className="flex-row flex-wrap items-center gap-x-2">
+            <Text testID="tonight-duet-partners" variant="muted">
+              {withLine ?? t('duetPrompt')}
+            </Text>
+            <Tappable
+              testID="tonight-duet-open"
+              accessibilityRole="button"
+              disabled={sending !== null}
+              onPress={() => setPickingPartners(true)}
+              className="min-h-11 justify-center"
+            >
+              <Text variant="label" className="text-primary">
+                {partners.length ? tDuet('edit') : tDuet('add')}
+              </Text>
+            </Tappable>
+          </View>
+        ) : null}
         {s.shown.length > 0 ? (
           <ResultsList
             songs={s.shown}
@@ -210,8 +256,12 @@ export function SearchScreen({ change, friend, initialQuery }: SearchScreenProps
                     }
                   : undefined
             }
-            onRequest={(song) => choose(song, defaultChoice(song))}
-            onPickVersion={(song, v) => choose(song, v)}
+            swap={mode === 'change'}
+            quiet={missing}
+            sending={sending}
+            sendError={sendError}
+            onRequest={(song, key) => void choose(song, defaultChoice(song), key)}
+            onPickVersion={(song, v, key) => void choose(song, v, key)}
             onInfo={setInfo}
             onPreview={preview}
           />
@@ -224,6 +274,17 @@ export function SearchScreen({ change, friend, initialQuery }: SearchScreenProps
       ) : null}
       <VersionInfoSheet version={info} onClose={() => setInfo(null)} />
       <PreviewSheet owner="search" focused={focused} />
+      {night?.kind === 'nomad' ? (
+        <DuetPicker
+          visible={pickingPartners}
+          night={night}
+          userKey={userKey}
+          selected={partners}
+          onChange={(names) => useRequestStore.getState().setPartners(names)}
+          onClose={() => setPickingPartners(false)}
+          exclude={ownName ? [ownName] : []}
+        />
+      ) : null}
     </SafeAreaView>
   );
 }

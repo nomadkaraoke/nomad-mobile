@@ -7,7 +7,8 @@ import { useState } from 'react';
 
 import type { LogSong } from '../log/logStore';
 import { useNightStore } from '../nightStore';
-import { defaultChoice, useRequestStore } from '../request/requestStore';
+import { defaultChoice, useRequestStore, type PendingRequest } from '../request/requestStore';
+import { useSendRequest, type SendOutcome } from '../request/sendRequest';
 import { ADD_ROUTE } from './OtherNightScreen';
 
 const norm = (s: string) => s.normalize('NFKC').toLocaleLowerCase().replace(/\s+/g, ' ').trim();
@@ -25,10 +26,11 @@ export function unambiguousMatch<T extends { artist: string; title: string }>(gr
 }
 
 /**
- * "Request tonight" at a Nomad night: the box's search for "<artist> <title>"; an unambiguous match opens the
- * confirm with its default version, anything else (none, several, an error) opens the results for that query.
+ * "Request tonight" at a Nomad night: the box's search for "<artist> <title>"; an unambiguous match is requested at
+ * once with its default version (one tap, like a search row: the Sent toast carries Undo); anything else (none,
+ * several, a search or send error) opens the results for that query.
  */
-async function requestTonight(code: string, nightId: string, song: LogSong): Promise<void> {
+async function requestTonight(code: string, nightId: string, song: LogSong, send: (p: PendingRequest) => Promise<SendOutcome>): Promise<void> {
   const q = `${song.artist} ${song.title}`;
   try {
     const r = await searchSongs(code, q, undefined, nightId);
@@ -36,9 +38,9 @@ async function requestTonight(code: string, nightId: string, song: LogSong): Pro
     if (best) {
       const store = useRequestStore.getState();
       store.clear();
-      store.pick(best, defaultChoice(best), q);
-      router.push('/tonight/confirm');
-      return;
+      const out = await send(store.pick(best, defaultChoice(best), q));
+      // Sent (or the night ended under it): the send already went back to Tonight.
+      if (out.ok || out.error === null) return;
     }
   } catch {
     // The results screen shows the error and a retry.
@@ -54,6 +56,7 @@ export function SongTonightAction({ song, testID = 'song-tonight-action' }: { so
   const t = useTranslations('tonight.other');
   const night = useNightStore((s) => s.active);
   const [busy, setBusy] = useState(false);
+  const send = useSendRequest();
   if (!night) return null;
   if (night.kind === 'other') {
     return (
@@ -73,7 +76,7 @@ export function SongTonightAction({ song, testID = 'song-tonight-action' }: { so
   const onPress = () => {
     if (busy) return;
     setBusy(true);
-    void requestTonight(night.code, night.nightId, song).finally(() => setBusy(false));
+    void requestTonight(night.code, night.nightId, song, send).finally(() => setBusy(false));
   };
   return <Button testID={testID} variant="secondary" label={t('requestTonight')} onPress={onPress} loading={busy} />;
 }

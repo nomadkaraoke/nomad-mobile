@@ -8,6 +8,7 @@ import { useLocalSearchParams } from 'expo-router';
 
 import { useNightStore } from '../../../tonight/nightStore';
 import { useRequestStore } from '../../../tonight/request/requestStore';
+import { resetSendInFlight } from '../../../tonight/request/sendRequest';
 import { appRoutes } from '../../../test-utils/routes';
 import { group, kn, results } from '../request/helpers';
 import { otherNight, signedInClean } from './setup';
@@ -18,7 +19,7 @@ jest.mock('@nomad/api-decide', () => ({
   pingSearch: jest.fn(async () => true),
   logSearchEvent: jest.fn(async () => {}),
 }));
-jest.mock('@nomad/api-kjbox', () => ({ ...jest.requireActual('@nomad/api-kjbox'), searchSongs: jest.fn() }));
+jest.mock('@nomad/api-kjbox', () => ({ ...jest.requireActual('@nomad/api-kjbox'), searchSongs: jest.fn(), submitRequest: jest.fn() }));
 jest.mock('../../../offline/offlineIndex', () => ({
   openOfflineReader: () => null,
   maybeRefreshOfflineIndex: async () => {},
@@ -45,7 +46,7 @@ const routes = () => ({
   ...appRoutes(),
   'tonight/add': () => <Params testID="add-stub" />,
   'tonight/search': () => <Params testID="search-stub" />,
-  'tonight/confirm': () => <View testID="confirm-stub" />,
+  tonight: () => <View testID="tonight-stub" />,
 });
 const params = (id: string) => JSON.parse(screen.getByTestId(`${id}-params`).props.children as string) as Record<string, string>;
 
@@ -54,6 +55,8 @@ beforeEach(() => {
   jest.clearAllMocks();
   signedInClean();
   useRequestStore.getState().clear();
+  resetSendInFlight();
+  kapi.submitRequest.mockResolvedValue({ api_version: '1.0', request: { id: 5 } } as never);
   dapi.getSongDetail.mockResolvedValue(detail);
 });
 
@@ -75,7 +78,7 @@ describe('song page action adapts to night kind (E9-R5)', () => {
     expect(params('add-stub')).toEqual(expect.objectContaining({ artist: 'Muse', title: 'Starlight', song_key: 'muse|starlight' }));
   });
 
-  it('"Request tonight" during a Nomad night opens confirm with the matching song', async () => {
+  it('"Request tonight" during a Nomad night requests the matching song at once and goes to Tonight', async () => {
     useNightStore.getState().joinNomad('2121', 'n1', 'Andrew');
     const match = group('Starlight', 'Muse', [kn(1)]);
     kapi.searchSongs.mockResolvedValue(results([group('Starlight (Live)', 'Someone Else'), match]));
@@ -83,10 +86,11 @@ describe('song page action adapts to night kind (E9-R5)', () => {
     const action = await screen.findByTestId('song-tonight-action');
     expect(screen.getByText('Request tonight')).toBeTruthy();
     fireEvent.press(action);
-    expect(await screen.findByTestId('confirm-stub')).toBeTruthy();
+    expect(await screen.findByTestId('tonight-stub')).toBeTruthy();
     expect(kapi.searchSongs).toHaveBeenCalledWith('2121', 'Muse Starlight', undefined, 'n1');
-    expect(useRequestStore.getState().pending?.song).toBe(match);
-    expect(useRequestStore.getState().pending?.version).toEqual(kn(1));
+    expect(kapi.submitRequest).toHaveBeenCalledTimes(1);
+    expect(kapi.submitRequest).toHaveBeenCalledWith('2121', expect.objectContaining({ song_title: 'Starlight', song_artist: 'Muse', source_type: 'kn', night_id: 'n1' }));
+    expect(match.versions[0]).toEqual(kn(1));
   });
 
   it('"Request tonight" with no artist + title match opens the results for that query', async () => {
@@ -115,8 +119,18 @@ describe('song page action adapts to night kind (E9-R5)', () => {
     kapi.searchSongs.mockResolvedValue(results([group('Starlight', 'Muse feat. Someone', [kn(2)]), exact]));
     renderRouter(routes(), { initialUrl: '/song/muse%7Cstarlight' });
     fireEvent.press(await screen.findByTestId('song-tonight-action'));
-    expect(await screen.findByTestId('confirm-stub')).toBeTruthy();
-    expect(useRequestStore.getState().pending?.song).toBe(exact);
+    expect(await screen.findByTestId('tonight-stub')).toBeTruthy();
+    expect(kapi.submitRequest).toHaveBeenCalledWith('2121', expect.objectContaining({ song_artist: exact.artist, source_ref: 'https://youtu.be/1' }));
+  });
+
+  it('"Request tonight" opens the results when the send fails (the row there retries)', async () => {
+    useNightStore.getState().joinNomad('2121', 'n1', 'Andrew');
+    kapi.searchSongs.mockResolvedValue(results([group('Starlight', 'Muse', [kn(1)])]));
+    kapi.submitRequest.mockRejectedValue(new Error('down'));
+    renderRouter(routes(), { initialUrl: '/song/muse%7Cstarlight' });
+    fireEvent.press(await screen.findByTestId('song-tonight-action'));
+    expect(await screen.findByTestId('search-stub')).toBeTruthy();
+    expect(params('search-stub')).toEqual(expect.objectContaining({ q: 'Muse Starlight' }));
   });
 
   it('"Request tonight" opens the results when the box search fails', async () => {

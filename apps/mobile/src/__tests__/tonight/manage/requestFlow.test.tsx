@@ -1,6 +1,7 @@
 import * as kjbox from '@nomad/api-kjbox';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
+import { toast } from '@nomad/ui';
 import { renderRouter } from 'expo-router/testing-library';
 
 import * as tipsRoute from '../../../app/tonight/tips';
@@ -12,6 +13,7 @@ import { usePhoneStore } from '../../../tonight/manage/PhoneSheet';
 import { useNightStore } from '../../../tonight/nightStore';
 import { nightPoll } from '../../../tonight/nomad/queries';
 import { requestSignature, useRequestStore } from '../../../tonight/request/requestStore';
+import { resetSendInFlight } from '../../../tonight/request/sendRequest';
 import { gen, session } from '../../../test-utils/genAuthMock';
 import { at, me, nightOpen, nowResult, rotationResult, song } from '../../../test-utils/tonightFixtures';
 import { group, kn, requestRoutes, results } from '../request/helpers';
@@ -38,6 +40,7 @@ jest.mock('@nomad/api-kjbox', () => ({
   logSearchEvent: jest.fn(async () => {}),
   submitRequest: jest.fn(),
   changeRequest: jest.fn(),
+  cancelRequest: jest.fn(),
   getSingers: jest.fn(),
   getTips: jest.fn(),
   setSongConsent: jest.fn(),
@@ -52,6 +55,8 @@ const starlight = () => group('Starlight', 'Muse', [kn(1), kn(2)]);
 beforeEach(async () => {
   jest.useRealTimers();
   jest.clearAllMocks();
+  resetSendInFlight();
+  toast.hide();
   useRequestStore.getState().clear();
   useRequestStore.setState({ ambiguous: null });
   usePhoneStore.setState({ phones: {} });
@@ -73,19 +78,28 @@ beforeEach(async () => {
 });
 afterAll(restoreTiming);
 
+/** Types a search, waits out the tap-arming window (renderRouter runs on fake timers) and taps Request on the first row. */
+const searchAndRequest = async () => {
+  fireEvent.changeText(await screen.findByTestId('tonight-search-input'), 'starl');
+  const cta = await screen.findByTestId('tonight-result-request-0');
+  await act(async () => jest.advanceTimersByTimeAsync(400));
+  fireEvent.press(cta);
+};
+
 it('change sends client_request_id and a retry reuses it (contract: change is idempotent, ruling E5-R9)', async () => {
-  useRequestStore.getState().startChange({ id: 41, title: 'Old Song' });
-  const p = useRequestStore.getState().pick(starlight(), 'auto', 'starl');
   api.changeRequest.mockRejectedValueOnce(new KjboxError('internal', 0, undefined, {}, true));
-  renderRouter(requestRoutes(), { initialUrl: '/tonight/confirm' });
-  fireEvent.press(await screen.findByTestId('tonight-confirm-send'));
-  expect(await screen.findByTestId('tonight-confirm-error')).toBeTruthy();
-  fireEvent.press(screen.getByTestId('tonight-confirm-send'));
+  renderRouter(requestRoutes(), { initialUrl: '/tonight/search?change=41&replacing=Old%20Song' });
+  await searchAndRequest();
+  expect(await screen.findByTestId('tonight-send-error')).toBeTruthy();
+  // Change carries no duet partners (the song keeps its own).
+  expect(screen.queryByTestId('tonight-duet-open')).toBeNull();
+  expect(screen.getByTestId('tonight-result-request-0')).toHaveTextContent('Swap');
+  fireEvent.press(screen.getByTestId('tonight-result-request-0'));
   await waitFor(() => expect(api.changeRequest).toHaveBeenCalledTimes(2));
   const ids = api.changeRequest.mock.calls.map((c) => c[2].client_request_id);
-  expect(ids).toEqual([p.clientRequestId, p.clientRequestId]);
-  // Change carries no duet partners (the song keeps its own).
-  expect(screen.queryByTestId('tonight-confirm-duet')).toBeNull();
+  expect(ids[0]).toBeTruthy();
+  expect(ids[1]).toBe(ids[0]);
+  expect(api.changeRequest.mock.calls[0]![1]).toBe(41);
 });
 
 describe('song for a friend (A.10–A.14)', () => {
@@ -98,17 +112,17 @@ describe('song for a friend (A.10–A.14)', () => {
     expect(useRequestStore.getState().mode).toBe('new');
   });
 
-  it('a friend request is for_friend with the name, "For X" on confirm, and never carries the singer\'s phone', async () => {
+  it('a friend request is for_friend with the name, says who it was sent for, and never carries the singer\'s phone', async () => {
     usePhoneStore.getState().set(useNightStore.getState().userKey, '+1 555 123 4567');
-    useRequestStore.getState().startFriend('Bob');
-    useRequestStore.getState().pick(starlight(), 'auto', 'starl');
-    renderRouter(requestRoutes(), { initialUrl: '/tonight/confirm' });
-    expect(await screen.findByTestId('tonight-confirm-friend')).toHaveTextContent('For ⁨Bob⁩');
-    fireEvent.press(screen.getByTestId('tonight-confirm-send'));
+    const show = jest.spyOn(toast, 'show');
+    renderRouter(requestRoutes(), { initialUrl: '/tonight/search?friend=Bob' });
+    await searchAndRequest();
     await waitFor(() => expect(api.submitRequest).toHaveBeenCalled());
     const body = api.submitRequest.mock.calls[0]![1];
     expect(body).toMatchObject({ for_friend: true, friend_name: 'Bob' });
     expect(body.phone).toBeUndefined();
+    await waitFor(() => expect(show).toHaveBeenCalledWith(expect.objectContaining({ message: 'Sent for ⁨Bob⁩: ⁨Starlight⁩' })));
+    show.mockRestore();
   });
 
   it('the night screen\'s "Song for a friend" asks the name, then opens search in friend mode', async () => {
@@ -122,9 +136,8 @@ describe('song for a friend (A.10–A.14)', () => {
 
 it('the stored phone goes with a request of your own (ruling E6-R5)', async () => {
   usePhoneStore.getState().set(useNightStore.getState().userKey, '+1 555 123 4567');
-  useRequestStore.getState().pick(starlight(), 'auto', 'starl');
-  renderRouter(requestRoutes(), { initialUrl: '/tonight/confirm' });
-  fireEvent.press(await screen.findByTestId('tonight-confirm-send'));
+  renderRouter(requestRoutes(), { initialUrl: '/tonight/search' });
+  await searchAndRequest();
   await waitFor(() => expect(api.submitRequest).toHaveBeenCalledWith('2121', expect.objectContaining({ phone: '+1 555 123 4567' })));
 });
 
@@ -138,9 +151,10 @@ describe('duet partners (A.1, A.113, ruling E6-R7)', () => {
     api.getSingers.mockResolvedValue({ api_version: '1.0', singers: ['Zoe', 'Sam', 'Adam', 'Ben', 'Bella'] });
     renderRouter(requestRoutes(), { initialUrl: '/tonight' });
     expect(await screen.findByTestId('tonight-singing-as')).toBeTruthy(); // /me cached (the singer's own name)
-    useRequestStore.getState().pick(starlight(), 'auto', 'starl');
-    act(() => router.push('/tonight/confirm'));
-    fireEvent.press(await screen.findByTestId('tonight-confirm-duet'));
+    act(() => router.push('/tonight/search'));
+    fireEvent.changeText(await screen.findByTestId('tonight-search-input'), 'starl');
+    // Offered once there is a song to request, before the one-tap Request sends it.
+    fireEvent.press(await screen.findByTestId('tonight-duet-open'));
     expect(await screen.findByTestId('tonight-duet-singer-Adam')).toBeTruthy();
     expect(screen.queryByTestId('tonight-duet-singer-Sam')).toBeNull();
 
@@ -161,8 +175,9 @@ describe('duet partners (A.1, A.113, ruling E6-R7)', () => {
     expect(screen.queryByTestId('tonight-duet-add-new')).toBeNull();
 
     fireEvent.press(screen.getByTestId('tonight-duet-done'));
-    expect(await screen.findByTestId('tonight-confirm-partners')).toHaveTextContent('With ⁨Ben⁩, ⁨Carla⁩ and ⁨Zoe⁩');
-    fireEvent.press(screen.getByTestId('tonight-confirm-send'));
+    expect(await screen.findByTestId('tonight-duet-partners')).toHaveTextContent('With ⁨Ben⁩, ⁨Carla⁩ and ⁨Zoe⁩');
+    await act(async () => jest.advanceTimersByTimeAsync(400));
+    fireEvent.press(screen.getByTestId('tonight-result-request-0'));
     await waitFor(() =>
       expect(api.submitRequest).toHaveBeenCalledWith(
         '2121',
@@ -179,68 +194,79 @@ it('"Tip the host" (when tips are on) opens the tips route', async () => {
   expect(await screen.findByTestId('tonight-tips-claim')).toBeTruthy();
 });
 
-describe('once-per-night photo consent + Instagram on confirm (ruling E6-R8, A.92)', () => {
+describe('once-per-night photo consent + Instagram, asked in Your songs (ruling E6-R8, A.92; moved off the confirm step)', () => {
   const asking = (on: boolean) =>
     nightOpen({ night_id: NIGHT, features: { make: true, simple_mode: false, ask_photo_consent: on, quick_version: true, tips: true } });
-  const confirmOnce = async () => {
-    useRequestStore.getState().pick(starlight(), 'auto', 'starl');
-    const view = renderRouter(requestRoutes(), { initialUrl: '/tonight/confirm' });
-    await screen.findByTestId('tonight-confirm-send');
-    return view;
-  };
+  const withSong = () => me({ songs: [song({ request: { id: 2 }, estimate: at(4) })] });
 
-  it('asked once per night; the answer and handle go with this and later own submits', async () => {
+  it('asked once a song of the singer\'s own is in: yes saves to the box at once, the handle on Done', async () => {
     api.getNight.mockResolvedValue(asking(true));
-    const first = await confirmOnce();
-    expect(await screen.findByTestId('tonight-confirm-consent')).toBeTruthy();
-    fireEvent.press(screen.getByTestId('tonight-confirm-consent-yes'));
-    fireEvent.changeText(await screen.findByTestId('tonight-confirm-instagram'), '@sam');
-    fireEvent.press(screen.getByTestId('tonight-confirm-send'));
-    await waitFor(() =>
-      expect(api.submitRequest).toHaveBeenLastCalledWith('2121', expect.objectContaining({ photo_consent: 'yes', instagram: 'sam' })),
-    );
+    api.getMe.mockResolvedValue(withSong());
+    api.updateMe.mockResolvedValue({ api_version: '1.0', me: { name: 'Sam', phone: null, photo_consent: 'yes', instagram: null } });
+    renderRouter(requestRoutes(), { initialUrl: '/tonight' });
+    expect(await screen.findByTestId('tonight-night-consent')).toBeTruthy();
+    fireEvent.press(screen.getByTestId('tonight-night-consent-yes'));
+    await waitFor(() => expect(api.updateMe).toHaveBeenCalledWith('2121', { photo_consent: 'yes', night_id: NIGHT }));
+    fireEvent.changeText(await screen.findByTestId('tonight-night-consent-instagram'), '@sam');
+    await waitFor(() => expect(screen.getByTestId('tonight-night-consent-done')).toBeEnabled());
+    fireEvent.press(screen.getByTestId('tonight-night-consent-done'));
+    await waitFor(() => expect(api.updateMe).toHaveBeenLastCalledWith('2121', { photo_consent: 'yes', instagram: 'sam', night_id: NIGHT }));
+    await waitFor(() => expect(screen.queryByTestId('tonight-night-consent')).toBeNull());
+    expect(loadNightConsent(useNightStore.getState().userKey, NIGHT)).toEqual({ consent: 'yes', instagram: 'sam' });
+  });
+
+  it('a no saves and closes the question', async () => {
+    api.getNight.mockResolvedValue(asking(true));
+    api.getMe.mockResolvedValue(withSong());
+    api.updateMe.mockResolvedValue({ api_version: '1.0', me: { name: 'Sam', phone: null, photo_consent: 'no', instagram: null } });
+    renderRouter(requestRoutes(), { initialUrl: '/tonight' });
+    fireEvent.press(await screen.findByTestId('tonight-night-consent-no'));
+    await waitFor(() => expect(api.updateMe).toHaveBeenCalledWith('2121', { photo_consent: 'no', night_id: NIGHT }));
+    await waitFor(() => expect(screen.queryByTestId('tonight-night-consent')).toBeNull());
+  });
+
+  it('not asked with no song of their own, when the host does not ask, or once the box has an answer', async () => {
+    api.getNight.mockResolvedValue(asking(true));
+    const first = renderRouter(requestRoutes(), { initialUrl: '/tonight' });
+    expect(await screen.findByTestId('tonight-songs-empty')).toBeTruthy();
+    await waitFor(() => expect(api.getNight).toHaveBeenCalled());
+    expect(screen.queryByTestId('tonight-night-consent')).toBeNull();
     first.unmount();
 
-    await confirmOnce();
+    api.getNight.mockResolvedValue(asking(false));
+    api.getMe.mockResolvedValue(withSong());
+    const second = renderRouter(requestRoutes(), { initialUrl: '/tonight' });
+    expect(await screen.findByTestId('tonight-song-r2')).toBeTruthy();
     await waitFor(() => expect(api.getNight).toHaveBeenCalled());
-    expect(screen.queryByTestId('tonight-confirm-consent')).toBeNull();
-    fireEvent.press(screen.getByTestId('tonight-confirm-send'));
+    expect(screen.queryByTestId('tonight-night-consent')).toBeNull();
+    second.unmount();
+
+    api.getNight.mockResolvedValue(asking(true));
+    api.getMe.mockResolvedValue({ ...withSong(), me: { name: 'Sam', phone: null, photo_consent: 'no', instagram: null } });
+    renderRouter(requestRoutes(), { initialUrl: '/tonight' });
+    expect(await screen.findByTestId('tonight-song-r2')).toBeTruthy();
+    expect(screen.queryByTestId('tonight-night-consent')).toBeNull();
+  });
+
+  it('a stored answer and handle go with later own requests; unknown sends nothing', async () => {
+    const first = renderRouter(requestRoutes(), { initialUrl: '/tonight/search' });
+    await searchAndRequest();
+    await waitFor(() => expect(api.submitRequest).toHaveBeenCalled());
+    expect(api.submitRequest.mock.calls[0]![1]).not.toHaveProperty('photo_consent');
+    expect(api.submitRequest.mock.calls[0]![1]).not.toHaveProperty('instagram');
+    first.unmount();
+
+    saveNightConsent(useNightStore.getState().userKey, NIGHT, { consent: 'yes', instagram: 'sam' });
+    renderRouter(requestRoutes(), { initialUrl: '/tonight/search' });
+    await searchAndRequest();
     await waitFor(() => expect(api.submitRequest).toHaveBeenCalledTimes(2));
     expect(api.submitRequest.mock.calls[1]![1]).toMatchObject({ photo_consent: 'yes', instagram: 'sam' });
   });
 
-  it('unanswered (unknown) sends nothing; the question never blocks the send', async () => {
-    api.getNight.mockResolvedValue(asking(true));
-    await confirmOnce();
-    expect(await screen.findByTestId('tonight-confirm-consent')).toBeTruthy();
-    fireEvent.press(screen.getByTestId('tonight-confirm-send'));
-    await waitFor(() => expect(api.submitRequest).toHaveBeenCalled());
-    expect(api.submitRequest.mock.calls[0]![1]).not.toHaveProperty('photo_consent');
-    expect(api.submitRequest.mock.calls[0]![1]).not.toHaveProperty('instagram');
-  });
-
-  it('not asked or sent for friend submits', async () => {
-    api.getNight.mockResolvedValue(asking(true));
-    const first = await confirmOnce();
-    fireEvent.press(await screen.findByTestId('tonight-confirm-consent-no'));
-    first.unmount();
-    useRequestStore.getState().startFriend('Bob');
-    useRequestStore.getState().pick(starlight(), 'auto', 'starl');
-    renderRouter(requestRoutes(), { initialUrl: '/tonight/confirm' });
-    await screen.findByTestId('tonight-confirm-friend');
-    await waitFor(() => expect(api.getNight).toHaveBeenCalled());
-    expect(screen.queryByTestId('tonight-confirm-consent')).toBeNull();
-    fireEvent.press(screen.getByTestId('tonight-confirm-send'));
-    await waitFor(() => expect(api.submitRequest).toHaveBeenCalled());
-    expect(api.submitRequest.mock.calls[0]![1]).not.toHaveProperty('photo_consent');
-  });
-
-  it('not asked when the host does not ask', async () => {
-    api.getNight.mockResolvedValue(asking(false));
-    await confirmOnce();
-    await waitFor(() => expect(api.getNight).toHaveBeenCalled());
-    expect(screen.queryByTestId('tonight-confirm-consent')).toBeNull();
-    fireEvent.press(screen.getByTestId('tonight-confirm-send'));
+  it('never sent for friend submits', async () => {
+    saveNightConsent(useNightStore.getState().userKey, NIGHT, { consent: 'yes', instagram: 'sam' });
+    renderRouter(requestRoutes(), { initialUrl: '/tonight/search?friend=Bob' });
+    await searchAndRequest();
     await waitFor(() => expect(api.submitRequest).toHaveBeenCalled());
     expect(api.submitRequest.mock.calls[0]![1]).not.toHaveProperty('photo_consent');
   });
@@ -249,14 +275,17 @@ describe('once-per-night photo consent + Instagram on confirm (ruling E6-R8, A.9
 describe('request signature (fix round 1)', () => {
   it('duet partners are part of it: other partners get a new id, the same ones reuse the ambiguous id', () => {
     const s = useRequestStore.getState();
-    s.pick(starlight(), 'auto', 'starl');
     s.setPartners(['Ben']);
-    const sent = useRequestStore.getState().pending!;
+    const sent = s.pick(starlight(), 'auto', 'starl');
+    expect(sent.partners).toEqual(['Ben']);
     s.noteSend(sent, 'ambiguous');
     s.setPartners(['Ben', 'Zoe']);
-    expect(useRequestStore.getState().pending!.clientRequestId).not.toBe(sent.clientRequestId);
+    expect(s.pick(starlight(), 'auto', 'starl').clientRequestId).not.toBe(sent.clientRequestId);
     s.setPartners(['Ben']);
-    expect(useRequestStore.getState().pending!.clientRequestId).toBe(sent.clientRequestId);
+    expect(s.pick(starlight(), 'auto', 'starl').clientRequestId).toBe(sent.clientRequestId);
+    // A change never carries partners (the song keeps its own).
+    s.startChange({ id: 41, title: 'Old' });
+    expect(s.pick(starlight(), 'auto', 'starl').partners).toBeUndefined();
   });
 
   it('a change-mode retry id differs for a different replaces.id', () => {
@@ -285,27 +314,6 @@ describe('Instagram handle sanitising (fix round 3)', () => {
     saveNightConsent('u', 'n1', { consent: 'yes', instagram: '@Sam!' });
     expect(loadNightConsent('u', 'n1')).toEqual({ consent: 'yes', instagram: 'Sam' });
   });
-});
-
-it('confirm re-reads the stored consent when the night changes (fix round 3)', async () => {
-  api.getNight.mockResolvedValue(
-    nightOpen({ night_id: NIGHT, features: { make: true, simple_mode: false, ask_photo_consent: true, quick_version: true, tips: true } }),
-  );
-  saveNightConsent(useNightStore.getState().userKey, NIGHT, { consent: 'no' });
-  useRequestStore.getState().pick(starlight(), 'auto', 'starl');
-  renderRouter(requestRoutes(), { initialUrl: '/tonight/confirm' });
-  await screen.findByTestId('tonight-confirm-send');
-  await waitFor(() => expect(api.getNight).toHaveBeenCalled());
-  expect(screen.queryByTestId('tonight-confirm-consent')).toBeNull();
-  const OTHER = 'bbbbbbbbbbbbbbbb';
-  api.getNight.mockResolvedValue(
-    nightOpen({ night_id: OTHER, features: { make: true, simple_mode: false, ask_photo_consent: true, quick_version: true, tips: true } }),
-  );
-  act(() => useNightStore.getState().joinNomad('2121', OTHER, 'Andrew'));
-  expect(await screen.findByTestId('tonight-confirm-consent')).toBeTruthy();
-  fireEvent.press(screen.getByTestId('tonight-confirm-send'));
-  await waitFor(() => expect(api.submitRequest).toHaveBeenCalled());
-  expect(api.submitRequest.mock.calls[0]![1]).not.toHaveProperty('photo_consent');
 });
 
 describe('"Nothing from tonight" sticks across later requests (final review, privacy)', () => {
@@ -337,9 +345,8 @@ describe('"Nothing from tonight" sticks across later requests (final review, pri
     await waitFor(() => expect(api.updateMe).toHaveBeenCalledWith('2121', { photo_consent: 'no', night_id: NIGHT }));
     await waitFor(() => expect(loadNightConsent(userKey, NIGHT)).toEqual({ consent: 'no' }));
 
-    useRequestStore.getState().pick(starlight(), 'auto', 'starl');
-    act(() => router.push('/tonight/confirm'));
-    fireEvent.press(await screen.findByTestId('tonight-confirm-send'));
+    act(() => router.push('/tonight/search'));
+    await searchAndRequest();
     await waitFor(() => expect(api.submitRequest).toHaveBeenCalled());
     const body = api.submitRequest.mock.calls[0]![1];
     expect(body.photo_consent).not.toBe('yes');
@@ -351,9 +358,8 @@ describe('"Nothing from tonight" sticks across later requests (final review, pri
     api.getMe.mockResolvedValue(me({ me: { name: 'Sam', phone: null, photo_consent: 'no', instagram: null } }));
     renderRouter(requestRoutes(), { initialUrl: '/tonight' });
     await waitFor(() => expect(api.getMe).toHaveBeenCalled());
-    useRequestStore.getState().pick(starlight(), 'auto', 'starl');
-    act(() => router.push('/tonight/confirm'));
-    fireEvent.press(await screen.findByTestId('tonight-confirm-send'));
+    act(() => router.push('/tonight/search'));
+    await searchAndRequest();
     await waitFor(() => expect(api.submitRequest).toHaveBeenCalled());
     const body = api.submitRequest.mock.calls[0]![1];
     expect(body.photo_consent).toBe('no');

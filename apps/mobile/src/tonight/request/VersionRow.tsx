@@ -1,7 +1,8 @@
 import type { SearchVersion } from '@nomad/api-kjbox';
 import { useTranslations } from '@nomad/i18n';
-import { Tappable, Text } from '@nomad/ui';
-import { View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { colors, Tappable, Text } from '@nomad/ui';
+import { ActivityIndicator, View } from 'react-native';
 
 type Obj = Record<string, unknown>;
 const obj = (v: unknown): Obj => (v && typeof v === 'object' ? (v as Obj) : {});
@@ -56,71 +57,139 @@ export function humanSize(bytes: number): string {
   return `${(mb / 1024).toFixed(1)} GB`;
 }
 
+/** ▶ on a row: plays a preview of that version. The glyph is an icon; the label names the song. */
+export function PreviewButton({ testID, label, onPress }: { testID: string; label: string; onPress: () => void }) {
+  return (
+    <Tappable
+      testID={testID}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={onPress}
+      className="h-11 w-11 items-center justify-center rounded-lg border border-border-strong"
+    >
+      <Ionicons name="play" size={18} color={colors.text} accessibilityElementsHidden importantForAccessibility="no" />
+    </Tappable>
+  );
+}
+
+export type SendButtonProps = {
+  testID: string;
+  /** "Request" / "Swap". */
+  label: string;
+  /** Read by screen readers: names the song ("Request Hello"). */
+  accessibilityLabel: string;
+  onPress: () => void;
+  /** This button's request is on its way. */
+  sending?: boolean;
+  /** Another row's request is on its way. */
+  disabled?: boolean;
+  /** `primary` is the row's one-tap Request; `quiet` is every other send (a version in the list, a near-miss). */
+  tone?: 'primary' | 'quiet';
+};
+
+/** The one-tap Request on a search row (no confirm step, as on the web singer page since kjbox v0.145). */
+export function SendButton({ testID, label, accessibilityLabel, onPress, sending, disabled, tone = 'primary' }: SendButtonProps) {
+  const inactive = Boolean(sending || disabled);
+  const primary = tone === 'primary';
+  return (
+    <Tappable
+      testID={testID}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      accessibilityState={{ disabled: inactive, busy: Boolean(sending) }}
+      disabled={inactive}
+      onPress={onPress}
+      className={`min-h-11 min-w-20 items-center justify-center rounded-lg px-4 ${primary ? 'bg-primary' : 'border border-border-strong'} ${
+        disabled && !sending ? 'opacity-50' : ''
+      }`}
+    >
+      {sending ? (
+        <ActivityIndicator testID={`${testID}-spinner`} size="small" color={primary ? colors.primaryFg : colors.text} />
+      ) : (
+        <Text variant="label" className={primary ? 'font-bold text-primary-fg' : ''}>
+          {label}
+        </Text>
+      )}
+    </Tappable>
+  );
+}
+
+export type VersionFactsProps = {
+  version: SearchVersion;
+  /** testID prefix, e.g. `tonight-version-0-1`. */
+  testID: string;
+  /** Opens the explainer sheet. */
+  onInfo: () => void;
+  /** Adds the format ("MP4") after the producer: only useful when telling versions apart. */
+  showFormat?: boolean;
+};
+
+/** "Original · Brand" (or "Cover band · Brand · MP4"): one line, and a tap explains it. Never how reliable it is. */
+export function VersionFacts({ version, testID, onInfo, showFormat }: VersionFactsProps) {
+  const t = useTranslations('tonight.request.version');
+  const cls = versionClass(version);
+  const local = obj(version.local);
+  const name = brandName(version);
+  const brand = name ?? (str(local.disc_id) ? t('libraryFile', { id: str(local.disc_id) }) : t('unknownBrand'));
+  const pill = cls === 'community' ? t('original') : cls === 'commercial' ? t('coverBand') : null;
+  const rest = showFormat ? `${brand} · ${versionFormat(version)}` : brand;
+  return (
+    <Tappable
+      testID={`${testID}-info`}
+      accessibilityRole="button"
+      accessibilityLabel={pill ? `${pill}, ${rest}` : rest}
+      feedback="opacity"
+      hitSlop={6}
+      onPress={onInfo}
+      className="flex-row flex-wrap items-center gap-x-1.5 self-start"
+    >
+      {pill ? (
+        <Text
+          testID={`${testID}-class`}
+          variant="caption"
+          className={`overflow-hidden rounded-full px-2 py-0.5 ${cls === 'community' ? 'bg-success/15 text-success' : 'bg-purple/20 text-purple'}`}
+        >
+          {pill}
+        </Text>
+      ) : null}
+      <Text testID={`${testID}-brand`} variant="muted" numberOfLines={1} className="shrink">
+        {rest}
+      </Text>
+    </Tappable>
+  );
+}
+
 export type VersionRowProps = {
   version: SearchVersion;
   /** testID prefix, e.g. `tonight-version-0-1`. */
   testID: string;
   /** The auto-pick (versions[0]) gets "Best". */
   best?: boolean;
-  /** Compact = no "Pick this version" (the song's own "Request this song" already picks it). */
-  onPick?: () => void;
-  /** Opens the explainer/tech sheet. */
   onInfo: () => void;
   /** ▶ Preview (shown only when wired). */
   onPreview?: () => void;
+  previewLabel: string;
+  /** The row's own one-tap send for this exact version. */
+  send: Omit<SendButtonProps, 'testID' | 'tone'>;
 };
 
-/** One version: Best, the producer, Original / Cover band + format pills (→ info sheet), ▶, pick. Never how reliable its source is. */
-export function VersionRow({ version, testID, best, onPick, onInfo, onPreview }: VersionRowProps) {
+/** One version in a song's expanded list: Best, Original / Cover band · producer · format, ▶ and its own Request. */
+export function VersionRow({ version, testID, best, onInfo, onPreview, previewLabel, send }: VersionRowProps) {
   const t = useTranslations('tonight.request.version');
-  const cls = versionClass(version);
-  const local = obj(version.local);
-  const name = brandName(version);
-  const brand = name ?? (str(local.disc_id) ? t('libraryFile', { id: str(local.disc_id) }) : t('unknownBrand'));
   return (
-    <View testID={testID} className="gap-1.5 rounded-lg bg-card px-3 py-2">
-      <View className="flex-row flex-wrap items-center gap-1.5">
+    <View testID={testID} className="flex-row flex-wrap items-center gap-2 ps-3">
+      <View className="min-w-[40%] flex-1 flex-row flex-wrap items-center gap-x-1.5">
         {best ? (
-          <Text testID={`${testID}-best`} className="rounded-full bg-gold/20 px-2 py-0.5 text-xs font-bold text-gold">
+          <Text testID={`${testID}-best`} variant="caption" className="rounded-full bg-gold/20 px-2 py-0.5 text-gold">
             {t('best')}
           </Text>
         ) : null}
-        <Tappable testID={`${testID}-brand`} accessibilityRole="button" hitSlop={6} onPress={onInfo} className="shrink">
-          <Text className="font-semibold" numberOfLines={1}>
-            {brand}
-          </Text>
-        </Tappable>
-        {cls !== 'unknown' ? (
-          <Tappable testID={`${testID}-class`} accessibilityRole="button" hitSlop={6} onPress={onInfo}>
-            <Text
-              className={`overflow-hidden rounded-full px-2 py-0.5 text-xs font-bold ${
-                cls === 'community' ? 'bg-success/15 text-success' : 'bg-purple/20 text-purple'
-              }`}
-            >
-              {cls === 'community' ? t('original') : t('coverBand')}
-            </Text>
-          </Tappable>
-        ) : null}
-        <Tappable testID={`${testID}-format`} accessibilityRole="button" hitSlop={6} onPress={onInfo}>
-          <Text className="overflow-hidden rounded-full border border-border px-2 py-0.5 text-xs">{versionFormat(version)}</Text>
-        </Tappable>
+        <VersionFacts version={version} testID={testID} onInfo={onInfo} showFormat />
       </View>
-      {onPreview || onPick ? (
-        <View className="flex-row items-center justify-between gap-2">
-          {onPreview ? (
-            <Tappable testID={`${testID}-preview`} accessibilityRole="button" hitSlop={8} onPress={onPreview}>
-              <Text className="text-sm font-semibold text-primary">{t('preview')}</Text>
-            </Tappable>
-          ) : (
-            <View />
-          )}
-          {onPick ? (
-            <Tappable testID={`${testID}-pick`} accessibilityRole="button" hitSlop={8} onPress={onPick}>
-              <Text className="text-sm font-semibold text-primary">{t('pick')}</Text>
-            </Tappable>
-          ) : null}
-        </View>
-      ) : null}
+      <View className="flex-row items-center gap-2">
+        {onPreview ? <PreviewButton testID={`${testID}-preview`} label={previewLabel} onPress={onPreview} /> : null}
+        <SendButton testID={`${testID}-pick`} tone="quiet" {...send} />
+      </View>
     </View>
   );
 }
