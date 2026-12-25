@@ -150,6 +150,11 @@ onFlowComplete:
     env:
       QUERY: hello
       TITLE: Hello
+# The store shot shows the night screen itself, not the 15 s "Sent" toast over it.
+- extendedWaitUntil:
+    notVisible:
+      id: "tonight-sent-toast"
+    timeout: 25000
 - takeScreenshot: ${STORE_SHOTS}/store-05-tonight
 
 # 6. Me: the music profile and its voice section.

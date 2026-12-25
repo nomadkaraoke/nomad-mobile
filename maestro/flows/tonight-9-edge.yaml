@@ -94,6 +94,10 @@ onFlowComplete:
     env:
       QUERY: "i want it that way"
       TITLE: "(?i)i want it that way"
+- extendedWaitUntil:
+    visible:
+      id: "tonight-request"
+    timeout: 15000
 - tapOn:
     id: "tonight-request"
 - tapOn:
@@ -104,13 +108,12 @@ onFlowComplete:
       id: "tonight-result-title-0"
       text: "Hello"
     timeout: 30000
+# The refusal shows under the row that sent it, and the singer stays on the search screen.
 - tapOn:
     id: "tonight-result-request-0"
-- tapOn:
-    id: "tonight-confirm-send"
 - extendedWaitUntil:
     visible:
-      id: "tonight-confirm-error"
+      id: "tonight-send-error"
       text: ".*sent a lot of requests.*"
     timeout: 15000
 - takeScreenshot: ${TONIGHT_SHOTS}/tonight-9-rate-limited
@@ -121,12 +124,8 @@ onFlowComplete:
       KJBOX_STACK: ${KJBOX_STACK}
       OP: rate-limits
       BODY: '{"per_device": 8, "per_ip": 60}'
-- tapOn:
-    id: "tonight-confirm-back"
-- extendedWaitUntil:
-    visible:
-      id: "tonight-search-input"
-    timeout: 10000
+- assertVisible:
+    id: "tonight-search-input"
 - runFlow:
     file: ../common/header-back.yaml
     env:

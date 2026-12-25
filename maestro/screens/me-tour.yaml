@@ -202,8 +202,9 @@ appId: com.nomadkaraoke.mobile
 - tapOn:
     id: "survey-reason-too_long"
 - takeScreenshot: ${TOUR_SHOTS}/me-13-survey-reasons
+# Once "how was it" is answered there is no "Not now": Done saves the rest, the close button keeps what was tapped.
 - tapOn:
-    id: "survey-skip"
+    id: "survey-close"
 - runFlow:
     file: ../common/header-back.yaml
     env:

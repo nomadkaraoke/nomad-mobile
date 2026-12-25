@@ -115,12 +115,17 @@ onFlowComplete:
 - tapOn:
     id: "other-row-.*-sung"
     index: 0
+# How it felt comes first (that tap saves at once); the other questions follow it.
 - extendedWaitUntil:
     visible:
-      id: "survey-save"
+      id: "survey-feel-ok"
     timeout: 10000
 - tapOn:
     id: "survey-feel-ok"
+- extendedWaitUntil:
+    visible:
+      id: "survey-key-too_high"
+    timeout: 10000
 - tapOn:
     id: "survey-key-too_high"
 - tapOn:
