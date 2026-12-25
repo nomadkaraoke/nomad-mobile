@@ -2,7 +2,6 @@
   "account": {
     "signIn": "Kirjaudu sisään",
     "signOut": "Kirjaudu ulos",
-    "signedInAs": "Kirjautuneena: {email}",
     "language": "Kieli",
     "credits": "{credits, plural, one {# krediitti} other {# krediittiä}}",
     "title": "Minä",
@@ -58,21 +57,30 @@
     "artistsRemoveA11y": "Poista {artist}",
     "artistsRemoveGlyph": "×",
     "artistsSeeAll": "{count, plural, one {Näytä kaikki (#)} other {Näytä kaikki (#)}}",
-    "artistsSearch": "Etsi artisti"
+    "artistsSearch": "Etsi artisti",
+    "signedOutHistory": "Historia siitä, mitä olet laulanut ja miten se sujui.",
+    "signedOutPicks": "Makuusi ja ääneesi sopivat laulusuositukset.",
+    "signedOutSetlists": "Valmiit settilistat seuraavaa iltaasi varten.",
+    "signedOutTitle": "Pidä tallessa jokainen laulamasi kappale"
   },
   "common": {
     "error": "Jokin meni pieleen.",
     "retry": "Yritä uudelleen",
     "loading": "Ladataan…",
     "cancel": "Peruuta",
-    "continue": "Jatka"
+    "continue": "Jatka",
+    "dismiss": "Ohita"
   },
   "find": {
     "karaokeVersions": "{count, plural, =0 {Ei vielä karaokeversioita} one {# karaokeversio} other {# karaokeversiota}}",
     "makeAnySong": "Etkö löydä etsimääsi? Tee mikä tahansa kappale",
-    "noResults": "Haulla ”{query}” ei löytynyt kappaleita.",
+    "noResults": "Kappaleita ei löytynyt haulle ”{query}”",
     "popularHeading": "Suosittuja karaokekappaleita",
-    "searchPlaceholder": "Hae kappaleita tai esittäjiä"
+    "searchPlaceholder": "Hae kappaleita tai esittäjiä",
+    "clearSearch": "Tyhjennä haku",
+    "describeIt": "Kuvaile sitä",
+    "noResultsLibrary": "Haettiin vain kirjaston {library} kappaleista.",
+    "searchAllLibraries": "Hae kaikista kirjastoista"
   },
   "signIn": {
     "codeHelp": "Lähetimme 6-numeroisen koodin osoitteeseen {email}.",
@@ -105,15 +113,26 @@
     "tooManyCodes": "Liian monta koodipyyntöä, yritä hetken kuluttua uudelleen",
     "resend": "Lähetä uusi koodi",
     "sheetTitleGeneric": "Kirjaudu sisään Nomad Karaokeen",
-    "or": "tai"
+    "or": "tai",
+    "appleRelayToast": "Piilotit sähköpostiosoitteesi Applen kautta, joten tämä on uusi tili. Sitä ei ole yhdistetty olemassa olevaan nomadkaraoke.com-tiliin.",
+    "reason": {
+      "creditsBody": "Sama tili ja samat krediitit kuin nomadkaraoke.com-sivustolla.",
+      "genericBody": "Sama tili kuin nomadkaraoke.com-sivustolla.",
+      "makeTitle": "Kirjaudu sisään tehdäksesi karaokevideoita",
+      "meBody": "Historiasi, settilistasi ja äänesi millä tahansa laitteella.",
+      "meTitle": "Kirjaudu sisään pitääksesi kappaleesi tallessa",
+      "picksBody": "Muistamme, mistä pidät ja mitä olet laulanut.",
+      "tonightBody": "Toivo kappaleita ja saat ilmoituksen, kun on vuorosi. Jokainen laulamasi kappale tallennetaan tilillesi.",
+      "tonightTitle": "Kirjaudu sisään liittyäksesi mukaan tänä iltana",
+      "creditsTitle": "Kirjaudu sisään ostaaksesi krediittejä",
+      "picksTitle": "Kirjaudu sisään nähdäksesi suosituksesi"
+    },
+    "close": "Sulje"
   },
   "song": {
     "artistLabel": "Artisti",
     "titleLabel": "Kappaleen nimi",
-    "hasKaraoke": "Karaokeversioita löytyy",
     "makeIt": "Luo versio · 1 krediitti",
-    "noKaraoke": "Karaokeversiota ei löytynyt",
-    "hasKaraokeHint": "Voit silti tehdä omasi valitsemastasi ääniraidasta.",
     "noKaraokeHint": "Tee siitä oma karaokevideosi, valmiina laulettavaksi ja jaettavaksi.",
     "offlineMissing": "Olet offline-tilassa, eikä tätä kappaletta löydy tähän puhelimeen tallennetusta kappalelistasta.",
     "offlineNote": "Offline · tähän puhelimeen tallennetusta kappalelistasta",
@@ -126,8 +145,6 @@
       "nomadNight": "Nomad-ilta",
       "otherVenue": "Toinen baari",
       "pageTitle": "Kappalehistoria",
-      "removeBody": "Tätä ei enää lasketa lauletuksi.",
-      "removeTitle": "Poistetaanko tämä merkintä?",
       "times": "×{count}",
       "title": "Oma historiasi",
       "edit": "Muokkaa",
@@ -139,16 +156,51 @@
     "markSung": "Merkitse lauletuksi",
     "crowd": {
       "bucket": {
-        "alto": "{share, number, percent} altoista piti sävellajia sopivana",
-        "baritone": "{share, number, percent} baritoneista piti sävellajia sopivana",
-        "bass": "{share, number, percent} bassoista piti sävellajia sopivana",
-        "mezzo": "{share, number, percent} mezzosopraanoista piti sävellajia sopivana",
-        "soprano": "{share, number, percent} sopraanoista piti sävellajia sopivana",
-        "tenor": "{share, number, percent} tenoreista piti sävellajia sopivana"
+        "alto": {
+          "few": "Harva altto piti sävellajia mukavana",
+          "half": "Noin puolet altoista piti sävellajia mukavana",
+          "most": "Useimmat altot pitivät sävellajia mukavana"
+        },
+        "baritone": {
+          "few": "Harva baritoni piti sävellajia mukavana",
+          "half": "Noin puolet baritoneista piti sävellajia mukavana",
+          "most": "Useimmat baritonit pitivät sävellajia mukavana"
+        },
+        "bass": {
+          "few": "Harva basso piti sävellajia mukavana",
+          "half": "Noin puolet bassoista piti sävellajia mukavana",
+          "most": "Useimmat bassot pitivät sävellajia mukavana"
+        },
+        "mezzo": {
+          "few": "Harva mezzosopraano piti sävellajia mukavana",
+          "half": "Noin puolet mezzosopraanoista piti sävellajia mukavana",
+          "most": "Useimmat mezzosopraanot pitivät sävellajia mukavana"
+        },
+        "soprano": {
+          "few": "Harva sopraano piti sävellajia mukavana",
+          "half": "Noin puolet sopraanoista piti sävellajia mukavana",
+          "most": "Useimmat sopraanot pitivät sävellajia mukavana"
+        },
+        "tenor": {
+          "few": "Harva tenori piti sävellajia mukavana",
+          "half": "Noin puolet tenoreista piti sävellajia mukavana",
+          "most": "Useimmat tenorit pitivät sävellajia mukavana"
+        }
       },
       "mostlyHigh": "Useimpien laulajien mielestä sävellaji oli hieman liian korkea",
-      "overall": "{comfortable, number} / {singers, plural, one {# laulajasta} other {# laulajasta}} piti sävellajia sopivana"
-    }
+      "overall": {
+        "few": "Harva laulaja piti sävellajia mukavana",
+        "half": "Noin puolet laulajista piti sävellajia mukavana",
+        "most": "Useimmat laulajat pitivät sävellajia mukavana"
+      }
+    },
+    "makeOwnHint": "Voit myös tehdä oman karaokevideon tästä kappaleesta.",
+    "playBest": "Toista paras versio",
+    "sungShort": "Laulettu",
+    "noVersion": "Ei vielä karaokeversiota",
+    "saveShort": "Tallenna",
+    "setlistShort": "Settilista",
+    "share": "Jaa"
   },
   "tabs": {
     "discover": "Löydä uutta",
@@ -239,7 +291,9 @@
     "release": "Julkaisu:",
     "titleMatch": "Nimi täsmää",
     "youtubeFallbackHint": "Löysitkö kappaleen YouTubesta? Liitä linkki, niin teemme karaokevideon siitä.",
-    "categoryCount": "{label} ({count})"
+    "categoryCount": "{label} ({count})",
+    "pickDetails": "Tiedot",
+    "pickDetailsHide": "Piilota tiedot"
   },
   "makeTab": {
     "emptyTitle": "Ei vielä luotuja kappaleita",
@@ -249,7 +303,10 @@
     "loadFailed": "Kappaleitasi ei voitu ladata.",
     "findSong": "Etsi kappale",
     "refreshFailed": "Päivitys epäonnistui. Vedä alaspäin yrittääksesi uudelleen.",
-    "loading": "Ladataan laulujasi…"
+    "loading": "Ladataan laulujasi…",
+    "signedOutBody": "Valitse kappale, niin me teemme videon: sanat näkyvät ruudulla ja päälaulu on poistettu.",
+    "signedOutFree": "Ensimmäinen on ilmainen.",
+    "signedOutTitle": "Muuta mikä tahansa kappale karaokevideoksi"
   },
   "tonight": {
     "title": "Tänä iltana",
@@ -305,7 +362,7 @@
       "namePlaceholder": "Etunimesi",
       "nameTitle": "Millä nimellä juontajan tulisi kutsua sinua?",
       "notStarted": "Tämän illan tapahtuma ei ole vielä alkanut. Yritä uudelleen, kun juontaja avaa toiveet.",
-      "signIn": "Kirjaudu sisään liittyäksesi tämän illan tapahtumaan.",
+      "signIn": "Kirjaudu sisään liittyäksesi mukaan tänä iltana.",
       "switchBody": "Olet jo toisessa illassa. Haluatko poistua siitä ja liittyä tähän?",
       "switchConfirm": "Vaihda tähän iltaan",
       "switchKeep": "Pysy nykyisessä",
@@ -793,7 +850,11 @@
     },
     "store": {
       "awaitingApproval": "Odottaa hyväksyntää. Krediittisi tulevat näkyviin, kun ostos on hyväksytty."
-    }
+    },
+    "eachSave": "{price} / kpl · Säästä {percent} %",
+    "needForSong": "Tarvitset {needed, plural, one {# krediitin} other {# krediittiä}} tehdäksesi kappaleen {title}",
+    "needGeneric": "Tarvitset {needed, plural, one {# krediitin} other {# krediittiä}} videon tekemiseen",
+    "negativeBalance": "Saldosi on {balance}, koska ostos hyvitettiin sen jälkeen, kun krediitit oli jo käytetty. Osta vähintään {needed} krediittiä tehdäksesi uuden videon."
   },
   "duration": {
     "body": "Tämä kappale on {duration} pitkä, joten se maksaa yhteensä {total, plural, one {# krediitin} other {# krediittiä}} ({extra} lisää).",
@@ -834,7 +895,26 @@
     "keepTrying": "Yritä uudelleen",
     "stalledBody": "Tämän kappaleen lähde saattaa olla juuri nyt offline-tilassa. Se palaa usein linjoille pian: voimme jatkaa yrittämistä jopa tunnin ajan, tai voit valita toisen ääniraidan verkkosivustolla.",
     "stalledBodyExtended": "Yritimme useaan kertaan, mutta kappaleen lähde on yhä offline-tilassa. Voit yrittää vielä uudelleen tai valita toisen ääniraidan verkkosivustolla.",
-    "stalledTitle": "Yritämme yhä saada yhteyttä äänilähteeseen"
+    "stalledTitle": "Yritämme yhä saada yhteyttä äänilähteeseen",
+    "canClose": "Voit sulkea sovelluksen. Ilmoitamme, kun se on valmis.",
+    "canCloseNoPush": "Voit sulkea sovelluksen. Näet täältä, milloin se on valmis.",
+    "loading": "Ladataan kappaletta…",
+    "makingTitle": "Luodaan videotasi",
+    "mayAskLyrics": "Saatamme pyytää sinua tarkistamaan sanoitukset ennen kuin video on valmis.",
+    "stepOf": "Vaihe {step}/{total} · {label}",
+    "stepState": {
+      "current": "{label}, käynnissä",
+      "done": "{label}, valmis",
+      "todo": "{label}, ei aloitettu"
+    },
+    "stepsDone": {
+      "lyrics": "Sanoitukset synkronoitu",
+      "video": "Video luotu",
+      "youtube": "Julkaistu YouTubeen",
+      "audio": "Ääni noudettu",
+      "separated": "Lauluäänet eroteltu"
+    },
+    "starting": "Aloitetaan…"
   },
   "ready": {
     "archived": "Tämä video on arkistoitu. Voit pyytää sen luomista uudelleen verkkosivustolta.",
@@ -851,7 +931,9 @@
     "saved": "Tallennettu Kuvat-sovellukseen",
     "share": "Jaa",
     "savedGallery": "Tallennettu galleriaasi",
-    "notReady": "Tämä video ei ole vielä valmis. Löydät sen {tab}-välilehdeltä, kun se valmistuu."
+    "notReady": "Tämä video ei ole vielä valmis. Löydät sen {tab}-välilehdeltä, kun se valmistuu.",
+    "giveToKj": "Anna tämä linkki KJ:llesi.",
+    "heading": "Karaokevideosi on valmis"
   },
   "discover": {
     "describeLabel": "Kuvaile kappaletta",
@@ -968,7 +1050,6 @@
         "shortest": "Lyhin ensin",
         "fit": "Sopii äänelleni"
       },
-      "apply": "Käytä",
       "chipGenre": "Genre",
       "chipMore": "Lisää…",
       "chipSort": "Lajittele",
@@ -983,16 +1064,18 @@
         "d2010s": "2010-luku",
         "d2020s": "2020-luku"
       },
-      "explicit": "Piilota kiroilua sisältävät"
+      "explicit": "Piilota kiroilua sisältävät",
+      "chipLabelValue": "{label}: {value}",
+      "chipLibrary": "Kirjasto: {value}",
+      "chipValueMore": "{value} +{count}",
+      "showSongs": "Näytä kappaleet"
     },
     "hiddenToast": "Piilotettu suosituksistasi",
     "improveArtists": "Lisää suosikkiartistejasi ja -kappaleitasi",
-    "improveTitle": "Paranna suosituksiasi",
     "libraryInfo": "KaraFun- / Karaoke Version -katalogi",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Karaokepaikan valikoima",
     "loved": "Suosikit",
-    "menuLoveIt": "Tallenna Omiin kappaleisiin",
     "menuNotForMe": "Ei minua varten",
     "menuOpen": "Lisää vaihtoehtoja kappaleelle {title}",
     "offlinePicks": "Offline-tila: näytetään viimeisimmät suosituksesi",
@@ -1000,7 +1083,6 @@
     "picksEmpty": "Yksikään suositus ei vastaa näitä suodattimia",
     "picksError": "Suosituksiasi ei voitu ladata juuri nyt.",
     "picksLoading": "Ladataan suosituksiasi…",
-    "picksNone": "Ei vielä suosituksia. Lisää suosikkiartistejasi ja -kappaleitasi saadaksesi suosituksia.",
     "picksOffline": "Olet offline-tilassa, eikä tähän puhelimeen ole tallennettu viimeaikaisia suosituksia.",
     "picksWarming": "Valmistellaan suosituksiasi…",
     "quizCardBody": "Valitse muutama suosikkigenresi ja -artistisi.",
@@ -1036,12 +1118,39 @@
     "signInForPicksBody": "Kerro meille musiikkimaustasi, niin suosittelemme karaokekappaleita, joita rakastat laulaa.",
     "libraryAny": "Mikä tahansa",
     "libraryCommunity": "Yhteisö",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Yritä uudelleen",
     "signInForPicksAction": "Kirjaudu sisään",
-    "menuSaved": "Tallennettu",
-    "menuAddToSetlist": "Lisää settilistaan",
-    "menuMarkSung": "Merkitse lauletuksi"
+    "signInCardAction": "Hae suositukseni",
+    "signInCardBody": "Kerro, mistä pidät, niin suosittelemme sinulle kappaleita.",
+    "signInCardTitle": "Löydä kappaleita, joita rakastat laulaa",
+    "libraryBoth": "Yhteisö, KaraFun",
+    "linkCopied": "Linkki kopioitu",
+    "menuOpenSong": "Avaa kappale",
+    "nextStep": {
+      "connect": {
+        "body": "Suosituksesi paranevat, kun tiedämme, mitä kuuntelet.",
+        "title": "Yhdistä musiikkisi"
+      },
+      "session": {
+        "body": "Laula muutama tuntemasi kappale saadaksesi tarkemman äänityypin.",
+        "title": "Löydä äänesi"
+      },
+      "stale": {
+        "body": "Yhdistä Spotify ListenBrainziin, jotta uudet kuuntelut päivittyvät.",
+        "title": "Kuunteluhistoriasi päivitys on pysähtynyt"
+      },
+      "voice": {
+        "body": "Tee lyhyt äänitesti nähdäksesi, mitkä kappaleet sopivat äänialaasi.",
+        "title": "Löydä äänellesi sopivia kappaleita"
+      }
+    },
+    "picksAllLibraries": "Näytä kaikki kirjastot",
+    "picksEmptyLibrary": "Näytetään vain kirjaston {library} kappaleet.",
+    "picksNoneBody": "Lisää lempiesiintyjiäsi ja -kappaleitasi saadaksesi suosituksia.",
+    "picksNoneTitle": "Ei vielä suosituksia",
+    "shareLink": "Jaa linkki",
+    "copyLink": "Kopioi linkki",
+    "menuMake": "Luo versio"
   },
   "review": {
     "discard": "Hylkää muokkaukseni",
@@ -1279,7 +1388,8 @@
     "skip": "Ohita",
     "songSearchLabel": "Etsi kappale",
     "songValue": "{title} · {artist}",
-    "suggestionsNone": "Ei ehdotuksia juuri nyt. Etsi artistia yltä tai ohita tämä vaihe."
+    "suggestionsNone": "Ei ehdotuksia juuri nyt. Etsi artistia yltä tai ohita tämä vaihe.",
+    "close": "Sulje"
   },
   "connect": {
     "appleExport": "Eikö sinulla ole Apple Music -tilausta? Tuo sen sijaan kuunteluhistoriasi",
@@ -1302,7 +1412,7 @@
         "title": "Last.fm"
       },
       "listenbrainz": {
-        "detail": "Pitää suosituksesi tuoreina kuuntelusi mukaan",
+        "detail": "Ilmainen palvelu, joka pitää kirjaa kuuntelemastasi musiikista, jotta suosituksesi pysyvät tuoreina",
         "title": "ListenBrainz"
       },
       "playlist": {
@@ -1314,7 +1424,7 @@
         "title": "Ota kuvakaappaus musiikkisovelluksestasi"
       },
       "spotifyExport": {
-        "detail": "Koko kuunteluhistoriasi · kestää Spotifylla 5–30 päivää",
+        "detail": "Kaikki mitä olet kuunnellut. Spotifylta kestää 5–30 päivää toimittaa tiedot, joten aloita soittolistalla tänään ja lisää tämä myöhemmin.",
         "title": "Spotify-historiasi"
       }
     },
@@ -1358,10 +1468,6 @@
       "title": "Tuo historiasi",
       "truncated": "Tämä tiedosto näyttää puutteelliselta, joten osa historiastasi saattaa puuttua. Jos mahdollista, lataa se uudelleen Spotifyn sähköpostiviestistä.",
       "waiting": "Odotetaan yhteyttä"
-    },
-    "improve": {
-      "connect": "Yhdistä musiikkisi",
-      "stale": "Yhdistä Spotify ListenBrainziin, jotta uudet kuuntelut päivittyvät"
     },
     "intro": "Kerro meille, mitä oikeasti kuuntelet, niin suosituksesi paranevat huomattavasti. Jokainen näistä täydentää muita.",
     "lastfm": {
@@ -1500,7 +1606,15 @@
     "title": "Yhdistä musiikkisi",
     "connected": "Yhdistetty",
     "back": "Takaisin",
-    "alreadyImported": "Olet jo tuonut tämän tiedoston, joten mitään uutta lisättävää ei ollut."
+    "alreadyImported": "Olet jo tuonut tämän tiedoston, joten mitään uutta lisättävää ei ollut.",
+    "sections": {
+      "history": "Koko historiasi",
+      "quick": "Nopea"
+    },
+    "actions": {
+      "add": "Lisää",
+      "connect": "Yhdistä"
+    }
   },
   "permissions": {
     "microphone": "Nomad Karaoke käyttää mikrofonia äänialasi mittaamiseen. Jos päätät äänittää itseäsi äänisessiossa, tallenne ladataan palveluun ja pidetään yksityisenä (vain sinä ja Nomad Karaoke -tiimi voitte kuunnella sitä), ja voit poistaa sen milloin tahansa Minä-osiossa."
@@ -1538,7 +1652,7 @@
     "registerMiddle": "Keskiääni",
     "resultTitle": "Äänialasi",
     "saveSignIn": "Kirjaudu sisään tallentaaksesi sen profiiliisi.",
-    "saved": "Tallennettu. Discover käyttää tätä löytääkseen ääneesi sopivia kappaleita.",
+    "saved": "Tallennettu profiiliisi.",
     "selfBody": "Valitse lähinnä oleva. Voit tehdä mikrofonitestin milloin tahansa saadaksesi tarkemman tuloksen.",
     "selfTitle": "Mikä on äänityyppisi?",
     "singHint": "Valinnainen. Mikä tahansa tuttu laulu auttaa löytämään mukavimman keskialueesi.",
@@ -1574,11 +1688,14 @@
     "highFalsettoNo": "Ei",
     "highFalsettoSkip": "Ohita",
     "highFalsettoUnsure": "En ole varma",
-    "highFalsettoYes": "Kyllä"
+    "highFalsettoYes": "Kyllä",
+    "cantSing": "En voi laulaa nyt",
+    "levelLabel": "Mikrofonin taso",
+    "probablyShort": "Todennäköisesti {type}",
+    "seeSongs": "Katso sinulle sopivat kappaleet"
   },
   "fit": {
     "fits": "Sopii äänellesi",
-    "improveVoice": "Löydä äänellesi sopivia kappaleita",
     "keysDown": "{n, plural, one {Kokeile # sävelaskel alempaa} other {Kokeile # sävelaskelta alempaa}}",
     "keysUp": "{n, plural, one {Kokeile # sävelaskel ylempää} other {Kokeile # sävelaskelta ylempää}}",
     "octaveDown": "Sopii oktaavia alempaa",
@@ -1701,7 +1818,11 @@
       "keys": "Koskettimet näyttävät laulamasi sävelen",
       "recording": "Äänitetään",
       "ribbon": "Näytä säveleni",
-      "stopEarly": "Lopeta kesken"
+      "stopEarly": "Lopeta kesken",
+      "stopBody": "Se mitä olet laulanut tähän mennessä, lasketaan mukaan. Seuraavaksi voit kertoa, miltä se tuntui.",
+      "stopCancel": "Jatka laulamista",
+      "stopTitle": "Lopetetaanko tämä kappale?",
+      "stopConfirm": "Pysäytä"
     },
     "progress": "Kappale {n}",
     "quiz": {
@@ -1737,7 +1858,6 @@
         "too_low": "Liian matala"
       },
       "prefill": "Korkein pitämäsi sävel oli {high}, matalin {low}",
-      "required": "Kaksi ensimmäistä vaaditaan. Voit ohittaa loput halutessasi.",
       "sing": {
         "q": "Laulaisitko tämän karaokessa?",
         "yes_other_key": "Kyllä, eri sävellajissa",
@@ -1771,7 +1891,10 @@
         "q": "Toimisiko se, jos…?",
         "warmer": "Olisit lämmitellyt enemmän"
       },
-      "next": "Seuraava"
+      "next": "Seuraava",
+      "more": "Tarkenna tietoja",
+      "moreHint": "Valinnainen. Tämä auttaa meitä valitsemaan sinulle parempia kappaleita.",
+      "needBoth": "Vastaa molempiin kysymyksiin jatkaaksesi."
     },
     "reason": {
       "comfortable_start": "Helppo aloitus",
@@ -1792,7 +1915,7 @@
       "keys": "Koskettimet näyttävät äänialasi ja sen mukavimman keskialueen",
       "loved": "Kappaleet, joista pidit",
       "more": "Jatka",
-      "partial": "Perustuu lyhyeen sessioon, joten ota tämä alustavana arviona.",
+      "partial": "Emme ole vielä varmoja, joten ota tämä alustavana arviona.",
       "probably": "Todennäköisesti {type}, mutta tarvitsemme lisää kappaleita varmistukseen",
       "range": "{range}, mukava alue {comfort}",
       "saved": "Tallennettu musiikkiprofiiliisi.",
@@ -1804,7 +1927,9 @@
       "comfortMeasured": "Mitattu kappaleista, jotka tuntuivat sinulle mukavilta laulaa",
       "falsetto": "Falsetti säveleen {note} asti",
       "adopt": "Käytä tätä äänenäni",
-      "adoptFailed": "Tallentaminen ääneksesi epäonnistui. Tarkista verkkoyhteytesi ja yritä uudelleen."
+      "adoptFailed": "Tallentaminen ääneksesi epäonnistui. Tarkista verkkoyhteytesi ja yritä uudelleen.",
+      "basedOn": "{n, plural, one {Perustuu # kappaleeseen} other {Perustuu # kappaleeseen}}. Lisää kappaleita laulamalla tulos voi muuttua.",
+      "noEvidence": "Emme pysty vielä määrittämään äänityyppiäsi. Laula muutama kappale, jotka tunnet hyvin."
     },
     "setup": {
       "bit_warm": "Hieman lämmitelty",
@@ -1912,11 +2037,12 @@
       "cap": "Voit pyytää uudelleen {date}",
       "failed": "Pyyntö epäonnistui juuri nyt. Yritä hetken kuluttua uudelleen.",
       "nothingToAdd": "Meillä on jo suosituimmat kappaleesi. Yritä uudelleen, kun olet kuunnellut lisää musiikkia.",
-      "paused": "Palvelussa on juuri nyt ruuhkaa, yritä huomenna uudelleen",
+      "paused": "Olemme valmistelleet niin monta kappaletta kuin voimme tässä kuussa. Voit pyytää lisää {date}.",
       "preparing": "{total, plural, one {Valmistellaan # kappaleistasi…} other {Valmistellaan # kappaleistasi…}}",
       "ready": "{ready, plural, one {# kappaleistasi on valmis — löydä äänesi} other {# kappaleistasi on valmiina — löydä äänesi}}",
       "request": "Valmistele kappaleeni",
-      "title": "Analysoi musiikkini"
+      "title": "Analysoi musiikkini",
+      "pausedNoDate": "Olemme valmistelleet niin monta kappaletta kuin voimme tässä kuussa. Voit pyytää lisää ensi kuussa."
     }
   },
   "me": {
@@ -1944,14 +2070,12 @@
     "setlists": {
       "add": "Lisää kappaleita",
       "addNew": "Luo ja lisää",
-      "addNewPlaceholder": "Uuden settilistan nimi",
       "addToTitle": "Lisää settilistaan",
       "addTyped": "Lisää \"{query}\" uutena kappaleena",
       "count": "{count, plural, =0 {Ei kappaleita} one {# kappale} other {# kappaletta}}",
       "deleteBody": "{name} poistetaan. Tätä toimintoa ei voi kumota.",
       "deleteTitle": "Poistetaanko tämä settilista?",
       "detailTitle": "Settilista",
-      "editOrder": "Muokkaa järjestystä",
       "empty": "Ei vielä settilistoja. Luo lista ja suunnittele illan kappaleesi.",
       "full": "Settilista on täynnä (500 kappaletta).",
       "itemsEmpty": "Ei vielä kappaleita. Lisää muutama!",
@@ -1960,7 +2084,6 @@
       "new": "Uusi settilista",
       "newTitle": "Uusi settilista",
       "notFound": "Tätä settilistaa ei enää löydy.",
-      "number": "{number}",
       "rename": "Nimeä uudelleen",
       "renameTitle": "Nimeä settilista uudelleen",
       "saveOrder": "Tallenna järjestys",
@@ -1973,14 +2096,16 @@
       "delete": "Poista",
       "done": "Valmis",
       "down": "Siirrä kappaletta {song} alemmas",
-      "make": "Luo versio",
       "nameSave": "Tallenna",
-      "remove": "Poista",
       "searchLabel": "Etsi kappale",
       "searchPlaceholder": "Etsi kappaleita",
       "songValue": "{title} – {artist}",
-      "sung": "Merkitse lauletuksi",
-      "up": "Siirrä kappaletta {song} ylemmäs"
+      "up": "Siirrä kappaletta {song} ylemmäs",
+      "deleteSetlist": "Poista settilista",
+      "menuLabel": "Nimeä uudelleen tai poista tämä settilista",
+      "position": "{number}. {song}",
+      "removeFrom": "Poista settilistasta",
+      "edit": "Muokkaa"
     },
     "allSongs": "Kaikki kappaleesi",
     "home": {
@@ -2013,7 +2138,15 @@
       "profileTitle": "Musiikkiprofiilisi",
       "voiceHint": "Löydä äänellesi sopivia kappaleita",
       "voiceRange": "Ääniala {range}",
-      "known": "{count, plural, one {# tuttu kappale} other {# tuttua kappaletta}}"
+      "known": "{count, plural, one {# tuttu kappale} other {# tuttua kappaletta}}",
+      "mostSungValue": "{song} ({count}×)",
+      "profilePrompt": "Viimeistele profiilisi saadaksesi sinulle sopivia suosituksia",
+      "statNights": "{count, plural, one {ilta} other {iltaa}}",
+      "statPerformances": "{count, plural, one {esitys} other {esitystä}}",
+      "statSongs": "{count, plural, one {kappale} other {kappaletta}}",
+      "statVenues": "{count, plural, one {paikka} other {paikkaa}}",
+      "topArtistLabel": "Suosituin artisti",
+      "mostSungLabel": "Eniten lauletut"
     },
     "songs": {
       "addPast": "Lisää aiemmin laulamiani kappaleita",
@@ -2043,13 +2176,19 @@
       "timesSung": "{count}×",
       "vibeLabel": "Fiilis",
       "crowdPleaser": "Yleisön suosikki",
-      "feelLabel": "Arviosi",
+      "feelLabel": "Miten meni",
       "loadError": "Kappaleitasi ei voitu ladata.",
       "moodLabel": "Tunnelma",
       "saved": "Tallennettu",
       "searchPlaceholder": "Kappale tai esittäjä",
       "sortLabel": "Lajittele",
-      "timesSungLabel": "{count, plural, one {Laulettu # kerran} other {Laulettu # kertaa}}"
+      "timesSungLabel": "{count, plural, one {Laulettu # kerran} other {Laulettu # kertaa}}",
+      "filtersCount": "Suodattimet ({count})",
+      "showSongs": "{count, plural, =0 {Ei vastaavia kappaleita} one {Näytä # kappale} other {Näytä # kappaletta}}",
+      "sortChip": "Järjestä: {value}",
+      "clearFilters": "Tyhjennä",
+      "filters": "Suodattimet",
+      "menuOpen": "Lisää vaihtoehtoja kappaleelle {title}"
     },
     "getMade": {
       "boardVotes": "{count, plural, one {# ääni toivelistalla} other {# ääntä toivelistalla}}",
@@ -2093,6 +2232,14 @@
       "unmatched": "{count, plural, one {Vielä # kappaletta ei voitu yhdistää} other {Vielä # muuta kappaletta ei voitu yhdistää}}",
       "songValue": "{title} · {artist}",
       "rateLimited": "Liian monta kerralla. Yritä uudelleen muutaman minuutin kuluttua."
+    },
+    "toast": {
+      "addedTo": "Lisätty kohteeseen {name}",
+      "removed": "Poistettu",
+      "removedFrom": "Poistettu kohteesta {name}",
+      "unsaved": "Tallennus poistettu",
+      "saved": "Tallennettu",
+      "undo": "Kumoa"
     }
   },
   "push": {
@@ -2115,9 +2262,7 @@
   },
   "settings": {
     "account": {
-      "notifications": "Ilmoitukset",
-      "row": "Tili ja ilmoitukset",
-      "title": "Tili ja ilmoitukset"
+      "notifications": "Ilmoitukset"
     },
     "notifications": {
       "askBody": "Ota ilmoitukset käyttöön, niin saat tiedon, kun videosi on valmis tai kaipaa huomiotasi.",
@@ -2130,7 +2275,7 @@
       },
       "problems": {
         "hint": "Kun videon kanssa ilmenee ongelmia.",
-        "label": "Ongelmat"
+        "label": "Video-ongelmat"
       },
       "ready": {
         "hint": "Kun karaokevideosi on valmis katsottavaksi.",
@@ -2142,8 +2287,23 @@
       },
       "title": "Ilmoitukset",
       "openSettings": "Avaa asetukset",
-      "loadFailed": "Ilmoitusasetuksiasi ei voitu ladata. Tarkista internetyhteytesi ja yritä uudelleen."
-    }
+      "loadFailed": "Ilmoitusasetuksiasi ei voitu ladata. Tarkista internetyhteytesi ja yritä uudelleen.",
+      "groups": {
+        "nights": "Nomad-illat",
+        "videos": "Omat videot"
+      }
+    },
+    "groups": {
+      "app": "Sovellus",
+      "help": "Ohje ja oikeudelliset tiedot",
+      "account": "Tili"
+    },
+    "help": "Ohje",
+    "helpHint": "Sähköposti {email}",
+    "languageHint": "Noudattaa puhelimen kieltä",
+    "version": "Versio {version}",
+    "email": "Sähköposti",
+    "title": "Asetukset"
   },
   "deleteAccount": {
     "appleFailed": "Vahvistus Applelta epäonnistui. Yritä uudelleen.",
@@ -2180,6 +2340,9 @@
     "retryPartWay": "Jokin meni vikaan kesken kaiken. Yritä uudelleen – poisto jatkuu siitä, mihin se jäi.",
     "row": "Poista tili",
     "signedOutBody": "Sinut on kirjattu ulos. Jos juuri poistit tilisi, se on nyt poistettu. Muussa tapauksessa kirjaudu sisään ja yritä uudelleen.",
-    "title": "Poista tilisi"
+    "title": "Poista tilisi",
+    "askBody": "Tätä ei voi kumota.",
+    "askBodyCredits": "{count, plural, one {Menetät # krediitin. Tätä ei voi kumota.} other {Menetät # krediittiä. Tätä ei voi kumota.}}",
+    "askTitle": "Poistetaanko tilisi?"
   }
 }

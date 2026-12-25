@@ -1,18 +1,18 @@
 import { retryJob, type JobSummary } from '@nomad/api-gen';
-import { jobPhase, jobStep } from '@nomad/core';
+import { jobPhase } from '@nomad/core';
 import { useTranslations } from '@nomad/i18n';
 import { Button, Tappable, Text } from '@nomad/ui';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Image, View } from 'react-native';
 
+import { CompactProgress } from './JobProgress';
+import { creditShortage, DEFAULT_COST } from '../credits/balance';
 import { openWebHandoff } from './openWebHandoff';
 import { youtubeId, youtubeThumbnail } from '../media/youtube';
 
 type Kind = 'working' | 'review' | 'duration' | 'web' | 'done' | 'failed' | 'cancelled';
-
-const STEP_KEYS = ['audio', 'separated', 'lyrics', 'video', 'youtube'] as const;
 
 /** error_details.code gen's audio-download worker sets when a torrent never started (web: StalledDownloadNotice). */
 export const STALLED_DOWNLOAD_CODE = 'audio_download_stalled';
@@ -30,8 +30,11 @@ export function cardKind(status: string): Kind {
   return 'web';
 }
 
-/** One job on the Make tab (spec §4.6, mockup phone 5). */
-export function JobCard({ job }: { job: JobSummary }) {
+/**
+ * One job on the Make tab (spec §4.6, mockup phone 5). `linked={false}` on the job screen itself, where a working
+ * card has nowhere further to go.
+ */
+export function JobCard({ job, linked = true }: { job: JobSummary; linked?: boolean }) {
   const t = useTranslations('jobs');
   const id = job.job_id;
   const kind = cardKind(job.status);
@@ -74,6 +77,9 @@ export function JobCard({ job }: { job: JobSummary }) {
     );
   }
 
+  // Working: compact, and the whole card opens the job screen, where the five steps live.
+  if (kind === 'working' && linked) return <WorkingCard job={job} heading={heading} />;
+
   const gold = kind === 'review' || kind === 'duration' || kind === 'web';
   return (
     <View
@@ -81,7 +87,7 @@ export function JobCard({ job }: { job: JobSummary }) {
       className={`gap-2 rounded-lg border bg-card p-3 ${gold ? 'border-gold/40' : 'border-border'} ${kind === 'cancelled' ? 'opacity-60' : ''}`}
     >
       {heading}
-      {kind === 'working' ? <Progress job={job} /> : null}
+      {kind === 'working' ? <CompactProgress job={job} /> : null}
       {kind === 'review' ? (
         <>
           <Text variant="muted">{t('reviewBody')}</Text>
@@ -119,47 +125,40 @@ function Badge({ label, tone, testID }: { label: string; tone: 'gold' | 'green';
   );
 }
 
-function Progress({ job }: { job: JobSummary }) {
-  const t = useTranslations('jobs');
+function WorkingCard({ job, heading }: { job: JobSummary; heading: ReactNode }) {
   const id = job.job_id;
-  const { step, slow } = jobStep(job.status);
-  const pct = Math.min(100, Math.max(0, job.progress));
   return (
-    <View className="gap-1">
-      <View
-        testID={`job-progress-${id}`}
-        accessibilityRole="progressbar"
-        accessibilityValue={{ min: 0, max: 100, now: pct }}
-        className="my-1 h-1.5 overflow-hidden rounded-full bg-border"
-      >
-        <View className="h-full bg-primary" style={{ width: `${pct}%` }} />
-      </View>
-      {STEP_KEYS.map((key, i) => {
-        const n = i + 1;
-        // `step` is the stage the job is in now: earlier stages are done, later ones still to come.
-        const done = n < step;
-        const current = n === step;
-        return (
-          <View
-            key={key}
-            testID={`job-step-${id}-${n}`}
-            accessibilityState={{ checked: done, selected: current }}
-            className="flex-row items-center gap-2 py-0.5"
-          >
-            <View
-              className={`size-3.5 rounded-full ${done ? 'bg-success' : current ? 'bg-primary' : 'border-2 border-border'}`}
-            />
-            <Text className={`text-sm ${done || current ? 'text-text' : 'text-muted'}`}>{t(`steps.${key}`)}</Text>
-          </View>
-        );
-      })}
-      {slow ? (
-        <Text variant="muted" testID={`job-slow-${id}`}>
-          {t('slow')}
-        </Text>
-      ) : null}
-    </View>
+    <Tappable
+      testID={`job-card-${id}`}
+      accessibilityRole="button"
+      onPress={() => router.push({ pathname: '/job/[id]', params: { id } })}
+      className="gap-2 rounded-lg border border-border bg-card p-3"
+    >
+      {heading}
+      <CompactProgress job={job} />
+    </Tappable>
   );
+}
+
+/**
+ * Trying a failed job again costs its credit again (it was refunded). When gen answers 402 (not enough credits,
+ * or a balance below zero), go to the credits screen, which says what is needed and why; returns whether it did.
+ * Afterwards the person is back on this card to try again.
+ */
+function sendToCreditsOn402(e: unknown, job: JobSummary, queryClient: QueryClient): boolean {
+  const shortage = creditShortage(e);
+  if (!shortage) return false;
+  // The credits screen reads the balance; make sure it is the one gen just judged.
+  void queryClient.invalidateQueries({ queryKey: ['me'] });
+  router.push({
+    pathname: '/credits',
+    params: {
+      returnTo: '/(tabs)/make',
+      need: String(shortage.required ?? DEFAULT_COST),
+      ...(job.title ? { title: job.title } : {}),
+    },
+  });
+  return true;
 }
 
 type WebHandoffActionProps = { id: string; label: string; testID: string; variant?: 'primary' | 'secondary' };
@@ -181,6 +180,14 @@ function WebHandoffAction({ id, label, testID, variant }: WebHandoffActionProps)
   );
 }
 
+/** After a retry: the list, and the job screen's own copy (it doesn't poll a failed job, so it would stay "failed"). */
+function refreshJob(queryClient: QueryClient, id: string) {
+  return Promise.all([
+    queryClient.invalidateQueries({ queryKey: ['jobs'] }),
+    queryClient.invalidateQueries({ queryKey: ['job', id] }),
+  ]);
+}
+
 /**
  * A failed job whose torrent never started (its only source was offline): no raw error, just
  * Keep trying (gen waits up to an hour) or choose different audio on the website.
@@ -191,7 +198,8 @@ function StalledDownload({ job }: { job: JobSummary }) {
   const id = job.job_id;
   const keepTrying = useMutation({
     mutationFn: () => retryJob(id, { keepTrying: true }),
-    onSettled: () => queryClient.invalidateQueries({ queryKey: ['jobs'] }),
+    onError: (e) => void sendToCreditsOn402(e, job, queryClient),
+    onSettled: () => refreshJob(queryClient, id),
   });
   return (
     <>
@@ -210,7 +218,7 @@ function StalledDownload({ job }: { job: JobSummary }) {
         loading={keepTrying.isPending}
         onPress={() => keepTrying.mutate()}
       />
-      {keepTrying.isError ? (
+      {keepTrying.isError && !creditShortage(keepTrying.error) ? (
         <Text variant="error" testID={`job-keep-trying-error-${id}`}>
           {t('retryFailed')}
         </Text>
@@ -228,7 +236,8 @@ function Failed({ job }: { job: JobSummary }) {
   const [open, setOpen] = useState(false);
   const retry = useMutation({
     mutationFn: () => retryJob(id),
-    onSettled: () => queryClient.invalidateQueries({ queryKey: ['jobs'] }),
+    onError: (e) => void sendToCreditsOn402(e, job, queryClient),
+    onSettled: () => refreshJob(queryClient, id),
   });
   return (
     <>
@@ -261,7 +270,7 @@ function Failed({ job }: { job: JobSummary }) {
         loading={retry.isPending}
         onPress={() => retry.mutate()}
       />
-      {retry.isError ? (
+      {retry.isError && !creditShortage(retry.error) ? (
         <Text variant="error" testID={`job-retry-error-${id}`}>
           {t('retryFailed')}
         </Text>

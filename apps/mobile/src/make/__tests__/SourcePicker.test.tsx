@@ -108,25 +108,59 @@ describe('pick card', () => {
       />,
     );
 
-  it('shows the filename, release, quality, availability and release details', () => {
+  it('shows one plain line, with the file and release details behind Details', () => {
     card([bestChoice(0)], bestChoice(0));
-    const pick = within(screen.getByTestId('make-pick'));
-    expect(screen.getByTestId('source-filename-0')).toHaveTextContent(/03 - Starlight\.flac/);
-    expect(pick.getByText('\u2068Muse - Black Holes and Revelations\u2069')).toBeTruthy();
-    expect(screen.getByTestId('source-availability-0')).toHaveTextContent('High availability');
-    expect(pick.getByText('[Album / 2006 / CD]')).toBeTruthy();
+    // What it is, how good, how reliable: nothing a singer has to decode.
+    expect(screen.getByTestId('make-pick-reason')).toHaveTextContent('Studio album · lossless · reliable download');
+    expect(screen.queryByTestId('source-filename-0')).toBeNull();
+    expect(screen.queryByText('[Album / 2006 / CD]')).toBeNull();
     expect(screen.queryByTestId('make-pick-warning-0')).toBeNull();
+
+    const toggle = screen.getByTestId('make-pick-details');
+    expect(toggle).toHaveTextContent('Details');
+    expect(toggle.props.accessibilityState).toEqual({ expanded: false });
+    fireEvent.press(toggle);
+    expect(screen.getByTestId('make-pick-details')).toHaveTextContent('Hide details');
+    const details = within(screen.getByTestId('make-pick-details-body'));
+    expect(screen.getByTestId('source-filename-0')).toHaveTextContent(/03 - Starlight\.flac/);
+    expect(details.getByText('\u2068Muse - Black Holes and Revelations\u2069')).toBeTruthy();
+    expect(screen.getByTestId('source-availability-0')).toHaveTextContent('High availability');
+    expect(details.getByText('[Album / 2006 / CD]')).toBeTruthy();
     // A matching pick doesn't need a "Title match" badge.
     expect(screen.queryByTestId('source-title-match-0')).toBeNull();
+    fireEvent.press(screen.getByTestId('make-pick-details'));
+    expect(screen.queryByTestId('make-pick-details-body')).toBeNull();
   });
 
-  it("shows gen's warnings and the Wrong track? badge on a doubtful pick", () => {
+  it('opening Details does not choose the card, and the card still reports a press', () => {
+    const onPress = jest.fn();
+    wrap(
+      <PickCard
+        result={bestChoice(0)}
+        tier={2}
+        confidence={getSearchConfidence([bestChoice(0)], 'Starlight', 'Muse')}
+        songTitle="Starlight"
+        selected={false}
+        onPress={onPress}
+      />,
+    );
+    fireEvent.press(screen.getByTestId('make-pick-details'));
+    expect(onPress).not.toHaveBeenCalled();
+    fireEvent.press(screen.getByTestId('make-pick'));
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it("shows gen's warnings and the Wrong track? badge on a doubtful pick, without opening Details", () => {
     const doubtful = studio(0, { seeders: 4, target_file: '01 - Take a Bow.flac' });
     card([doubtful], doubtful);
+    expect(screen.queryByTestId('make-pick-details-body')).toBeNull();
     expect(screen.getByTestId('source-wrong-track-0')).toBeTruthy();
     expect(screen.getByTestId('make-pick-warning-0')).toHaveTextContent(
       '⚠ The filename suggests a different track: \u2068Take a Bow\u2069',
     );
     expect(screen.getByTestId('make-pick-warning-1')).toHaveTextContent(/Low availability/);
+    // Open, the badge is still there once (not repeated among the details).
+    fireEvent.press(screen.getByTestId('make-pick-details'));
+    expect(screen.getAllByTestId('source-wrong-track-0')).toHaveLength(1);
   });
 });

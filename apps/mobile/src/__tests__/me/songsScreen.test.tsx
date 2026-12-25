@@ -4,6 +4,9 @@ import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { renderRouter } from 'expo-router/testing-library';
 import { View } from 'react-native';
 
+import { toast as uiToast } from '@nomad/ui';
+
+import { useMeOutbox } from '../../me/meOutbox';
 import { useVoiceStore } from '../../voice/voiceStore';
 import { gen } from '../../test-utils/genAuthMock';
 import { appRoutes } from '../../test-utils/routes';
@@ -33,6 +36,7 @@ const C = li('Cobra', 'Xi', { key: 'u:cobra-xi', song_key: null, times_sung: 1, 
 
 beforeEach(() => {
   jest.clearAllMocks();
+  jest.spyOn(uiToast, 'show');
   useVoiceStore.getState().clear();
   resetMe('me@example.com');
   gen.getMe.mockResolvedValue({ email: 'me@example.com', credits: 3 } as never);
@@ -44,7 +48,13 @@ it('lists every song, most-sung first, and offers only the vibes in use', async 
   expect(await screen.findByTestId('me-song-2')).toBeTruthy();
   expect(screen.getByTestId('me-song-0')).toHaveTextContent(/Zed/);
   expect(screen.getByTestId('me-song-2')).toHaveTextContent(/Yak/);
-  expect(screen.getByTestId('me-songs-vibe-party')).toBeTruthy();
+  // The list starts under the search field and one control row; every other filter is in the sheet.
+  expect(screen.queryByTestId('me-songs-vibe-party')).toBeNull();
+  expect(screen.getByTestId('me-songs-sort')).toHaveTextContent(/Most sung/);
+  expect(screen.getByTestId('me-songs-filters')).toHaveTextContent('Filters');
+  expect(screen.getByTestId('me-songs-add-past').props.accessibilityLabel).toBe("Add songs I've sung");
+  fireEvent.press(screen.getByTestId('me-songs-filters'));
+  expect(await screen.findByTestId('me-songs-vibe-party')).toBeTruthy();
   expect(screen.getByTestId('me-songs-vibe-ballad')).toBeTruthy();
   expect(screen.queryByTestId('me-songs-vibe-duet')).toBeNull();
 });
@@ -66,15 +76,32 @@ it('filters (feel, often, mood, vibe, saved), searches and sorts', async () => {
     expect(screen.queryByTestId('me-song-1')).toBeNull();
     fireEvent.press(screen.getByTestId(chip));
   };
+  // The two quick chips sit on the screen.
   only('me-songs-feel-great', /Zed/);
+  only('me-songs-saved', /Zed/);
+  // The rest are in the Filters sheet and apply as they are tapped; the button counts them and Show says how many.
+  fireEvent.press(screen.getByTestId('me-songs-filters'));
+  await screen.findByTestId('me-songs-filters-show');
+  expect(screen.getByTestId('me-songs-filters-show')).toHaveTextContent('Show 3 songs');
+  expect(screen.getByTestId('me-songs-filters-clear').props.accessibilityState).toMatchObject({ disabled: true });
   only('me-songs-often-unsung', /Yak/);
   only('me-songs-mood-happy', /Zed/);
   only('me-songs-vibe-ballad', /Xi/);
-  only('me-songs-saved', /Zed/);
+  only('me-songs-sheet-feel-great', /Zed/);
+  fireEvent.press(screen.getByTestId('me-songs-often-unsung'));
+  fireEvent.press(screen.getByTestId('me-songs-feel-unrated'));
+  expect(screen.getByTestId('me-songs-filters')).toHaveTextContent('Filters (2)');
+  expect(screen.getByTestId('me-songs-filters-show')).toHaveTextContent('Show 1 song');
+  fireEvent.press(screen.getByTestId('me-songs-filters-clear'));
+  expect(screen.getByTestId('me-songs-filters')).toHaveTextContent('Filters');
+  expect(screen.getByTestId('me-songs-filters-show')).toHaveTextContent('Show 3 songs');
+  fireEvent.press(screen.getByTestId('me-songs-filters-show'));
   fireEvent.changeText(screen.getByTestId('me-songs-search'), 'bravo');
   expect(screen.getByTestId('me-song-0')).toHaveTextContent(/Yak/);
   fireEvent.changeText(screen.getByTestId('me-songs-search'), '');
-  fireEvent.press(screen.getByTestId('me-songs-sort-az'));
+  fireEvent.press(screen.getByTestId('me-songs-sort'));
+  fireEvent.press(await screen.findByTestId('me-songs-sort-az'));
+  expect(screen.getByTestId('me-songs-sort')).toHaveTextContent(/A to Z/);
   expect(screen.getByTestId('me-song-0')).toHaveTextContent(/Zed/);
   expect(screen.getByTestId('me-song-2')).toHaveTextContent(/Xi/);
 });
@@ -82,7 +109,8 @@ it('filters (feel, often, mood, vibe, saved), searches and sorts', async () => {
 it('an uncatalogued row opens its history page; a catalogued one opens the song page', async () => {
   renderRouter({ ...appRoutes(), 'song/[id]': () => <View testID="song-stub" /> }, { initialUrl: '/me/songs' });
   await screen.findByTestId('me-song-2');
-  fireEvent.press(screen.getByTestId('me-songs-sort-az'));
+  fireEvent.press(screen.getByTestId('me-songs-sort'));
+  fireEvent.press(await screen.findByTestId('me-songs-sort-az'));
   fireEvent.press(screen.getByTestId('me-song-2'));
   expect(await screen.findByTestId('history-title')).toHaveTextContent(/Xi/);
 });
@@ -99,6 +127,28 @@ it('a catalogued row opens the song page', async () => {
   await screen.findByTestId('me-song-2');
   fireEvent.press(screen.getByTestId('me-song-0'));
   expect(await screen.findByTestId('song-stub')).toBeTruthy();
+});
+
+describe('row menu', () => {
+  it('⋯ opens the one song menu: Save, Add to setlist, Mark as sung, Open song; Save queues a love and says Saved', async () => {
+    renderRouter(appRoutes(), { initialUrl: '/me/songs' });
+    await screen.findByTestId('me-song-2');
+    fireEvent.press(screen.getByTestId('me-song-menu-2')); // Yak: catalogued, not saved
+    for (const id of ['song-menu-setlist', 'song-menu-sung', 'song-menu-open']) expect(await screen.findByTestId(id)).toBeTruthy();
+    expect(screen.queryByTestId('song-menu-remove')).toBeNull();
+    fireEvent.press(screen.getByTestId('song-menu-love'));
+    expect(useMeOutbox.getState().items).toEqual([expect.objectContaining({ op: 'love', song_key: 'k_Yak', loved: true })]);
+    expect(uiToast.show).toHaveBeenCalledWith(expect.objectContaining({ message: 'Saved' }));
+  });
+
+  it('an uncatalogued song has no Save (saves are keyed by the catalogue), and the row says everything to a screen reader', async () => {
+    renderRouter(appRoutes(), { initialUrl: '/me/songs' });
+    await screen.findByTestId('me-song-2');
+    expect(screen.getByTestId('me-song-0').props.accessibilityLabel).toBe('Zed, Alpha, Sung 5 times, Great, Community');
+    fireEvent.press(screen.getByTestId('me-song-menu-1')); // Xi
+    await screen.findByTestId('song-menu-open');
+    expect(screen.queryByTestId('song-menu-love')).toBeNull();
+  });
 });
 
 describe('voice fit lookups', () => {

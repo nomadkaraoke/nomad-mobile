@@ -1,5 +1,6 @@
-# Me 5 (Phase 4a spec §6.7): New setlist "Friday" → add "hello" and "starlite muse" from search → Edit order → move
-# Hello down → Save order → decide has one "Friday" setlist with Starlight, then Hello.
+# Me 5 (Phase 4a spec §6.7): New setlist "Friday" → add "hello" and "starlite muse" from search → Edit → move
+# Hello down → Save order → decide has one "Friday" setlist with Starlight, then Hello. Phase 7: a row opens the
+# song page, and its one ⋯ menu holds the per-song actions (Remove from setlist here).
 appId: com.nomadkaraoke.mobile
 name: me-5-setlist
 tags:
@@ -86,8 +87,8 @@ tags:
     visible:
       id: "setlist-item-1"
     timeout: 10000
-# Item rows are containers (no text of their own on iOS): check the order by the titles' positions (isolate()
-# wraps them in invisible marks, hence the .*).
+# Rows are recycled list cells, so check the order by the titles' positions, not by setlist-item-N (the row's
+# accessibility label is "1. Hello, Adele, …"; isolate() adds invisible marks, hence the .*).
 - assertVisible:
     text: ".*Hello.*"
     above:
@@ -103,6 +104,60 @@ tags:
 - extendedWaitUntil:
     visible:
       id: "setlist-edit-order"
+    timeout: 10000
+- assertVisible:
+    text: ".*Starlight.*"
+    above:
+      text: ".*Hello.*"
+- runScript:
+    file: ../scripts/stack.js
+    env:
+      ACTION: setlists-assert
+      DECIDE_STACK: ${DECIDE_STACK}
+      EXPECT_NAME: "Friday"
+      EXPECT_TITLES: "Starlight,Hello"
+      EXPECT_COUNT: "1"
+# Phase 7: a row opens the song page (versions and the YouTube link, at the bar).
+- tapOn:
+    text: ".*Hello.*"
+- extendedWaitUntil:
+    visible:
+      id: "song-share"
+    timeout: 20000
+- runFlow:
+    file: ../common/header-back.yaml
+    env:
+      LOCALE: en
+- extendedWaitUntil:
+    visible:
+      id: "setlist-count"
+    timeout: 10000
+- assertVisible:
+    id: "setlist-count"
+    text: "2 songs"
+# Phase 7: Remove is in the row's ⋯ menu, immediate, with "Removed · Undo"; Undo puts the song back in its place.
+- tapOn:
+    id: "setlist-item-menu-1"
+- extendedWaitUntil:
+    visible:
+      id: "song-menu-remove"
+    timeout: 10000
+- takeScreenshot: ${ME_SHOTS}/me-5-row-menu
+- tapOn:
+    id: "song-menu-remove"
+- extendedWaitUntil:
+    visible:
+      id: "setlist-undo"
+    timeout: 10000
+- assertVisible:
+    id: "setlist-count"
+    text: "1 song"
+- tapOn:
+    id: "setlist-undo"
+- extendedWaitUntil:
+    visible:
+      id: "setlist-count"
+      text: "2 songs"
     timeout: 10000
 - assertVisible:
     text: ".*Starlight.*"

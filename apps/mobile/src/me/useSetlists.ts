@@ -130,6 +130,18 @@ export function useSetlists() {
       const cur = current(id);
       if (cur) save(id, { items: (cur.items ?? []).filter((x) => x.item_id !== itemId) });
     },
+    /**
+     * Puts a song back where it was (Undo after Remove), as a new item: the removal may already have been sent, so
+     * the old item id is not reused. false when the list is gone or full.
+     */
+    restoreItem(id: string, index: number, song: SongRef): boolean {
+      const cur = current(id);
+      if (!cur) return false;
+      const items = cur.items ?? [];
+      if (items.some((x) => sameSong(x, song))) return true;
+      const at = Math.max(0, Math.min(index, items.length));
+      return save(id, { items: [...items.slice(0, at), { artist: song.artist, title: song.title, song_key: song.song_key ?? null }, ...items.slice(at)] });
+    },
     deleteSetlist(id: string) {
       lastKnown.current.byId.delete(id);
       useMeOutbox.getState().enqueue({ key: `setlist:${id}`, op: 'delete', id });

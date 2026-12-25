@@ -1,5 +1,5 @@
 import { useTranslations } from '@nomad/i18n';
-import { Button, SkeletonRows, Text } from '@nomad/ui';
+import { Button, EmptyState, SkeletonRows, Text } from '@nomad/ui';
 import { View } from 'react-native';
 
 export type PicksStateKind = 'loading' | 'warming' | 'error' | 'empty' | 'none' | 'offline' | 'singableEmpty';
@@ -12,10 +12,19 @@ export function PicksState({
   kind,
   onRetry,
   onClear,
+  onAllLibraries,
+  library,
+  onAddArtists,
 }: {
   kind: PicksStateKind;
   onRetry?: () => void;
   onClear?: () => void;
+  /** `empty` with a venue library on: shows every library, keeping the other filters. */
+  onAllLibraries?: () => void;
+  /** The venue library that is on, already translated ("KaraFun"). */
+  library?: string;
+  /** `none`: opens the artists step of the quiz. */
+  onAddArtists?: () => void;
 }) {
   const t = useTranslations('discover');
   const tf = useTranslations('fit');
@@ -50,29 +59,39 @@ export function PicksState({
       );
     case 'none':
       return (
-        <Text variant="muted" testID="discover-picks-none" className="py-4">
-          {t('picksNone')}
-        </Text>
+        <EmptyState
+          testID="discover-picks-none"
+          layout="inline"
+          title={t('picksNoneTitle')}
+          body={t('picksNoneBody')}
+          action={onAddArtists ? { testID: 'discover-picks-add-artists', label: t('improveArtists'), onPress: onAddArtists } : undefined}
+        />
       );
     case 'singableEmpty':
       // Singable on, decide has the voice profile, but none of these songs has range data yet (spec: not "nothing fits").
       return (
-        <View testID="discover-picks-singable-empty" className="items-start gap-2 py-4">
-          <Text className="font-semibold">{tf('singableEmptyTitle')}</Text>
-          <Text variant="muted">{tf('singableEmptyBody')}</Text>
-          {onClear ? (
-            <Button testID="fit-singable-off" label={tf('singableOff')} variant="secondary" onPress={onClear} />
-          ) : null}
-        </View>
+        <EmptyState
+          testID="discover-picks-singable-empty"
+          layout="inline"
+          title={tf('singableEmptyTitle')}
+          body={tf('singableEmptyBody')}
+          action={onClear ? { testID: 'fit-singable-off', label: tf('singableOff'), onPress: onClear } : undefined}
+        />
       );
-    case 'empty':
+    case 'empty': {
+      // With a venue library on, that is the likeliest reason and the cheapest to undo, so it leads.
+      const clear = onClear ? { testID: 'discover-picks-clear', label: t('picksClear'), onPress: onClear } : undefined;
+      const all = onAllLibraries ? { testID: 'discover-picks-all-libraries', label: t('picksAllLibraries'), onPress: onAllLibraries } : undefined;
       return (
-        <View testID="discover-picks-empty" className="items-start gap-2 py-4">
-          <Text variant="muted">{t('picksEmpty')}</Text>
-          {onClear ? (
-            <Button testID="discover-picks-clear" label={t('picksClear')} variant="secondary" onPress={onClear} />
-          ) : null}
-        </View>
+        <EmptyState
+          testID="discover-picks-empty"
+          layout="inline"
+          title={t('picksEmpty')}
+          body={library ? t('picksEmptyLibrary', { library }) : undefined}
+          action={all ?? clear}
+          secondaryAction={all ? clear : undefined}
+        />
       );
+    }
   }
 }

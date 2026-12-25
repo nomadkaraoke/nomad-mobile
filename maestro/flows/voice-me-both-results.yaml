@@ -67,7 +67,8 @@ tags:
 - assertVisible:
     id: "voice-session-unsaved"
 - assertVisible: "From your voice session"
-- assertVisible: "Between Baritone and Tenor"
+# A low-confidence session is hedged like its result screen ("Probably …"), never "Likely" or "Between".
+- assertVisible: "Probably Baritone.*"
 - takeScreenshot: ${VOICE_SESSION_SHOTS}/vs-me-both-results
 # The session card sits below the mic card: on a phone-height screen "Use this as my voice" is below the fold.
 - scrollUntilVisible:

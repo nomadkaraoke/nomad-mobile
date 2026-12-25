@@ -1,18 +1,32 @@
 import { isolate, useTranslations } from '@nomad/i18n';
 import { Ionicons } from '@expo/vector-icons';
-import { GoogleLogo, Screen, SocialButton, Tappable, Text, TextField } from '@nomad/ui';
+import { colors, GoogleLogo, Screen, SocialButton, Tappable, Text, TextField } from '@nomad/ui';
 import { router, useLocalSearchParams } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 
+import { useShowRelayNote } from '../../auth/relayNote';
+import { isApplePrivateRelay, signInReason, type SignInReason } from '../../auth/signInReason';
 import { finishSignIn, useSignInErrorText, type SignInParams } from '../../auth/signInUi';
 import { appleAvailable, signInWithApple, signInWithGoogle, type SocialResult } from '../../auth/social';
 import { useAuth } from '../../auth/store';
 import { fakeSocialEnabled } from '../../config';
+import { holdRelayNoteForQuiz } from '../../discover/quizAutoOpen';
+import { PRIVACY_URL } from '../../legal';
 import { isFreshIntent, useMakeIntent } from '../../make/intentStore';
 
-const PRIVACY_URL = 'https://nomadkaraoke.com/privacy';
+
+/** Title and body keys per reason (`makeSong` takes the song's title). */
+const COPY: Record<SignInReason, { title: string; body: string }> = {
+  makeSong: { title: 'sheetTitle', body: 'sheetBody' },
+  make: { title: 'reason.makeTitle', body: 'sheetBody' },
+  tonight: { title: 'reason.tonightTitle', body: 'reason.tonightBody' },
+  picks: { title: 'reason.picksTitle', body: 'reason.picksBody' },
+  me: { title: 'reason.meTitle', body: 'reason.meBody' },
+  credits: { title: 'reason.creditsTitle', body: 'reason.creditsBody' },
+  generic: { title: 'sheetTitleGeneric', body: 'reason.genericBody' },
+};
 
 /**
  * The sign-in sheet: Apple (iOS, first, as Apple asks), Google, or email. Opened by the make flow with
@@ -29,6 +43,10 @@ export default function SignInSheet() {
   const [error, setError] = useState<string | undefined>();
   const [fakeEmail, setFakeEmail] = useState('');
   const fake = fakeSocialEnabled();
+  const showRelayNote = useShowRelayNote();
+  const hasSong = isFreshIntent(intent);
+  const copy = COPY[signInReason(returnTo, hasSong)];
+  const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
   useEffect(() => {
     let live = true;
@@ -47,6 +65,9 @@ export default function SignInSheet() {
       if (result === 'cancelled') return;
       await signInWithSession(result, provider);
       finishSignIn(returnTo);
+      // Only for the people it applies to, once they have chosen to hide their email (not a caveat on the sheet).
+      // After a sign-in from Discover's card the quiz may open over the toast, so Discover shows it instead.
+      if (provider === 'apple' && isApplePrivateRelay(result.email) && !holdRelayNoteForQuiz(returnTo)) showRelayNote();
     } catch (e) {
       setError(errorText(e, provider));
     } finally {
@@ -56,12 +77,23 @@ export default function SignInSheet() {
 
   return (
     <Screen testID="signin-sheet" scroll>
-      <Text variant="title">
-        {returnTo === '/make/new' && isFreshIntent(intent)
-          ? t('sheetTitle', { title: isolate(intent.title) })
-          : t('sheetTitleGeneric')}
+      <View className="flex-row items-start gap-2">
+        <Text variant="title" testID="signin-title" className="flex-1">
+          {hasSong && intent ? t(copy.title, { title: isolate(intent.title) }) : t(copy.title)}
+        </Text>
+        <Tappable
+          testID="signin-close"
+          accessibilityRole="button"
+          accessibilityLabel={t('close')}
+          onPress={close}
+          className="-me-2 -mt-1 h-11 w-11 items-center justify-center rounded-full"
+        >
+          <Ionicons name="close" size={24} color={colors.muted} />
+        </Tappable>
+      </View>
+      <Text variant="muted" testID="signin-body">
+        {t(copy.body)}
       </Text>
-      <Text variant="muted">{t('sheetBody')}</Text>
       {fake ? (
         <TextField
           testID="signin-fake-email"
@@ -105,7 +137,6 @@ export default function SignInSheet() {
         disabled={busy !== null}
         onPress={() => router.replace({ pathname: '/sign-in/email', params: returnTo ? { returnTo } : {} })}
       />
-      {showApple ? <Text variant="muted">{t('appleRelayNote')}</Text> : null}
       {error ? (
         <Text testID="signin-error" variant="error">
           {error}
@@ -115,7 +146,7 @@ export default function SignInSheet() {
         testID="signin-privacy"
         accessibilityRole="link"
         onPress={() => void WebBrowser.openBrowserAsync(PRIVACY_URL)}
-        className="min-h-11 justify-center self-start"
+        className="min-h-11 justify-center self-center"
       >
         <Text variant="muted" className="underline">
           {t('privacy')}

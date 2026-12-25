@@ -6,6 +6,7 @@ import {
   availability,
   categoryKey,
   pickReason,
+  pickSummary,
   pickWarnings,
   sortByTitleMatch,
   sourceRowText,
@@ -23,6 +24,15 @@ const t = (key: string, values?: Record<string, string | number>) => {
 
 it('describes a torrent in plain words: kind, release, year, quality, availability; no tracker name', () => {
   expect(pickReason(bestChoice(), t)).toBe(`Studio album · ${iso('Black Holes and Revelations')} · 2006 · lossless · reliable download`);
+});
+
+it('the pick card line keeps to kind, quality and availability: no album, year or length', () => {
+  expect(pickSummary(bestChoice(), t)).toBe('Studio album · lossless · reliable download');
+  expect(pickSummary({ ...bestChoice(), seeders: 3, quality_data: { bit_depth: 24 } } as never, t)).toBe(
+    'Hi-res album · 24-bit lossless · may take longer to fetch',
+  );
+  expect(pickSummary({ ...youtube(1), formatted_duration: '4:00' }, t)).toBe('YouTube · 2.0M views');
+  expect(pickSummary(spotify(2), t)).toBe('Spotify');
 });
 
 it.each([

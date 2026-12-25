@@ -1,7 +1,7 @@
 import { searchSongs } from '@nomad/api-kjbox';
 import { sameSong } from '@nomad/core';
 import { useTranslations } from '@nomad/i18n';
-import { Button, Text } from '@nomad/ui';
+import { Button, Text, useToast } from '@nomad/ui';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { AccessibilityInfo, View } from 'react-native';
@@ -52,51 +52,82 @@ async function requestTonight(code: string, nightId: string, song: LogSong, send
   return null;
 }
 
+export type TonightAction = {
+  kind: 'nomad' | 'other';
+  label: string;
+  onPress: () => void;
+  busy: boolean;
+  /** Why the last "Request tonight" didn't go through (the box refused it, or it didn't get there). */
+  error: string | null;
+};
+
 /**
- * The song page's one Tonight action (spec §6.2, ruling E9-R5): "Request tonight" during a Nomad night, "Add to
- * tonight" during an Other night, nothing otherwise.
+ * A song's one Tonight action (spec §6.2, ruling E9-R5), or null outside a night: "Request tonight" during a Nomad
+ * night (one tap sends an unambiguous match; anything else opens the results), "Add to tonight" during an Other night.
+ * A failed send is kept in `error` and announced. `toastErrors` also shows it as a toast, for callers with nowhere to
+ * put it (a row menu that has already closed).
  */
-export function SongTonightAction({ song, testID = 'song-tonight-action' }: { song: LogSong; testID?: string }) {
+export function useSongTonightAction(song: LogSong | null, { toastErrors = false }: { toastErrors?: boolean } = {}): TonightAction | null {
   const t = useTranslations('tonight.other');
   const night = useNightStore((s) => s.active);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const send = useSendRequest();
-  if (!night) return null;
+  const toast = useToast();
+  if (!night || !song) return null;
   if (night.kind === 'other') {
-    return (
-      <Button
-        testID={testID}
-        variant="secondary"
-        label={t('addToTonight')}
-        onPress={() =>
-          router.push({
-            pathname: ADD_ROUTE as never,
-            params: { artist: song.artist, title: song.title, ...(song.song_key ? { song_key: song.song_key } : {}) },
-          })
-        }
-      />
-    );
+    return {
+      kind: 'other',
+      label: t('addToTonight'),
+      busy: false,
+      error: null,
+      onPress: () =>
+        router.push({
+          pathname: ADD_ROUTE as never,
+          params: { artist: song.artist, title: song.title, ...(song.song_key ? { song_key: song.song_key } : {}) },
+        }),
+    };
   }
-  const onPress = () => {
-    if (busy) return;
-    setBusy(true);
-    setError(null);
-    void requestTonight(night.code, night.nightId, song, send)
-      .then((failed) => {
-        if (!failed) return;
-        setError(failed);
-        // Android reads the live region below; iOS needs telling.
-        AccessibilityInfo.announceForAccessibility(failed);
-      })
-      .finally(() => setBusy(false));
+  return {
+    kind: 'nomad',
+    label: t('requestTonight'),
+    busy,
+    error,
+    onPress: () => {
+      if (busy) return;
+      setBusy(true);
+      setError(null);
+      void requestTonight(night.code, night.nightId, song, send)
+        .then((failed) => {
+          if (!failed) return;
+          setError(failed);
+          if (toastErrors) toast.show({ message: failed, testID: 'song-tonight-action-error-toast' });
+          // The toast announces itself; the inline text is a live region on Android, and iOS needs telling.
+          else AccessibilityInfo.announceForAccessibility(failed);
+        })
+        .finally(() => setBusy(false));
+    },
   };
+}
+
+/** The Tonight action as a button; nothing outside a night. `primary` where it is the screen's main action. */
+export function SongTonightAction({
+  song,
+  testID = 'song-tonight-action',
+  variant = 'secondary',
+}: {
+  song: LogSong;
+  testID?: string;
+  variant?: 'primary' | 'secondary';
+}) {
+  const action = useSongTonightAction(song);
+  if (!action) return null;
   return (
     <View className="gap-2">
-      <Button testID={testID} variant="secondary" label={t('requestTonight')} onPress={onPress} loading={busy} />
-      {error ? (
+      <Button testID={testID} variant={variant} label={action.label} onPress={action.onPress} loading={action.busy} />
+      {action.error ? (
         <Text testID={`${testID}-error`} variant="error" accessibilityLiveRegion="polite">
-          {error}
+          {action.error}
         </Text>
       ) : null}
     </View>

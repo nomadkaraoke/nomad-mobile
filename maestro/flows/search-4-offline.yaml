@@ -1,4 +1,4 @@
-# Search parity 4 (spec §7.1): download the offline song list from Me, then search with no connection → the
+# Search parity 4 (spec §7.1): download the offline song list from Me → Settings, then search with no connection → the
 # offline banner and the song card from the list on the phone. Needs a bundle built with
 # EXPO_PUBLIC_SEARCH_FORCE_OFFLINE=1 (search acts as if offline; the Me download still reaches decide), so
 # scripts/e2e-local.sh runs it last, on a Metro restarted with that env.
@@ -36,6 +36,11 @@ tags:
 - assertVisible:
     id: "me-offline-remove"
 - takeScreenshot: ${SHOTS}/me-offline-saved
+# Settings is a pushed screen over the tabs: back to Me for the tab bar.
+- runFlow:
+    file: ../common/header-back.yaml
+    env:
+      LOCALE: en
 - tapOn:
     id: "tab-discover"
 - tapOn:
@@ -64,7 +69,7 @@ tags:
       id: "song-offline-note"
     timeout: 20000
 - takeScreenshot: ${SHOTS}/search-offline-song-page
-# Below the versions (and, with a voice profile on the phone, the fit badge and tier line): scroll to it.
+# In the sticky footer since Phase 7 (the scroll is a no-op when it is already on screen).
 - scrollUntilVisible:
     element:
       id: "song-make-offline"

@@ -2,7 +2,6 @@
   "account": {
     "signIn": "Inloggen",
     "signOut": "Uitloggen",
-    "signedInAs": "Ingelogd als {email}",
     "language": "Taal",
     "credits": "{credits, plural, one {# credit} other {# credits}}",
     "title": "Account",
@@ -58,21 +57,30 @@
     "artistsRemoveA11y": "{artist} verwijderen",
     "artistsRemoveGlyph": "×",
     "artistsSeeAll": "{count, plural, one {Alles bekijken (#)} other {Alles bekijken (#)}}",
-    "artistsSearch": "Zoek een artiest"
+    "artistsSearch": "Zoek een artiest",
+    "signedOutHistory": "Een overzicht van wat je hebt gezongen en hoe het ging.",
+    "signedOutPicks": "Nummerkeuzes die passen bij jouw smaak en stem.",
+    "signedOutSetlists": "Setlists klaar voor je volgende avondje uit.",
+    "signedOutTitle": "Bewaar elk nummer dat je zingt"
   },
   "common": {
     "error": "Er is iets misgegaan.",
     "retry": "Probeer opnieuw",
     "loading": "Laden…",
     "cancel": "Annuleren",
-    "continue": "Doorgaan"
+    "continue": "Doorgaan",
+    "dismiss": "Sluiten"
   },
   "find": {
     "karaokeVersions": "{count, plural, =0 {Nog geen karaokeversies} one {# karaokeversie} other {# karaokeversies}}",
     "makeAnySong": "Niet gevonden? Maak elk nummer",
-    "noResults": "Geen nummers gevonden voor “{query}”.",
+    "noResults": "Geen nummers gevonden voor “{query}”",
     "popularHeading": "Populair voor karaoke",
-    "searchPlaceholder": "Zoek op nummers of artiesten"
+    "searchPlaceholder": "Zoek op nummers of artiesten",
+    "clearSearch": "Zoekopdracht wissen",
+    "describeIt": "Beschrijf het",
+    "noResultsLibrary": "Er is alleen gezocht in nummers uit {library}.",
+    "searchAllLibraries": "In alle bibliotheken zoeken"
   },
   "signIn": {
     "codeHelp": "We hebben een 6-cijferige code gestuurd naar {email}.",
@@ -105,15 +113,26 @@
     "tooManyCodes": "Te veel codes aangevraagd. Probeer het over een tijdje opnieuw.",
     "resend": "Stuur een nieuwe code",
     "sheetTitleGeneric": "Log in bij Nomad Karaoke",
-    "or": "of"
+    "or": "of",
+    "appleRelayToast": "Je hebt je e-mailadres verborgen via Apple, dus dit is een nieuw account. Dit account is niet gekoppeld aan een bestaand nomadkaraoke.com-account.",
+    "reason": {
+      "creditsBody": "Hetzelfde account en dezelfde credits als op nomadkaraoke.com.",
+      "genericBody": "Hetzelfde account als op nomadkaraoke.com.",
+      "makeTitle": "Log in om karaokevideo's te maken",
+      "meBody": "Je geschiedenis, setlists en stem, op elk apparaat.",
+      "meTitle": "Log in om je nummers te bewaren",
+      "picksBody": "We onthouden wat je leuk vindt en wat je hebt gezongen.",
+      "tonightBody": "Vraag nummers aan en hoor wanneer je aan de beurt bent. Elk nummer dat je zingt, wordt voor je bewaard.",
+      "tonightTitle": "Log in om vanavond mee te doen",
+      "creditsTitle": "Log in om credits te kopen",
+      "picksTitle": "Log in om je selecties te zien"
+    },
+    "close": "Sluiten"
   },
   "song": {
     "artistLabel": "Artiest",
     "titleLabel": "Titel van het nummer",
-    "hasKaraoke": "Karaokeversies beschikbaar",
     "makeIt": "Maken · 1 credit",
-    "noKaraoke": "Geen karaokeversie gevonden",
-    "hasKaraokeHint": "Je kunt nog steeds je eigen versie maken, op basis van de audio die je kiest.",
     "noKaraokeHint": "Maak er je eigen karaokevideo van, klaar om te zingen en te delen.",
     "offlineMissing": "Je bent offline en dit nummer staat niet in de nummerslijst die op deze telefoon is opgeslagen.",
     "offlineNote": "Offline · uit de nummerslijst die op deze telefoon is opgeslagen",
@@ -126,8 +145,6 @@
       "nomadNight": "Nomad-avond",
       "otherVenue": "Andere bar",
       "pageTitle": "Nummergeschiedenis",
-      "removeBody": "Het telt niet meer mee als gezongen.",
-      "removeTitle": "Dit item verwijderen?",
       "times": "×{count}",
       "title": "Je geschiedenis",
       "edit": "Bewerken",
@@ -139,16 +156,51 @@
     "markSung": "Markeren als gezongen",
     "crowd": {
       "bucket": {
-        "alto": "{share, number, percent} van de alten vond de toonsoort prettig",
-        "baritone": "{share, number, percent} van de baritons vond de toonsoort prettig",
-        "bass": "{share, number, percent} van de bassen vond de toonsoort prettig",
-        "mezzo": "{share, number, percent} van de mezzosopranen vond de toonsoort prettig",
-        "soprano": "{share, number, percent} van de sopranen vond de toonsoort prettig",
-        "tenor": "{share, number, percent} van de tenoren vond de toonsoort prettig"
+        "alto": {
+          "few": "Weinig alten vonden de toonsoort fijn",
+          "half": "Ongeveer de helft van de alten vond de toonsoort fijn",
+          "most": "De meeste alten vonden de toonsoort fijn"
+        },
+        "baritone": {
+          "few": "Weinig baritons vonden de toonsoort fijn",
+          "half": "Ongeveer de helft van de baritons vond de toonsoort fijn",
+          "most": "De meeste baritons vonden de toonsoort fijn"
+        },
+        "bass": {
+          "few": "Weinig bassen vonden de toonsoort fijn",
+          "half": "Ongeveer de helft van de bassen vond de toonsoort fijn",
+          "most": "De meeste bassen vonden de toonsoort fijn"
+        },
+        "mezzo": {
+          "few": "Weinig mezzosopranen vonden de toonsoort fijn",
+          "half": "Ongeveer de helft van de mezzosopranen vond de toonsoort fijn",
+          "most": "De meeste mezzosopranen vonden de toonsoort fijn"
+        },
+        "soprano": {
+          "few": "Weinig sopranen vonden de toonsoort fijn",
+          "half": "Ongeveer de helft van de sopranen vond de toonsoort fijn",
+          "most": "De meeste sopranen vonden de toonsoort fijn"
+        },
+        "tenor": {
+          "few": "Weinig tenoren vonden de toonsoort fijn",
+          "half": "Ongeveer de helft van de tenoren vond de toonsoort fijn",
+          "most": "De meeste tenoren vonden de toonsoort fijn"
+        }
       },
       "mostlyHigh": "De meeste zangers vonden het aan de hoge kant",
-      "overall": "{comfortable, number} van de {singers, plural, one {# zanger} other {# zangers}} vond de toonsoort prettig"
-    }
+      "overall": {
+        "few": "Weinig zangers vonden de toonsoort fijn",
+        "half": "Ongeveer de helft van de zangers vond de toonsoort fijn",
+        "most": "De meeste zangers vonden de toonsoort fijn"
+      }
+    },
+    "makeOwnHint": "Je kunt van dit nummer ook je eigen karaokevideo maken.",
+    "playBest": "Beste versie afspelen",
+    "sungShort": "Gezongen",
+    "noVersion": "Nog geen karaokeversie",
+    "saveShort": "Opslaan",
+    "setlistShort": "Setlist",
+    "share": "Delen"
   },
   "tabs": {
     "discover": "Ontdekken",
@@ -239,7 +291,9 @@
     "release": "Release:",
     "titleMatch": "Titel komt overeen",
     "youtubeFallbackHint": "Heb je het nummer op YouTube gevonden? Plak de link en we maken daar de karaokevideo van.",
-    "categoryCount": "{label} ({count})"
+    "categoryCount": "{label} ({count})",
+    "pickDetails": "Details",
+    "pickDetailsHide": "Details verbergen"
   },
   "makeTab": {
     "emptyTitle": "Nog niets gemaakt",
@@ -249,7 +303,10 @@
     "loadFailed": "Kon je nummers niet laden.",
     "findSong": "Zoek een nummer",
     "refreshFailed": "Vernieuwen mislukt. Trek omlaag om het opnieuw te proberen.",
-    "loading": "Je nummers laden…"
+    "loading": "Je nummers laden…",
+    "signedOutBody": "Kies een nummer en wij maken de video, met de songtekst op het scherm en zonder de leadzang.",
+    "signedOutFree": "Je eerste is gratis.",
+    "signedOutTitle": "Verander elk nummer in een karaokevideo"
   },
   "tonight": {
     "title": "Vanavond",
@@ -305,7 +362,7 @@
       "namePlaceholder": "Je voornaam",
       "nameTitle": "Hoe moet de host je noemen?",
       "notStarted": "De avond van vanavond is nog niet begonnen. Probeer het opnieuw zodra de host aanvragen opent.",
-      "signIn": "Meld je aan om mee te doen met de avond van vanavond.",
+      "signIn": "Log in om vanavond mee te doen.",
       "switchBody": "Je neemt al deel aan een andere avond. Wil je die verlaten en aan deze deelnemen?",
       "switchConfirm": "Overschakelen naar deze avond",
       "switchKeep": "Blijven waar ik ben",
@@ -793,7 +850,11 @@
     },
     "store": {
       "awaitingApproval": "Wachten op goedkeuring. Je credits verschijnen zodra de aankoop is goedgekeurd."
-    }
+    },
+    "eachSave": "{price} per stuk · Bespaar {percent}%",
+    "needForSong": "Je hebt {needed, plural, one {# credit} other {# credits}} nodig om {title} te maken",
+    "needGeneric": "Je hebt {needed, plural, one {# credit} other {# credits}} nodig om een video te maken",
+    "negativeBalance": "Je saldo is {balance} omdat een aankoop is terugbetaald nadat de credits zijn gebruikt. Koop {needed} of meer credits om een nieuwe video te maken."
   },
   "duration": {
     "body": "Dit nummer duurt {duration}, dus kost het in totaal {total, plural, one {# credit} other {# credits}} ({extra} extra).",
@@ -834,7 +895,26 @@
     "keepTrying": "Blijven proberen",
     "stalledBody": "De bron van dit nummer is momenteel mogelijk offline. Meestal werkt dit snel weer: we kunnen het tot een uur lang blijven proberen, of je kunt andere audio kiezen op de website.",
     "stalledBodyExtended": "We zijn het blijven proberen, maar de bron van dit nummer is nog steeds offline. Je kunt het nog eens laten proberen of andere audio kiezen op de website.",
-    "stalledTitle": "We proberen de audiobron nog steeds te bereiken"
+    "stalledTitle": "We proberen de audiobron nog steeds te bereiken",
+    "canClose": "Je kunt de app sluiten. We geven je een seintje als het klaar is.",
+    "canCloseNoPush": "Je kunt de app sluiten. Kijk hier later terug om te zien of het klaar is.",
+    "loading": "Dit nummer laden…",
+    "makingTitle": "Je video wordt gemaakt",
+    "mayAskLyrics": "We kunnen je vragen om de songtekst te controleren voordat hij klaar is.",
+    "stepOf": "Stap {step} van {total} · {label}",
+    "stepState": {
+      "current": "{label}, bezig",
+      "done": "{label}, voltooid",
+      "todo": "{label}, nog niet gestart"
+    },
+    "stepsDone": {
+      "lyrics": "Songtekst gesynchroniseerd",
+      "video": "Video gemaakt",
+      "youtube": "Geplaatst op YouTube",
+      "audio": "Audio ontvangen",
+      "separated": "Zang gescheiden"
+    },
+    "starting": "Bezig met starten…"
   },
   "ready": {
     "archived": "Deze video is gearchiveerd. Vraag via de website aan om deze opnieuw te laten maken.",
@@ -851,7 +931,9 @@
     "saved": "Opgeslagen in Foto's",
     "share": "Delen",
     "savedGallery": "Opgeslagen in je galerij",
-    "notReady": "Deze video is nog niet klaar. Je vindt hem op het tabblad {tab} zodra hij klaar is."
+    "notReady": "Deze video is nog niet klaar. Je vindt hem op het tabblad {tab} zodra hij klaar is.",
+    "giveToKj": "Geef deze link aan je KJ.",
+    "heading": "Je karaokevideo is klaar"
   },
   "discover": {
     "describeLabel": "Beschrijf het nummer",
@@ -968,7 +1050,6 @@
         "shortest": "Kortste eerst",
         "fit": "Past bij mijn stem"
       },
-      "apply": "Toepassen",
       "chipGenre": "Genre",
       "chipMore": "Meer…",
       "chipSort": "Sorteer",
@@ -983,16 +1064,18 @@
         "d2010s": "2010s",
         "d2020s": "2020s"
       },
-      "explicit": "Verberg expliciet"
+      "explicit": "Verberg expliciet",
+      "chipLabelValue": "{label}: {value}",
+      "chipLibrary": "Bibliotheek: {value}",
+      "chipValueMore": "{value} +{count}",
+      "showSongs": "Nummers tonen"
     },
     "hiddenToast": "Verborgen uit je selectie",
     "improveArtists": "Voeg artiesten en nummers toe waar je van houdt",
-    "improveTitle": "Verbeter je selectie",
     "libraryInfo": "KaraFun / Karaoke Version-catalogus",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Locatiecatalogus",
     "loved": "Favoriet",
-    "menuLoveIt": "Opslaan in Mijn nummers",
     "menuNotForMe": "Niks voor mij",
     "menuOpen": "Meer opties voor {title}",
     "offlinePicks": "Offline: toont je laatste selecties",
@@ -1000,7 +1083,6 @@
     "picksEmpty": "Geen selecties die overeenkomen met deze filters",
     "picksError": "Kon je selecties nu niet laden.",
     "picksLoading": "Je selecties laden…",
-    "picksNone": "Nog geen selecties. Voeg artiesten en nummers toe waar je van houdt om aanbevelingen te krijgen.",
     "picksOffline": "Je bent offline en er zijn geen recente selecties op deze telefoon opgeslagen.",
     "picksWarming": "Je selecties klaarmaken…",
     "quizCardBody": "Kies een paar genres en artiesten waar je van houdt.",
@@ -1036,12 +1118,39 @@
     "signInForPicksBody": "Vertel ons wat je leuk vindt en we kiezen karaokenummers die je met plezier zingt.",
     "libraryAny": "Maakt niet uit",
     "libraryCommunity": "Community",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Probeer opnieuw",
     "signInForPicksAction": "Inloggen",
-    "menuSaved": "Opgeslagen",
-    "menuAddToSetlist": "Toevoegen aan setlist",
-    "menuMarkSung": "Markeren als gezongen"
+    "signInCardAction": "Bekijk mijn suggesties",
+    "signInCardBody": "Vertel ons wat je leuk vindt en wij kiezen nummers voor je uit.",
+    "signInCardTitle": "Vind nummers die je geweldig vindt om te zingen",
+    "libraryBoth": "Community, KaraFun",
+    "linkCopied": "Link gekopieerd",
+    "menuOpenSong": "Nummer openen",
+    "nextStep": {
+      "connect": {
+        "body": "Je aanbevelingen worden beter als we weten waar je naar luistert.",
+        "title": "Verbind je muziek"
+      },
+      "session": {
+        "body": "Zing een paar nummers die je kent voor een nauwkeuriger stemtype.",
+        "title": "Vind je stem"
+      },
+      "stale": {
+        "body": "Koppel Spotify aan ListenBrainz zodat nieuw geluisterde nummers binnenkomen.",
+        "title": "Je luistergeschiedenis wordt niet meer bijgewerkt"
+      },
+      "voice": {
+        "body": "Doe een korte stemtest om te zien welke nummers bij je bereik passen.",
+        "title": "Vind nummers die bij je stem passen"
+      }
+    },
+    "picksAllLibraries": "Alle bibliotheken tonen",
+    "picksEmptyLibrary": "Alleen nummers uit {library} worden getoond.",
+    "picksNoneBody": "Voeg je favoriete artiesten en nummers toe om aanbevelingen te krijgen.",
+    "picksNoneTitle": "Nog geen aanbevelingen",
+    "shareLink": "Link delen",
+    "copyLink": "Link kopiëren",
+    "menuMake": "Maken"
   },
   "review": {
     "discard": "Mijn bewerkingen wissen",
@@ -1279,7 +1388,8 @@
     "skip": "Overslaan",
     "songSearchLabel": "Zoek een nummer",
     "songValue": "{title} · {artist}",
-    "suggestionsNone": "Op dit moment geen suggesties. Zoek hierboven naar een artiest of sla deze stap over."
+    "suggestionsNone": "Op dit moment geen suggesties. Zoek hierboven naar een artiest of sla deze stap over.",
+    "close": "Sluiten"
   },
   "connect": {
     "appleExport": "Geen Apple Music-abonnement? Importeer in plaats daarvan je afspeelgeschiedenis",
@@ -1302,7 +1412,7 @@
         "title": "Last.fm"
       },
       "listenbrainz": {
-        "detail": "Houdt je suggesties actueel terwijl je luistert",
+        "detail": "Een gratis dienst die bijhoudt wat je luistert, zodat je aanbevelingen actueel blijven",
         "title": "ListenBrainz"
       },
       "playlist": {
@@ -1314,7 +1424,7 @@
         "title": "Maak een screenshot van je muziek-app"
       },
       "spotifyExport": {
-        "detail": "Je hele luistergeschiedenis · duurt 5–30 dagen bij Spotify",
+        "detail": "Alles wat je hebt geluisterd. Spotify heeft 5–30 dagen nodig om dit te sturen, dus begin vandaag met een afspeellijst en voeg dit later toe.",
         "title": "Je Spotify-geschiedenis"
       }
     },
@@ -1358,10 +1468,6 @@
       "title": "Importeer je geschiedenis",
       "truncated": "Dit bestand lijkt onvolledig, waardoor een deel van je geschiedenis mogelijk ontbreekt. Download het zo mogelijk opnieuw uit de e-mail van Spotify.",
       "waiting": "Wachten op verbinding"
-    },
-    "improve": {
-      "connect": "Verbind je muziek",
-      "stale": "Verbind Spotify met ListenBrainz zodat nieuwe luisterbeurten binnenkomen"
     },
     "intro": "Vertel ons waar je echt naar luistert, dan worden je suggesties veel beter. Elk hiervan bouwt voort op de rest.",
     "lastfm": {
@@ -1500,7 +1606,15 @@
     "title": "Verbind je muziek",
     "connected": "Verbonden",
     "back": "Terug",
-    "alreadyImported": "Je hebt dit bestand al geïmporteerd, dus er viel niets nieuws toe te voegen."
+    "alreadyImported": "Je hebt dit bestand al geïmporteerd, dus er viel niets nieuws toe te voegen.",
+    "sections": {
+      "history": "Je volledige geschiedenis",
+      "quick": "Snel"
+    },
+    "actions": {
+      "add": "Toevoegen",
+      "connect": "Verbinden"
+    }
   },
   "permissions": {
     "microphone": "Nomad Karaoke gebruikt de microfoon om je stembereik te meten. Als je ervoor kiest om jezelf op te nemen in een stemsessie, wordt de opname geüpload en privé bewaard (alleen jij en het Nomad Karaoke-team kunnen deze beluisteren). Je kunt deze op elk moment verwijderen in 'Ik'."
@@ -1538,7 +1652,7 @@
     "registerMiddle": "Middenstem",
     "resultTitle": "Je bereik",
     "saveSignIn": "Log in om dit op te slaan in je profiel.",
-    "saved": "Opgeslagen. Ontdekken gebruikt dit om nummers te vinden die bij je stem passen.",
+    "saved": "Opgeslagen in je profiel.",
     "selfBody": "Kies degene die het dichtst in de buurt komt. Je kunt de microfoontest altijd doen voor een nauwkeuriger resultaat.",
     "selfTitle": "Wat is je stemtype?",
     "singHint": "Optioneel. Elk nummer dat je kent helpt om je comfortabele middenbereik te vinden.",
@@ -1574,11 +1688,14 @@
     "highFalsettoNo": "Nee",
     "highFalsettoSkip": "Overslaan",
     "highFalsettoUnsure": "Niet zeker",
-    "highFalsettoYes": "Ja"
+    "highFalsettoYes": "Ja",
+    "cantSing": "Kan nu niet zingen",
+    "levelLabel": "Microfoonniveau",
+    "probablyShort": "Waarschijnlijk {type}",
+    "seeSongs": "Bekijk nummers die bij je passen"
   },
   "fit": {
     "fits": "Past bij je stem",
-    "improveVoice": "Vind nummers die bij je stem passen",
     "keysDown": "{n, plural, one {Probeer het # halve toon lager} other {Probeer het # halve tonen lager}}",
     "keysUp": "{n, plural, one {Probeer het # halve toon hoger} other {Probeer het # halve tonen hoger}}",
     "octaveDown": "Past een octaaf lager",
@@ -1701,7 +1818,11 @@
       "keys": "Toetsenbord dat de noot toont die je zingt",
       "recording": "Opnemen",
       "ribbon": "Toon mijn noten",
-      "stopEarly": "Eerder stoppen"
+      "stopEarly": "Eerder stoppen",
+      "stopBody": "Wat je tot nu toe hebt gezongen telt nog steeds mee. Hierna kun je aangeven hoe het voelde.",
+      "stopCancel": "Verder zingen",
+      "stopTitle": "Stoppen met dit nummer?",
+      "stopConfirm": "Stoppen"
     },
     "progress": "Nummer {n}",
     "quiz": {
@@ -1737,7 +1858,6 @@
         "too_low": "Te laag"
       },
       "prefill": "Je hoogste vastgehouden noot was {high}, laagste {low}",
-      "required": "De eerste twee zijn verplicht. Sla de rest over als je wilt.",
       "sing": {
         "q": "Zou je dit zingen bij karaoke?",
         "yes_other_key": "Ja, in een andere toonsoort",
@@ -1771,7 +1891,10 @@
         "q": "Zou het werken als…?",
         "warmer": "Je beter opgewarmd was"
       },
-      "next": "Volgende"
+      "next": "Volgende",
+      "more": "Voeg meer details toe",
+      "moreHint": "Optioneel. Hiermee kunnen we betere nummers voor je kiezen.",
+      "needBoth": "Beantwoord beide vragen om verder te gaan."
     },
     "reason": {
       "comfortable_start": "Een makkelijk nummer om mee te beginnen",
@@ -1792,7 +1915,7 @@
       "keys": "Toetsenbord dat je bereik en het comfortabele midden toont",
       "loved": "Nummers die je geweldig vond",
       "more": "Doorgaan",
-      "partial": "Gebaseerd op een korte sessie, dus zie het als een eerste inschatting.",
+      "partial": "We weten het nog niet zeker, dus zie dit als een eerste inschatting.",
       "probably": "Waarschijnlijk {type}, maar we hebben meer nummers nodig om het zeker te weten",
       "range": "{range}, comfortabel {comfort}",
       "saved": "Opgeslagen in je muziekprofiel.",
@@ -1804,7 +1927,9 @@
       "comfortMeasured": "Gemeten aan de hand van de nummers die je prettig vond om te zingen",
       "falsetto": "Falset tot {note}",
       "adopt": "Gebruik dit als mijn stem",
-      "adoptFailed": "Kon dit niet opslaan als je stem. Controleer je verbinding en probeer het opnieuw."
+      "adoptFailed": "Kon dit niet opslaan als je stem. Controleer je verbinding en probeer het opnieuw.",
+      "basedOn": "{n, plural, one {Gebaseerd op # nummer} other {Gebaseerd op # nummers}}. Meer nummers kunnen dit veranderen.",
+      "noEvidence": "We kunnen je stemtype nog niet bepalen. Zing een paar nummers die je goed kent."
     },
     "setup": {
       "bit_warm": "Een beetje opgewarmd",
@@ -1912,11 +2037,12 @@
       "cap": "Je kunt het opnieuw aanvragen op {date}",
       "failed": "Aanvragen is nu niet gelukt. Probeer het over een minuutje opnieuw.",
       "nothingToAdd": "We hebben je topnummers al. Probeer het opnieuw als je naar meer muziek hebt geluisterd.",
-      "paused": "Het is momenteel druk, probeer het morgen opnieuw",
+      "paused": "We hebben deze maand zoveel mogelijk nummers voorbereid. Je kunt het op {date} opnieuw proberen.",
       "preparing": "{total, plural, one {# van je nummers wordt voorbereid…} other {# van je nummers worden voorbereid…}}",
       "ready": "{ready, plural, one {# van je nummers is klaar — ontdek je stem} other {# van je nummers zijn klaar — ontdek je stem}}",
       "request": "Mijn nummers voorbereiden",
-      "title": "Mijn muziek analyseren"
+      "title": "Mijn muziek analyseren",
+      "pausedNoDate": "We hebben deze maand zoveel mogelijk nummers voorbereid. Je kunt het volgende maand opnieuw proberen."
     }
   },
   "me": {
@@ -1944,14 +2070,12 @@
     "setlists": {
       "add": "Nummers toevoegen",
       "addNew": "Aanmaken en toevoegen",
-      "addNewPlaceholder": "Naam van nieuwe setlist",
       "addToTitle": "Toevoegen aan setlist",
       "addTyped": "Voeg \"{query}\" toe als nieuw nummer",
       "count": "{count, plural, =0 {Geen nummers} one {# nummer} other {# nummers}}",
       "deleteBody": "{name} wordt verwijderd. Dit kan niet ongedaan worden gemaakt.",
       "deleteTitle": "Deze setlist verwijderen?",
       "detailTitle": "Setlist",
-      "editOrder": "Volgorde bewerken",
       "empty": "Nog geen setlists. Maak er een aan om je nummers voor een avondje te plannen.",
       "full": "Die setlist is vol (500 nummers).",
       "itemsEmpty": "Nog geen nummers. Voeg er een paar toe.",
@@ -1960,7 +2084,6 @@
       "new": "Nieuwe setlist",
       "newTitle": "Nieuwe setlist",
       "notFound": "Deze setlist bestaat niet meer.",
-      "number": "{number}",
       "rename": "Naam wijzigen",
       "renameTitle": "Naam van setlist wijzigen",
       "saveOrder": "Volgorde opslaan",
@@ -1973,14 +2096,16 @@
       "delete": "Verwijderen",
       "done": "Gereed",
       "down": "Verplaats {song} omlaag",
-      "make": "Maken",
       "nameSave": "Opslaan",
-      "remove": "Verwijderen",
       "searchLabel": "Zoek een nummer",
       "searchPlaceholder": "Nummers zoeken",
       "songValue": "{title} van {artist}",
-      "sung": "Markeren als gezongen",
-      "up": "Verplaats {song} omhoog"
+      "up": "Verplaats {song} omhoog",
+      "deleteSetlist": "Setlist verwijderen",
+      "menuLabel": "Deze setlist hernoemen of verwijderen",
+      "position": "{number}. {song}",
+      "removeFrom": "Verwijderen uit setlist",
+      "edit": "Bewerken"
     },
     "allSongs": "Al je nummers",
     "home": {
@@ -2013,7 +2138,15 @@
       "profileTitle": "Je muziekprofiel",
       "voiceHint": "Vind nummers die bij je stem passen",
       "voiceRange": "Bereik {range}",
-      "known": "{count, plural, one {# nummer bekend} other {# nummers bekend}}"
+      "known": "{count, plural, one {# nummer bekend} other {# nummers bekend}}",
+      "mostSungValue": "{song} ({count}×)",
+      "profilePrompt": "Maak je profiel compleet om suggesties te krijgen die bij je passen",
+      "statNights": "{count, plural, one {avond} other {avonden}}",
+      "statPerformances": "{count, plural, one {optreden} other {optredens}}",
+      "statSongs": "{count, plural, one {nummer} other {nummers}}",
+      "statVenues": "{count, plural, one {locatie} other {locaties}}",
+      "topArtistLabel": "Topartiest",
+      "mostSungLabel": "Meest gezongen"
     },
     "songs": {
       "addPast": "Nummers toevoegen die ik heb gezongen",
@@ -2043,13 +2176,19 @@
       "timesSung": "{count}×",
       "vibeLabel": "Vibe",
       "crowdPleaser": "Publieksfavoriet",
-      "feelLabel": "Je beoordeling",
+      "feelLabel": "Hoe het ging",
       "loadError": "Kon je nummers niet laden.",
       "moodLabel": "Stemming",
       "saved": "Opgeslagen",
       "searchPlaceholder": "Nummer of artiest",
       "sortLabel": "Sorteer",
-      "timesSungLabel": "{count, plural, one {# keer gezongen} other {# keer gezongen}}"
+      "timesSungLabel": "{count, plural, one {# keer gezongen} other {# keer gezongen}}",
+      "filtersCount": "Filters ({count})",
+      "showSongs": "{count, plural, =0 {Geen nummers gevonden} one {Toon # nummer} other {Toon # nummers}}",
+      "sortChip": "Sorteren: {value}",
+      "clearFilters": "Wissen",
+      "filters": "Filters",
+      "menuOpen": "Meer opties voor {title}"
     },
     "getMade": {
       "boardVotes": "{count, plural, one {# stem op het bord} other {# stemmen op het bord}}",
@@ -2093,6 +2232,14 @@
       "unmatched": "{count, plural, one {Nog # nummer kon niet worden gekoppeld} other {Nog # nummers konden niet worden gekoppeld}}",
       "songValue": "{title} · {artist}",
       "rateLimited": "Te veel tegelijk. Probeer het over een paar minuten opnieuw."
+    },
+    "toast": {
+      "addedTo": "Toegevoegd aan {name}",
+      "removed": "Verwijderd",
+      "removedFrom": "Verwijderd uit {name}",
+      "unsaved": "Niet meer opgeslagen",
+      "saved": "Opgeslagen",
+      "undo": "Ongedaan maken"
     }
   },
   "push": {
@@ -2115,9 +2262,7 @@
   },
   "settings": {
     "account": {
-      "notifications": "Meldingen",
-      "row": "Account en meldingen",
-      "title": "Account en meldingen"
+      "notifications": "Meldingen"
     },
     "notifications": {
       "askBody": "Schakel meldingen in om een seintje te krijgen wanneer je video klaar is of je hulp nodig heeft.",
@@ -2130,7 +2275,7 @@
       },
       "problems": {
         "hint": "Wanneer er iets misgaat met een video.",
-        "label": "Problemen"
+        "label": "Videoproblemen"
       },
       "ready": {
         "hint": "Wanneer je karaokevideo klaar is om te bekijken.",
@@ -2142,8 +2287,23 @@
       },
       "title": "Meldingen",
       "openSettings": "Instellingen openen",
-      "loadFailed": "Kan je meldingsinstellingen niet laden. Controleer je verbinding en probeer het opnieuw."
-    }
+      "loadFailed": "Kan je meldingsinstellingen niet laden. Controleer je verbinding en probeer het opnieuw.",
+      "groups": {
+        "nights": "Nomad-avonden",
+        "videos": "Je video's"
+      }
+    },
+    "groups": {
+      "app": "App",
+      "help": "Hulp en juridische info",
+      "account": "Account"
+    },
+    "help": "Hulp",
+    "helpHint": "E-mail {email}",
+    "languageHint": "Volgt de taal van je telefoon",
+    "version": "Versie {version}",
+    "email": "E-mail",
+    "title": "Instellingen"
   },
   "deleteAccount": {
     "appleFailed": "Kon niet bevestigen via Apple. Probeer het opnieuw.",
@@ -2180,6 +2340,9 @@
     "retryPartWay": "Er ging onderweg iets mis. Probeer het opnieuw — het verwijderen gaat verder waar het gebleven was.",
     "row": "Account verwijderen",
     "signedOutBody": "Je bent uitgelogd. Als je zojuist je account hebt verwijderd, is deze nu weg. Log anders opnieuw in en probeer het nog eens.",
-    "title": "Je account verwijderen"
+    "title": "Je account verwijderen",
+    "askBody": "Dit kan niet ongedaan worden gemaakt.",
+    "askBodyCredits": "{count, plural, one {Je verliest # credit. Dit kan niet ongedaan worden gemaakt.} other {Je verliest # credits. Dit kan niet ongedaan worden gemaakt.}}",
+    "askTitle": "Je account verwijderen?"
   }
 }

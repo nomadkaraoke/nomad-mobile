@@ -1,14 +1,14 @@
 import type { RecFilters } from '@nomad/core';
 import { useTranslations } from '@nomad/i18n';
 
-import { FilterSheet, useDraft, type SheetProps } from './FilterSheet';
+import { FilterSheet, type SheetProps } from './FilterSheet';
 import { SingleOptions } from './Options';
 
 type Energy = RecFilters['energy'];
 
+/** One choice: a tap applies it. */
 export function EnergySheet({ visible, value, onApply, onClose }: SheetProps<Energy>) {
   const t = useTranslations('discover.filter');
-  const [draft, setDraft] = useDraft<Energy>(value, visible);
   const options: { id: string; value: Energy; label: string }[] = [
     { id: 'any', value: null, label: t('energy.any') },
     { id: 'low', value: 'low', label: t('energy.low') },
@@ -16,15 +16,8 @@ export function EnergySheet({ visible, value, onApply, onClose }: SheetProps<Ene
     { id: 'high', value: 'high', label: t('energy.high') },
   ];
   return (
-    <FilterSheet
-      name="energy"
-      title={t('chipEnergy')}
-      visible={visible}
-      onClose={onClose}
-      onClear={() => setDraft(null)}
-      onApply={() => onApply(draft)}
-    >
-      <SingleOptions sheet="energy" options={options} selected={draft} onSelect={setDraft} />
+    <FilterSheet name="energy" title={t('chipEnergy')} visible={visible} onClose={onClose}>
+      <SingleOptions sheet="energy" options={options} selected={value} onSelect={onApply} />
     </FilterSheet>
   );
 }

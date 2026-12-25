@@ -20,6 +20,11 @@ type Common = {
   /** Shown under the field in the danger colour; also turns the border red. */
   error?: string;
   placeholder?: string;
+  /** Told when the field gains or loses focus (a search screen that changes while the field is in use). */
+  onFocusChange?: (focused: boolean) => void;
+  /** The field gained or lost the cursor (e.g. to scroll it clear of the keyboard). */
+  onFocus?: () => void;
+  onBlur?: () => void;
 } & InputProps;
 
 export type TextFieldProps =
@@ -36,9 +41,20 @@ const borderFor = (error: string | undefined, focused: boolean) =>
   error ? 'border-danger' : focused ? 'border-primary' : 'border-border-strong';
 
 export function TextField(props: TextFieldProps) {
-  const { label, error, testID, variant, value, onChangeText, ...rest } = props;
+  const { label, error, testID, variant, value, onChangeText, onFocusChange, onFocus, onBlur, ...rest } = props;
   const [focused, setFocused] = useState(false);
-  const focus = { onFocus: () => setFocused(true), onBlur: () => setFocused(false) };
+  const focus = {
+    onFocus: () => {
+      setFocused(true);
+      onFocusChange?.(true);
+      onFocus?.();
+    },
+    onBlur: () => {
+      setFocused(false);
+      onFocusChange?.(false);
+      onBlur?.();
+    },
+  };
   const border = borderFor(error, focused);
   const message = error ? (
     <Text variant="error" testID={`${testID}-error`} accessibilityLiveRegion="polite">

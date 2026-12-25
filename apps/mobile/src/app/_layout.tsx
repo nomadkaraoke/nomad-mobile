@@ -9,7 +9,7 @@ import { useSharedFileIntake } from '../discover/connect/useSharedFileIntake';
 import { useNotificationTapRouting } from '../notifications/tapRouting';
 import { wrapRoot } from '../observability';
 import { AppProviders } from '../providers/AppProviders';
-import { headerBackWhenFirst } from '../ui/HeaderBack';
+import { HeaderClose, headerBackWhenFirst } from '../ui/HeaderBack';
 import { voiceSessionScreenProps } from '../voiceSession/screenProps';
 
 /** Your music profile opened cold (e.g. the Apple Music hand-back) goes back to Me. */
@@ -82,7 +82,15 @@ function RootStack() {
         {/* Native review (Phase 2 spec §4): "Review" while loading; ReviewScreen then sets the song title, undo and menu. */}
         <Stack.Screen name="review/[id]" options={{ title: tReview('title') }} />
         {/* The Discover quiz (Phase 3a spec §8.2): a modal over Discover; finishing dismisses back to it. */}
-        <Stack.Screen name="discover/quiz" options={{ presentation: 'modal', title: tQuiz('title') }} />
+        {/* It also opens by itself after a first sign-in from Discover's card, so it has a visible way out. */}
+        <Stack.Screen
+          name="discover/quiz"
+          options={{
+            presentation: 'modal',
+            title: tQuiz('title'),
+            headerRight: () => <HeaderClose testID="quiz-close" label={tQuiz('close')} fallback="/discover" />,
+          }}
+        />
         {/* The voice range test (Phase 3c spec §4.2): a modal over Discover, like the quiz. */}
         <Stack.Screen name="discover/voice" options={{ presentation: 'modal', title: tVoice('title') }} />
         {/* The voice session (Phase 3d spec §4): a modal over Discover or Me. */}
@@ -101,7 +109,9 @@ function RootStack() {
         <Stack.Screen name="discover/connect" options={{ headerShown: false }} />
         <Stack.Screen name="me/voice-debug" options={{ title: tVoiceDebug('title') }} />
         {/* Titles that used to be drawn in the page under an empty header (credits and the Tonight screens set theirs). */}
-        <Stack.Screen name="me/account" options={{ title: tSettings('account.title') }} />
+        <Stack.Screen name="me/settings" options={{ title: tSettings('title') }} />
+        {/* The old "Account and notifications" route: it redirects to Settings. */}
+        <Stack.Screen name="me/account" options={{ title: tSettings('title') }} />
         <Stack.Screen name="me/notifications" options={{ title: tSettings('notifications.title') }} />
         <Stack.Screen name="me/delete-account" options={{ title: tDeleteAccount('title') }} />
 

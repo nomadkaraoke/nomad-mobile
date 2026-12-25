@@ -12,6 +12,8 @@ appId: com.nomadkaraoke.mobile
     file: google-signin.yaml
     env:
       EMAIL: ${EMAIL}
+# An account with no music profile gets the quiz once, by itself: close it (see close-quiz-if-open.yaml).
+- runFlow: close-quiz-if-open.yaml
 - extendedWaitUntil:
     visible:
       id: "discover-search-input"

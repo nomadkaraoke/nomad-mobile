@@ -1,0 +1,19 @@
+# On the Me tab (signed in or out, scrolled anywhere): the gear at the top → Settings (Phase 7: account,
+# notifications, language, the offline song list, help, sign out and delete account live there, not on Me).
+# Android dev builds: the dev menu's floating Tools button starts at the top right, where the gear is, and would
+# take its tap: move-dev-tools-button.yaml drags it to the left edge first (with Me scrolled to its top, so the
+# drag can't scroll the page; once moved, the same swipe on the title row does nothing).
+appId: com.nomadkaraoke.mobile
+---
+- scrollUntilVisible:
+    element:
+      id: "me-settings"
+    direction: UP
+    timeout: 15000
+- runFlow: move-dev-tools-button.yaml
+- tapOn:
+    id: "me-settings"
+- extendedWaitUntil:
+    visible:
+      id: "settings-screen"
+    timeout: 10000

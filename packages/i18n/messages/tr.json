@@ -2,7 +2,6 @@
   "account": {
     "signIn": "Giriş yap",
     "signOut": "Çıkış yap",
-    "signedInAs": "{email} olarak giriş yapıldı",
     "language": "Dil",
     "credits": "{credits, plural, one {# kredi} other {# kredi}}",
     "title": "Ben",
@@ -58,21 +57,30 @@
     "artistsRemoveA11y": "{artist} adlı sanatçıyı kaldır",
     "artistsRemoveGlyph": "×",
     "artistsSeeAll": "{count, plural, one {Tümünü gör (#)} other {Tümünü gör (#)}}",
-    "artistsSearch": "Bir sanatçı bul"
+    "artistsSearch": "Bir sanatçı bul",
+    "signedOutHistory": "Neler söylediğinin ve nasıl geçtiğinin geçmişi.",
+    "signedOutPicks": "Zevkine ve sesine uygun şarkı önerileri.",
+    "signedOutSetlists": "Bir sonraki karaoke gecen için hazır şarkı listeleri.",
+    "signedOutTitle": "Söylediğin her şarkıyı sakla"
   },
   "common": {
     "error": "Bir şeyler ters gitti.",
     "retry": "Tekrar dene",
     "loading": "Yükleniyor…",
     "cancel": "İptal",
-    "continue": "Devam Et"
+    "continue": "Devam Et",
+    "dismiss": "Kapat"
   },
   "find": {
     "karaokeVersions": "{count, plural, =0 {Henüz karaoke versiyonu yok} one {# karaoke versiyonu} other {# karaoke versiyonu}}",
     "makeAnySong": "Bulamadın mı? İstediğin şarkıyı yap",
-    "noResults": "“{query}” için şarkı bulunamadı.",
+    "noResults": "“{query}” için şarkı bulunamadı",
     "popularHeading": "Karaokede popüler",
-    "searchPlaceholder": "Şarkı veya sanatçı ara"
+    "searchPlaceholder": "Şarkı veya sanatçı ara",
+    "clearSearch": "Aramayı temizle",
+    "describeIt": "Nasıl bir şey olduğunu tarif et",
+    "noResultsLibrary": "Yalnızca {library} şarkıları arandı.",
+    "searchAllLibraries": "Tüm kitaplıklarda ara"
   },
   "signIn": {
     "codeHelp": "{email} adresine 6 haneli bir kod gönderdik.",
@@ -105,15 +113,26 @@
     "tooManyCodes": "Çok fazla kod istendi, birazdan tekrar dene",
     "resend": "Yeni bir kod gönder",
     "sheetTitleGeneric": "Nomad Karaoke'ye giriş yap",
-    "or": "veya"
+    "or": "veya",
+    "appleRelayToast": "E-postanı Apple ile gizlediğin için bu yeni bir hesaptır. Mevcut bir nomadkaraoke.com hesabına bağlı değildir.",
+    "reason": {
+      "creditsBody": "nomadkaraoke.com ile aynı hesap ve krediler.",
+      "genericBody": "nomadkaraoke.com ile aynı hesap.",
+      "makeTitle": "Karaoke videoları hazırlamak için giriş yap",
+      "meBody": "Geçmişin, şarkı listelerin ve sesin tüm cihazlarında seninle.",
+      "meTitle": "Şarkılarını saklamak için giriş yap",
+      "picksBody": "Neleri sevdiğini ve söylediğini aklımızda tutacağız.",
+      "tonightBody": "Şarkı isteğinde bulun ve sıran geldiğinde haberin olsun. Söylediğin her şarkı senin için saklanır.",
+      "tonightTitle": "Bu akşama katılmak için giriş yap",
+      "creditsTitle": "Kredi satın almak için giriş yap",
+      "picksTitle": "Seçimlerini almak için giriş yap"
+    },
+    "close": "Kapat"
   },
   "song": {
     "artistLabel": "Sanatçı",
     "titleLabel": "Şarkı adı",
-    "hasKaraoke": "Karaoke sürümleri mevcut",
     "makeIt": "Oluştur · 1 kredi",
-    "noKaraoke": "Karaoke sürümü bulunamadı",
-    "hasKaraokeHint": "Yine de seçtiğin ses dosyasından kendi karaoke videonu yapabilirsin.",
     "noKaraokeHint": "Şarkı söylemeye ve paylaşmaya hazır, kendi karaoke videonu oluştur.",
     "offlineMissing": "Çevrimdışısın ve bu şarkı telefonuna kaydedilen şarkı listesinde bulunmuyor.",
     "offlineNote": "Çevrimdışı · Bu telefona kaydedilen şarkı listesinden",
@@ -126,8 +145,6 @@
       "nomadNight": "Nomad gecesi",
       "otherVenue": "Başka bir bar",
       "pageTitle": "Şarkı geçmişi",
-      "removeBody": "Artık söylenmiş olarak sayılmayacak.",
-      "removeTitle": "Bu kayıt silinsin mi?",
       "times": "×{count}",
       "title": "Geçmişin",
       "edit": "Düzenle",
@@ -139,16 +156,51 @@
     "markSung": "Söylendi olarak işaretle",
     "crowd": {
       "bucket": {
-        "alto": "Altoların {share, number, percent} kadarı tonu rahat buldu",
-        "baritone": "Baritonların {share, number, percent} kadarı tonu rahat buldu",
-        "bass": "Basların {share, number, percent} kadarı tonu rahat buldu",
-        "mezzo": "Mezzo-sopranoların {share, number, percent} kadarı tonu rahat buldu",
-        "soprano": "Sopranoların {share, number, percent} kadarı tonu rahat buldu",
-        "tenor": "Tenorların {share, number, percent} kadarı tonu rahat buldu"
+        "alto": {
+          "few": "Az sayıda alto bu tonu rahat buldu",
+          "half": "Altoların yaklaşık yarısı bu tonu rahat buldu",
+          "most": "Altoların çoğu bu tonu rahat buldu"
+        },
+        "baritone": {
+          "few": "Az sayıda bariton bu tonu rahat buldu",
+          "half": "Baritonların yaklaşık yarısı bu tonu rahat buldu",
+          "most": "Baritonların çoğu bu tonu rahat buldu"
+        },
+        "bass": {
+          "few": "Az sayıda bas bu tonu rahat buldu",
+          "half": "Basların yaklaşık yarısı bu tonu rahat buldu",
+          "most": "Basların çoğu bu tonu rahat buldu"
+        },
+        "mezzo": {
+          "few": "Az sayıda mezzo-soprano bu tonu rahat buldu",
+          "half": "Mezzo-sopranoların yaklaşık yarısı bu tonu rahat buldu",
+          "most": "Mezzo-sopranoların çoğu bu tonu rahat buldu"
+        },
+        "soprano": {
+          "few": "Az sayıda soprano bu tonu rahat buldu",
+          "half": "Sopranoların yaklaşık yarısı bu tonu rahat buldu",
+          "most": "Sopranoların çoğu bu tonu rahat buldu"
+        },
+        "tenor": {
+          "few": "Az sayıda tenor bu tonu rahat buldu",
+          "half": "Tenorların yaklaşık yarısı bu tonu rahat buldu",
+          "most": "Tenorların çoğu bu tonu rahat buldu"
+        }
       },
       "mostlyHigh": "Şarkı söyleyenlerin çoğu tonu biraz tiz buldu",
-      "overall": "{singers, plural, one {# şarkıcıdan} other {# şarkıcıdan}} {comfortable, number} tanesi tonu rahat buldu"
-    }
+      "overall": {
+        "few": "Az sayıda şarkıcı bu tonu rahat buldu",
+        "half": "Şarkıcıların yaklaşık yarısı bu tonu rahat buldu",
+        "most": "Şarkıcıların çoğu bu tonu rahat buldu"
+      }
+    },
+    "makeOwnHint": "Bu şarkının kendi karaoke videosunu da yapabilirsin.",
+    "playBest": "En iyi versiyonu çal",
+    "sungShort": "Söylendi",
+    "noVersion": "Henüz karaoke versiyonu yok",
+    "saveShort": "Kaydet",
+    "setlistShort": "Çalma Listesi",
+    "share": "Paylaş"
   },
   "tabs": {
     "discover": "Keşfet",
@@ -239,7 +291,9 @@
     "release": "Yayın:",
     "titleMatch": "Başlık eşleşmesi",
     "youtubeFallbackHint": "Şarkıyı YouTube'da buldun mu? Bağlantıyı yapıştır, karaoke videosunu oradan yapalım.",
-    "categoryCount": "{label} ({count})"
+    "categoryCount": "{label} ({count})",
+    "pickDetails": "Ayrıntılar",
+    "pickDetailsHide": "Detayları gizle"
   },
   "makeTab": {
     "emptyTitle": "Henüz oluşturulan bir şey yok",
@@ -249,7 +303,10 @@
     "loadFailed": "Şarkıların yüklenemedi.",
     "findSong": "Bir şarkı bul",
     "refreshFailed": "Yenilenemedi. Tekrar denemek için aşağı çek.",
-    "loading": "Şarkıların yükleniyor…"
+    "loading": "Şarkıların yükleniyor…",
+    "signedOutBody": "Bir şarkı seç; sözleri ekranda ve ana vokalleri çıkarılmış halde videosunu hazırlayalım.",
+    "signedOutFree": "İlk videon bizden.",
+    "signedOutTitle": "Herhangi bir şarkıyı karaoke videosuna dönüştür"
   },
   "tonight": {
     "title": "Bu Gece",
@@ -305,7 +362,7 @@
       "namePlaceholder": "Adın",
       "nameTitle": "Sunucu sana nasıl hitap etsin?",
       "notStarted": "Bu geceki etkinlik henüz başlamadı. Sunucu istekleri açtığında tekrar dene.",
-      "signIn": "Bu geceki etkinliğe katılmak için giriş yap.",
+      "signIn": "Bu akşama katılmak için giriş yap.",
       "switchBody": "Zaten başka bir etkinliktesin. Oradan ayrılıp buna katılmak istiyor musun?",
       "switchConfirm": "Bu etkinliğe geç",
       "switchKeep": "Olduğum yerde kal",
@@ -793,7 +850,11 @@
     },
     "store": {
       "awaitingApproval": "Onay bekleniyor. Satın alma işlemi onaylandığında kredilerin görünecektir."
-    }
+    },
+    "eachSave": "Tanesi {price} · %{percent} tasarruf et",
+    "needForSong": "{title} şarkısını hazırlamak için {needed, plural, one {# krediye} other {# krediye}} ihtiyacın var",
+    "needGeneric": "Bir video hazırlamak için {needed, plural, one {# krediye} other {# krediye}} ihtiyacın var",
+    "negativeBalance": "Kredileri kullanıldıktan sonra bir satın alma işlemi iade edildiği için bakiyen {balance}. Yeni bir video hazırlamak için {needed} veya daha fazla kredi satın al."
   },
   "duration": {
     "body": "Bu parça {duration} uzunluğunda, bu yüzden toplam maliyeti {total, plural, one {# kredi} other {# kredi}} ({extra} ek kredi).",
@@ -834,7 +895,26 @@
     "keepTrying": "Denemeye devam et",
     "stalledBody": "Bu parçanın kaynağı şu anda çevrimdışı olabilir. Genelde kısa süre içinde düzelir: Bir saate kadar denemeye devam edebiliriz ya da web sitesinden farklı bir ses seçebilirsin.",
     "stalledBodyExtended": "Denemeye devam ettik ama bu parçanın kaynağı hâlâ çevrimdışı. Tekrar denemeye devam edebilir ya da web sitesinden farklı bir ses seçebilirsin.",
-    "stalledTitle": "Ses kaynağına ulaşmaya çalışıyoruz"
+    "stalledTitle": "Ses kaynağına ulaşmaya çalışıyoruz",
+    "canClose": "Uygulamayı kapatabilirsin. Hazır olduğunda sana bildireceğiz.",
+    "canCloseNoPush": "Uygulamayı kapatabilirsin. Hazır olduğunda görmek için burayı tekrar kontrol edebilirsin.",
+    "loading": "Şarkı yükleniyor…",
+    "makingTitle": "Videon hazırlanıyor",
+    "mayAskLyrics": "Tamamlanmadan önce sözleri kontrol etmeni isteyebiliriz.",
+    "stepOf": "Adım {step} / {total} · {label}",
+    "stepState": {
+      "current": "{label}, devam ediyor",
+      "done": "{label}, tamamlandı",
+      "todo": "{label}, başlamadı"
+    },
+    "stepsDone": {
+      "lyrics": "Sözler senkronize edildi",
+      "video": "Video hazırlandı",
+      "youtube": "YouTube'a yüklendi",
+      "audio": "Ses dosyası alındı",
+      "separated": "Vokaller ayrıştırıldı"
+    },
+    "starting": "Başlatılıyor…"
   },
   "ready": {
     "archived": "Bu video arşivlendi. Web sitesinden yeniden oluşturulmasını isteyebilirsin.",
@@ -851,7 +931,9 @@
     "saved": "Fotoğraflar'a kaydedildi",
     "share": "Paylaş",
     "savedGallery": "Galerine kaydedildi",
-    "notReady": "Bu video henüz hazır değil. Tamamlandığında {tab} sekmesinde bulabilirsin."
+    "notReady": "Bu video henüz hazır değil. Tamamlandığında {tab} sekmesinde bulabilirsin.",
+    "giveToKj": "Bu bağlantıyı KJ'ine ver.",
+    "heading": "Karaoke videon hazır"
   },
   "discover": {
     "describeLabel": "Şarkıyı tarif et",
@@ -968,7 +1050,6 @@
         "shortest": "Önce en kısa",
         "fit": "Sesime uygun"
       },
-      "apply": "Uygula",
       "chipGenre": "Tür",
       "chipMore": "Daha fazla…",
       "chipSort": "Sırala",
@@ -983,16 +1064,18 @@
         "d2010s": "2010'lar",
         "d2020s": "2020'ler"
       },
-      "explicit": "Müstehcenleri gizle"
+      "explicit": "Müstehcenleri gizle",
+      "chipLabelValue": "{label}: {value}",
+      "chipLibrary": "Kitaplık: {value}",
+      "chipValueMore": "{value} +{count}",
+      "showSongs": "Şarkıları göster"
     },
     "hiddenToast": "Seçimlerinden gizlendi",
     "improveArtists": "Sevdiğin sanatçıları ve şarkıları ekle",
-    "improveTitle": "Seçimlerini geliştir",
     "libraryInfo": "KaraFun / Karaoke Version kataloğu",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Mekân arşivi",
     "loved": "Sevilenler",
-    "menuLoveIt": "Şarkılarıma kaydet",
     "menuNotForMe": "Bana göre değil",
     "menuOpen": "{title} için daha fazla seçenek",
     "offlinePicks": "Çevrimdışı: son seçimlerin gösteriliyor",
@@ -1000,7 +1083,6 @@
     "picksEmpty": "Bu filtrelere uyan seçim bulunamadı",
     "picksError": "Seçimlerin şu anda yüklenemedi.",
     "picksLoading": "Seçimlerin yükleniyor…",
-    "picksNone": "Henüz bir seçimin yok. Öneri almak için sevdiğin sanatçıları ve şarkıları ekle.",
     "picksOffline": "Çevrimdışısın ve bu telefonda kayıtlı son seçimlerin bulunmuyor.",
     "picksWarming": "Seçimlerin hazırlanıyor…",
     "quizCardBody": "Sevdiğin birkaç tür ve sanatçı seç.",
@@ -1036,12 +1118,39 @@
     "signInForPicksBody": "Bize nelerden hoşlandığını söyle, sana söylemeyi çok seveceğin karaoke şarkıları seçelim.",
     "libraryAny": "Fark Etmez",
     "libraryCommunity": "Topluluk",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Tekrar dene",
     "signInForPicksAction": "Giriş yap",
-    "menuSaved": "Kaydedildi",
-    "menuAddToSetlist": "Çalma listesine ekle",
-    "menuMarkSung": "Söylendi olarak işaretle"
+    "signInCardAction": "Önerilerimi getir",
+    "signInCardBody": "Nelerden hoşlandığını anlat, senin için şarkılar seçelim.",
+    "signInCardTitle": "Söylemeyi seveceğin şarkıları bul",
+    "libraryBoth": "Topluluk, KaraFun",
+    "linkCopied": "Bağlantı kopyalandı",
+    "menuOpenSong": "Şarkıyı aç",
+    "nextStep": {
+      "connect": {
+        "body": "Neler dinlediğini bildiğimizde önerilerin daha iyi olur.",
+        "title": "Müziğini bağla"
+      },
+      "session": {
+        "body": "Ses türünü daha doğru belirlemek için bildiğin birkaç şarkıyı söyle.",
+        "title": "Sesini keşfet"
+      },
+      "stale": {
+        "body": "Yeni dinlemelerinin gelmesi için Spotify'ı ListenBrainz'e bağla.",
+        "title": "Dinleme geçmişin güncellenmeyi durdurdu"
+      },
+      "voice": {
+        "body": "Hangi şarkıların ses aralığına uygun olduğunu görmek için kısa bir ses testi yap.",
+        "title": "Sesine uygun şarkıları bul"
+      }
+    },
+    "picksAllLibraries": "Tüm kitaplıkları göster",
+    "picksEmptyLibrary": "Yalnızca {library} şarkıları gösteriliyor.",
+    "picksNoneBody": "Öneri almak için sevdiğin sanatçıları ve şarkıları ekle.",
+    "picksNoneTitle": "Henüz öneri yok",
+    "shareLink": "Bağlantıyı paylaş",
+    "copyLink": "Bağlantıyı kopyala",
+    "menuMake": "Oluştur"
   },
   "review": {
     "discard": "Düzenlemelerimi sil",
@@ -1279,7 +1388,8 @@
     "skip": "Geç",
     "songSearchLabel": "Bir şarkı bul",
     "songValue": "{title} · {artist}",
-    "suggestionsNone": "Şu anda öneri yok. Yukarıdan bir sanatçı ara veya bu adımı atla."
+    "suggestionsNone": "Şu anda öneri yok. Yukarıdan bir sanatçı ara veya bu adımı atla.",
+    "close": "Kapat"
   },
   "connect": {
     "appleExport": "Apple Music aboneliğin yok mu? Bunun yerine çalma geçmişini içe aktar",
@@ -1302,7 +1412,7 @@
         "title": "Last.fm"
       },
       "listenbrainz": {
-        "detail": "Sen dinledikçe seçimlerini güncel tutar",
+        "detail": "Dinlediklerinin kaydını tutan ve böylece önerilerinin her zaman güncel kalmasını sağlayan ücretsiz bir hizmet",
         "title": "ListenBrainz"
       },
       "playlist": {
@@ -1314,7 +1424,7 @@
         "title": "Müzik uygulamasının ekran görüntüsünü al"
       },
       "spotifyExport": {
-        "detail": "Tüm dinleme geçmişin · Spotify'ın hazırlaması 5–30 gün sürer",
+        "detail": "Şimdiye kadar dinlediğin her şey. Spotify'ın bunu göndermesi 5–30 gün sürer; bu yüzden bugün bir çalma listesiyle başla ve bunu daha sonra ekle.",
         "title": "Spotify geçmişin"
       }
     },
@@ -1358,10 +1468,6 @@
       "title": "Geçmişini içe aktar",
       "truncated": "Bu dosya eksik görünüyor, bu nedenle geçmişinin bir kısmı eksik olabilir. Mümkünse Spotify'ın e-postasından tekrar indir.",
       "waiting": "Bağlantı bekleniyor"
-    },
-    "improve": {
-      "connect": "Müziğini bağla",
-      "stale": "Yeni dinlemelerin gelmesi için Spotify'ı ListenBrainz'e bağla"
     },
     "intro": "Gerçekte ne dinlediğini bize söyle, sana özel seçimler çok daha iyi olsun. Bunların her biri diğerine katkı sağlar.",
     "lastfm": {
@@ -1500,7 +1606,15 @@
     "title": "Müziğini bağla",
     "connected": "Bağlandı",
     "back": "Geri",
-    "alreadyImported": "Bu dosyayı zaten içe aktardın, bu yüzden eklenecek yeni bir şey yoktu."
+    "alreadyImported": "Bu dosyayı zaten içe aktardın, bu yüzden eklenecek yeni bir şey yoktu.",
+    "sections": {
+      "history": "Tüm geçmişin",
+      "quick": "Hızlı"
+    },
+    "actions": {
+      "add": "Ekle",
+      "connect": "Bağla"
+    }
   },
   "permissions": {
     "microphone": "Nomad Karaoke, ses aralığını ölçmek için mikrofonu kullanır. Bir ses oturumunda kendini kaydetmeyi seçersen, kayıt yüklenir ve gizli olarak saklanır (yalnızca sen ve Nomad Karaoke ekibi dinleyebilir); kaydı Ben sekmesinden dilediğin zaman silebilirsin."
@@ -1538,7 +1652,7 @@
     "registerMiddle": "Orta ses",
     "resultTitle": "Ses aralığın",
     "saveSignIn": "Profiline kaydetmek için giriş yap.",
-    "saved": "Kaydedildi. Discover, bunu sesine uygun şarkıları bulmak için kullanacak.",
+    "saved": "Profiline kaydedildi.",
     "selfBody": "En yakın olanı seç. Daha doğru bir eşleşme için mikrofon testini istediğin zaman yapabilirsin.",
     "selfTitle": "Ses türün ne?",
     "singHint": "İsteğe bağlı. Bildiğin herhangi bir şarkı, rahat ettiğin orta aralığı bulmaya yardımcı olur.",
@@ -1574,11 +1688,14 @@
     "highFalsettoNo": "Hayır",
     "highFalsettoSkip": "Geç",
     "highFalsettoUnsure": "Emin değilim",
-    "highFalsettoYes": "Evet"
+    "highFalsettoYes": "Evet",
+    "cantSing": "Şu an söyleyemem",
+    "levelLabel": "Mikrofon seviyesi",
+    "probablyShort": "Muhtemelen {type}",
+    "seeSongs": "Sana uygun şarkıları gör"
   },
   "fit": {
     "fits": "Sesine uygun",
-    "improveVoice": "Sesine uygun şarkıları bul",
     "keysDown": "{n, plural, one {# yarım ses pesten dene} other {# yarım ses pesten dene}}",
     "keysUp": "{n, plural, one {# yarım ses tizden dene} other {# yarım ses tizden dene}}",
     "octaveDown": "Bir oktav pesten uygun",
@@ -1701,7 +1818,11 @@
       "keys": "Söylediğin notayı gösteren klavye",
       "recording": "Kaydediliyor",
       "ribbon": "Notalarımı göster",
-      "stopEarly": "Erken bitir"
+      "stopEarly": "Erken bitir",
+      "stopBody": "Şimdiye kadar söylediklerin yine de hesaba katılır. Sonrasında nasıl hissettiğini belirteceksin.",
+      "stopCancel": "Söylemeye devam et",
+      "stopTitle": "Bu şarkı durdurulsun mu?",
+      "stopConfirm": "Durdur"
     },
     "progress": "Şarkı {n}",
     "quiz": {
@@ -1737,7 +1858,6 @@
         "too_low": "Çok pes"
       },
       "prefill": "Tuttuğun en yüksek nota {high}, en pes {low}",
-      "required": "İlk ikisi zorunlu. İstersen gerisini atlayabilirsin.",
       "sing": {
         "q": "Bunu karaokede söyler miydin?",
         "yes_other_key": "Evet, farklı bir tonda",
@@ -1771,7 +1891,10 @@
         "q": "Şöyle olsa uyar mıydı…?",
         "warmer": "Sesin daha iyi ısınmış olsaydı"
       },
-      "next": "İleri"
+      "next": "İleri",
+      "more": "Daha fazla ayrıntı ekle",
+      "moreHint": "İsteğe bağlı. Senin için daha iyi şarkılar seçmemize yardımcı olur.",
+      "needBoth": "Devam etmek için her iki soruyu da yanıtla."
     },
     "reason": {
       "comfortable_start": "Başlangıç için kolay bir şarkı",
@@ -1792,7 +1915,7 @@
       "keys": "Ses aralığını ve rahat hissettiğin orta tonları gösteren klavye",
       "loved": "Sevdiğin şarkılar",
       "more": "Devam et",
-      "partial": "Kısa bir seanstan alındı, bu yüzden ilk tahmin olarak değerlendir.",
+      "partial": "Henüz emin değiliz, o yüzden bunu bir ilk tahmin olarak gör.",
       "probably": "Muhtemelen {type}, ancak emin olmak için daha fazla şarkıya ihtiyacımız var",
       "range": "{range}, rahat {comfort}",
       "saved": "Müzik profiline kaydedildi.",
@@ -1804,7 +1927,9 @@
       "comfortMeasured": "Söylerken rahat ettiğin şarkılardan ölçüldü",
       "falsetto": "{note} notasına kadar falseto",
       "adopt": "Bunu sesim olarak kullan",
-      "adoptFailed": "Sesin olarak kaydedilemedi. Bağlantını kontrol et ve tekrar dene."
+      "adoptFailed": "Sesin olarak kaydedilemedi. Bağlantını kontrol et ve tekrar dene.",
+      "basedOn": "{n, plural, one {# şarkıya dayanıyor} other {# şarkıya dayanıyor}}. Daha fazla şarkı bunu değiştirebilir.",
+      "noEvidence": "Ses türünü henüz belirleyemiyoruz. İyi bildiğin birkaç şarkı söyle."
     },
     "setup": {
       "bit_warm": "Biraz ısınmış",
@@ -1912,11 +2037,12 @@
       "cap": "{date} tarihinde tekrar talep edebilirsin",
       "failed": "Şu anda istek gönderilemedi. Bir dakika sonra tekrar dene.",
       "nothingToAdd": "En çok dinlediğin şarkıları zaten aldık. Biraz daha müzik dinledikten sonra tekrar dene.",
-      "paused": "Şu anda yoğunluk var, yarın tekrar dene",
+      "paused": "Bu ay hazırlayabileceğimiz maksimum sayıda şarkı hazırladık. {date} tarihinde tekrar talep edebilirsin.",
       "preparing": "{total, plural, one {Şarkılarından # tanesi hazırlanıyor…} other {Şarkılarından # tanesi hazırlanıyor…}}",
       "ready": "{ready, plural, one {Şarkılarından # tanesi hazır — kendi sesini keşfet} other {Şarkılarından # tanesi hazır — kendi sesini keşfet}}",
       "request": "Şarkılarımı hazırla",
-      "title": "Müziğimi analiz et"
+      "title": "Müziğimi analiz et",
+      "pausedNoDate": "Bu ay hazırlayabileceğimiz maksimum sayıda şarkı hazırladık. Gelecek ay tekrar talep edebilirsin."
     }
   },
   "me": {
@@ -1944,14 +2070,12 @@
     "setlists": {
       "add": "Şarkı ekle",
       "addNew": "Oluştur ve ekle",
-      "addNewPlaceholder": "Yeni çalma listesi adı",
       "addToTitle": "Çalma listesine ekle",
       "addTyped": "\"{query}\" adlı şarkıyı yeni şarkı olarak ekle",
       "count": "{count, plural, =0 {Şarkı yok} one {# şarkı} other {# şarkı}}",
       "deleteBody": "{name} silinecek. Bu işlem geri alınamaz.",
       "deleteTitle": "Bu çalma listesi silinsin mi?",
       "detailTitle": "Çalma Listesi",
-      "editOrder": "Sıralamayı düzenle",
       "empty": "Henüz çalma listesi yok. Bir gece için şarkılarını planlamak üzere hemen bir tane oluştur.",
       "full": "Bu çalma listesi dolu (500 şarkı).",
       "itemsEmpty": "Henüz şarkı yok. Biraz ekle.",
@@ -1960,7 +2084,6 @@
       "new": "Yeni çalma listesi",
       "newTitle": "Yeni çalma listesi",
       "notFound": "Bu çalma listesi artık mevcut değil.",
-      "number": "{number}",
       "rename": "Yeniden adlandır",
       "renameTitle": "Çalma listesini yeniden adlandır",
       "saveOrder": "Sıralamayı kaydet",
@@ -1973,14 +2096,16 @@
       "delete": "Sil",
       "done": "Bitti",
       "down": "{song} şarkısını aşağı taşı",
-      "make": "Oluştur",
       "nameSave": "Kaydet",
-      "remove": "Kaldır",
       "searchLabel": "Bir şarkı bul",
       "searchPlaceholder": "Şarkı ara",
       "songValue": "{artist} - {title}",
-      "sung": "Söylendi olarak işaretle",
-      "up": "{song} şarkısını yukarı taşı"
+      "up": "{song} şarkısını yukarı taşı",
+      "deleteSetlist": "Repertuvarı sil",
+      "menuLabel": "Bu repertuvarı yeniden adlandır veya sil",
+      "position": "{number}. {song}",
+      "removeFrom": "Repertuvardan kaldır",
+      "edit": "Düzenle"
     },
     "allSongs": "Tüm şarkıların",
     "home": {
@@ -2013,7 +2138,15 @@
       "profileTitle": "Müzik profilin",
       "voiceHint": "Sesine uygun şarkıları bul",
       "voiceRange": "Ses aralığı {range}",
-      "known": "{count, plural, one {# bilinen şarkı} other {# bilinen şarkı}}"
+      "known": "{count, plural, one {# bilinen şarkı} other {# bilinen şarkı}}",
+      "mostSungValue": "{song} ({count}×)",
+      "profilePrompt": "Sana uygun öneriler almak için profilini tamamla",
+      "statNights": "{count, plural, one {gece} other {gece}}",
+      "statPerformances": "{count, plural, one {performans} other {performans}}",
+      "statSongs": "{count, plural, one {şarkı} other {şarkı}}",
+      "statVenues": "{count, plural, one {mekân} other {mekân}}",
+      "topArtistLabel": "En çok söylediğin sanatçı",
+      "mostSungLabel": "En çok söylenen"
     },
     "songs": {
       "addPast": "Söylediğim şarkıları ekle",
@@ -2043,13 +2176,19 @@
       "timesSung": "{count}×",
       "vibeLabel": "Mod",
       "crowdPleaser": "Herkesin sevdiği",
-      "feelLabel": "Puanın",
+      "feelLabel": "Nasıl geçti?",
       "loadError": "Şarkıların yüklenemedi.",
       "moodLabel": "Ruh Hali",
       "saved": "Kaydedildi",
       "searchPlaceholder": "Şarkı veya sanatçı",
       "sortLabel": "Sırala",
-      "timesSungLabel": "{count, plural, one {# kez söylendi} other {# kez söylendi}}"
+      "timesSungLabel": "{count, plural, one {# kez söylendi} other {# kez söylendi}}",
+      "filtersCount": "Filtreler ({count})",
+      "showSongs": "{count, plural, =0 {Eşleşen şarkı yok} one {# şarkıyı göster} other {# şarkıyı göster}}",
+      "sortChip": "Sıralama: {value}",
+      "clearFilters": "Temizle",
+      "filters": "Filtreler",
+      "menuOpen": "{title} için daha fazla seçenek"
     },
     "getMade": {
       "boardVotes": "{count, plural, one {Panoda # oy} other {Panoda # oy}}",
@@ -2093,6 +2232,14 @@
       "unmatched": "{count, plural, one {# şarkı daha eşleştirilemedi} other {# şarkı daha eşleştirilemedi}}",
       "songValue": "{title} · {artist}",
       "rateLimited": "Aynı anda çok fazla istek yapıldı. Birkaç dakika sonra tekrar dene."
+    },
+    "toast": {
+      "addedTo": "{name} listesine eklendi",
+      "removed": "Kaldırıldı",
+      "removedFrom": "{name} listesinden kaldırıldı",
+      "unsaved": "Kaydedilenlerden çıkarıldı",
+      "saved": "Kaydedildi",
+      "undo": "Geri al"
     }
   },
   "push": {
@@ -2115,9 +2262,7 @@
   },
   "settings": {
     "account": {
-      "notifications": "Bildirimler",
-      "row": "Hesap ve bildirimler",
-      "title": "Hesap ve bildirimler"
+      "notifications": "Bildirimler"
     },
     "notifications": {
       "askBody": "Videon hazır olduğunda veya senin bakman gerektiğinde haberdar olmak için bildirimleri aç.",
@@ -2130,7 +2275,7 @@
       },
       "problems": {
         "hint": "Bir videoyla ilgili bir sorun çıktığında.",
-        "label": "Sorunlar"
+        "label": "Video sorunları"
       },
       "ready": {
         "hint": "Karaoke videon izlenmeye hazır olduğunda.",
@@ -2142,8 +2287,23 @@
       },
       "title": "Bildirimler",
       "openSettings": "Ayarlar'ı Aç",
-      "loadFailed": "Bildirim ayarların yüklenemedi. Bağlantını kontrol et ve tekrar dene."
-    }
+      "loadFailed": "Bildirim ayarların yüklenemedi. Bağlantını kontrol et ve tekrar dene.",
+      "groups": {
+        "nights": "Nomad geceleri",
+        "videos": "Videoların"
+      }
+    },
+    "groups": {
+      "app": "Uygulama",
+      "help": "Yardım ve yasal konular",
+      "account": "Hesap"
+    },
+    "help": "Yardım",
+    "helpHint": "E-posta: {email}",
+    "languageHint": "Telefonunun dilini kullanır",
+    "version": "Sürüm {version}",
+    "email": "E-posta",
+    "title": "Ayarlar"
   },
   "deleteAccount": {
     "appleFailed": "Apple ile doğrulanamadı. Lütfen tekrar dene.",
@@ -2180,6 +2340,9 @@
     "retryPartWay": "İşlem sırasında bir sorun oluştu. Lütfen tekrar dene — silme işlemi kaldığı yerden devam edecektir.",
     "row": "Hesabı sil",
     "signedOutBody": "Oturumun kapatıldı. Hesabını az önce sildiysen tamamen kaldırılmıştır. Değilse tekrar giriş yapıp dene.",
-    "title": "Hesabını sil"
+    "title": "Hesabını sil",
+    "askBody": "Bu işlem geri alınamaz.",
+    "askBodyCredits": "{count, plural, one {# kredini kaybedeceksin. Bu işlem geri alınamaz.} other {# kredini kaybedeceksin. Bu işlem geri alınamaz.}}",
+    "askTitle": "Hesabını silmek istiyor musun?"
   }
 }

@@ -262,7 +262,7 @@ describe('Your sessions (history)', () => {
   it('lists sessions and songs from history', async () => {
     renderSection();
     const s0 = await screen.findByTestId('vs-rec-session-0');
-    expect(screen.getByTestId('vs-rec-session-0-result')).toHaveTextContent('Likely Baritone · Low confidence');
+    expect(screen.getByTestId('vs-rec-session-0-result')).toHaveTextContent('Probably Baritone · Low confidence');
     expect(screen.getByTestId('vs-rec-session-0-date')).toHaveTextContent(/2026/);
     expect(screen.getByTestId('vs-rec-session-1-result')).toHaveTextContent('No result yet');
     expect(within(s0).getByTestId('vs-rec-0-1')).toHaveTextContent(/Invented Song 1.*Alpha Band/);

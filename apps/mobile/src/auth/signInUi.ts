@@ -2,6 +2,7 @@ import { useTranslations } from '@nomad/i18n';
 import { router, type Href } from 'expo-router';
 import { Keyboard } from 'react-native';
 
+import { noteSignInFinished } from '../discover/quizAutoOpen';
 import { isSignInError } from './authApi';
 
 /** Sign-in route params (all three sign-in screens). */
@@ -23,6 +24,7 @@ export function openSignIn(returnTo: string) {
 export function finishSignIn(returnTo: string | undefined) {
   // The code/email field had the keyboard up; Android leaves it over the destination screen otherwise.
   Keyboard.dismiss();
+  noteSignInFinished(returnTo);
   if (returnTo && isInAppPath(returnTo)) router.dismissTo(returnTo as Href);
   else if (router.canGoBack()) router.back();
   else router.replace('/');

@@ -4,7 +4,8 @@
     "loading": "Loading…",
     "error": "Something went wrong.",
     "cancel": "Cancel",
-    "continue": "Continue"
+    "continue": "Continue",
+    "dismiss": "Dismiss"
   },
   "tabs": {
     "discover": "Discover",
@@ -17,8 +18,12 @@
   },
   "find": {
     "searchPlaceholder": "Search songs or artists",
+    "clearSearch": "Clear search",
     "popularHeading": "Popular for karaoke",
-    "noResults": "No songs found for “{query}”.",
+    "noResults": "No songs found for “{query}”",
+    "noResultsLibrary": "Only {library} songs were searched.",
+    "searchAllLibraries": "Search all libraries",
+    "describeIt": "Describe it",
     "makeAnySong": "Can't find it? Make any song",
     "karaokeVersions": "{count, plural, =0 {No karaoke versions yet} one {# karaoke version} other {# karaoke versions}}"
   },
@@ -41,6 +46,7 @@
     "libraryAny": "Any",
     "libraryCommunity": "Community",
     "libraryKarafun": "KaraFun",
+    "libraryBoth": "Community, KaraFun",
     "libraryInfo": "KaraFun / Karaoke Version catalogue",
     "libraryLabel": "Venue library",
     "makeIt": "Make it →",
@@ -79,13 +85,31 @@
     "picksRetry": "Try again",
     "picksEmpty": "No picks match these filters",
     "picksClear": "Clear filters",
-    "picksNone": "No picks yet. Add artists and songs you love to get some.",
-    "improveTitle": "Improve your picks",
+    "picksEmptyLibrary": "Only {library} songs are showing.",
+    "picksAllLibraries": "Show all libraries",
+    "picksNoneTitle": "No picks yet",
+    "picksNoneBody": "Add artists and songs you love to get some.",
+    "nextStep": {
+      "stale": {
+        "title": "Your listening history has stopped updating",
+        "body": "Connect Spotify to ListenBrainz so new listens arrive."
+      },
+      "connect": {
+        "title": "Connect your music",
+        "body": "Your picks get better when we know what you listen to."
+      },
+      "voice": {
+        "title": "Find songs that fit your voice",
+        "body": "Take a short voice test to see which songs suit your range."
+      },
+      "session": {
+        "title": "Find your voice",
+        "body": "Sing a few songs you know for a more accurate voice type."
+      }
+    },
     "improveArtists": "Add artists and songs you love",
-    "menuTitle": "{title} · {artist}",
     "menuOpen": "More options for {title}",
     "menuNotForMe": "Not for me",
-    "menuLoveIt": "Save to My songs",
     "loved": "Loved",
     "hiddenToast": "Hidden from your picks",
     "reason": {
@@ -116,13 +140,16 @@
     },
     "filter": {
       "chipCount": "{label} ({count})",
+      "chipLibrary": "Library: {value}",
+      "chipValueMore": "{value} +{count}",
+      "chipLabelValue": "{label}: {value}",
+      "showSongs": "Show songs",
       "chipSort": "Sort",
       "chipGenre": "Genre",
       "chipDecade": "Decade",
       "chipMood": "Mood",
       "chipEnergy": "Energy",
       "chipMore": "More…",
-      "apply": "Apply",
       "clear": "Clear",
       "sort": {
         "best": "Best for you",
@@ -208,18 +235,20 @@
         "make": "Make it"
       }
     },
-    "menuSaved": "Saved",
-    "menuAddToSetlist": "Add to setlist",
-    "menuMarkSung": "Mark as sung"
+    "signInCardTitle": "Find songs you'll love singing",
+    "signInCardBody": "Tell us what you like and we'll pick songs for you.",
+    "signInCardAction": "Get my picks",
+    "menuOpenSong": "Open song",
+    "linkCopied": "Link copied",
+    "copyLink": "Copy link",
+    "shareLink": "Share link",
+    "menuMake": "Make it"
   },
   "song": {
     "artistLabel": "Artist",
     "titleLabel": "Song title",
     "makeIt": "Make it · 1 credit",
-    "noKaraoke": "No karaoke version found",
-    "hasKaraoke": "Karaoke versions exist",
     "noKaraokeHint": "Make your own karaoke video of it, ready to sing and share.",
-    "hasKaraokeHint": "You can still make your own, from the audio you pick.",
     "offlineNote": "Offline · from the song list saved on this phone",
     "offlineMissing": "You're offline, and this song isn't in the song list saved on this phone.",
     "cloudErrorNote": "Can't reach search right now · showing the song list saved on this phone",
@@ -238,22 +267,55 @@
       "key": "Key: {value}",
       "crowd": "Crowd-pleaser",
       "edit": "Edit",
-      "remove": "Remove",
-      "removeTitle": "Remove this record?",
-      "removeBody": "It will no longer count as sung."
+      "remove": "Remove"
     },
     "crowd": {
       "bucket": {
-        "bass": "{share, number, percent} of basses found the key comfortable",
-        "baritone": "{share, number, percent} of baritones found the key comfortable",
-        "tenor": "{share, number, percent} of tenors found the key comfortable",
-        "alto": "{share, number, percent} of altos found the key comfortable",
-        "mezzo": "{share, number, percent} of mezzo-sopranos found the key comfortable",
-        "soprano": "{share, number, percent} of sopranos found the key comfortable"
+        "bass": {
+          "most": "Most basses found the key comfortable",
+          "half": "About half of basses found the key comfortable",
+          "few": "Few basses found the key comfortable"
+        },
+        "baritone": {
+          "most": "Most baritones found the key comfortable",
+          "half": "About half of baritones found the key comfortable",
+          "few": "Few baritones found the key comfortable"
+        },
+        "tenor": {
+          "most": "Most tenors found the key comfortable",
+          "half": "About half of tenors found the key comfortable",
+          "few": "Few tenors found the key comfortable"
+        },
+        "alto": {
+          "most": "Most altos found the key comfortable",
+          "half": "About half of altos found the key comfortable",
+          "few": "Few altos found the key comfortable"
+        },
+        "mezzo": {
+          "most": "Most mezzo-sopranos found the key comfortable",
+          "half": "About half of mezzo-sopranos found the key comfortable",
+          "few": "Few mezzo-sopranos found the key comfortable"
+        },
+        "soprano": {
+          "most": "Most sopranos found the key comfortable",
+          "half": "About half of sopranos found the key comfortable",
+          "few": "Few sopranos found the key comfortable"
+        }
       },
-      "overall": "{comfortable, number} of {singers, plural, one {# singer} other {# singers}} found the key comfortable",
+      "overall": {
+        "most": "Most singers found the key comfortable",
+        "half": "About half of singers found the key comfortable",
+        "few": "Few singers found the key comfortable"
+      },
       "mostlyHigh": "Most singers found it a bit high"
-    }
+    },
+    "saveShort": "Save",
+    "share": "Share",
+    "noVersion": "No karaoke version yet",
+    "makeOwnHint": "You can also make your own karaoke video of this song.",
+    "playBest": "Play best version",
+    "setlistShort": "Setlist",
+    "sungShort": "Sung"
   },
   "signIn": {
     "emailTitle": "Sign in",
@@ -286,12 +348,25 @@
     "network": "Couldn't connect. Check your connection and try again.",
     "resend": "Send a new code",
     "resent": "We sent a new code to {email}.",
-    "or": "or"
+    "or": "or",
+    "close": "Close",
+    "appleRelayToast": "You hid your email with Apple, so this is a new account. It is not linked to an existing nomadkaraoke.com account.",
+    "reason": {
+      "makeTitle": "Sign in to make karaoke videos",
+      "tonightTitle": "Sign in to join tonight",
+      "tonightBody": "Request songs and get told when you're up. Every song you sing is saved for you.",
+      "picksTitle": "Sign in to get your picks",
+      "picksBody": "We'll remember what you like and what you've sung.",
+      "meTitle": "Sign in to keep your songs",
+      "meBody": "Your history, setlists and voice, on any device.",
+      "creditsTitle": "Sign in to buy credits",
+      "creditsBody": "Same account and credits as nomadkaraoke.com.",
+      "genericBody": "Same account as nomadkaraoke.com."
+    }
   },
   "account": {
     "signIn": "Sign in",
     "signOut": "Sign out",
-    "signedInAs": "Signed in as {email}",
     "language": "Language",
     "title": "Me",
     "credits": "{credits, plural, one {# credit} other {# credits}}",
@@ -347,7 +422,11 @@
     "appleMusicDisconnect": "Disconnect Apple Music",
     "appleMusicFailed": "Couldn't reach Apple Music. Check your connection and try again.",
     "appleMusicDenied": "Nomad Karaoke doesn't have access to Apple Music. Turn it on in Settings › Nomad Karaoke › Media & Apple Music, then try again.",
-    "appleMusicNoSubscription": "Apple Music didn't share your library. Connecting needs an Apple Music subscription."
+    "appleMusicNoSubscription": "Apple Music didn't share your library. Connecting needs an Apple Music subscription.",
+    "signedOutTitle": "Keep every song you sing",
+    "signedOutHistory": "A history of what you've sung and how it went.",
+    "signedOutSetlists": "Setlists ready for your next night out.",
+    "signedOutPicks": "Song picks that fit your taste and your voice."
   },
   "tonight": {
     "title": "Tonight",
@@ -849,7 +928,7 @@
     "join": {
       "title": "Join tonight",
       "loading": "Finding tonight's night…",
-      "signIn": "Sign in to join tonight's night.",
+      "signIn": "Sign in to join tonight.",
       "signInButton": "Sign in",
       "badCode": "That code isn't tonight's. Check the code on the host's screen and try again.",
       "notStarted": "Tonight's night hasn't started yet. Try again once the host opens requests.",
@@ -875,7 +954,10 @@
     "findSong": "Find a song",
     "loading": "Loading your songs…",
     "loadFailed": "Couldn't load your songs.",
-    "refreshFailed": "Couldn't refresh. Pull down to try again."
+    "refreshFailed": "Couldn't refresh. Pull down to try again.",
+    "signedOutTitle": "Turn any song into a karaoke video",
+    "signedOutBody": "Pick a song and we make the video, with the lyrics on screen and the lead vocals taken out.",
+    "signedOutFree": "Your first one's free."
   },
   "make": {
     "searching": "Finding the best audio…",
@@ -957,7 +1039,9 @@
       "spotify": "Spotify",
       "youtube": "YouTube",
       "other": "Other"
-    }
+    },
+    "pickDetails": "Details",
+    "pickDetailsHide": "Hide details"
   },
   "credits": {
     "title": "Buy credits",
@@ -983,7 +1067,11 @@
     },
     "store": {
       "awaitingApproval": "Waiting for approval. Your credits will appear once the purchase is approved."
-    }
+    },
+    "negativeBalance": "Your balance is {balance} because a purchase was refunded after its credits were used. Buy {needed} or more credits to make a new video.",
+    "needForSong": "You need {needed, plural, one {# credit} other {# credits}} to make {title}",
+    "needGeneric": "You need {needed, plural, one {# credit} other {# credits}} to make a video",
+    "eachSave": "{price} each · Save {percent}%"
   },
   "jobs": {
     "untitled": "Untitled song",
@@ -1012,7 +1100,26 @@
       "lyrics": "Syncing lyrics",
       "video": "Making the video",
       "youtube": "Posting to YouTube"
-    }
+    },
+    "stepOf": "Step {step} of {total} · {label}",
+    "starting": "Starting…",
+    "canClose": "You can close the app. We'll notify you when it's ready.",
+    "canCloseNoPush": "You can close the app. Check back here to see when it's ready.",
+    "stepsDone": {
+      "audio": "Got the audio",
+      "separated": "Separated the vocals",
+      "lyrics": "Synced the lyrics",
+      "video": "Made the video",
+      "youtube": "Posted to YouTube"
+    },
+    "stepState": {
+      "done": "{label}, done",
+      "current": "{label}, in progress",
+      "todo": "{label}, not started"
+    },
+    "makingTitle": "Making your video",
+    "mayAskLyrics": "We may ask you to check the lyrics before it's finished.",
+    "loading": "Loading this song…"
   },
   "duration": {
     "title": "Confirm cost",
@@ -1041,7 +1148,9 @@
     "archived": "This video has been archived. Ask for it to be re-made from the website.",
     "downloadFailed": "Couldn't download the video. Try again.",
     "play": "Play video",
-    "notReady": "This video isn't ready yet. You'll find it on the {tab} tab when it's done."
+    "notReady": "This video isn't ready yet. You'll find it on the {tab} tab when it's done.",
+    "heading": "Your karaoke video is ready",
+    "giveToKj": "Give this link to your KJ."
   },
   "review": {
     "title": "Review",
@@ -1279,7 +1388,8 @@
     "skip": "Skip",
     "next": "Next",
     "finish": "Finish",
-    "submitError": "Couldn't save your answers. Try again."
+    "submitError": "Couldn't save your answers. Try again.",
+    "close": "Close"
   },
   "connect": {
     "errors": {
@@ -1299,6 +1409,14 @@
     "intro": "Tell us what you really listen to and your picks get much better. Each of these adds to the others.",
     "offline": "You're offline",
     "connected": "Connected",
+    "sections": {
+      "quick": "Quick",
+      "history": "Your full history"
+    },
+    "actions": {
+      "connect": "Connect",
+      "add": "Add"
+    },
     "cards": {
       "screenshot": {
         "title": "Screenshot your music app",
@@ -1310,11 +1428,11 @@
       },
       "spotifyExport": {
         "title": "Your Spotify history",
-        "detail": "Your whole listening history · takes Spotify 5–30 days"
+        "detail": "Everything you've played. Spotify takes 5–30 days to send it, so start with a playlist today and add this later."
       },
       "listenbrainz": {
         "title": "ListenBrainz",
-        "detail": "Keeps your picks fresh as you listen"
+        "detail": "A free service that keeps a record of what you play, so your picks stay fresh"
       },
       "lastfm": {
         "title": "Last.fm",
@@ -1327,10 +1445,6 @@
     },
     "appleExport": "No Apple Music subscription? Import your play history instead",
     "appleReading": "Reading your library…",
-    "improve": {
-      "connect": "Connect your music",
-      "stale": "Connect Spotify to ListenBrainz so new listens arrive"
-    },
     "sources": {
       "title": "Connected",
       "addMore": "Add more",
@@ -1542,6 +1656,7 @@
     "micBusyBody": "Another app or a call is using the microphone. Close it and try again, or pick your voice type instead.",
     "resultTitle": "Your range",
     "likely": "Likely {type}",
+    "probablyShort": "Probably {type}",
     "between": "Between {low} and {high}",
     "likelyLower": "Likely a lower voice",
     "likelyMiddle": "Likely a middle voice",
@@ -1553,7 +1668,7 @@
     "confidenceSelf": "From your pick, not measured. Take the mic test for a closer match.",
     "save": "Save",
     "saveSignIn": "Sign in to save it to your profile.",
-    "saved": "Saved. Discover will use it to find songs that fit your voice.",
+    "saved": "Saved to your profile.",
     "close": "Done",
     "selfTitle": "What's your voice type?",
     "selfBody": "Pick the closest one. You can take the mic test any time for a closer match.",
@@ -1574,7 +1689,10 @@
     "highFalsettoYes": "Yes",
     "highFalsettoNo": "No",
     "highFalsettoUnsure": "Not sure",
-    "highFalsettoSkip": "Skip"
+    "highFalsettoSkip": "Skip",
+    "cantSing": "Can't sing now",
+    "levelLabel": "Microphone level",
+    "seeSongs": "See songs that fit you"
   },
   "fit": {
     "fits": "Fits your voice",
@@ -1598,7 +1716,6 @@
     "singableEmptyTitle": "No range data for these songs yet",
     "singableEmptyBody": "We're still measuring songs. Turn off Singable to see all your picks.",
     "singableOff": "Turn off Singable",
-    "improveVoice": "Find songs that fit your voice",
     "profileTitle": "Your voice",
     "profileEmpty": "No voice profile yet. Take the voice test to find songs that fit you.",
     "profileTest": "Take the voice test",
@@ -1740,7 +1857,11 @@
       "recording": "Recording",
       "ribbon": "Show my notes",
       "keys": "Keyboard showing the note you're singing",
-      "stopEarly": "Stop early"
+      "stopEarly": "Stop early",
+      "stopTitle": "Stop this song?",
+      "stopBody": "What you've sung so far still counts. Next, you'll say how it felt.",
+      "stopCancel": "Keep singing",
+      "stopConfirm": "Stop"
     },
     "context": {
       "chip": "{posture} · {warmth}",
@@ -1750,7 +1871,9 @@
       "recordOff": "Recording off"
     },
     "quiz": {
-      "required": "The first two are needed. Skip the rest if you like.",
+      "needBoth": "Answer both questions to carry on.",
+      "more": "Add more detail",
+      "moreHint": "Optional. It helps us pick better songs for you.",
       "prefill": "Your highest held note was {high}, lowest {low}",
       "next": "Next",
       "feel": {
@@ -1825,7 +1948,9 @@
       "confidenceHigh": "High confidence",
       "confidenceMedium": "Medium confidence",
       "confidenceLow": "Low confidence",
-      "partial": "From a short session, so take it as a first guess.",
+      "partial": "We're not sure yet, so take this as a first guess.",
+      "basedOn": "{n, plural, one {Based on # song} other {Based on # songs}}. More songs can change this.",
+      "noEvidence": "We can't tell your voice type yet. Sing a few songs you know well.",
       "hint": {
         "sing_higher_warm": "Sing 2 more higher songs when you're warmed up",
         "sing_lower": "Try a couple of lower songs",
@@ -1914,7 +2039,8 @@
       "preparing": "{total, plural, one {Preparing # of your songs…} other {Preparing # of your songs…}}",
       "ready": "{ready, plural, one {# of your songs is ready — find your voice} other {# of your songs are ready — find your voice}}",
       "cap": "You can ask again on {date}",
-      "paused": "Busy right now, try again tomorrow",
+      "paused": "We've prepared as many songs as we can this month. You can ask again on {date}.",
+      "pausedNoDate": "We've prepared as many songs as we can this month. You can ask again next month.",
       "nothingToAdd": "We've already got your top songs. Try again after you listen to more music.",
       "failed": "Couldn't ask just now. Try again in a minute."
     }
@@ -1943,7 +2069,6 @@
     },
     "setlists": {
       "title": "Setlists",
-      "detailTitle": "Setlist",
       "empty": "No setlists yet. Make one to plan your songs for a night.",
       "new": "New setlist",
       "newTitle": "New setlist",
@@ -1965,22 +2090,22 @@
       "addTyped": "Add \"{query}\" as a new song",
       "added": "Added",
       "addToTitle": "Add to setlist",
-      "addNewPlaceholder": "New setlist name",
       "addNew": "Create and add",
       "done": "Done",
       "full": "That setlist is full (500 songs).",
       "itemsEmpty": "No songs yet. Add some.",
       "notFound": "This setlist isn't here any more.",
-      "editOrder": "Edit order",
       "saveOrder": "Save order",
       "cancelOrder": "Cancel",
       "up": "Move {song} up",
       "down": "Move {song} down",
-      "number": "{number}",
       "songValue": "{title} by {artist}",
-      "sung": "Mark as sung",
-      "make": "Make it",
-      "remove": "Remove"
+      "edit": "Edit",
+      "menuLabel": "Rename or delete this setlist",
+      "deleteSetlist": "Delete setlist",
+      "removeFrom": "Remove from setlist",
+      "position": "{number}. {song}",
+      "detailTitle": "Setlist"
     },
     "home": {
       "profileTitle": "Your music profile",
@@ -2012,7 +2137,15 @@
       "topArtist": "Top artist: {artist}",
       "mostSung": "Most sung: {song} ({count}×)",
       "greatShare": "{percent}% went great",
-      "statsEmpty": "Nothing sung yet. Mark a song as sung to start your stats."
+      "statsEmpty": "Nothing sung yet. Mark a song as sung to start your stats.",
+      "statSongs": "{count, plural, one {song} other {songs}}",
+      "statPerformances": "{count, plural, one {performance} other {performances}}",
+      "statNights": "{count, plural, one {night} other {nights}}",
+      "statVenues": "{count, plural, one {venue} other {venues}}",
+      "topArtistLabel": "Top artist",
+      "mostSungLabel": "Most sung",
+      "mostSungValue": "{song} ({count}×)",
+      "profilePrompt": "Finish your profile to get picks that fit you"
     },
     "allSongs": "All your songs",
     "songs": {
@@ -2026,7 +2159,7 @@
         "rated": "Best rated",
         "az": "A to Z"
       },
-      "feelLabel": "Your rating",
+      "feelLabel": "How it went",
       "feel": {
         "great": "Great",
         "ok": "OK",
@@ -2049,7 +2182,13 @@
       "emptyFiltered": "No songs match these filters.",
       "offline": "You're offline. Showing the songs saved on this phone.",
       "loadError": "Couldn't load your songs.",
-      "count": "{count, plural, one {# song} other {# songs}}"
+      "count": "{count, plural, one {# song} other {# songs}}",
+      "menuOpen": "More options for {title}",
+      "sortChip": "Sort: {value}",
+      "filters": "Filters",
+      "filtersCount": "Filters ({count})",
+      "clearFilters": "Clear",
+      "showSongs": "{count, plural, =0 {No songs match} one {Show # song} other {Show # songs}}"
     },
     "getMade": {
       "title": "Get this made",
@@ -2093,6 +2232,14 @@
       "rateLimited": "Too many at once. Try again in a few minutes.",
       "seeAll": "{count, plural, one {See all # night} other {See all # nights}}",
       "showingRecent": "{count, plural, one {Showing your most recent night} other {Showing your # most recent nights}}"
+    },
+    "toast": {
+      "saved": "Saved",
+      "unsaved": "No longer saved",
+      "removed": "Removed",
+      "undo": "Undo",
+      "addedTo": "Added to {name}",
+      "removedFrom": "Removed from {name}"
     }
   },
   "push": {
@@ -2115,8 +2262,6 @@
   },
   "settings": {
     "account": {
-      "row": "Account and notifications",
-      "title": "Account and notifications",
       "notifications": "Notifications"
     },
     "notifications": {
@@ -2134,7 +2279,7 @@
         "hint": "When the lyrics need a quick check from you."
       },
       "problems": {
-        "label": "Problems",
+        "label": "Video problems",
         "hint": "When something goes wrong with a video."
       },
       "night": {
@@ -2142,8 +2287,23 @@
         "hint": "When you're up next and when it's your turn to sing."
       },
       "error": "Couldn't save that change. Check your connection and try again.",
-      "loadFailed": "Couldn't load your notification settings. Check your connection and try again."
-    }
+      "loadFailed": "Couldn't load your notification settings. Check your connection and try again.",
+      "groups": {
+        "videos": "Your videos",
+        "nights": "Nomad nights"
+      }
+    },
+    "title": "Settings",
+    "groups": {
+      "account": "Account",
+      "app": "App",
+      "help": "Help and legal"
+    },
+    "email": "Email",
+    "languageHint": "Follows your phone's language",
+    "help": "Help",
+    "helpHint": "Email {email}",
+    "version": "Version {version}"
   },
   "deleteAccount": {
     "row": "Delete account",
@@ -2180,6 +2340,9 @@
     "doneBody": "Your account is gone, and this phone has been cleared.",
     "signedOutTitle": "You've been signed out",
     "signedOutBody": "You've been signed out. If you just deleted your account, it's gone. Otherwise sign in and try again.",
-    "ok": "OK"
+    "ok": "OK",
+    "askTitle": "Delete your account?",
+    "askBody": "This can't be undone.",
+    "askBodyCredits": "{count, plural, one {You'll lose # credit. This can't be undone.} other {You'll lose # credits. This can't be undone.}}"
   }
 }

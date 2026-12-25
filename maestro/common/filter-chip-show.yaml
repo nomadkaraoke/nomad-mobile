@@ -1,0 +1,25 @@
+# Brings one of Discover's filter chips on screen: the row scrolls sideways and the later chips start off screen.
+# Env: CHIP (sort, genre, decade, mood, energy, more), LOCALE.
+appId: com.nomadkaraoke.mobile
+---
+- runFlow:
+    when:
+      notVisible:
+        id: "filter-chip-${CHIP}"
+    file: filter-bar-scroll.yaml
+    env:
+      LOCALE: ${LOCALE}
+- runFlow:
+    when:
+      notVisible:
+        id: "filter-chip-${CHIP}"
+    file: filter-bar-scroll.yaml
+    env:
+      LOCALE: ${LOCALE}
+- runFlow:
+    when:
+      notVisible:
+        id: "filter-chip-${CHIP}"
+    file: filter-bar-scroll.yaml
+    env:
+      LOCALE: ${LOCALE}

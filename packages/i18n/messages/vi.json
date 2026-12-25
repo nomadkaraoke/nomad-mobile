@@ -2,7 +2,6 @@
   "account": {
     "signIn": "Đăng nhập",
     "signOut": "Đăng xuất",
-    "signedInAs": "Đã đăng nhập bằng {email}",
     "language": "Ngôn ngữ",
     "credits": "{credits, plural, one {# credit} other {# credit}}",
     "title": "Tôi",
@@ -58,21 +57,30 @@
     "artistsRemoveA11y": "Xóa {artist}",
     "artistsRemoveGlyph": "×",
     "artistsSeeAll": "{count, plural, other {Xem tất cả (#)}}",
-    "artistsSearch": "Tìm nghệ sĩ"
+    "artistsSearch": "Tìm nghệ sĩ",
+    "signedOutHistory": "Lịch sử những bài bạn đã hát và phần thể hiện của bạn.",
+    "signedOutPicks": "Gợi ý bài hát phù hợp với sở thích và chất giọng của bạn.",
+    "signedOutSetlists": "Danh sách bài hát sẵn sàng cho buổi đi chơi tiếp theo của bạn.",
+    "signedOutTitle": "Lưu lại mọi bài hát bạn từng hát"
   },
   "common": {
     "error": "Đã có lỗi xảy ra.",
     "retry": "Thử lại",
     "loading": "Đang tải…",
     "cancel": "Hủy",
-    "continue": "Tiếp tục"
+    "continue": "Tiếp tục",
+    "dismiss": "Bỏ qua"
   },
   "find": {
     "karaokeVersions": "{count, plural, =0 {Chưa có bản karaoke nào} other {# bản karaoke}}",
     "makeAnySong": "Không tìm thấy? Tạo bài hát bất kỳ",
-    "noResults": "Không tìm thấy bài hát nào cho “{query}”.",
+    "noResults": "Không tìm thấy bài hát nào cho “{query}”",
     "popularHeading": "Bài hát karaoke phổ biến",
-    "searchPlaceholder": "Tìm kiếm bài hát hoặc nghệ sĩ"
+    "searchPlaceholder": "Tìm kiếm bài hát hoặc nghệ sĩ",
+    "clearSearch": "Xóa tìm kiếm",
+    "describeIt": "Mô tả bài hát",
+    "noResultsLibrary": "Chỉ tìm kiếm trong các bài hát từ {library}.",
+    "searchAllLibraries": "Tìm kiếm tất cả thư viện"
   },
   "signIn": {
     "codeHelp": "Chúng tôi đã gửi mã gồm 6 chữ số đến {email}.",
@@ -105,15 +113,26 @@
     "tooManyCodes": "Đã yêu cầu quá nhiều mã, hãy thử lại sau một lát nhé",
     "resend": "Gửi mã mới",
     "sheetTitleGeneric": "Đăng nhập vào Nomad Karaoke",
-    "or": "hoặc"
+    "or": "hoặc",
+    "appleRelayToast": "Bạn đã ẩn email với Apple, vì vậy đây là tài khoản mới và chưa được liên kết với tài khoản nomadkaraoke.com hiện có.",
+    "reason": {
+      "creditsBody": "Dùng chung tài khoản và credit với nomadkaraoke.com.",
+      "genericBody": "Dùng chung tài khoản với nomadkaraoke.com.",
+      "makeTitle": "Đăng nhập để tạo video karaoke",
+      "meBody": "Lịch sử, danh sách bài hát và chất giọng của bạn, trên mọi thiết bị.",
+      "meTitle": "Đăng nhập để lưu lại các bài hát của bạn",
+      "picksBody": "Chúng tôi sẽ ghi nhớ sở thích và những bài bạn đã hát.",
+      "tonightBody": "Yêu cầu bài hát và nhận thông báo khi đến lượt. Mọi bài hát bạn thể hiện đều được lưu lại cho bạn.",
+      "tonightTitle": "Đăng nhập để tham gia tối nay",
+      "creditsTitle": "Đăng nhập để mua credit",
+      "picksTitle": "Đăng nhập để nhận gợi ý bài hát"
+    },
+    "close": "Đóng"
   },
   "song": {
     "artistLabel": "Nghệ sĩ",
     "titleLabel": "Tên bài hát",
-    "hasKaraoke": "Đã có bản karaoke",
     "makeIt": "Tạo ngay · 1 credit",
-    "noKaraoke": "Không tìm thấy bản karaoke",
-    "hasKaraokeHint": "Bạn vẫn có thể tự tạo bản riêng từ âm thanh bạn chọn.",
     "noKaraokeHint": "Tự tạo video karaoke cho bài này, sẵn sàng để hát và chia sẻ.",
     "offlineMissing": "Bạn đang ngoại tuyến và bài hát này không có trong danh sách đã lưu trên điện thoại này.",
     "offlineNote": "Ngoại tuyến · từ danh sách bài hát đã lưu trên điện thoại này",
@@ -126,8 +145,6 @@
       "nomadNight": "Đêm nhạc Nomad",
       "otherVenue": "Quán khác",
       "pageTitle": "Lịch sử bài hát",
-      "removeBody": "Bài hát này sẽ không còn được tính là đã hát.",
-      "removeTitle": "Xóa lượt hát này?",
       "times": "×{count}",
       "title": "Lịch sử của bạn",
       "edit": "Chỉnh sửa",
@@ -139,16 +156,51 @@
     "markSung": "Đánh dấu đã hát",
     "crowd": {
       "bucket": {
-        "alto": "{share, number, percent} giọng nữ trầm (alto) thấy tông nhạc này vừa sức",
-        "baritone": "{share, number, percent} giọng nam trung (baritone) thấy tông nhạc này vừa sức",
-        "bass": "{share, number, percent} giọng nam trầm (bass) thấy tông nhạc này vừa sức",
-        "mezzo": "{share, number, percent} giọng nữ trung (mezzo-soprano) thấy tông nhạc này vừa sức",
-        "soprano": "{share, number, percent} giọng nữ cao (soprano) thấy tông nhạc này vừa sức",
-        "tenor": "{share, number, percent} giọng nam cao (tenor) thấy tông nhạc này vừa sức"
+        "alto": {
+          "few": "Rất ít giọng nữ trầm (alto) thấy tông này thoải mái",
+          "half": "Khoảng một nửa giọng nữ trầm (alto) thấy tông này thoải mái",
+          "most": "Hầu hết giọng nữ trầm (alto) thấy tông này thoải mái"
+        },
+        "baritone": {
+          "few": "Rất ít giọng nam trung (baritone) thấy tông này thoải mái",
+          "half": "Khoảng một nửa giọng nam trung (baritone) thấy tông này thoải mái",
+          "most": "Hầu hết giọng nam trung (baritone) thấy tông này thoải mái"
+        },
+        "bass": {
+          "few": "Rất ít giọng nam trầm (bass) thấy tông này thoải mái",
+          "half": "Khoảng một nửa giọng nam trầm (bass) thấy tông này thoải mái",
+          "most": "Hầu hết giọng nam trầm (bass) thấy tông này thoải mái"
+        },
+        "mezzo": {
+          "few": "Rất ít giọng nữ trung (mezzo-soprano) thấy tông này thoải mái",
+          "half": "Khoảng một nửa giọng nữ trung (mezzo-soprano) thấy tông này thoải mái",
+          "most": "Hầu hết giọng nữ trung (mezzo-soprano) thấy tông này thoải mái"
+        },
+        "soprano": {
+          "few": "Rất ít giọng nữ cao (soprano) thấy tông này thoải mái",
+          "half": "Khoảng một nửa giọng nữ cao (soprano) thấy tông này thoải mái",
+          "most": "Hầu hết giọng nữ cao (soprano) thấy tông này thoải mái"
+        },
+        "tenor": {
+          "few": "Rất ít giọng nam cao (tenor) thấy tông này thoải mái",
+          "half": "Khoảng một nửa giọng nam cao (tenor) thấy tông này thoải mái",
+          "most": "Hầu hết giọng nam cao (tenor) thấy tông này thoải mái"
+        }
       },
       "mostlyHigh": "Hầu hết người hát thấy tông này hơi cao",
-      "overall": "{comfortable, number} trên {singers, plural, one {# người hát} other {# người hát}} thấy tông nhạc này vừa sức"
-    }
+      "overall": {
+        "few": "Rất ít người hát thấy tông này thoải mái",
+        "half": "Khoảng một nửa người hát thấy tông này thoải mái",
+        "most": "Hầu hết người hát thấy tông này thoải mái"
+      }
+    },
+    "makeOwnHint": "Bạn cũng có thể tự tạo video karaoke cho bài hát này.",
+    "playBest": "Phát phiên bản hay nhất",
+    "sungShort": "Đã hát",
+    "noVersion": "Chưa có bản karaoke",
+    "saveShort": "Lưu",
+    "setlistShort": "Danh sách bài hát",
+    "share": "Chia sẻ"
   },
   "tabs": {
     "discover": "Khám phá",
@@ -239,7 +291,9 @@
     "release": "Phát hành:",
     "titleMatch": "Khớp tiêu đề",
     "youtubeFallbackHint": "Bạn tìm thấy bài hát trên YouTube? Hãy dán liên kết và chúng tôi sẽ tạo video karaoke từ đó.",
-    "categoryCount": "{label} ({count})"
+    "categoryCount": "{label} ({count})",
+    "pickDetails": "Chi tiết",
+    "pickDetailsHide": "Ẩn chi tiết"
   },
   "makeTab": {
     "emptyTitle": "Chưa có bài nào được tạo",
@@ -249,7 +303,10 @@
     "loadFailed": "Không thể tải các bài hát của bạn.",
     "findSong": "Tìm bài hát",
     "refreshFailed": "Không thể làm mới. Kéo xuống để thử lại.",
-    "loading": "Đang tải các bài hát của bạn…"
+    "loading": "Đang tải các bài hát của bạn…",
+    "signedOutBody": "Chọn một bài hát và chúng tôi sẽ tạo video với lời bài hát trên màn hình và tách bỏ giọng hát chính.",
+    "signedOutFree": "Video đầu tiên hoàn toàn miễn phí.",
+    "signedOutTitle": "Biến mọi bài hát thành video karaoke"
   },
   "tonight": {
     "title": "Tối nay",
@@ -305,7 +362,7 @@
       "namePlaceholder": "Tên của bạn",
       "nameTitle": "Host nên gọi bạn là gì?",
       "notStarted": "Buổi hát tối nay vẫn chưa bắt đầu. Hãy thử lại khi host mở nhận yêu cầu.",
-      "signIn": "Đăng nhập để tham gia buổi hát tối nay.",
+      "signIn": "Đăng nhập để tham gia tối nay.",
       "switchBody": "Bạn đang ở trong một buổi hát khác. Rời khỏi đó và tham gia buổi hát này?",
       "switchConfirm": "Chuyển sang buổi hát này",
       "switchKeep": "Ở lại buổi hát hiện tại",
@@ -793,7 +850,11 @@
     },
     "store": {
       "awaitingApproval": "Đang chờ phê duyệt. Số credit của bạn sẽ được cộng sau khi giao dịch mua được duyệt."
-    }
+    },
+    "eachSave": "{price}/credit · Tiết kiệm {percent}%",
+    "needForSong": "Bạn cần {needed, plural, one {# credit} other {# credit}} để tạo {title}",
+    "needGeneric": "Bạn cần {needed, plural, one {# credit} other {# credit}} để tạo video",
+    "negativeBalance": "Số dư của bạn là {balance} vì một giao dịch mua đã được hoàn tiền sau khi credit đã được sử dụng. Hãy mua từ {needed} credit trở lên để tạo video mới."
   },
   "duration": {
     "body": "Bản nhạc này dài {duration}, vì vậy tổng chi phí là {total, plural, one {# credit} other {# credit}} (thêm {extra}).",
@@ -834,7 +895,26 @@
     "keepTrying": "Tiếp tục thử lại",
     "stalledBody": "Nguồn của bản nhạc này có thể đang ngoại tuyến. Nguồn thường sẽ sớm hoạt động trở lại: chúng tôi có thể tiếp tục thử tối đa một giờ, hoặc bạn có thể chọn âm thanh khác trên trang web.",
     "stalledBodyExtended": "Chúng tôi đã tiếp tục thử nhưng nguồn của bản nhạc này vẫn đang ngoại tuyến. Bạn có thể tiếp tục thử lại, hoặc chọn âm thanh khác trên trang web.",
-    "stalledTitle": "Chúng tôi vẫn đang cố gắng kết nối với nguồn âm thanh"
+    "stalledTitle": "Chúng tôi vẫn đang cố gắng kết nối với nguồn âm thanh",
+    "canClose": "Bạn có thể đóng ứng dụng. Chúng tôi sẽ thông báo khi video sẵn sàng.",
+    "canCloseNoPush": "Bạn có thể đóng ứng dụng. Hãy quay lại đây để xem khi nào video sẵn sàng.",
+    "loading": "Đang tải bài hát này…",
+    "makingTitle": "Đang tạo video của bạn",
+    "mayAskLyrics": "Chúng tôi có thể nhờ bạn kiểm tra lời bài hát trước khi hoàn tất.",
+    "stepOf": "Bước {step}/{total} · {label}",
+    "stepState": {
+      "current": "{label}, đang xử lý",
+      "done": "{label}, đã xong",
+      "todo": "{label}, chưa bắt đầu"
+    },
+    "stepsDone": {
+      "lyrics": "Đã khớp lời bài hát",
+      "video": "Đã tạo video",
+      "youtube": "Đã đăng lên YouTube",
+      "audio": "Đã nhận âm thanh",
+      "separated": "Đã tách giọng hát"
+    },
+    "starting": "Đang bắt đầu…"
   },
   "ready": {
     "archived": "Video này đã được lưu trữ. Hãy yêu cầu tạo lại từ trang web.",
@@ -851,7 +931,9 @@
     "saved": "Đã lưu vào Ảnh",
     "share": "Chia sẻ",
     "savedGallery": "Đã lưu vào bộ sưu tập của bạn",
-    "notReady": "Video này vẫn chưa sẵn sàng. Bạn sẽ tìm thấy video ở tab {tab} khi hoàn tất."
+    "notReady": "Video này vẫn chưa sẵn sàng. Bạn sẽ tìm thấy video ở tab {tab} khi hoàn tất.",
+    "giveToKj": "Gửi liên kết này cho KJ của bạn.",
+    "heading": "Video karaoke của bạn đã sẵn sàng"
   },
   "discover": {
     "describeLabel": "Mô tả bài hát",
@@ -968,7 +1050,6 @@
         "shortest": "Ngắn nhất trước",
         "fit": "Hợp giọng tôi"
       },
-      "apply": "Áp dụng",
       "chipGenre": "Thể loại",
       "chipMore": "Thêm…",
       "chipSort": "Sắp xếp",
@@ -983,16 +1064,18 @@
         "d2010s": "Những năm 2010",
         "d2020s": "Những năm 2020"
       },
-      "explicit": "Ẩn nội dung nhạy cảm"
+      "explicit": "Ẩn nội dung nhạy cảm",
+      "chipLabelValue": "{label}: {value}",
+      "chipLibrary": "Thư viện: {value}",
+      "chipValueMore": "{value} +{count}",
+      "showSongs": "Hiển thị bài hát"
     },
     "hiddenToast": "Đã ẩn khỏi gợi ý dành cho bạn",
     "improveArtists": "Thêm nghệ sĩ và bài hát bạn yêu thích",
-    "improveTitle": "Cải thiện gợi ý cho bạn",
     "libraryInfo": "Danh mục KaraFun / Karaoke Version",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Thư viện quán",
     "loved": "Đã thích",
-    "menuLoveIt": "Lưu vào Bài hát của tôi",
     "menuNotForMe": "Không hợp với mình",
     "menuOpen": "Tùy chọn khác cho {title}",
     "offlinePicks": "Ngoại tuyến: đang hiển thị các gợi ý gần nhất của bạn",
@@ -1000,7 +1083,6 @@
     "picksEmpty": "Không có bài hát nào khớp với bộ lọc này",
     "picksError": "Hiện không thể tải các gợi ý cho bạn.",
     "picksLoading": "Đang tải gợi ý cho bạn…",
-    "picksNone": "Chưa có gợi ý nào. Hãy thêm nghệ sĩ và bài hát bạn yêu thích để nhận gợi ý nhé.",
     "picksOffline": "Bạn đang ngoại tuyến và chưa có gợi ý gần đây nào được lưu trên điện thoại này.",
     "picksWarming": "Đang chuẩn bị gợi ý cho bạn…",
     "quizCardBody": "Chọn một vài thể loại và nghệ sĩ bạn yêu thích.",
@@ -1036,12 +1118,39 @@
     "signInForPicksBody": "Hãy cho chúng tôi biết sở thích của bạn và chúng tôi sẽ gợi ý những bài karaoke bạn sẽ mê tít khi hát.",
     "libraryAny": "Bất kỳ",
     "libraryCommunity": "Cộng đồng",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Thử lại",
     "signInForPicksAction": "Đăng nhập",
-    "menuSaved": "Đã lưu",
-    "menuAddToSetlist": "Thêm vào danh sách bài hát",
-    "menuMarkSung": "Đánh dấu đã hát"
+    "signInCardAction": "Xem gợi ý cho tôi",
+    "signInCardBody": "Hãy cho chúng tôi biết sở thích của bạn và chúng tôi sẽ gợi ý bài hát cho bạn.",
+    "signInCardTitle": "Tìm những bài hát bạn sẽ thích hát",
+    "libraryBoth": "Community, KaraFun",
+    "linkCopied": "Đã sao chép liên kết",
+    "menuOpenSong": "Mở bài hát",
+    "nextStep": {
+      "connect": {
+        "body": "Các gợi ý bài hát sẽ chuẩn hơn khi chúng tôi biết bạn hay nghe gì.",
+        "title": "Kết nối âm nhạc của bạn"
+      },
+      "session": {
+        "body": "Hãy hát vài bài bạn quen thuộc để xác định chất giọng chính xác hơn.",
+        "title": "Khám phá giọng hát của bạn"
+      },
+      "stale": {
+        "body": "Kết nối Spotify với ListenBrainz để cập nhật các lượt nghe mới.",
+        "title": "Lịch sử nghe nhạc của bạn đã ngừng cập nhật"
+      },
+      "voice": {
+        "body": "Làm bài kiểm tra giọng ngắn để xem những bài hát nào phù hợp với quãng giọng của bạn.",
+        "title": "Tìm các bài hát hợp với giọng của bạn"
+      }
+    },
+    "picksAllLibraries": "Hiển thị tất cả thư viện",
+    "picksEmptyLibrary": "Chỉ hiển thị các bài hát từ {library}.",
+    "picksNoneBody": "Hãy thêm các nghệ sĩ và bài hát bạn yêu thích để nhận gợi ý.",
+    "picksNoneTitle": "Chưa có gợi ý nào",
+    "shareLink": "Chia sẻ liên kết",
+    "copyLink": "Sao chép liên kết",
+    "menuMake": "Tạo bài hát"
   },
   "review": {
     "discard": "Bỏ các chỉnh sửa của tôi",
@@ -1279,7 +1388,8 @@
     "skip": "Bỏ qua",
     "songSearchLabel": "Tìm bài hát",
     "songValue": "{title} · {artist}",
-    "suggestionsNone": "Hiện chưa có gợi ý nào. Hãy tìm kiếm nghệ sĩ ở trên, hoặc bỏ qua bước này."
+    "suggestionsNone": "Hiện chưa có gợi ý nào. Hãy tìm kiếm nghệ sĩ ở trên, hoặc bỏ qua bước này.",
+    "close": "Đóng"
   },
   "connect": {
     "appleExport": "Không có gói đăng ký Apple Music? Hãy nhập lịch sử nghe nhạc của bạn",
@@ -1302,7 +1412,7 @@
         "title": "Last.fm"
       },
       "listenbrainz": {
-        "detail": "Giữ cho gợi ý luôn mới mẻ theo những gì bạn nghe",
+        "detail": "Một dịch vụ miễn phí ghi lại những bài bạn nghe, giúp các gợi ý dành cho bạn luôn mới mẻ",
         "title": "ListenBrainz"
       },
       "playlist": {
@@ -1314,7 +1424,7 @@
         "title": "Chụp màn hình ứng dụng âm nhạc"
       },
       "spotifyExport": {
-        "detail": "Toàn bộ lịch sử nghe nhạc · Spotify cần từ 5–30 ngày",
+        "detail": "Mọi bài hát bạn từng nghe. Spotify cần 5–30 ngày để gửi dữ liệu, vì vậy hãy bắt đầu với một danh sách phát hôm nay và thêm dữ liệu này sau.",
         "title": "Lịch sử Spotify của bạn"
       }
     },
@@ -1358,10 +1468,6 @@
       "title": "Nhập lịch sử của bạn",
       "truncated": "Tệp này có vẻ chưa hoàn chỉnh, nên một phần lịch sử của bạn có thể bị thiếu. Nếu có thể, bạn hãy tải lại tệp từ email của Spotify.",
       "waiting": "Đang chờ kết nối"
-    },
-    "improve": {
-      "connect": "Kết nối âm nhạc của bạn",
-      "stale": "Kết nối Spotify với ListenBrainz để cập nhật các bài nghe mới"
     },
     "intro": "Hãy chia sẻ những gì bạn thực sự nghe để nhận được gợi ý chuẩn xác hơn nhiều. Mỗi nguồn kết nối đều sẽ bổ sung thêm cho nhau.",
     "lastfm": {
@@ -1500,7 +1606,15 @@
     "title": "Kết nối âm nhạc của bạn",
     "connected": "Đã kết nối",
     "back": "Quay lại",
-    "alreadyImported": "Bạn đã nhập tệp này rồi, nên không có nội dung mới nào để thêm."
+    "alreadyImported": "Bạn đã nhập tệp này rồi, nên không có nội dung mới nào để thêm.",
+    "sections": {
+      "history": "Toàn bộ lịch sử nghe nhạc",
+      "quick": "Nhanh"
+    },
+    "actions": {
+      "add": "Thêm",
+      "connect": "Kết nối"
+    }
   },
   "permissions": {
     "microphone": "Nomad Karaoke sử dụng micrô để đo âm vực của bạn. Nếu bạn chọn ghi âm giọng hát trong một phiên luyện giọng, bản ghi âm sẽ được tải lên và bảo mật riêng tư (chỉ bạn và đội ngũ Nomad Karaoke mới có thể nghe), và bạn có thể xóa bản ghi bất cứ lúc nào trong mục Tôi."
@@ -1538,7 +1652,7 @@
     "registerMiddle": "Giọng trung",
     "resultTitle": "Quãng giọng của bạn",
     "saveSignIn": "Đăng nhập để lưu vào hồ sơ của bạn.",
-    "saved": "Đã lưu. Mục Khám phá sẽ dùng kết quả này để tìm các bài hát phù hợp với giọng của bạn.",
+    "saved": "Đã lưu vào hồ sơ của bạn.",
     "selfBody": "Chọn loại giọng gần đúng nhất. Bạn có thể kiểm tra bằng micro bất cứ lúc nào để có kết quả chuẩn hơn.",
     "selfTitle": "Loại giọng của bạn là gì?",
     "singHint": "Không bắt buộc. Bất kỳ bài nào bạn thuộc cũng giúp tìm được quãng trung thoải mái nhất của bạn.",
@@ -1574,11 +1688,14 @@
     "highFalsettoNo": "Không",
     "highFalsettoSkip": "Bỏ qua",
     "highFalsettoUnsure": "Không chắc",
-    "highFalsettoYes": "Có"
+    "highFalsettoYes": "Có",
+    "cantSing": "Hiện không thể hát",
+    "levelLabel": "Âm lượng micro",
+    "probablyShort": "Có thể là {type}",
+    "seeSongs": "Xem các bài hát phù hợp với bạn"
   },
   "fit": {
     "fits": "Hợp với giọng của bạn",
-    "improveVoice": "Tìm các bài hát hợp với giọng của bạn",
     "keysDown": "{n, plural, other {Thử hạ # tông}}",
     "keysUp": "{n, plural, other {Thử tăng # tông}}",
     "octaveDown": "Hợp khi hạ một quãng tám",
@@ -1701,7 +1818,11 @@
       "keys": "Bàn phím hiển thị nốt bạn đang hát",
       "recording": "Đang ghi âm",
       "ribbon": "Hiển thị nốt của tôi",
-      "stopEarly": "Dừng sớm"
+      "stopEarly": "Dừng sớm",
+      "stopBody": "Những gì bạn đã hát đến lúc này vẫn được tính. Tiếp theo, bạn sẽ chia sẻ cảm nhận khi hát.",
+      "stopCancel": "Tiếp tục hát",
+      "stopTitle": "Dừng bài hát này?",
+      "stopConfirm": "Dừng"
     },
     "progress": "Bài {n}",
     "quiz": {
@@ -1737,7 +1858,6 @@
         "too_low": "Quá thấp"
       },
       "prefill": "Nốt ngân cao nhất của bạn là {high}, thấp nhất là {low}",
-      "required": "Chỉ bắt buộc hai câu đầu tiên. Bạn có thể bỏ qua phần còn lại nếu muốn.",
       "sing": {
         "q": "Bạn có chọn bài này khi đi hát karaoke không?",
         "yes_other_key": "Có, nhưng đổi tông khác",
@@ -1771,7 +1891,10 @@
         "q": "Liệu bài này có ổn hơn nếu…?",
         "warmer": "Bạn đã khởi động giọng kỹ hơn"
       },
-      "next": "Tiếp theo"
+      "next": "Tiếp theo",
+      "more": "Thêm chi tiết",
+      "moreHint": "Không bắt buộc. Giúp chúng tôi chọn bài hát phù hợp hơn cho bạn.",
+      "needBoth": "Trả lời cả hai câu hỏi để tiếp tục."
     },
     "reason": {
       "comfortable_start": "Một bài dễ để khởi động",
@@ -1792,7 +1915,7 @@
       "keys": "Bàn phím hiển thị âm vực và khoảng cữ giọng thoải mái nhất của bạn",
       "loved": "Những bài hát bạn yêu thích",
       "more": "Hát tiếp",
-      "partial": "Kết quả từ một phiên ngắn, hãy xem đây là phỏng đoán ban đầu nhé.",
+      "partial": "Chúng tôi vẫn chưa chắc chắn, vì vậy hãy xem đây là dự đoán ban đầu.",
       "probably": "Nhiều khả năng là {type}, nhưng chúng tôi cần thêm vài bài hát để chắc chắn",
       "range": "{range}, thoải mái nhất ở {comfort}",
       "saved": "Đã lưu vào hồ sơ âm nhạc của bạn.",
@@ -1804,7 +1927,9 @@
       "comfortMeasured": "Đo từ các bài hát bạn thấy thoải mái khi hát",
       "falsetto": "Giọng giả thanh lên đến {note}",
       "adopt": "Dùng hồ sơ này làm giọng của tôi",
-      "adoptFailed": "Không thể lưu làm giọng của bạn. Vui lòng kiểm tra kết nối mạng và thử lại."
+      "adoptFailed": "Không thể lưu làm giọng của bạn. Vui lòng kiểm tra kết nối mạng và thử lại.",
+      "basedOn": "{n, plural, one {Dựa trên # bài hát} other {Dựa trên # bài hát}}. Hát thêm nhiều bài có thể thay đổi kết quả này.",
+      "noEvidence": "Chúng tôi chưa thể xác định chất giọng của bạn. Hãy hát vài bài bạn thuộc nhé."
     },
     "setup": {
       "bit_warm": "Hơi ấm giọng rồi",
@@ -1912,11 +2037,12 @@
       "cap": "Bạn có thể yêu cầu lại vào {date}",
       "failed": "Chưa thể gửi yêu cầu lúc này. Vui lòng thử lại sau một phút.",
       "nothingToAdd": "Chúng tôi đã có các bài hát bạn nghe nhiều nhất rồi. Hãy thử lại sau khi bạn nghe thêm nhạc nhé.",
-      "paused": "Hệ thống hiện đang bận, vui lòng thử lại vào ngày mai",
+      "paused": "Chúng tôi đã chuẩn bị tối đa số bài hát có thể trong tháng này. Bạn có thể yêu cầu lại vào ngày {date}.",
       "preparing": "{total, plural, one {Đang chuẩn bị # bài hát của bạn…} other {Đang chuẩn bị # bài hát của bạn…}}",
       "ready": "{ready, plural, one {# bài hát của bạn đã sẵn sàng — hãy cất cao giọng hát} other {# bài hát của bạn đã sẵn sàng — hãy cất cao giọng hát}}",
       "request": "Chuẩn bị bài hát của tôi",
-      "title": "Phân tích âm nhạc của tôi"
+      "title": "Phân tích âm nhạc của tôi",
+      "pausedNoDate": "Chúng tôi đã chuẩn bị tối đa số bài hát có thể trong tháng này. Bạn có thể yêu cầu lại vào tháng sau."
     }
   },
   "me": {
@@ -1944,14 +2070,12 @@
     "setlists": {
       "add": "Thêm bài hát",
       "addNew": "Tạo và thêm",
-      "addNewPlaceholder": "Tên danh sách bài hát mới",
       "addToTitle": "Thêm vào danh sách bài hát",
       "addTyped": "Thêm \"{query}\" làm bài hát mới",
       "count": "{count, plural, =0 {Chưa có bài hát nào} one {# bài hát} other {# bài hát}}",
       "deleteBody": "{name} sẽ bị xóa. Bạn không thể hoàn tác thao tác này.",
       "deleteTitle": "Xóa danh sách bài hát này?",
       "detailTitle": "Danh sách bài hát",
-      "editOrder": "Chỉnh sửa thứ tự",
       "empty": "Chưa có danh sách bài hát nào. Hãy tạo một danh sách để chuẩn bị bài hát cho một đêm vui nhé.",
       "full": "Danh sách bài hát đó đã đầy (tối đa 500 bài hát).",
       "itemsEmpty": "Chưa có bài hát nào. Hãy thêm vài bài nhé.",
@@ -1960,7 +2084,6 @@
       "new": "Danh sách bài hát mới",
       "newTitle": "Danh sách bài hát mới",
       "notFound": "Danh sách bài hát này không còn tồn tại.",
-      "number": "{number}",
       "rename": "Đổi tên",
       "renameTitle": "Đổi tên danh sách bài hát",
       "saveOrder": "Lưu thứ tự",
@@ -1973,14 +2096,16 @@
       "delete": "Xóa",
       "done": "Xong",
       "down": "Chuyển {song} xuống",
-      "make": "Tạo bài hát",
       "nameSave": "Lưu",
-      "remove": "Xóa",
       "searchLabel": "Tìm bài hát",
       "searchPlaceholder": "Tìm kiếm bài hát",
       "songValue": "{title} - {artist}",
-      "sung": "Đánh dấu đã hát",
-      "up": "Chuyển {song} lên"
+      "up": "Chuyển {song} lên",
+      "deleteSetlist": "Xóa danh sách bài hát",
+      "menuLabel": "Đổi tên hoặc xóa danh sách bài hát này",
+      "position": "{number}. {song}",
+      "removeFrom": "Xóa khỏi danh sách bài hát",
+      "edit": "Chỉnh sửa"
     },
     "allSongs": "Tất cả bài hát của bạn",
     "home": {
@@ -2013,7 +2138,15 @@
       "profileTitle": "Hồ sơ âm nhạc của bạn",
       "voiceHint": "Tìm các bài hát hợp với giọng của bạn",
       "voiceRange": "Âm vực {range}",
-      "known": "{count, plural, other {# bài hát đã biết}}"
+      "known": "{count, plural, other {# bài hát đã biết}}",
+      "mostSungValue": "{song} ({count}×)",
+      "profilePrompt": "Hoàn thiện hồ sơ để nhận gợi ý phù hợp với bạn",
+      "statNights": "{count, plural, one {đêm} other {đêm}}",
+      "statPerformances": "{count, plural, one {lượt hát} other {lượt hát}}",
+      "statSongs": "{count, plural, one {bài hát} other {bài hát}}",
+      "statVenues": "{count, plural, one {địa điểm} other {địa điểm}}",
+      "topArtistLabel": "Nghệ sĩ hát nhiều nhất",
+      "mostSungLabel": "Hát nhiều nhất"
     },
     "songs": {
       "addPast": "Thêm bài hát tôi từng hát",
@@ -2043,13 +2176,19 @@
       "timesSung": "{count}×",
       "vibeLabel": "Giai điệu & cảm xúc",
       "crowdPleaser": "Được khán giả yêu thích",
-      "feelLabel": "Đánh giá của bạn",
+      "feelLabel": "Cảm nhận buổi hát",
       "loadError": "Không thể tải các bài hát của bạn.",
       "moodLabel": "Tâm trạng",
       "saved": "Đã lưu",
       "searchPlaceholder": "Bài hát hoặc nghệ sĩ",
       "sortLabel": "Sắp xếp",
-      "timesSungLabel": "{count, plural, one {Đã hát # lần} other {Đã hát # lần}}"
+      "timesSungLabel": "{count, plural, one {Đã hát # lần} other {Đã hát # lần}}",
+      "filtersCount": "Bộ lọc ({count})",
+      "showSongs": "{count, plural, =0 {Không có bài hát phù hợp} one {Hiện # bài hát} other {Hiện # bài hát}}",
+      "sortChip": "Sắp xếp: {value}",
+      "clearFilters": "Xóa",
+      "filters": "Bộ lọc",
+      "menuOpen": "Tùy chọn khác cho {title}"
     },
     "getMade": {
       "boardVotes": "{count, plural, one {# lượt bình chọn trên bảng} other {# lượt bình chọn trên bảng}}",
@@ -2093,6 +2232,14 @@
       "unmatched": "{count, plural, one {Không thể khớp thêm # bài hát} other {Không thể khớp thêm # bài hát}}",
       "songValue": "{title} · {artist}",
       "rateLimited": "Quá nhiều yêu cầu cùng lúc. Vui lòng thử lại sau vài phút."
+    },
+    "toast": {
+      "addedTo": "Đã thêm vào {name}",
+      "removed": "Đã xóa",
+      "removedFrom": "Đã xóa khỏi {name}",
+      "unsaved": "Đã hủy lưu",
+      "saved": "Đã lưu",
+      "undo": "Hoàn tác"
     }
   },
   "push": {
@@ -2115,9 +2262,7 @@
   },
   "settings": {
     "account": {
-      "notifications": "Thông báo",
-      "row": "Tài khoản và thông báo",
-      "title": "Tài khoản và thông báo"
+      "notifications": "Thông báo"
     },
     "notifications": {
       "askBody": "Bật thông báo để biết khi video của bạn đã sẵn sàng hoặc cần bạn xử lý.",
@@ -2130,7 +2275,7 @@
       },
       "problems": {
         "hint": "Khi có sự cố xảy ra với video.",
-        "label": "Sự cố"
+        "label": "Sự cố video"
       },
       "ready": {
         "hint": "Khi video karaoke của bạn đã sẵn sàng để xem.",
@@ -2142,8 +2287,23 @@
       },
       "title": "Thông báo",
       "openSettings": "Mở Cài đặt",
-      "loadFailed": "Không thể tải cài đặt thông báo của bạn. Vui lòng kiểm tra kết nối và thử lại."
-    }
+      "loadFailed": "Không thể tải cài đặt thông báo của bạn. Vui lòng kiểm tra kết nối và thử lại.",
+      "groups": {
+        "nights": "Đêm nhạc Nomad",
+        "videos": "Video của bạn"
+      }
+    },
+    "groups": {
+      "app": "Ứng dụng",
+      "help": "Trợ giúp và pháp lý",
+      "account": "Tài khoản"
+    },
+    "help": "Trợ giúp",
+    "helpHint": "Email {email}",
+    "languageHint": "Theo ngôn ngữ trên điện thoại của bạn",
+    "version": "Phiên bản {version}",
+    "email": "Email",
+    "title": "Cài đặt"
   },
   "deleteAccount": {
     "appleFailed": "Không thể xác nhận với Apple. Vui lòng thử lại.",
@@ -2180,6 +2340,9 @@
     "retryPartWay": "Đã xảy ra lỗi giữa chừng. Vui lòng thử lại — quá trình xóa sẽ tiếp tục từ điểm bị gián đoạn.",
     "row": "Xóa tài khoản",
     "signedOutBody": "Bạn đã được đăng xuất. Nếu bạn vừa xóa tài khoản thì tài khoản đã được xóa hoàn tất. Nếu không, vui lòng đăng nhập lại và thử lại.",
-    "title": "Xóa tài khoản của bạn"
+    "title": "Xóa tài khoản của bạn",
+    "askBody": "Hành động này không thể hoàn tác.",
+    "askBodyCredits": "{count, plural, one {Bạn sẽ mất # credit. Hành động này không thể hoàn tác.} other {Bạn sẽ mất # credit. Hành động này không thể hoàn tác.}}",
+    "askTitle": "Xóa tài khoản của bạn?"
   }
 }

@@ -1,17 +1,13 @@
+import { Ionicons } from '@expo/vector-icons';
 import type { RecSong } from '@nomad/api-decide';
-import { KARAFUN_LIBRARY_CODE, reasonKey, type LibraryTagged } from '@nomad/core';
+import { KARAFUN_LIBRARY_CODE, reasonKey, sectionSaysReason, type LibraryTagged } from '@nomad/core';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Tappable, Text } from '@nomad/ui';
-import { View } from 'react-native';
+import { colors, SongRow, type SongRowMeta } from '@nomad/ui';
 
-import { LibraryBadge } from '../../find/library';
-import { FitBadge } from '../../voice/FitBadge';
+import { useLibraryMeta } from '../../find/library';
+import { useFitMeta } from '../../voice/FitBadge';
 
-/** A non-word glyph: the meaning comes from the accessibility label. */
-const MENU_GLYPH = '⋯';
-const HEART_GLYPH = '♥';
-
-/** decide's karaoke flags as the library tags LibraryBadge reads. */
+/** decide's karaoke flags as the library tags the library meta reads. */
 export const recLibraries = (song: RecSong): LibraryTagged => ({
   versions: song.karaoke.community ? [{ kind: 'community' }] : [],
   libraries: song.karaoke.karafun ? [KARAFUN_LIBRARY_CODE] : [],
@@ -19,6 +15,8 @@ export const recLibraries = (song: RecSong): LibraryTagged => ({
 
 export type RecSongRowProps = {
   song: RecSong;
+  /** The section the row is in: its header may already give the row's reason. */
+  sectionId: string;
   /** sectionTestId(section.id) and the row's index in its section. */
   idPart: string;
   loved: boolean;
@@ -26,46 +24,38 @@ export type RecSongRowProps = {
   onMenu: () => void;
 };
 
-/** Title, artist, reason chip ("You know this", "Like Muse") and library badges; ⋯ opens the song menu. */
-export function RecSongRow({ song, idPart, loved, onOpen, onMenu }: RecSongRowProps) {
+/**
+ * A pick: the shared song row with voice fit first, then the library, then the reason ("You know this", "Like
+ * Muse") when the section header doesn't already give it. Two of those fit on the line; the accessibility label
+ * always carries all of them. ⋯ or a long press opens the song menu.
+ */
+export function RecSongRow({ song, sectionId, idPart, loved, onOpen, onMenu }: RecSongRowProps) {
   const t = useTranslations('discover');
   const tAll = useTranslations();
+  const fitMeta = useFitMeta();
+  const libraryMeta = useLibraryMeta();
   const reason = tAll(reasonKey(song.reason_type), { artist: isolate(song.reason_artist ?? song.artist) });
+  const fit = fitMeta(song.fit, `fit-badge-${idPart}`);
+  const library = libraryMeta(recLibraries(song));
+  const meta: SongRowMeta[] = [
+    ...(fit ? [fit] : []),
+    ...(library ? [library] : []),
+    ...(sectionSaysReason(sectionId, song.reason_type) ? [] : [{ label: reason, testID: `rec-reason-${idPart}` }]),
+  ];
+  const label = [song.title, song.artist, reason, fit?.label, library?.label, loved ? t('loved') : null].filter(Boolean).join(', ');
   return (
-    <View className="flex-row items-center border-b border-border">
-      <Tappable
-        testID={`rec-row-${idPart}`}
-        accessibilityRole="button"
-        onPress={onOpen}
-        className="flex-1 gap-1 py-3"
-      >
-        <Text className="font-semibold">{song.title}</Text>
-        <Text variant="muted">{song.artist}</Text>
-        <View className="flex-row flex-wrap items-center gap-1.5">
-          <View className="rounded-full bg-card px-2 py-0.5">
-            <Text className="text-xs text-muted">{reason}</Text>
-          </View>
-          <LibraryBadge song={recLibraries(song)} />
-          <FitBadge fit={song.fit} testID={`fit-badge-${idPart}`} />
-          {loved ? (
-            <Text testID={`rec-loved-${idPart}`} accessibilityLabel={t('loved')} className="text-xs text-primary">
-              {HEART_GLYPH}
-            </Text>
-          ) : null}
-        </View>
-      </Tappable>
-      <Tappable
-        testID={`rec-menu-${idPart}`}
-        accessibilityRole="button"
-        accessibilityLabel={t('menuOpen', { title: isolate(song.title) })}
-        onPress={onMenu}
-        hitSlop={4}
-        className="h-11 w-11 items-center justify-center"
-      >
-        <Text className="text-lg text-muted" importantForAccessibility="no" accessibilityElementsHidden>
-          {MENU_GLYPH}
-        </Text>
-      </Tappable>
-    </View>
+    <SongRow
+      testID={`rec-row-${idPart}`}
+      title={song.title}
+      artist={song.artist}
+      meta={meta}
+      accessibilityLabel={label}
+      onPress={onOpen}
+      onLongPress={onMenu}
+      trailing={
+        loved ? <Ionicons testID={`rec-loved-${idPart}`} name="heart" size={16} color={colors.primary} accessibilityLabel={t('loved')} /> : null
+      }
+      menu={{ testID: `rec-menu-${idPart}`, accessibilityLabel: t('menuOpen', { title: isolate(song.title) }), onPress: onMenu }}
+    />
   );
 }

@@ -48,9 +48,15 @@ name: screens-make-tour
     id: "song-card"
 - extendedWaitUntil:
     visible:
-      id: "song-badge"
+      id: "song-share"
     timeout: 20000
 - takeScreenshot: ${TOUR_SHOTS}/make-07-song-page
+# With a version to play, Play best version is the sticky primary and Make it sits under the version list.
+- scrollUntilVisible:
+    element:
+      id: "song-make"
+    direction: DOWN
+    timeout: 15000
 - tapOn:
     id: "song-make"
 - extendedWaitUntil:
@@ -99,12 +105,35 @@ name: screens-make-tour
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: ${TOUR_SHOTS}/make-13-pick
+# The pick card's file and release details sit behind Details; the cost and Make it stay pinned below.
+- tapOn:
+    id: "make-pick-details"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ${TOUR_SHOTS}/make-13b-pick-details
+- tapOn:
+    id: "make-pick-details"
 - runFlow: ../common/make-submit.yaml
 - extendedWaitUntil:
     visible:
       id: "make-list"
     timeout: 20000
 - takeScreenshot: ${TOUR_SHOTS}/make-14-tab-working
+# The working card opens the job screen with the live steps. With the local stack's fast fake workers the job may
+# already be done by now, so the wait is optional and the shot shows whichever state the screen is in.
+- tapOn:
+    id: "job-card-.*"
+- extendedWaitUntil:
+    visible:
+      id: "job-steps-.*"
+    timeout: 5000
+    optional: true
+- takeScreenshot: ${TOUR_SHOTS}/make-15-job-steps
+- runFlow: ../common/header-back.yaml
+- extendedWaitUntil:
+    visible:
+      id: "make-list"
+    timeout: 20000
 - extendedWaitUntil:
     visible:
       id: "job-ready-.*"
@@ -124,7 +153,7 @@ name: screens-make-tour
 - scroll
 - takeScreenshot: ${TOUR_SHOTS}/make-17-ready-scrolled
 - runFlow: ../common/header-back.yaml
-# Me: the settings at the bottom, account and notifications, deletion's preview (nothing is deleted).
+# Me, then Settings behind the gear: notifications, deletion's preview (nothing is deleted).
 - tapOn:
     id: "tab-me"
 - extendedWaitUntil:
@@ -134,17 +163,14 @@ name: screens-make-tour
 - takeScreenshot: ${TOUR_SHOTS}/make-19-me-new-user
 - scrollUntilVisible:
     element:
-      id: "me-signout"
+      id: "me-credits"
     direction: DOWN
     timeout: 15000
-- takeScreenshot: ${TOUR_SHOTS}/make-20-me-settings
-- tapOn:
-    id: "me-account"
-- extendedWaitUntil:
-    visible:
-      id: "account-notifications"
-    timeout: 20000
-- takeScreenshot: ${TOUR_SHOTS}/make-21-account
+- takeScreenshot: ${TOUR_SHOTS}/make-20-me-credits
+- runFlow: ../common/open-settings.yaml
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: ${TOUR_SHOTS}/make-21-settings
 - tapOn:
     id: "account-notifications"
 - extendedWaitUntil:
@@ -155,10 +181,12 @@ name: screens-make-tour
     timeout: 3000
 - takeScreenshot: ${TOUR_SHOTS}/make-22-notifications
 - runFlow: ../common/header-back.yaml
-- extendedWaitUntil:
-    visible:
+- scrollUntilVisible:
+    element:
       id: "account-delete"
+    direction: DOWN
     timeout: 20000
+- takeScreenshot: ${TOUR_SHOTS}/make-21b-settings-end
 - tapOn:
     id: "account-delete"
 - extendedWaitUntil:

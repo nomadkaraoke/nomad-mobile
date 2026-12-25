@@ -5,7 +5,7 @@ import { ArtTile, Button, Screen, Text, TextField } from '@nomad/ui';
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, type ReactNode } from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import { ActivityIndicator, Share, View } from 'react-native';
 
 import { openSignIn } from '../../auth/signInUi';
 import { useAuth } from '../../auth/store';
@@ -21,7 +21,8 @@ import { useOfflineIndexStore } from '../../offline/offlineIndexStore';
 import { SongCrowdLine } from '../../me/SongCrowdLine';
 import { SongHistory } from '../../me/SongHistory';
 import { SongLibraryActions } from '../../me/SongLibraryActions';
-import { SongTonightAction } from '../../tonight/other/SongTonightAction';
+import { useSongTonightAction } from '../../tonight/other/SongTonightAction';
+import { FooterScreen } from '../../ui/FooterScreen';
 import { SongFitCard } from '../../voice/SongFitCard';
 
 /** The song from the offline list on this phone, or null (no list, not in it, or a broken file). */
@@ -68,8 +69,11 @@ const goMake = (intent: MakeIntent, signedIn: boolean) => {
 };
 
 /**
- * A song by its `song_key` (spec §4.2): its Community / Commercial versions from decide, or from the offline
- * list when there's no connection or decide can't be reached, and "Make it" with its canonical artist/title.
+ * A song by its `song_key` (spec §4.2): a compact header, how it fits the singer and how others found it, a row of
+ * actions, then its Community / Commercial versions from decide (or from the offline list when there's no
+ * connection or decide can't be reached). One sticky primary by state: Request / Add tonight during a night, else
+ * Play best version when one is on YouTube, else "Make it" with the canonical artist/title. With versions, Make it
+ * stays under the list as the secondary.
  * `id=new` is "make any song": a free-text form pre-filled from Discover's current identification.
  *
  * Decide keys "Starlight" and "Starlight (Live)" separately. Discover's card merges every same-song group (R24)
@@ -167,6 +171,21 @@ function KnownSong({ songKey, also = [] }: { songKey: string; also?: string[] })
     openYouTubeUrl(url).catch(() => {});
   };
 
+  // The best version a singer can play right now: decide ranks versions best first, and only some are on YouTube.
+  const bestUrl = detail?.versions.find((v) => v.youtube_url)?.youtube_url ?? null;
+  const tonight = useSongTonightAction(detail?.song ?? null);
+
+  const onShare = () => {
+    if (!detail) return;
+    const text = t('discover.songValue', { title: detail.song.title, artist: detail.song.artist });
+    void Share.share({ message: bestUrl ? `${text}\n${bestUrl}` : text }).catch(() => {});
+  };
+
+  // One sticky primary, by what the singer can do with this song right now: ask for it tonight, play a version
+  // that exists, or make one. Offline there is none (each needs a connection), only the note.
+  type Primary = 'tonight' | 'play' | 'make';
+  const primary: Primary | null = !detail ? null : tonight ? 'tonight' : offline ? null : bestUrl ? 'play' : 'make';
+
   let body: ReactNode;
   if (detail) {
     const { song, versions } = detail;
@@ -178,28 +197,39 @@ function KnownSong({ songKey, also = [] }: { songKey: string; also?: string[] })
             <Text className="text-xs">{offlineNote}</Text>
           </View>
         ) : null}
-        {/* Decide's catalog has no cover art yet, so the tile is generated. */}
-        <ArtTile testID="song-art" title={song.title} />
-        <View className="gap-1">
-          <Text variant="title">{song.title}</Text>
-          <Text variant="muted" className="text-base">
-            {song.artist}
-          </Text>
+        <View className="flex-row items-center gap-3">
+          {/* Decide's catalog has no cover art yet, so the tile is generated. */}
+          <ArtTile testID="song-art" title={song.title} size={72} />
+          <View className="flex-1 gap-0.5">
+            <Text variant="title">{song.title}</Text>
+            <Text variant="muted" className="text-base">
+              {song.artist}
+            </Text>
+          </View>
         </View>
-        <View testID="song-badge-card" className="items-start gap-2 rounded-xl border border-border bg-card p-3">
-          <Text
-            testID="song-badge"
-            className={`overflow-hidden rounded-full px-2.5 py-0.5 text-xs font-bold ${
-              hasVersions ? 'bg-success/15 text-success' : 'bg-gold/15 text-gold'
-            }`}
-          >
-            {hasVersions ? t('song.hasKaraoke') : t('song.noKaraoke')}
-          </Text>
-          <Text variant="muted">{hasVersions ? t('song.hasKaraokeHint') : t('song.noKaraokeHint')}</Text>
+        {/* What only this app knows about the song: whether it suits this singer, and how others found it. */}
+        <View testID="song-facts" className="gap-2">
           <SongFitCard songKey={songKey} />
           <SongCrowdLine songKey={songKey} />
         </View>
-        {hasVersions ? <VersionList key={song.song_key} versions={versions} total={versions.length} openUrl={openUrl} /> : null}
+        <SongLibraryActions song={song} signedIn={signedIn} onShare={onShare} />
+        {hasVersions ? (
+          <VersionList key={song.song_key} versions={versions} total={versions.length} openUrl={openUrl} />
+        ) : (
+          <View className="gap-0.5">
+            <Text testID="song-badge" variant="bodyStrong">
+              {t('song.noVersion')}
+            </Text>
+            <Text variant="muted">{t('song.noKaraokeHint')}</Text>
+          </View>
+        )}
+        {/* Make it is the sticky primary when nothing else is; otherwise it stays here, clearly second. */}
+        {primary !== 'make' && !offline ? (
+          <View testID="song-make-own" className="gap-2">
+            <Text variant="muted">{t('song.makeOwnHint')}</Text>
+            <Button testID="song-make" variant="secondary" label={t('song.makeIt')} onPress={onMake} disabled={!canMake} />
+          </View>
+        ) : null}
         {signedIn ? <SongHistory libraryKey={libraryKey(song.artist, song.title, song.song_key)} /> : null}
       </>
     );
@@ -220,20 +250,28 @@ function KnownSong({ songKey, also = [] }: { songKey: string; also?: string[] })
     );
   }
 
+  const footer = !detail ? undefined : primary === 'tonight' && tonight ? (
+    <View className="gap-2">
+      <Button testID="song-tonight-action" label={tonight.label} onPress={tonight.onPress} loading={tonight.busy} />
+      {tonight.error ? (
+        <Text testID="song-tonight-action-error" variant="error" accessibilityLiveRegion="polite">
+          {tonight.error}
+        </Text>
+      ) : null}
+    </View>
+  ) : primary === 'play' && bestUrl ? (
+    <Button testID="song-play-best" label={t('song.playBest')} onPress={() => openUrl(bestUrl)} />
+  ) : primary === 'make' ? (
+    <Button testID="song-make" label={t('song.makeIt')} onPress={onMake} disabled={!canMake} />
+  ) : (
+    <Text testID="song-make-offline" variant="muted">
+      {t('discover.needsConnection')}
+    </Text>
+  );
+
   return (
-    <Screen testID="song-screen" underHeader scroll>
+    <FooterScreen testID="song-screen" footer={footer}>
       {body}
-      {detail ? <SongTonightAction song={detail.song} /> : null}
-      {detail && signedIn ? <SongLibraryActions song={detail.song} /> : null}
-      {offline ? (
-        detail ? (
-          <Text testID="song-make-offline" variant="muted">
-            {t('discover.needsConnection')}
-          </Text>
-        ) : null
-      ) : (
-        <Button testID="song-make" label={t('song.makeIt')} onPress={onMake} disabled={!canMake} />
-      )}
-    </Screen>
+    </FooterScreen>
   );
 }

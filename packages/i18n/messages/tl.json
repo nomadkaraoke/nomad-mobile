@@ -2,7 +2,6 @@
   "account": {
     "signIn": "Mag-sign in",
     "signOut": "Mag-sign out",
-    "signedInAs": "Naka-sign in bilang {email}",
     "language": "Wika",
     "credits": "{credits, plural, one {# credit} other {# credits}}",
     "title": "Ako",
@@ -58,21 +57,30 @@
     "artistsRemoveA11y": "Alisin ang {artist}",
     "artistsRemoveGlyph": "×",
     "artistsSeeAll": "{count, plural, one {Tingnan lahat (#)} other {Tingnan lahat (#)}}",
-    "artistsSearch": "Maghanap ng artist"
+    "artistsSearch": "Maghanap ng artist",
+    "signedOutHistory": "Listahan ng mga kinanta mo at kung kamusta ang kinalabasan.",
+    "signedOutPicks": "Mga rekomendadong kanta na babagay sa panlasa at boses mo.",
+    "signedOutSetlists": "Mga setlist na handa na para sa susunod mong tugtugan o gimik.",
+    "signedOutTitle": "I-save ang bawat kantang kinakanta mo"
   },
   "common": {
     "error": "May nagkaproblema.",
     "retry": "Subukan muli",
     "loading": "Nilo-load…",
     "cancel": "Kanselahin",
-    "continue": "Magpatuloy"
+    "continue": "Magpatuloy",
+    "dismiss": "I-dismiss"
   },
   "find": {
     "karaokeVersions": "{count, plural, =0 {Wala pang karaoke version} one {# karaoke version} other {# na karaoke version}}",
     "makeAnySong": "Hindi mahanap? Gumawa ng kahit anong kanta",
-    "noResults": "Walang nakitang kanta para sa “{query}”.",
+    "noResults": "Walang nakitang kanta para sa “{query}”",
     "popularHeading": "Sikat sa karaoke",
-    "searchPlaceholder": "Maghanap ng kanta o artist"
+    "searchPlaceholder": "Maghanap ng kanta o artist",
+    "clearSearch": "I-clear ang paghahanap",
+    "describeIt": "Ilarawan ito",
+    "noResultsLibrary": "Mga kantang {library} lamang ang hinanap.",
+    "searchAllLibraries": "Maghanap sa lahat ng koleksyon"
   },
   "signIn": {
     "codeHelp": "Nagpadala kami ng 6-digit code sa {email}.",
@@ -105,15 +113,26 @@
     "tooManyCodes": "Masyadong maraming hiniling na code, subukan muli mamaya",
     "resend": "Magpadala ng bagong code",
     "sheetTitleGeneric": "Mag-sign in sa Nomad Karaoke",
-    "or": "o"
+    "or": "o",
+    "appleRelayToast": "Itinago mo ang iyong email gamit ang Apple, kaya bago itong account. Hindi ito nakakonekta sa dati mong account sa nomadkaraoke.com.",
+    "reason": {
+      "creditsBody": "Kaparehong account at credits sa nomadkaraoke.com.",
+      "genericBody": "Kaparehong account sa nomadkaraoke.com.",
+      "makeTitle": "Mag-sign in para gumawa ng mga karaoke video",
+      "meBody": "Ang iyong history, mga setlist, at boses, sa kahit anong device.",
+      "meTitle": "Mag-sign in para i-save ang iyong mga kanta",
+      "picksBody": "Tandaan namin ang mga gusto mo at ang mga nakanta mo na.",
+      "tonightBody": "Mag-request ng mga kanta at maabisuhan kapag ikaw na. Naka-save para sa iyo ang bawat kantang kinakanta mo.",
+      "tonightTitle": "Mag-sign in para sumali ngayong gabi",
+      "creditsTitle": "Mag-sign in para bumili ng mga credit",
+      "picksTitle": "Mag-sign in para makuha ang iyong mga napili"
+    },
+    "close": "Isara"
   },
   "song": {
     "artistLabel": "Artist",
     "titleLabel": "Pamagat ng kanta",
-    "hasKaraoke": "May mga karaoke version",
     "makeIt": "Gawin ito · 1 credit",
-    "noKaraoke": "Walang nahanap na karaoke version",
-    "hasKaraokeHint": "Maaari ka pa ring gumawa ng sarili mo, mula sa audio na pipiliin mo.",
     "noKaraokeHint": "Gumawa ng sarili mong karaoke video nito, handa nang kantahin at i-share.",
     "offlineMissing": "Offline ka, at wala ang kantang ito sa listahan ng mga kanta na naka-save sa teleponong ito.",
     "offlineNote": "Offline · mula sa listahan ng mga kanta na naka-save sa teleponong ito",
@@ -126,8 +145,6 @@
       "nomadNight": "Nomad night",
       "otherVenue": "Ibang bar",
       "pageTitle": "History ng kanta",
-      "removeBody": "Hindi na ito mabibilang na nakanta.",
-      "removeTitle": "Alisin ang record na ito?",
       "times": "×{count}",
       "title": "Iyong history",
       "edit": "I-edit",
@@ -139,16 +156,51 @@
     "markSung": "Markahan bilang nakanta na",
     "crowd": {
       "bucket": {
-        "alto": "{share, number, percent} ng mga alto ang naging komportable sa tono",
-        "baritone": "{share, number, percent} ng mga baritone ang naging komportable sa tono",
-        "bass": "{share, number, percent} ng mga bass ang naging komportable sa tono",
-        "mezzo": "{share, number, percent} ng mga mezzo-soprano ang naging komportable sa tono",
-        "soprano": "{share, number, percent} ng mga soprano ang naging komportable sa tono",
-        "tenor": "{share, number, percent} ng mga tenor ang naging komportable sa tono"
+        "alto": {
+          "few": "Iilang alto ang naging komportable sa tono",
+          "half": "Halos kalahati ng mga alto ang naging komportable sa tono",
+          "most": "Karamihan sa mga alto ay naging komportable sa tono"
+        },
+        "baritone": {
+          "few": "Iilang baritone ang naging komportable sa tono",
+          "half": "Halos kalahati ng mga baritone ang naging komportable sa tono",
+          "most": "Karamihan sa mga baritone ay naging komportable sa tono"
+        },
+        "bass": {
+          "few": "Iilang bass ang naging komportable sa tono",
+          "half": "Halos kalahati ng mga bass ang naging komportable sa tono",
+          "most": "Karamihan sa mga bass ay naging komportable sa tono"
+        },
+        "mezzo": {
+          "few": "Iilang mezzo-soprano ang naging komportable sa tono",
+          "half": "Halos kalahati ng mga mezzo-soprano ang naging komportable sa tono",
+          "most": "Karamihan sa mga mezzo-soprano ay naging komportable sa tono"
+        },
+        "soprano": {
+          "few": "Iilang soprano ang naging komportable sa tono",
+          "half": "Halos kalahati ng mga soprano ang naging komportable sa tono",
+          "most": "Karamihan sa mga soprano ay naging komportable sa tono"
+        },
+        "tenor": {
+          "few": "Iilang tenor ang naging komportable sa tono",
+          "half": "Halos kalahati ng mga tenor ang naging komportable sa tono",
+          "most": "Karamihan sa mga tenor ay naging komportable sa tono"
+        }
       },
       "mostlyHigh": "Medyo mataas ito para sa karamihan ng mga mang-aawit",
-      "overall": "{comfortable, number} sa {singers, plural, one {# mang-aawit} other {# mang-aawit}} ang naging komportable sa tono"
-    }
+      "overall": {
+        "few": "Iilang mang-aawit ang naging komportable sa tono",
+        "half": "Halos kalahati ng mga mang-aawit ang naging komportable sa tono",
+        "most": "Karamihan sa mga mang-aawit ay naging komportable sa tono"
+      }
+    },
+    "makeOwnHint": "Maaari ka ring gumawa ng sarili mong karaoke video para sa kantang ito.",
+    "playBest": "I-play ang pinakamagandang bersyon",
+    "sungShort": "Nakanta na",
+    "noVersion": "Wala pang karaoke version",
+    "saveShort": "I-save",
+    "setlistShort": "Setlist",
+    "share": "I-share"
   },
   "tabs": {
     "discover": "Mag-discover",
@@ -239,7 +291,9 @@
     "release": "Release:",
     "titleMatch": "Tugma ang pamagat",
     "youtubeFallbackHint": "Nahanap ang kanta sa YouTube? I-paste ang link at gagawin naming karaoke video iyon.",
-    "categoryCount": "{label} ({count})"
+    "categoryCount": "{label} ({count})",
+    "pickDetails": "Mga Detalye",
+    "pickDetailsHide": "Itago ang mga detalye"
   },
   "makeTab": {
     "emptyTitle": "Wala pang nagagawa",
@@ -249,7 +303,10 @@
     "loadFailed": "Hindi ma-load ang iyong mga kanta.",
     "findSong": "Maghanap ng kanta",
     "refreshFailed": "Hindi ma-refresh. Hilahin pababa para subukang muli.",
-    "loading": "Nilo-load ang mga kanta mo…"
+    "loading": "Nilo-load ang mga kanta mo…",
+    "signedOutBody": "Pumili ng kanta at gagawin namin ang video, may lyrics sa screen at tinanggal ang lead vocals.",
+    "signedOutFree": "Libre ang una mo.",
+    "signedOutTitle": "Gawing karaoke video ang anumang kanta"
   },
   "tonight": {
     "title": "Ngayong Gabi",
@@ -305,7 +362,7 @@
       "namePlaceholder": "Ang iyong unang pangalan",
       "nameTitle": "Ano ang dapat itawag sa 'yo ng host?",
       "notStarted": "Hindi pa nagsisimula ang night ngayong gabi. Subukan ulit kapag nagbukas na ng requests ang host.",
-      "signIn": "Mag-sign in para sumali sa night ngayong gabi.",
+      "signIn": "Mag-sign in para sumali ngayong gabi.",
       "switchBody": "Kasalukuyan ka nang nasa ibang night. Aalis ka ba roon at sasali rito?",
       "switchConfirm": "Lumipat sa night na ito",
       "switchKeep": "Manatili kung nasaan ako",
@@ -793,7 +850,11 @@
     },
     "store": {
       "awaitingApproval": "Naghihintay ng pag-apruba. Lalabas ang iyong mga credit kapag naaprubahan na ang pagbili."
-    }
+    },
+    "eachSave": "{price} bawat isa · Makatipid nang {percent}%",
+    "needForSong": "Kailangan mo ng {needed, plural, one {# credit} other {# credits}} para gawin ang {title}",
+    "needGeneric": "Kailangan mo ng {needed, plural, one {# credit} other {# credits}} para gumawa ng video",
+    "negativeBalance": "Ang balanse mo ay {balance} dahil na-refund ang isang binili matapos magamit ang mga credit nito. Bumili ng {needed} o higit pang credits para makagawa ng bagong video."
   },
   "duration": {
     "body": "Ang track na ito ay {duration} ang haba, kaya ang kabuuang halaga nito ay {total, plural, one {# credit} other {# credits}} (karagdagang {extra}).",
@@ -834,7 +895,26 @@
     "keepTrying": "Subukan pa rin",
     "stalledBody": "Maaaring offline ang source ng track na ito ngayon. Madalas naman itong bumabalik agad: puwede naming ipagpatuloy ang pagsubok nang hanggang isang oras, o puwede kang pumili ng ibang audio sa website.",
     "stalledBodyExtended": "Sinubukan namin nang paulit-ulit, ngunit offline pa rin ang source ng track na ito. Puwede mong subukang muli, o pumili ng ibang audio sa website.",
-    "stalledTitle": "Sinusubukan pa rin naming ma-access ang audio source"
+    "stalledTitle": "Sinusubukan pa rin naming ma-access ang audio source",
+    "canClose": "Puwede mo nang isara ang app. Sasabihan ka namin kapag handa na ito.",
+    "canCloseNoPush": "Puwede mo nang isara ang app. Bumalik na lang dito para makita kung handa na ito.",
+    "loading": "Nilo-load ang kantang ito…",
+    "makingTitle": "Ginagawa ang iyong video",
+    "mayAskLyrics": "Maaari ka naming hilingang i-check ang lyrics bago ito matapos.",
+    "stepOf": "Hakbang {step} ng {total} · {label}",
+    "stepState": {
+      "current": "{label}, kasalukuyang ginagawa",
+      "done": "{label}, tapos na",
+      "todo": "{label}, hindi pa nasisimulan"
+    },
+    "stepsDone": {
+      "lyrics": "Nai-sync ang lyrics",
+      "video": "Nagawa ang video",
+      "youtube": "Na-post sa YouTube",
+      "audio": "Nakuha na ang audio",
+      "separated": "Nahiwalay na ang vocals"
+    },
+    "starting": "Sinisimulan na…"
   },
   "ready": {
     "archived": "Nai-archive na ang video na ito. Mag-request na gawin itong muli mula sa website.",
@@ -851,7 +931,9 @@
     "saved": "Nai-save sa Photos",
     "share": "I-share",
     "savedGallery": "Nai-save na sa iyong gallery",
-    "notReady": "Hindi pa handa ang video na ito. Makikita mo ito sa {tab} tab kapag tapos na."
+    "notReady": "Hindi pa handa ang video na ito. Makikita mo ito sa {tab} tab kapag tapos na.",
+    "giveToKj": "Ibigay ang link na ito sa iyong KJ.",
+    "heading": "Handa na ang iyong karaoke video"
   },
   "discover": {
     "describeLabel": "Ilarawan ang kanta",
@@ -968,7 +1050,6 @@
         "shortest": "Pinakamaikli muna",
         "fit": "Bagay sa boses ko"
       },
-      "apply": "I-apply",
       "chipGenre": "Genre",
       "chipMore": "Higit pa…",
       "chipSort": "I-sort",
@@ -983,16 +1064,18 @@
         "d2010s": "2010s",
         "d2020s": "2020s"
       },
-      "explicit": "Itago ang explicit"
+      "explicit": "Itago ang explicit",
+      "chipLabelValue": "{label}: {value}",
+      "chipLibrary": "Koleksyon: {value}",
+      "chipValueMore": "{value} +{count}",
+      "showSongs": "Ipakita ang mga kanta"
     },
     "hiddenToast": "Itinago mula sa iyong mga napili",
     "improveArtists": "Magdagdag ng mga artist at kantang gusto mo",
-    "improveTitle": "Pahusayin ang iyong mga napili",
     "libraryInfo": "Katalogo ng KaraFun / Karaoke Version",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Library ng venue",
     "loved": "Paborito",
-    "menuLoveIt": "I-save sa Aking mga kanta",
     "menuNotForMe": "Hindi para sa akin",
     "menuOpen": "Higit pang opsyon para sa {title}",
     "offlinePicks": "Offline: ipinapakita ang huli mong mga napili",
@@ -1000,7 +1083,6 @@
     "picksEmpty": "Walang mga napiling tumutugma sa mga filter na ito",
     "picksError": "Hindi mai-load ang iyong mga napili ngayon.",
     "picksLoading": "Inilo-load ang iyong mga napili…",
-    "picksNone": "Wala pang napili. Magdagdag ng mga artist at kantang gusto mo para magkaroon.",
     "picksOffline": "Offline ka, at walang kamakailang mga napiling naka-save sa teleponong ito.",
     "picksWarming": "Inihahanda ang iyong mga napili…",
     "quizCardBody": "Pumili ng ilang genre at artist na gusto mo.",
@@ -1036,12 +1118,39 @@
     "signInForPicksBody": "Sabihin sa amin kung ano ang gusto mo at pipili kami ng mga karaoke song na magugustuhan mong kantahin.",
     "libraryAny": "Kahit ano",
     "libraryCommunity": "Community",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Subukan muli",
     "signInForPicksAction": "Mag-sign in",
-    "menuSaved": "Nai-save na",
-    "menuAddToSetlist": "Idagdag sa setlist",
-    "menuMarkSung": "Markahan bilang nakanta na"
+    "signInCardAction": "Kunin ang mga napiling kanta para sa akin",
+    "signInCardBody": "Sabihin sa amin ang mga gusto mo at pipili kami ng mga kanta para sa iyo.",
+    "signInCardTitle": "Maghanap ng mga kantang magugustuhan mong kantahin",
+    "libraryBoth": "Community, KaraFun",
+    "linkCopied": "Nakopya ang link",
+    "menuOpenSong": "Buksan ang kanta",
+    "nextStep": {
+      "connect": {
+        "body": "Mas gaganda ang mga rekomendasyon sa iyo kapag alam namin ang mga pinakikinggan mo.",
+        "title": "Ikonekta ang iyong musika"
+      },
+      "session": {
+        "body": "Kumanta ng ilang kantang alam mo para sa mas tumpak na voice type.",
+        "title": "Tuklasin ang iyong boses"
+      },
+      "stale": {
+        "body": "Ikonekta ang Spotify sa ListenBrainz para pumasok ang mga bagong pinakikinggan.",
+        "title": "Huminto sa pag-update ang iyong listening history"
+      },
+      "voice": {
+        "body": "Kumuha ng maikling voice test para makita kung aling mga kanta ang bagay sa range mo.",
+        "title": "Maghanap ng mga kantang bagay sa boses mo"
+      }
+    },
+    "picksAllLibraries": "Ipakita ang lahat ng koleksyon",
+    "picksEmptyLibrary": "Mga kantang {library} lamang ang ipinapakita.",
+    "picksNoneBody": "Magdagdag ng mga artist at kantang gusto mo para magkaroon ng mga rekomendasyon.",
+    "picksNoneTitle": "Wala pang rekomendasyon",
+    "shareLink": "Ibahagi ang link",
+    "copyLink": "Kopyahin ang link",
+    "menuMake": "Gawin ito"
   },
   "review": {
     "discard": "I-discard ang aking mga edit",
@@ -1279,7 +1388,8 @@
     "skip": "Laktawan",
     "songSearchLabel": "Maghanap ng kanta",
     "songValue": "{title} · {artist}",
-    "suggestionsNone": "Walang mga mungkahi sa ngayon. Maghanap ng artist sa itaas, o laktawan ang hakbang na ito."
+    "suggestionsNone": "Walang mga mungkahi sa ngayon. Maghanap ng artist sa itaas, o laktawan ang hakbang na ito.",
+    "close": "Isara"
   },
   "connect": {
     "appleExport": "Walang subscription sa Apple Music? I-import na lang ang iyong play history",
@@ -1302,7 +1412,7 @@
         "title": "Last.fm"
       },
       "listenbrainz": {
-        "detail": "Pinapanatiling bago ang iyong mga napili habang nakikinig ka",
+        "detail": "Isang libreng serbisyo na nagtatala ng mga pinapatugtog mo, para laging bago ang iyong mga rekomendasyon",
         "title": "ListenBrainz"
       },
       "playlist": {
@@ -1314,7 +1424,7 @@
         "title": "I-screenshot ang iyong music app"
       },
       "spotifyExport": {
-        "detail": "Iyong buong listening history · tumatagal ng 5–30 araw sa Spotify",
+        "detail": "Lahat ng pinatugtog mo. Tumatagal nang 5–30 araw bago ito maipadala ng Spotify, kaya magsimula muna sa isang playlist ngayon at idagdag ito sa ibang pagkakataon.",
         "title": "Iyong Spotify history"
       }
     },
@@ -1358,10 +1468,6 @@
       "title": "I-import ang iyong history",
       "truncated": "Mukhang hindi kumpleto ang file na ito, kaya maaaring may kulang sa iyong history. Kung maaari, i-download itong muli mula sa email ng Spotify.",
       "waiting": "Naghihintay ng koneksyon"
-    },
-    "improve": {
-      "connect": "Ikonekta ang iyong musika",
-      "stale": "Ikonekta ang Spotify sa ListenBrainz para pumasok ang mga bagong pinapakinggan"
     },
     "intro": "Sabihin sa amin kung ano talaga ang pinapakinggan mo at mas gaganda pa ang iyong mga mapipiling kanta. Bawat isa rito ay nakadaragdag sa iba.",
     "lastfm": {
@@ -1500,7 +1606,15 @@
     "title": "Ikonekta ang iyong musika",
     "connected": "Konektado",
     "back": "Bumalik",
-    "alreadyImported": "Na-import mo na ang file na ito, kaya walang bagong naidagdag."
+    "alreadyImported": "Na-import mo na ang file na ito, kaya walang bagong naidagdag.",
+    "sections": {
+      "history": "Ang iyong buong history",
+      "quick": "Mabilis"
+    },
+    "actions": {
+      "add": "Idagdag",
+      "connect": "Ikonekta"
+    }
   },
   "permissions": {
     "microphone": "Ginagamit ng Nomad Karaoke ang mikropono upang sukatin ang iyong vocal range. Kung pipiliin mong i-record ang iyong sarili sa isang voice session, ia-upload ang recording at pananatilihing pribado (ikaw at ang team ng Nomad Karaoke lamang ang makakarinig nito), at maaari mo itong burahin anumang oras sa Me."
@@ -1538,7 +1652,7 @@
     "registerMiddle": "Katamtamang boses",
     "resultTitle": "Ang iyong range",
     "saveSignIn": "Mag-sign in para i-save ito sa iyong profile.",
-    "saved": "Nai-save na. Gagamitin ito ng Discover para maghanap ng mga kantang babagay sa iyong boses.",
+    "saved": "Nai-save sa iyong profile.",
     "selfBody": "Piliin ang pinakamalapit. Maaari kang mag-mic test anumang oras para sa mas eksaktong tugma.",
     "selfTitle": "Ano ang uri ng iyong boses?",
     "singHint": "Opsyonal. Kahit anong kantang alam mo ay makakatulong mahanap ang iyong komportableng gitna.",
@@ -1574,11 +1688,14 @@
     "highFalsettoNo": "Hindi",
     "highFalsettoSkip": "Laktawan",
     "highFalsettoUnsure": "Hindi sigurado",
-    "highFalsettoYes": "Oo"
+    "highFalsettoYes": "Oo",
+    "cantSing": "Hindi makakanta ngayon",
+    "levelLabel": "Lebel ng mikropono",
+    "probablyShort": "Malamang na {type}",
+    "seeSongs": "Tingnan ang mga kantang bagay sa iyo"
   },
   "fit": {
     "fits": "Bagay sa boses mo",
-    "improveVoice": "Maghanap ng mga kantang bagay sa boses mo",
     "keysDown": "{n, plural, one {Subukan nang # key pababa} other {Subukan nang # keys pababa}}",
     "keysUp": "{n, plural, one {Subukan nang # key pataas} other {Subukan nang # keys pataas}}",
     "octaveDown": "Bagay nang isang octave pababa",
@@ -1701,7 +1818,11 @@
       "keys": "Keyboard na nagpapakita ng nota na kinakanta mo",
       "recording": "Nagre-record",
       "ribbon": "Ipakita ang mga nota ko",
-      "stopEarly": "Ihinto nang maaga"
+      "stopEarly": "Ihinto nang maaga",
+      "stopBody": "Kasama pa rin sa bilang ang nakanta mo hanggang ngayon. Kasunod nito, sasabihin mo kung ano ang naging pakiramdam mo sa kanta.",
+      "stopCancel": "Ituloy ang pagkanta",
+      "stopTitle": "Itigil ang kantang ito?",
+      "stopConfirm": "Itigil"
     },
     "progress": "Kanta {n}",
     "quiz": {
@@ -1737,7 +1858,6 @@
         "too_low": "Masyadong mababa"
       },
       "prefill": "Ang pinakamataas mong napatagal na nota ay {high}, pinakamababa {low}",
-      "required": "Kailangan ang unang dalawa. Pwede mong laktawan ang iba.",
       "sing": {
         "q": "Kakantahin mo ba ito sa karaoke?",
         "yes_other_key": "Oo, pero sa ibang key",
@@ -1771,7 +1891,10 @@
         "q": "Mas okay kaya kung…?",
         "warmer": "Mas nakapag-warm up ka pa"
       },
-      "next": "Susunod"
+      "next": "Susunod",
+      "more": "Magdagdag ng higit pang detalye",
+      "moreHint": "Opsyonal. Nakakatulong ito para makapili kami ng mas magagandang kanta para sa iyo.",
+      "needBoth": "Sagutin ang parehong tanong para magpatuloy."
     },
     "reason": {
       "comfortable_start": "Madaling kanta bilang pampasimula",
@@ -1792,7 +1915,7 @@
       "keys": "Keyboard na nagpapakita ng range mo at ang komportable nitong gitna",
       "loved": "Mga kantang nagustuhan mo",
       "more": "Magpatuloy pa",
-      "partial": "Mula sa maikling session, kaya paunang pagtatantiya pa lang ito.",
+      "partial": "Hindi pa kami sigurado, kaya ituring muna ito bilang paunang tantya.",
       "probably": "Malamang na {type}, pero kailangan pa namin ng mas maraming kanta para makasiguro",
       "range": "{range}, komportable sa {comfort}",
       "saved": "Nai-save sa iyong music profile.",
@@ -1804,7 +1927,9 @@
       "comfortMeasured": "Sinukat mula sa mga kantang naging komportable ka",
       "falsetto": "Falsetto hanggang {note}",
       "adopt": "Gamitin ito bilang boses ko",
-      "adoptFailed": "Hindi mai-save bilang boses mo. Pakisuri ang iyong koneksyon at subukang muli."
+      "adoptFailed": "Hindi mai-save bilang boses mo. Pakisuri ang iyong koneksyon at subukang muli.",
+      "basedOn": "{n, plural, one {Batay sa # kanta} other {Batay sa # kanta}}. Maaari pa itong magbago kapag nagdagdag ng kanta.",
+      "noEvidence": "Hindi pa namin matukoy ang voice type mo. Kumanta muna ng ilang kantang kabisado mo."
     },
     "setup": {
       "bit_warm": "Medyo warm na",
@@ -1912,11 +2037,12 @@
       "cap": "Maaari kang humiling ulit sa {date}",
       "failed": "Hindi makapaghiling sa ngayon. Subukan ulit pagkalipas ng isang minuto.",
       "nothingToAdd": "Nasa amin na ang mga paborito mong kanta. Subukan ulit kapag nakapakinig ka na ng mas marami pang musika.",
-      "paused": "Medyo abala sa ngayon, subukan ulit bukas",
+      "paused": "Naihanda na namin ang pinakamaraming kanta na kaya namin para sa buwang ito. Maaari kang mag-request ulit sa {date}.",
       "preparing": "{total, plural, one {Inihahanda ang # sa iyong mga kanta…} other {Inihahanda ang # sa iyong mga kanta…}}",
       "ready": "{ready, plural, one {Handa na ang # sa iyong mga kanta — tuklasin ang iyong boses} other {Handa na ang # sa iyong mga kanta — tuklasin ang iyong boses}}",
       "request": "Ihanda ang aking mga kanta",
-      "title": "Suriin ang aking musika"
+      "title": "Suriin ang aking musika",
+      "pausedNoDate": "Naihanda na namin ang pinakamaraming kanta na kaya namin para sa buwang ito. Maaari kang mag-request ulit sa susunod na buwan."
     }
   },
   "me": {
@@ -1944,14 +2070,12 @@
     "setlists": {
       "add": "Magdagdag ng mga kanta",
       "addNew": "Gumawa at magdagdag",
-      "addNewPlaceholder": "Pangalan ng bagong setlist",
       "addToTitle": "Idagdag sa setlist",
       "addTyped": "Idagdag ang \"{query}\" bilang bagong kanta",
       "count": "{count, plural, =0 {Walang kanta} one {# kanta} other {# na kanta}}",
       "deleteBody": "Mabubura ang {name}. Hindi na ito maibabalik.",
       "deleteTitle": "Burahin ang setlist na ito?",
       "detailTitle": "Setlist",
-      "editOrder": "I-edit ang pagkakasunod-sunod",
       "empty": "Wala pang mga setlist. Gumawa ng isa para planuhin ang mga kanta mo para sa isang gabi.",
       "full": "Puno na ang setlist na iyan (500 kanta).",
       "itemsEmpty": "Wala pang kanta. Magdagdag ng ilan.",
@@ -1960,7 +2084,6 @@
       "new": "Bagong setlist",
       "newTitle": "Bagong setlist",
       "notFound": "Wala na rito ang setlist na ito.",
-      "number": "{number}",
       "rename": "Palitan ang pangalan",
       "renameTitle": "Palitan ang pangalan ng setlist",
       "saveOrder": "I-save ang pagkakasunod-sunod",
@@ -1973,14 +2096,16 @@
       "delete": "Burahin",
       "done": "Tapos na",
       "down": "Ilipat pababa ang {song}",
-      "make": "Gawin ito",
       "nameSave": "I-save",
-      "remove": "Alisin",
       "searchLabel": "Maghanap ng kanta",
       "searchPlaceholder": "Maghanap ng mga kanta",
       "songValue": "{title} ni {artist}",
-      "sung": "Markahan bilang nakanta na",
-      "up": "Ilipat pataas ang {song}"
+      "up": "Ilipat pataas ang {song}",
+      "deleteSetlist": "I-delete ang setlist",
+      "menuLabel": "Palitan ang pangalan o i-delete ang setlist na ito",
+      "position": "{number}. {song}",
+      "removeFrom": "Alisin sa setlist",
+      "edit": "I-edit"
     },
     "allSongs": "Lahat ng iyong kanta",
     "home": {
@@ -2013,7 +2138,15 @@
       "profileTitle": "Iyong profile sa musika",
       "voiceHint": "Maghanap ng mga kantang bagay sa boses mo",
       "voiceRange": "Range {range}",
-      "known": "{count, plural, one {# kanta ang alam} other {# kanta ang alam}}"
+      "known": "{count, plural, one {# kanta ang alam} other {# kanta ang alam}}",
+      "mostSungValue": "{song} ({count}×)",
+      "profilePrompt": "Kumpletuhin ang iyong profile para makakuha ng mga babagay na kanta para sa iyo",
+      "statNights": "{count, plural, one {gabi} other {gabi}}",
+      "statPerformances": "{count, plural, one {pagkanta} other {pagkanta}}",
+      "statSongs": "{count, plural, one {kanta} other {kanta}}",
+      "statVenues": "{count, plural, one {venue} other {venue}}",
+      "topArtistLabel": "Nangungunang artist",
+      "mostSungLabel": "Pinakamadalas kantahin"
     },
     "songs": {
       "addPast": "Magdagdag ng mga kantang nakanta ko na",
@@ -2043,13 +2176,19 @@
       "timesSung": "{count}×",
       "vibeLabel": "Vibe",
       "crowdPleaser": "Paborito ng marami",
-      "feelLabel": "Iyong rating",
+      "feelLabel": "Kumusta ang kanta mo",
       "loadError": "Hindi ma-load ang iyong mga kanta.",
       "moodLabel": "Mood",
       "saved": "Nai-save na",
       "searchPlaceholder": "Kanta o artist",
       "sortLabel": "I-sort",
-      "timesSungLabel": "{count, plural, one {# beses kinanta} other {# beses kinanta}}"
+      "timesSungLabel": "{count, plural, one {# beses kinanta} other {# beses kinanta}}",
+      "filtersCount": "Mga Filter ({count})",
+      "showSongs": "{count, plural, =0 {Walang tumutugmang kanta} one {Ipakita ang # kanta} other {Ipakita ang # na kanta}}",
+      "sortChip": "I-sort: {value}",
+      "clearFilters": "I-clear",
+      "filters": "Mga Filter",
+      "menuOpen": "Higit pang opsyon para sa {title}"
     },
     "getMade": {
       "boardVotes": "{count, plural, one {# boto sa board} other {# boto sa board}}",
@@ -2093,6 +2232,14 @@
       "unmatched": "{count, plural, one {# pang kanta ang hindi maitugma} other {# pang kanta ang hindi maitugma}}",
       "songValue": "{title} · {artist}",
       "rateLimited": "Masyadong marami nang sabay-sabay. Subukan muli pagkalipas ng ilang minuto."
+    },
+    "toast": {
+      "addedTo": "Naidagdag sa {name}",
+      "removed": "Naalis na",
+      "removedFrom": "Naalis sa {name}",
+      "unsaved": "Hindi na naka-save",
+      "saved": "Nai-save na",
+      "undo": "I-undo"
     }
   },
   "push": {
@@ -2115,9 +2262,7 @@
   },
   "settings": {
     "account": {
-      "notifications": "Mga Notipikasyon",
-      "row": "Account at mga notipikasyon",
-      "title": "Account at mga notipikasyon"
+      "notifications": "Mga Notipikasyon"
     },
     "notifications": {
       "askBody": "I-on ang mga notipikasyon para malaman kung handa na o kailangan ka ng iyong video.",
@@ -2130,7 +2275,7 @@
       },
       "problems": {
         "hint": "Kapag may naging problema sa video.",
-        "label": "Mga problema"
+        "label": "Mga problema sa video"
       },
       "ready": {
         "hint": "Kapag handa nang panoorin ang iyong karaoke video.",
@@ -2142,8 +2287,23 @@
       },
       "title": "Mga Notipikasyon",
       "openSettings": "Buksan ang Mga Setting",
-      "loadFailed": "Hindi ma-load ang iyong mga setting ng notification. Pakisuri ang iyong koneksyon at subukan ulit."
-    }
+      "loadFailed": "Hindi ma-load ang iyong mga setting ng notification. Pakisuri ang iyong koneksyon at subukan ulit.",
+      "groups": {
+        "nights": "Nomad nights",
+        "videos": "Iyong mga video"
+      }
+    },
+    "groups": {
+      "app": "App",
+      "help": "Tulong at legal",
+      "account": "Account"
+    },
+    "help": "Tulong",
+    "helpHint": "Mag-email sa {email}",
+    "languageHint": "Sumusunod sa wika ng iyong telepono",
+    "version": "Bersyon {version}",
+    "email": "Email",
+    "title": "Mga Setting"
   },
   "deleteAccount": {
     "appleFailed": "Hindi makumpirma sa Apple. Pakisubukang muli.",
@@ -2180,6 +2340,9 @@
     "retryPartWay": "May nagkaproblema habang pinoproseso ito. Pakisubukang muli — magpapatuloy ang pagbura kung saan ito natigil.",
     "row": "I-delete ang account",
     "signedOutBody": "Naka-sign out ka na. Kung kabubura mo lang ng iyong account, tuluyan na itong nabura. Kung hindi naman, mag-sign in at subukang muli.",
-    "title": "I-delete ang iyong account"
+    "title": "I-delete ang iyong account",
+    "askBody": "Hindi na ito mababawi.",
+    "askBodyCredits": "{count, plural, one {Mawawala ang # credit mo. Hindi na ito mababawi.} other {Mawawala ang # credits mo. Hindi na ito mababawi.}}",
+    "askTitle": "I-delete ang iyong account?"
   }
 }

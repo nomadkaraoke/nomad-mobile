@@ -2,7 +2,6 @@
   "account": {
     "signIn": "Iniciar sesión",
     "signOut": "Cerrar sesión",
-    "signedInAs": "Sesión iniciada como {email}",
     "language": "Idioma",
     "credits": "{credits, plural, one {# crédito} other {# créditos}}",
     "title": "Perfil",
@@ -58,21 +57,30 @@
     "artistsRemoveA11y": "Eliminar {artist}",
     "artistsRemoveGlyph": "×",
     "artistsSeeAll": "{count, plural, one {Ver todos (#)} other {Ver todos (#)}}",
-    "artistsSearch": "Buscar un artista"
+    "artistsSearch": "Buscar un artista",
+    "signedOutHistory": "Un historial de lo que has cantado y cómo te fue.",
+    "signedOutPicks": "Selecciones de canciones que se adaptan a tu gusto y a tu voz.",
+    "signedOutSetlists": "Listas de canciones listas para tu próxima salida.",
+    "signedOutTitle": "Guarda cada canción que cantes"
   },
   "common": {
     "error": "Algo salió mal.",
     "retry": "Intentar de nuevo",
     "loading": "Cargando…",
     "cancel": "Cancelar",
-    "continue": "Continuar"
+    "continue": "Continuar",
+    "dismiss": "Descartar"
   },
   "find": {
     "karaokeVersions": "{count, plural, =0 {Aún no hay versiones de karaoke} one {# versión de karaoke} other {# versiones de karaoke}}",
     "makeAnySong": "¿No la encuentras? Crea cualquier canción",
-    "noResults": "No se encontraron canciones para “{query}”.",
+    "noResults": "No se encontraron canciones para “{query}”",
     "popularHeading": "Populares para karaoke",
-    "searchPlaceholder": "Buscar canciones o artistas"
+    "searchPlaceholder": "Buscar canciones o artistas",
+    "clearSearch": "Borrar búsqueda",
+    "describeIt": "Descríbela",
+    "noResultsLibrary": "Solo se buscó en canciones de {library}.",
+    "searchAllLibraries": "Buscar en todas las bibliotecas"
   },
   "signIn": {
     "codeHelp": "Enviamos un código de 6 dígitos a {email}.",
@@ -105,15 +113,26 @@
     "tooManyCodes": "Se solicitaron demasiados códigos. Inténtalo de nuevo en un momento.",
     "resend": "Enviar un código nuevo",
     "sheetTitleGeneric": "Iniciar sesión en Nomad Karaoke",
-    "or": "o"
+    "or": "o",
+    "appleRelayToast": "Ocultaste tu correo electrónico con Apple, por lo que esta es una cuenta nueva. No está vinculada a una cuenta existente de nomadkaraoke.com.",
+    "reason": {
+      "creditsBody": "Misma cuenta y créditos que en nomadkaraoke.com.",
+      "genericBody": "Misma cuenta que en nomadkaraoke.com.",
+      "makeTitle": "Inicia sesión para crear videos de karaoke",
+      "meBody": "Tu historial, listas de canciones y voz, en cualquier dispositivo.",
+      "meTitle": "Inicia sesión para guardar tus canciones",
+      "picksBody": "Recordaremos lo que te gusta y lo que has cantado.",
+      "tonightBody": "Pide canciones y entérate de cuándo te toque el turno. Cada canción que cantes quedará guardada para ti.",
+      "tonightTitle": "Inicia sesión para unirte esta noche",
+      "creditsTitle": "Inicia sesión para comprar créditos",
+      "picksTitle": "Inicia sesión para obtener tus selecciones"
+    },
+    "close": "Cerrar"
   },
   "song": {
     "artistLabel": "Artista",
     "titleLabel": "Título de la canción",
-    "hasKaraoke": "Existen versiones de karaoke",
     "makeIt": "Crear · 1 crédito",
-    "noKaraoke": "No se encontró ninguna versión de karaoke",
-    "hasKaraokeHint": "Aun así puedes crear el tuyo propio a partir del audio que elijas.",
     "noKaraokeHint": "Crea tu propio video de karaoke con esta canción, listo para cantar y compartir.",
     "offlineMissing": "Estás sin conexión y esta canción no está en la lista de canciones guardada en este teléfono.",
     "offlineNote": "Sin conexión · de la lista de canciones guardada en este teléfono",
@@ -126,8 +145,6 @@
       "nomadNight": "Noche Nomad",
       "otherVenue": "Otro bar",
       "pageTitle": "Historial de la canción",
-      "removeBody": "Ya no contará como cantada.",
-      "removeTitle": "¿Eliminar este registro?",
       "times": "×{count}",
       "title": "Tu historial",
       "edit": "Editar",
@@ -139,16 +156,51 @@
     "markSung": "Marcar como cantada",
     "crowd": {
       "bucket": {
-        "alto": "El {share, number, percent} de las contraltos consideró cómodo el tono",
-        "baritone": "El {share, number, percent} de los barítonos consideró cómodo el tono",
-        "bass": "El {share, number, percent} de los bajos consideró cómodo el tono",
-        "mezzo": "El {share, number, percent} de las mezzosopranos consideró cómodo el tono",
-        "soprano": "El {share, number, percent} de las sopranos consideró cómodo el tono",
-        "tenor": "El {share, number, percent} de los tenores consideró cómodo el tono"
+        "alto": {
+          "few": "A pocas contraltos les resultó cómodo el tono",
+          "half": "Aproximadamente a la mitad de las contraltos les resultó cómodo el tono",
+          "most": "A la mayoría de las contraltos les resultó cómodo el tono"
+        },
+        "baritone": {
+          "few": "A pocos barítonos les resultó cómodo el tono",
+          "half": "Aproximadamente a la mitad de los barítonos les resultó cómodo el tono",
+          "most": "A la mayoría de los barítonos les resultó cómodo el tono"
+        },
+        "bass": {
+          "few": "A pocos bajos les resultó cómodo el tono",
+          "half": "Aproximadamente a la mitad de los bajos les resultó cómodo el tono",
+          "most": "A la mayoría de los bajos les resultó cómodo el tono"
+        },
+        "mezzo": {
+          "few": "A pocas mezzosopranos les resultó cómodo el tono",
+          "half": "Aproximadamente a la mitad de las mezzosopranos les resultó cómodo el tono",
+          "most": "A la mayoría de las mezzosopranos les resultó cómodo el tono"
+        },
+        "soprano": {
+          "few": "A pocas sopranos les resultó cómodo el tono",
+          "half": "Aproximadamente a la mitad de las sopranos les resultó cómodo el tono",
+          "most": "A la mayoría de las sopranos les resultó cómodo el tono"
+        },
+        "tenor": {
+          "few": "A pocos tenores les resultó cómodo el tono",
+          "half": "Aproximadamente a la mitad de los tenores les resultó cómodo el tono",
+          "most": "A la mayoría de los tenores les resultó cómodo el tono"
+        }
       },
       "mostlyHigh": "La mayoría de los cantantes lo consideró un poco alto",
-      "overall": "{comfortable, number} de {singers, plural, one {# cantante consideró} other {# cantantes consideraron}} cómodo el tono"
-    }
+      "overall": {
+        "few": "A pocos cantantes les resultó cómodo el tono",
+        "half": "Aproximadamente a la mitad de los cantantes les resultó cómodo el tono",
+        "most": "A la mayoría de los cantantes les resultó cómodo el tono"
+      }
+    },
+    "makeOwnHint": "También puedes crear tu propio video de karaoke de esta canción.",
+    "playBest": "Reproducir la mejor versión",
+    "sungShort": "Cantada",
+    "noVersion": "Aún no hay versión de karaoke",
+    "saveShort": "Guardar",
+    "setlistShort": "Setlist",
+    "share": "Compartir"
   },
   "tabs": {
     "discover": "Descubrir",
@@ -239,7 +291,9 @@
     "release": "Lanzamiento:",
     "titleMatch": "Coincidencia de título",
     "youtubeFallbackHint": "¿Encontraste la canción en YouTube? Pega el enlace y haremos el video de karaoke con eso.",
-    "categoryCount": "{label} ({count})"
+    "categoryCount": "{label} ({count})",
+    "pickDetails": "Detalles",
+    "pickDetailsHide": "Ocultar detalles"
   },
   "makeTab": {
     "emptyTitle": "Aún no has creado nada",
@@ -249,7 +303,10 @@
     "loadFailed": "No se pudieron cargar tus canciones.",
     "findSong": "Buscar una canción",
     "refreshFailed": "No se pudo actualizar. Desliza hacia abajo para intentarlo de nuevo.",
-    "loading": "Cargando tus canciones…"
+    "loading": "Cargando tus canciones…",
+    "signedOutBody": "Elige una canción y creamos el video, con las letras en pantalla y sin la voz principal.",
+    "signedOutFree": "El primero es gratis.",
+    "signedOutTitle": "Convierte cualquier canción en un video de karaoke"
   },
   "tonight": {
     "title": "Esta noche",
@@ -305,7 +362,7 @@
       "namePlaceholder": "Tu nombre de pila",
       "nameTitle": "¿Cómo debería llamarte el anfitrión?",
       "notStarted": "La noche de hoy aún no ha comenzado. Inténtalo de nuevo cuando el anfitrión abra las peticiones.",
-      "signIn": "Inicia sesión para unirte a la noche de hoy.",
+      "signIn": "Inicia sesión para unirte esta noche.",
       "switchBody": "Ya estás en otra noche. ¿Quieres salir de ella y unirte a esta?",
       "switchConfirm": "Cambiar a esta noche",
       "switchKeep": "Quedarme donde estoy",
@@ -793,7 +850,11 @@
     },
     "store": {
       "awaitingApproval": "Esperando aprobación. Tus créditos aparecerán una vez que se apruebe la compra."
-    }
+    },
+    "eachSave": "{price} cada uno · Ahorra un {percent}%",
+    "needForSong": "Necesitas {needed, plural, one {# crédito} other {# créditos}} para crear {title}",
+    "needGeneric": "Necesitas {needed, plural, one {# crédito} other {# créditos}} para crear un video",
+    "negativeBalance": "Tu saldo es de {balance} porque se reembolsó una compra después de haber usado sus créditos. Compra {needed} o más créditos para crear un nuevo video."
   },
   "duration": {
     "body": "Esta pista dura {duration}, por lo que cuesta {total, plural, one {# crédito} other {# créditos}} en total ({extra} más).",
@@ -834,7 +895,26 @@
     "keepTrying": "Seguir intentando",
     "stalledBody": "Es posible que la fuente de esta pista esté desconectada en este momento. Suele restablecerse pronto: podemos seguir intentándolo hasta por una hora, o puedes elegir un audio diferente en el sitio web.",
     "stalledBodyExtended": "Seguimos intentándolo, pero la fuente de esta pista sigue desconectada. Puedes volver a intentarlo o elegir un audio diferente en el sitio web.",
-    "stalledTitle": "Todavía estamos intentando conectar con la fuente de audio"
+    "stalledTitle": "Todavía estamos intentando conectar con la fuente de audio",
+    "canClose": "Puedes cerrar la app. Te avisaremos cuando esté listo.",
+    "canCloseNoPush": "Puedes cerrar la app. Vuelve a consultar aquí para ver cuándo está listo.",
+    "loading": "Cargando esta canción…",
+    "makingTitle": "Creando tu video",
+    "mayAskLyrics": "Es posible que te pidamos revisar las letras antes de terminar.",
+    "stepOf": "Paso {step} de {total} · {label}",
+    "stepState": {
+      "current": "{label}, en progreso",
+      "done": "{label}, listo",
+      "todo": "{label}, no iniciado"
+    },
+    "stepsDone": {
+      "lyrics": "Letras sincronizadas",
+      "video": "Video creado",
+      "youtube": "Publicado en YouTube",
+      "audio": "Audio obtenido",
+      "separated": "Voz separada"
+    },
+    "starting": "Iniciando…"
   },
   "ready": {
     "archived": "Este video ha sido archivado. Solicita que se vuelva a generar desde el sitio web.",
@@ -851,7 +931,9 @@
     "saved": "Guardado en Fotos",
     "share": "Compartir",
     "savedGallery": "Guardado en tu galería",
-    "notReady": "Este video aún no está listo. Lo encontrarás en la pestaña {tab} cuando esté terminado."
+    "notReady": "Este video aún no está listo. Lo encontrarás en la pestaña {tab} cuando esté terminado.",
+    "giveToKj": "Pásale este enlace a tu KJ.",
+    "heading": "Tu video de karaoke está listo"
   },
   "discover": {
     "describeLabel": "Describe la canción",
@@ -968,7 +1050,6 @@
         "shortest": "Más cortas primero",
         "fit": "Se adapta a mi voz"
       },
-      "apply": "Aplicar",
       "chipGenre": "Género",
       "chipMore": "Más…",
       "chipSort": "Ordenar",
@@ -983,16 +1064,18 @@
         "d2010s": "2010s",
         "d2020s": "2020s"
       },
-      "explicit": "Ocultar explícitas"
+      "explicit": "Ocultar explícitas",
+      "chipLabelValue": "{label}: {value}",
+      "chipLibrary": "Biblioteca: {value}",
+      "chipValueMore": "{value} +{count}",
+      "showSongs": "Mostrar canciones"
     },
     "hiddenToast": "Ocultado de tus selecciones",
     "improveArtists": "Añade artistas y canciones que te encantan",
-    "improveTitle": "Mejora tus selecciones",
     "libraryInfo": "Catálogo de KaraFun / Karaoke Version",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Biblioteca del local",
     "loved": "Me encanta",
-    "menuLoveIt": "Guardar en Mis canciones",
     "menuNotForMe": "No es para mí",
     "menuOpen": "Más opciones para {title}",
     "offlinePicks": "Sin conexión: mostrando tus últimas selecciones",
@@ -1000,7 +1083,6 @@
     "picksEmpty": "Ninguna selección coincide con estos filtros",
     "picksError": "No se pudieron cargar tus selecciones en este momento.",
     "picksLoading": "Cargando tus selecciones…",
-    "picksNone": "Aún no hay selecciones. Añade artistas y canciones que te encanten para obtener algunas.",
     "picksOffline": "Estás sin conexión y no hay selecciones recientes guardadas en este teléfono.",
     "picksWarming": "Preparando tus selecciones…",
     "quizCardBody": "Elige algunos géneros y artistas que te encanten.",
@@ -1036,12 +1118,39 @@
     "signInForPicksBody": "Cuéntanos qué te gusta y elegiremos canciones de karaoke que te encantará cantar.",
     "libraryAny": "Cualquiera",
     "libraryCommunity": "Comunidad",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Intentar de nuevo",
     "signInForPicksAction": "Iniciar sesión",
-    "menuSaved": "Guardado",
-    "menuAddToSetlist": "Añadir a la lista",
-    "menuMarkSung": "Marcar como cantada"
+    "signInCardAction": "Ver mis sugerencias",
+    "signInCardBody": "Dinos qué te gusta y elegiremos canciones para ti.",
+    "signInCardTitle": "Encuentra canciones que te encantará cantar",
+    "libraryBoth": "Community, KaraFun",
+    "linkCopied": "Enlace copiado",
+    "menuOpenSong": "Abrir canción",
+    "nextStep": {
+      "connect": {
+        "body": "Tus selecciones mejoran cuando sabemos qué escuchas.",
+        "title": "Conecta tu música"
+      },
+      "session": {
+        "body": "Canta algunas canciones que conozcas para determinar tu tipo de voz con mayor precisión.",
+        "title": "Encuentra tu voz"
+      },
+      "stale": {
+        "body": "Conecta Spotify a ListenBrainz para que lleguen las nuevas reproducciones.",
+        "title": "Tu historial de reproducción ha dejado de actualizarse"
+      },
+      "voice": {
+        "body": "Haz una breve prueba de voz para ver qué canciones se adaptan a tu rango.",
+        "title": "Encuentra canciones que se adapten a tu voz"
+      }
+    },
+    "picksAllLibraries": "Mostrar todas las bibliotecas",
+    "picksEmptyLibrary": "Solo se muestran canciones de {library}.",
+    "picksNoneBody": "Añade artistas y canciones que te encanten para obtener recomendaciones.",
+    "picksNoneTitle": "Aún no hay selecciones",
+    "shareLink": "Compartir enlace",
+    "copyLink": "Copiar enlace",
+    "menuMake": "Crear"
   },
   "review": {
     "discard": "Descartar mis ediciones",
@@ -1279,7 +1388,8 @@
     "skip": "Omitir",
     "songSearchLabel": "Buscar una canción",
     "songValue": "{title} · {artist}",
-    "suggestionsNone": "No hay sugerencias en este momento. Busca un artista arriba o salta este paso."
+    "suggestionsNone": "No hay sugerencias en este momento. Busca un artista arriba o salta este paso.",
+    "close": "Cerrar"
   },
   "connect": {
     "appleExport": "¿No tienes suscripción a Apple Music? Importa tu historial de reproducción",
@@ -1302,7 +1412,7 @@
         "title": "Last.fm"
       },
       "listenbrainz": {
-        "detail": "Mantiene tus selecciones al día mientras escuchas",
+        "detail": "Un servicio gratuito que registra lo que escuchas para que tus selecciones siempre estén al día",
         "title": "ListenBrainz"
       },
       "playlist": {
@@ -1314,7 +1424,7 @@
         "title": "Haz una captura de tu app de música"
       },
       "spotifyExport": {
-        "detail": "Todo tu historial de reproducción · Spotify tarda entre 5 y 30 días",
+        "detail": "Todo lo que has reproducido. Spotify tarda de 5 a 30 días en enviarlo, así que empieza hoy con una lista de reproducción y añade esto más tarde.",
         "title": "Tu historial de Spotify"
       }
     },
@@ -1358,10 +1468,6 @@
       "title": "Importa tu historial",
       "truncated": "Este archivo parece incompleto, por lo que podría faltar parte de tu historial. Si puedes, descárgalo de nuevo desde el correo de Spotify.",
       "waiting": "Esperando conexión"
-    },
-    "improve": {
-      "connect": "Conecta tu música",
-      "stale": "Conecta Spotify a ListenBrainz para que lleguen nuevas reproducciones"
     },
     "intro": "Cuéntanos qué escuchas realmente y tus selecciones mejorarán mucho. Cada opción se suma a las demás.",
     "lastfm": {
@@ -1500,7 +1606,15 @@
     "title": "Conecta tu música",
     "connected": "Conectado",
     "back": "Atrás",
-    "alreadyImported": "Ya has importado este archivo, por lo que no había nada nuevo que añadir."
+    "alreadyImported": "Ya has importado este archivo, por lo que no había nada nuevo que añadir.",
+    "sections": {
+      "history": "Tu historial completo",
+      "quick": "Rápido"
+    },
+    "actions": {
+      "add": "Añadir",
+      "connect": "Conectar"
+    }
   },
   "permissions": {
     "microphone": "Nomad Karaoke utiliza el micrófono para medir tu rango vocal. Si decides grabarte en una sesión de voz, la grabación se sube y se guarda de forma privada (solo tú y el equipo de Nomad Karaoke pueden escucharla), y puedes eliminarla en cualquier momento en Yo."
@@ -1538,7 +1652,7 @@
     "registerMiddle": "Voz media",
     "resultTitle": "Tu rango",
     "saveSignIn": "Inicia sesión para guardarlo en tu perfil.",
-    "saved": "Guardado. Descubrir lo usará para encontrar canciones que se adapten a tu voz.",
+    "saved": "Guardado en tu perfil.",
     "selfBody": "Elige la opción más cercana. Puedes hacer la prueba de micrófono en cualquier momento para mayor precisión.",
     "selfTitle": "¿Cuál es tu tipo de voz?",
     "singHint": "Opcional. Cualquier canción que conozcas ayuda a encontrar tu registro medio más cómodo.",
@@ -1574,11 +1688,14 @@
     "highFalsettoNo": "No",
     "highFalsettoSkip": "Omitir",
     "highFalsettoUnsure": "No estoy seguro",
-    "highFalsettoYes": "Sí"
+    "highFalsettoYes": "Sí",
+    "cantSing": "No puedo cantar ahora",
+    "levelLabel": "Nivel del micrófono",
+    "probablyShort": "Probablemente {type}",
+    "seeSongs": "Ver canciones que se adaptan a ti"
   },
   "fit": {
     "fits": "Se adapta a tu voz",
-    "improveVoice": "Encuentra canciones que se adapten a tu voz",
     "keysDown": "{n, plural, one {Pruébala # semitono abajo} other {Pruébala # semitonos abajo}}",
     "keysUp": "{n, plural, one {Pruébala # semitono arriba} other {Pruébala # semitonos arriba}}",
     "octaveDown": "Se adapta una octava abajo",
@@ -1701,7 +1818,11 @@
       "keys": "Teclado que muestra la nota que estás cantando",
       "recording": "Grabando",
       "ribbon": "Mostrar mis notas",
-      "stopEarly": "Parar antes"
+      "stopEarly": "Parar antes",
+      "stopBody": "Lo que has cantado hasta ahora sigue contando. Luego dirás qué tal te sentiste.",
+      "stopCancel": "Seguir cantando",
+      "stopTitle": "¿Detener esta canción?",
+      "stopConfirm": "Detener"
     },
     "progress": "Canción {n}",
     "quiz": {
@@ -1737,7 +1858,6 @@
         "too_low": "Demasiado baja"
       },
       "prefill": "Tu nota sostenida más alta fue {high}, la más baja {low}",
-      "required": "Las dos primeras son obligatorias. Salta el resto si quieres.",
       "sing": {
         "q": "¿La cantarías en el karaoke?",
         "yes_other_key": "Sí, en otro tono",
@@ -1771,7 +1891,10 @@
         "q": "¿Funcionaría si…?",
         "warmer": "Hubieras calentado más"
       },
-      "next": "Siguiente"
+      "next": "Siguiente",
+      "more": "Añadir más detalles",
+      "moreHint": "Opcional. Nos ayuda a elegir mejores canciones para ti.",
+      "needBoth": "Responde a ambas preguntas para continuar."
     },
     "reason": {
       "comfortable_start": "Una fácil para empezar",
@@ -1792,7 +1915,7 @@
       "keys": "Teclado que muestra tu rango y su zona media cómoda",
       "loved": "Canciones que te encantaron",
       "more": "Seguir",
-      "partial": "Es de una sesión corta, así que tómalo como una primera estimación.",
+      "partial": "Aún no estamos seguros, así que tómalo como una primera estimación.",
       "probably": "Probablemente {type}, pero necesitamos más canciones para tener la certeza",
       "range": "{range}, cómoda {comfort}",
       "saved": "Guardado en tu perfil musical.",
@@ -1804,7 +1927,9 @@
       "comfortMeasured": "Medido a partir de las canciones que te resultaron cómodas",
       "falsetto": "Falsete hasta {note}",
       "adopt": "Usar esto como mi voz",
-      "adoptFailed": "No se pudo guardar como tu voz. Comprueba tu conexión e inténtalo de nuevo."
+      "adoptFailed": "No se pudo guardar como tu voz. Comprueba tu conexión e inténtalo de nuevo.",
+      "basedOn": "{n, plural, one {Basado en # canción} other {Basado en # canciones}}. Más canciones pueden cambiar esto.",
+      "noEvidence": "Aún no podemos determinar tu tipo de voz. Canta algunas canciones que conozcas bien."
     },
     "setup": {
       "bit_warm": "Algo calentada",
@@ -1912,11 +2037,12 @@
       "cap": "Puedes volver a pedirlo el {date}",
       "failed": "No pudimos procesar tu solicitud ahora mismo. Inténtalo de nuevo en un minuto.",
       "nothingToAdd": "Ya tenemos tus canciones más escuchadas. Vuelve a intentarlo después de escuchar más música.",
-      "paused": "El servicio está ocupado en este momento, vuelve a intentarlo mañana",
+      "paused": "Hemos preparado todas las canciones posibles para este mes. Puedes volver a pedir el {date}.",
       "preparing": "{total, plural, one {Preparando # de tus canciones…} other {Preparando # de tus canciones…}}",
       "ready": "{ready, plural, one {# de tus canciones está lista — encuentra tu voz} other {# de tus canciones están listas — encuentra tu voz}}",
       "request": "Preparar mis canciones",
-      "title": "Analizar mi música"
+      "title": "Analizar mi música",
+      "pausedNoDate": "Hemos preparado todas las canciones posibles para este mes. Puedes volver a pedir el próximo mes."
     }
   },
   "me": {
@@ -1944,14 +2070,12 @@
     "setlists": {
       "add": "Añadir canciones",
       "addNew": "Crear y añadir",
-      "addNewPlaceholder": "Nombre del nuevo setlist",
       "addToTitle": "Añadir a la lista",
       "addTyped": "Añadir \"{query}\" como nueva canción",
       "count": "{count, plural, =0 {Sin canciones} one {# canción} other {# canciones}}",
       "deleteBody": "{name} se eliminará. Esta acción no se puede deshacer.",
       "deleteTitle": "¿Eliminar este setlist?",
       "detailTitle": "Setlist",
-      "editOrder": "Editar orden",
       "empty": "Aún no tienes ningún setlist. Crea uno para organizar tus canciones para una noche.",
       "full": "Este setlist está lleno (500 canciones).",
       "itemsEmpty": "Aún no hay canciones. Añade algunas.",
@@ -1960,7 +2084,6 @@
       "new": "Nuevo setlist",
       "newTitle": "Nuevo setlist",
       "notFound": "Este setlist ya no existe.",
-      "number": "{number}",
       "rename": "Renombrar",
       "renameTitle": "Renombrar setlist",
       "saveOrder": "Guardar orden",
@@ -1973,14 +2096,16 @@
       "delete": "Eliminar",
       "done": "Listo",
       "down": "Mover {song} hacia abajo",
-      "make": "Crear",
       "nameSave": "Guardar",
-      "remove": "Quitar",
       "searchLabel": "Buscar una canción",
       "searchPlaceholder": "Buscar canciones",
       "songValue": "{title} de {artist}",
-      "sung": "Marcar como cantada",
-      "up": "Mover {song} hacia arriba"
+      "up": "Mover {song} hacia arriba",
+      "deleteSetlist": "Eliminar lista de canciones",
+      "menuLabel": "Renombrar o eliminar esta lista de canciones",
+      "position": "{number}. {song}",
+      "removeFrom": "Eliminar de la lista de canciones",
+      "edit": "Editar"
     },
     "allSongs": "Todas tus canciones",
     "home": {
@@ -2013,7 +2138,15 @@
       "profileTitle": "Tu perfil musical",
       "voiceHint": "Encuentra canciones que se adapten a tu voz",
       "voiceRange": "Rango {range}",
-      "known": "{count, plural, one {# canción conocida} other {# canciones conocidas}}"
+      "known": "{count, plural, one {# canción conocida} other {# canciones conocidas}}",
+      "mostSungValue": "{song} ({count}×)",
+      "profilePrompt": "Completa tu perfil para recibir selecciones a tu medida",
+      "statNights": "{count, plural, one {noche} other {noches}}",
+      "statPerformances": "{count, plural, one {actuación} other {actuaciones}}",
+      "statSongs": "{count, plural, one {canción} other {canciones}}",
+      "statVenues": "{count, plural, one {lugar} other {lugares}}",
+      "topArtistLabel": "Artista más cantado",
+      "mostSungLabel": "Más cantadas"
     },
     "songs": {
       "addPast": "Añadir canciones que he cantado",
@@ -2043,13 +2176,19 @@
       "timesSung": "{count}×",
       "vibeLabel": "Vibra",
       "crowdPleaser": "Éxito asegurado",
-      "feelLabel": "Tu calificación",
+      "feelLabel": "Cómo te fue",
       "loadError": "No se pudieron cargar tus canciones.",
       "moodLabel": "Estado de ánimo",
       "saved": "Guardado",
       "searchPlaceholder": "Canción o artista",
       "sortLabel": "Ordenar",
-      "timesSungLabel": "{count, plural, one {Cantada # vez} other {Cantada # veces}}"
+      "timesSungLabel": "{count, plural, one {Cantada # vez} other {Cantada # veces}}",
+      "filtersCount": "Filtros ({count})",
+      "showSongs": "{count, plural, =0 {Ninguna canción coincide} one {Mostrar # canción} other {Mostrar # canciones}}",
+      "sortChip": "Ordenar: {value}",
+      "clearFilters": "Borrar",
+      "filters": "Filtros",
+      "menuOpen": "Más opciones para {title}"
     },
     "getMade": {
       "boardVotes": "{count, plural, one {# voto en el tablero} other {# votos en el tablero}}",
@@ -2093,6 +2232,14 @@
       "unmatched": "{count, plural, one {No se pudo vincular # canción más} other {No se pudieron vincular # canciones más}}",
       "songValue": "{title} · {artist}",
       "rateLimited": "Demasiadas solicitudes a la vez. Inténtalo de nuevo en unos minutos."
+    },
+    "toast": {
+      "addedTo": "Añadido a {name}",
+      "removed": "Eliminado",
+      "removedFrom": "Eliminado de {name}",
+      "unsaved": "Ya no está guardado",
+      "saved": "Guardado",
+      "undo": "Deshacer"
     }
   },
   "push": {
@@ -2115,9 +2262,7 @@
   },
   "settings": {
     "account": {
-      "notifications": "Notificaciones",
-      "row": "Cuenta y notificaciones",
-      "title": "Cuenta y notificaciones"
+      "notifications": "Notificaciones"
     },
     "notifications": {
       "askBody": "Activa las notificaciones para enterarte cuando tu video esté listo o necesite tu atención.",
@@ -2130,7 +2275,7 @@
       },
       "problems": {
         "hint": "Cuando algo salga mal con un video.",
-        "label": "Problemas"
+        "label": "Problemas con videos"
       },
       "ready": {
         "hint": "Cuando tu video de karaoke esté listo para ver.",
@@ -2142,8 +2287,23 @@
       },
       "title": "Notificaciones",
       "openSettings": "Abrir Ajustes",
-      "loadFailed": "No se pudo cargar tu configuración de notificaciones. Comprueba tu conexión e inténtalo de nuevo."
-    }
+      "loadFailed": "No se pudo cargar tu configuración de notificaciones. Comprueba tu conexión e inténtalo de nuevo.",
+      "groups": {
+        "nights": "Noches de Nomad",
+        "videos": "Tus videos"
+      }
+    },
+    "groups": {
+      "app": "App",
+      "help": "Ayuda y legal",
+      "account": "Cuenta"
+    },
+    "help": "Ayuda",
+    "helpHint": "Envía un correo a {email}",
+    "languageHint": "Usa el mismo idioma que tu teléfono",
+    "version": "Versión {version}",
+    "email": "Correo",
+    "title": "Configuración"
   },
   "deleteAccount": {
     "appleFailed": "No se pudo confirmar con Apple. Inténtalo de nuevo.",
@@ -2180,6 +2340,9 @@
     "retryPartWay": "Algo salió mal a mitad del proceso. Por favor, inténtalo de nuevo; la eliminación continuará donde se quedó.",
     "row": "Eliminar cuenta",
     "signedOutBody": "Se ha cerrado tu sesión. Si acabas de eliminar tu cuenta, ya no existe. De lo contrario, inicia sesión e inténtalo de nuevo.",
-    "title": "Eliminar tu cuenta"
+    "title": "Eliminar tu cuenta",
+    "askBody": "Esto no se puede deshacer.",
+    "askBodyCredits": "{count, plural, one {Perderás # crédito. Esto no se puede deshacer.} other {Perderás # créditos. Esto no se puede deshacer.}}",
+    "askTitle": "¿Eliminar tu cuenta?"
   }
 }

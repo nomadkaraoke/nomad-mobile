@@ -16,6 +16,7 @@ import { fsState } from '../../test-utils/memoryFs';
 import { useNightStore } from '../../tonight/nightStore';
 import { profileFromSelfReport, useVoiceStore } from '../../voice/voiceStore';
 import { useRecordingQueue } from '../../voiceSession/recording/recordingQueue';
+import { useNextStepStore } from '../../discover/nextStep';
 import { wipeLocal } from '../wipeLocal';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports -- jest.mock factories can't use imports
@@ -120,4 +121,14 @@ it('a failing step never stops the ones after it', async () => {
   expect(cancelAll).toHaveBeenCalled();
   expect(appStorage.getString('some.other.key')).toBeUndefined();
   warn.mockRestore();
+});
+
+it("forgets the deleted account's dismissed next steps in memory too", async () => {
+  useNextStepStore.getState().dismiss('user-a', 'voice');
+  expect(useNextStepStore.getState().dismissed['user-a']).toEqual(['voice']);
+  await wipeLocal();
+  expect(useNextStepStore.getState().dismissed).toEqual({});
+  // A later dismissal must not write the deleted account's entry back.
+  useNextStepStore.getState().dismiss('user-b', 'connect');
+  expect(Object.keys(useNextStepStore.getState().dismissed)).toEqual(['user-b']);
 });

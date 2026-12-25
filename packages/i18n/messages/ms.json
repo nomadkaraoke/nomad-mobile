@@ -2,7 +2,6 @@
   "account": {
     "signIn": "Log masuk",
     "signOut": "Log keluar",
-    "signedInAs": "Log masuk sebagai {email}",
     "language": "Bahasa",
     "credits": "{credits, plural, other {# kredit}}",
     "title": "Saya",
@@ -58,21 +57,30 @@
     "artistsRemoveA11y": "Alih keluar {artist}",
     "artistsRemoveGlyph": "×",
     "artistsSeeAll": "{count, plural, other {Lihat semua (#)}}",
-    "artistsSearch": "Cari artis"
+    "artistsSearch": "Cari artis",
+    "signedOutHistory": "Rekod lagu yang telah anda nyanyikan dan prestasinya.",
+    "signedOutPicks": "Pilihan lagu yang sesuai dengan citarasa dan suara anda.",
+    "signedOutSetlists": "Senarai lagu sedia ada untuk malam karaoke anda yang seterusnya.",
+    "signedOutTitle": "Simpan setiap lagu yang anda nyanyikan"
   },
   "common": {
     "error": "Sesuatu telah berlaku masalah.",
     "retry": "Cuba lagi",
     "loading": "Memuatkan…",
     "cancel": "Batal",
-    "continue": "Teruskan"
+    "continue": "Teruskan",
+    "dismiss": "Tolak"
   },
   "find": {
     "karaokeVersions": "{count, plural, =0 {Belum ada versi karaoke} other {# versi karaoke}}",
     "makeAnySong": "Tidak jumpa? Cipta sebarang lagu",
-    "noResults": "Tiada lagu ditemui untuk “{query}”.",
+    "noResults": "Tiada lagu ditemui untuk “{query}”",
     "popularHeading": "Popular untuk karaoke",
-    "searchPlaceholder": "Cari lagu atau artis"
+    "searchPlaceholder": "Cari lagu atau artis",
+    "clearSearch": "Kosongkan carian",
+    "describeIt": "Huraikannya",
+    "noResultsLibrary": "Hanya lagu {library} yang dicari.",
+    "searchAllLibraries": "Cari semua pustaka"
   },
   "signIn": {
     "codeHelp": "Kami telah menghantar kod 6 digit ke {email}.",
@@ -105,15 +113,26 @@
     "tooManyCodes": "Terlalu banyak kod diminta, cuba lagi sebentar lagi.",
     "resend": "Hantar kod baharu",
     "sheetTitleGeneric": "Log masuk ke Nomad Karaoke",
-    "or": "atau"
+    "or": "atau",
+    "appleRelayToast": "Anda telah menyembunyikan e-mel anda melalui Apple, jadi ini ialah akaun baharu. Ia tidak dipautkan dengan akaun nomadkaraoke.com sedia ada.",
+    "reason": {
+      "creditsBody": "Akaun dan kredit yang sama seperti nomadkaraoke.com.",
+      "genericBody": "Akaun yang sama seperti nomadkaraoke.com.",
+      "makeTitle": "Log masuk untuk menghasilkan video karaoke",
+      "meBody": "Rekod lagu, senarai lagu dan suara anda, di mana-mana peranti.",
+      "meTitle": "Log masuk untuk menyimpan lagu anda",
+      "picksBody": "Kami akan ingati lagu kegemaran anda dan apa yang telah anda nyanyikan.",
+      "tonightBody": "Minta lagu dan dapatkan pemberitahuan apabila giliran anda tiba. Setiap lagu yang dinyanyikan disimpan untuk anda.",
+      "tonightTitle": "Log masuk untuk menyertai malam ini",
+      "creditsTitle": "Log masuk untuk membeli kredit",
+      "picksTitle": "Log masuk untuk mendapatkan pilihan anda"
+    },
+    "close": "Tutup"
   },
   "song": {
     "artistLabel": "Artis",
     "titleLabel": "Tajuk lagu",
-    "hasKaraoke": "Versi karaoke sedia ada",
     "makeIt": "Buat · 1 kredit",
-    "noKaraoke": "Tiada versi karaoke ditemui",
-    "hasKaraokeHint": "Anda masih boleh cipta versi anda sendiri, daripada audio yang anda pilih.",
     "noKaraokeHint": "Cipta video karaoke anda sendiri untuk lagu ini, sedia untuk dinyanyikan dan dikongsi.",
     "offlineMissing": "Anda sedang berada di luar talian, dan lagu ini tiada dalam senarai lagu yang disimpan pada telefon ini.",
     "offlineNote": "Luar talian · daripada senarai lagu yang disimpan pada telefon ini",
@@ -126,8 +145,6 @@
       "nomadNight": "Malam Nomad",
       "otherVenue": "Bar lain",
       "pageTitle": "Sejarah lagu",
-      "removeBody": "Ia tidak akan dikira sebagai pernah dinyanyikan lagi.",
-      "removeTitle": "Padamkan rekod ini?",
       "times": "×{count}",
       "title": "Sejarah anda",
       "edit": "Edit",
@@ -139,16 +156,51 @@
     "markSung": "Tandakan sebagai pernah dinyanyikan",
     "crowd": {
       "bucket": {
-        "alto": "{share, number, percent} penyanyi alto mendapati nada kuncinya selesa",
-        "baritone": "{share, number, percent} penyanyi bariton mendapati nada kuncinya selesa",
-        "bass": "{share, number, percent} penyanyi bes mendapati nada kuncinya selesa",
-        "mezzo": "{share, number, percent} penyanyi mezzo-soprano mendapati nada kuncinya selesa",
-        "soprano": "{share, number, percent} penyanyi soprano mendapati nada kuncinya selesa",
-        "tenor": "{share, number, percent} penyanyi tenor mendapati nada kuncinya selesa"
+        "alto": {
+          "few": "Segelintir penyanyi alto mendapati nadanya selesa",
+          "half": "Kira-kira separuh penyanyi alto mendapati nadanya selesa",
+          "most": "Kebanyakan penyanyi alto mendapati nadanya selesa"
+        },
+        "baritone": {
+          "few": "Segelintir penyanyi bariton mendapati nadanya selesa",
+          "half": "Kira-kira separuh penyanyi bariton mendapati nadanya selesa",
+          "most": "Kebanyakan penyanyi bariton mendapati nadanya selesa"
+        },
+        "bass": {
+          "few": "Segelintir penyanyi bes mendapati nadanya selesa",
+          "half": "Kira-kira separuh penyanyi bes mendapati nadanya selesa",
+          "most": "Kebanyakan penyanyi bes mendapati nadanya selesa"
+        },
+        "mezzo": {
+          "few": "Segelintir penyanyi mezzo-soprano mendapati nadanya selesa",
+          "half": "Kira-kira separuh penyanyi mezzo-soprano mendapati nadanya selesa",
+          "most": "Kebanyakan penyanyi mezzo-soprano mendapati nadanya selesa"
+        },
+        "soprano": {
+          "few": "Segelintir penyanyi soprano mendapati nadanya selesa",
+          "half": "Kira-kira separuh penyanyi soprano mendapati nadanya selesa",
+          "most": "Kebanyakan penyanyi soprano mendapati nadanya selesa"
+        },
+        "tenor": {
+          "few": "Segelintir penyanyi tenor mendapati nadanya selesa",
+          "half": "Kira-kira separuh penyanyi tenor mendapati nadanya selesa",
+          "most": "Kebanyakan penyanyi tenor mendapati nadanya selesa"
+        }
       },
       "mostlyHigh": "Kebanyakan penyanyi mendapatinya agak tinggi",
-      "overall": "{comfortable, number} daripada {singers, plural, one {# orang penyanyi} other {# orang penyanyi}} mendapati nada kuncinya selesa"
-    }
+      "overall": {
+        "few": "Segelintir penyanyi mendapati nadanya selesa",
+        "half": "Kira-kira separuh penyanyi mendapati nadanya selesa",
+        "most": "Kebanyakan penyanyi mendapati nadanya selesa"
+      }
+    },
+    "makeOwnHint": "Anda juga boleh mencipta video karaoke anda sendiri untuk lagu ini.",
+    "playBest": "Mainkan versi terbaik",
+    "sungShort": "Dinyanyikan",
+    "noVersion": "Belum ada versi karaoke",
+    "saveShort": "Simpan",
+    "setlistShort": "Setlist",
+    "share": "Kongsi"
   },
   "tabs": {
     "discover": "Teroka",
@@ -239,7 +291,9 @@
     "release": "Keluaran:",
     "titleMatch": "Tajuk sepadan",
     "youtubeFallbackHint": "Jumpa lagu di YouTube? Tampal pautan dan kami akan buatkan video karaoke daripadanya.",
-    "categoryCount": "{label} ({count})"
+    "categoryCount": "{label} ({count})",
+    "pickDetails": "Butiran",
+    "pickDetailsHide": "Sembunyikan butiran"
   },
   "makeTab": {
     "emptyTitle": "Belum ada yang dibuat",
@@ -249,7 +303,10 @@
     "loadFailed": "Tidak dapat memuatkan lagu anda.",
     "findSong": "Cari lagu",
     "refreshFailed": "Gagal menyegar semula. Tarik ke bawah untuk mencuba lagi.",
-    "loading": "Memuatkan lagu anda…"
+    "loading": "Memuatkan lagu anda…",
+    "signedOutBody": "Pilih lagu dan kami akan hasilkan video, lengkap dengan lirik pada skrin dan vokal utama dipadamkan.",
+    "signedOutFree": "Video pertama anda adalah percuma.",
+    "signedOutTitle": "Tukarkan mana-mana lagu menjadi video karaoke"
   },
   "tonight": {
     "title": "Malam Ini",
@@ -305,7 +362,7 @@
       "namePlaceholder": "Nama pertama anda",
       "nameTitle": "Apakah nama yang ingin dipanggil oleh hos?",
       "notStarted": "Sesi malam ini belum bermula lagi. Cuba lagi setelah hos membuka permintaan lagu.",
-      "signIn": "Log masuk untuk menyertai sesi malam ini.",
+      "signIn": "Log masuk untuk menyertai malam ini.",
       "switchBody": "Anda sudah berada dalam sesi malam yang lain. Tinggalkan sesi tersebut dan sertai sesi ini?",
       "switchConfirm": "Tukar ke sesi ini",
       "switchKeep": "Kekal di sesi semasa",
@@ -793,7 +850,11 @@
     },
     "store": {
       "awaitingApproval": "Menunggu kelulusan. Kredit anda akan dipaparkan sebaik sahaja pembelian diluluskan."
-    }
+    },
+    "eachSave": "{price} setiap satu · Jimat {percent}%",
+    "needForSong": "Anda perlukan {needed, plural, one {# kredit} other {# kredit}} untuk menghasilkan {title}",
+    "needGeneric": "Anda perlukan {needed, plural, one {# kredit} other {# kredit}} untuk menghasilkan video",
+    "negativeBalance": "Baki anda ialah {balance} kerana pembelian telah dibayar balik selepas kredit digunakan. Beli {needed} atau lebih kredit untuk menghasilkan video baharu."
   },
   "duration": {
     "body": "Trek ini berdurasi {duration}, jadi jumlah kosnya ialah {total, plural, other {# kredit}} ({extra} lagi).",
@@ -834,7 +895,26 @@
     "keepTrying": "Terus mencuba",
     "stalledBody": "Sumber trek ini mungkin berada di luar talian sekarang. Ia biasanya pulih tidak lama lagi: kami boleh terus mencuba sehingga satu jam, atau anda boleh memilih audio lain di tapak web.",
     "stalledBodyExtended": "Kami sudah mencuba berulang kali, tetapi sumber trek ini masih di luar talian. Anda boleh terus mencuba lagi, atau memilih audio lain di tapak web.",
-    "stalledTitle": "Kami masih cuba menyambung ke sumber audio"
+    "stalledTitle": "Kami masih cuba menyambung ke sumber audio",
+    "canClose": "Anda boleh tutup aplikasi. Kami akan beritahu anda apabila ia sudah siap.",
+    "canCloseNoPush": "Anda boleh tutup aplikasi. Semak semula di sini untuk melihat bila ia siap.",
+    "loading": "Memuatkan lagu ini…",
+    "makingTitle": "Sedang menghasilkan video anda",
+    "mayAskLyrics": "Kami mungkin meminta anda menyemak lirik sebelum ia siap sepenuhnya.",
+    "stepOf": "Langkah {step} daripada {total} · {label}",
+    "stepState": {
+      "current": "{label}, sedang diproses",
+      "done": "{label}, selesai",
+      "todo": "{label}, belum bermula"
+    },
+    "stepsDone": {
+      "lyrics": "Lirik disegerakkan",
+      "video": "Video dihasilkan",
+      "youtube": "Dimuat naik ke YouTube",
+      "audio": "Audio sedia ada",
+      "separated": "Vokal telah diasingkan"
+    },
+    "starting": "Memulakan…"
   },
   "ready": {
     "archived": "Video ini telah diarkibkan. Buat permintaan di laman web untuk menghasilkannya semula.",
@@ -851,7 +931,9 @@
     "saved": "Disimpan ke Foto",
     "share": "Kongsi",
     "savedGallery": "Disimpan ke galeri anda",
-    "notReady": "Video ini belum siap lagi. Anda boleh mencarinya di tab {tab} setelah selesai."
+    "notReady": "Video ini belum siap lagi. Anda boleh mencarinya di tab {tab} setelah selesai.",
+    "giveToKj": "Berikan pautan ini kepada KJ anda.",
+    "heading": "Video karaoke anda sudah siap"
   },
   "discover": {
     "describeLabel": "Huraikan lagu tersebut",
@@ -968,7 +1050,6 @@
         "shortest": "Paling pendek dahulu",
         "fit": "Sesuai dengan suara saya"
       },
-      "apply": "Guna",
       "chipGenre": "Genre",
       "chipMore": "Lagi…",
       "chipSort": "Susun",
@@ -983,16 +1064,18 @@
         "d2010s": "2010-an",
         "d2020s": "2020-an"
       },
-      "explicit": "Sembunyikan eksplisit"
+      "explicit": "Sembunyikan eksplisit",
+      "chipLabelValue": "{label}: {value}",
+      "chipLibrary": "Pustaka: {value}",
+      "chipValueMore": "{value} +{count}",
+      "showSongs": "Tunjukkan lagu"
     },
     "hiddenToast": "Disembunyikan daripada pilihan anda",
     "improveArtists": "Tambah artis dan lagu kegemaran anda",
-    "improveTitle": "Perkemaskan pilihan anda",
     "libraryInfo": "Katalog KaraFun / Karaoke Version",
     "libraryKarafun": "KaraFun",
     "libraryLabel": "Pustaka premis",
     "loved": "Digemari",
-    "menuLoveIt": "Simpan ke Lagu saya",
     "menuNotForMe": "Bukan untuk saya",
     "menuOpen": "Lagi pilihan untuk {title}",
     "offlinePicks": "Luar talian: memaparkan pilihan terakhir anda",
@@ -1000,7 +1083,6 @@
     "picksEmpty": "Tiada pilihan yang sepadan dengan penapis ini",
     "picksError": "Tidak dapat memuatkan pilihan anda sekarang.",
     "picksLoading": "Memuatkan pilihan anda…",
-    "picksNone": "Belum ada pilihan lagi. Tambahkan artis dan lagu kegemaran anda untuk mendapatkannya.",
     "picksOffline": "Anda berada di luar talian, dan tiada pilihan terkini disimpan pada telefon ini.",
     "picksWarming": "Menyediakan pilihan anda…",
     "quizCardBody": "Pilih beberapa genre dan artis yang anda minati.",
@@ -1036,12 +1118,39 @@
     "signInForPicksBody": "Beritahu kami minat anda dan kami akan pilih lagu karaoke yang anda pasti seronok nyanyikan.",
     "libraryAny": "Mana-mana",
     "libraryCommunity": "Komuniti",
-    "menuTitle": "{title} · {artist}",
     "picksRetry": "Cuba lagi",
     "signInForPicksAction": "Log masuk",
-    "menuSaved": "Disimpan",
-    "menuAddToSetlist": "Tambah ke setlist",
-    "menuMarkSung": "Tandakan sebagai pernah dinyanyikan"
+    "signInCardAction": "Dapatkan pilihan saya",
+    "signInCardBody": "Beritahu kami lagu kegemaran anda dan kami akan pilihkan lagu khas untuk anda.",
+    "signInCardTitle": "Cari lagu yang pasti anda gemar nyanyikan",
+    "libraryBoth": "Komuniti, KaraFun",
+    "linkCopied": "Pautan disalin",
+    "menuOpenSong": "Buka lagu",
+    "nextStep": {
+      "connect": {
+        "body": "Pilihan lagu anda akan jadi lebih baik apabila kami tahu apa yang anda dengar.",
+        "title": "Sambungkan muzik anda"
+      },
+      "session": {
+        "body": "Nyanyikan beberapa lagu yang anda tahu untuk menentukan jenis suara yang lebih tepat.",
+        "title": "Cari suara anda"
+      },
+      "stale": {
+        "body": "Sambungkan Spotify ke ListenBrainz supaya lagu baharu yang didengar dapat dikesan.",
+        "title": "Sejarah pendengaran anda telah berhenti dikemas kini"
+      },
+      "voice": {
+        "body": "Ambil ujian suara ringkas untuk melihat lagu yang sesuai dengan julat vokal anda.",
+        "title": "Cari lagu yang sesuai dengan suara anda"
+      }
+    },
+    "picksAllLibraries": "Tunjukkan semua pustaka",
+    "picksEmptyLibrary": "Hanya lagu {library} yang dipaparkan.",
+    "picksNoneBody": "Tambah artis dan lagu kegemaran anda untuk mendapatkan cadangan.",
+    "picksNoneTitle": "Tiada pilihan lagi",
+    "shareLink": "Kongsi pautan",
+    "copyLink": "Salin pautan",
+    "menuMake": "Buat"
   },
   "review": {
     "discard": "Buang suntingan saya",
@@ -1279,7 +1388,8 @@
     "skip": "Langkau",
     "songSearchLabel": "Cari lagu",
     "songValue": "{title} · {artist}",
-    "suggestionsNone": "Tiada cadangan buat masa ini. Cari artis di atas, atau langkau langkah ini."
+    "suggestionsNone": "Tiada cadangan buat masa ini. Cari artis di atas, atau langkau langkah ini.",
+    "close": "Tutup"
   },
   "connect": {
     "appleExport": "Tiada langganan Apple Music? Import sejarah pendengaran anda sebagai ganti",
@@ -1302,7 +1412,7 @@
         "title": "Last.fm"
       },
       "listenbrainz": {
-        "detail": "Memastikan pilihan anda sentiasa segar mengikut apa yang anda dengar",
+        "detail": "Perkhidmatan percuma yang menyimpan rekod lagu yang anda mainkan, agar pilihan lagu anda sentiasa terkini",
         "title": "ListenBrainz"
       },
       "playlist": {
@@ -1314,7 +1424,7 @@
         "title": "Tangkapan skrin aplikasi muzik anda"
       },
       "spotifyExport": {
-        "detail": "Keseluruhan sejarah pendengaran anda · mengambil masa 5–30 hari dari Spotify",
+        "detail": "Semua lagu yang pernah anda mainkan. Spotify mengambil masa 5–30 hari untuk menghantarnya, jadi mulakan dengan senarai main hari ini dan tambahkannya kemudian.",
         "title": "Sejarah Spotify anda"
       }
     },
@@ -1358,10 +1468,6 @@
       "title": "Import sejarah anda",
       "truncated": "Fail ini kelihatan tidak lengkap, jadi sebahagian daripada sejarah anda mungkin tiada. Jika boleh, muat turun semula daripada e-mel Spotify.",
       "waiting": "Menunggu sambungan"
-    },
-    "improve": {
-      "connect": "Sambungkan muzik anda",
-      "stale": "Sambungkan Spotify ke ListenBrainz supaya lagu baharu yang didengari dapat masuk"
     },
     "intro": "Beritahu kami apa yang sebenarnya anda dengar agar cadangan lagu anda menjadi lebih tepat. Setiap sumber ini saling melengkapi.",
     "lastfm": {
@@ -1500,7 +1606,15 @@
     "title": "Sambungkan muzik anda",
     "connected": "Disambungkan",
     "back": "Kembali",
-    "alreadyImported": "Anda sudah mengimport fail ini, jadi tiada apa-apa yang baharu untuk ditambah."
+    "alreadyImported": "Anda sudah mengimport fail ini, jadi tiada apa-apa yang baharu untuk ditambah.",
+    "sections": {
+      "history": "Sejarah penuh anda",
+      "quick": "Pantas"
+    },
+    "actions": {
+      "add": "Tambah",
+      "connect": "Sambung"
+    }
   },
   "permissions": {
     "microphone": "Nomad Karaoke menggunakan mikrofon untuk mengukur julat vokal anda. Jika anda memilih untuk merakam suara anda dalam sesi suara, rakaman tersebut akan dimuat naik dan disimpan secara peribadi (hanya anda dan pasukan Nomad Karaoke yang boleh mendengarnya), dan anda boleh memadamkannya pada bila-bila masa di bahagian Saya."
@@ -1538,7 +1652,7 @@
     "registerMiddle": "Suara pertengahan",
     "resultTitle": "Julat vokal anda",
     "saveSignIn": "Log masuk untuk menyimpannya ke profil anda.",
-    "saved": "Disimpan. Discover akan menggunakannya untuk mencari lagu yang sesuai dengan suara anda.",
+    "saved": "Disimpan ke profil anda.",
     "selfBody": "Pilih yang paling hampir. Anda boleh mengambil ujian mikrofon pada bila-bila masa untuk padanan yang lebih tepat.",
     "selfTitle": "Apakah jenis suara anda?",
     "singHint": "Pilihan. Mana-mana lagu yang anda tahu membantu mencari nada pertengahan yang selesa.",
@@ -1574,11 +1688,14 @@
     "highFalsettoNo": "Tidak",
     "highFalsettoSkip": "Langkau",
     "highFalsettoUnsure": "Tidak pasti",
-    "highFalsettoYes": "Ya"
+    "highFalsettoYes": "Ya",
+    "cantSing": "Tidak boleh menyanyi sekarang",
+    "levelLabel": "Tahap mikrofon",
+    "probablyShort": "Mungkin {type}",
+    "seeSongs": "Lihat lagu yang sesuai untuk anda"
   },
   "fit": {
     "fits": "Sesuai dengan suara anda",
-    "improveVoice": "Cari lagu yang sesuai dengan suara anda",
     "keysDown": "{n, plural, other {Cuba turunkan # nada}}",
     "keysUp": "{n, plural, other {Cuba naikkan # nada}}",
     "octaveDown": "Sesuai jika turun satu oktaf",
@@ -1701,7 +1818,11 @@
       "keys": "Papan nada menunjukkan nada yang anda nyanyikan",
       "recording": "Merakam",
       "ribbon": "Tunjukkan nada saya",
-      "stopEarly": "Berhenti awal"
+      "stopEarly": "Berhenti awal",
+      "stopBody": "Apa yang telah anda nyanyikan setakat ini masih dikira. Selepas ini, anda boleh nyatakan keselesaannya.",
+      "stopCancel": "Teruskan menyanyi",
+      "stopTitle": "Hentikan lagu ini?",
+      "stopConfirm": "Berhenti"
     },
     "progress": "Lagu {n}",
     "quiz": {
@@ -1737,7 +1858,6 @@
         "too_low": "Terlalu rendah"
       },
       "prefill": "Nada tertahan tertinggi anda ialah {high}, terendah {low}",
-      "required": "Dua yang pertama wajib. Langkau selebihnya jika anda mahu.",
       "sing": {
         "q": "Adakah anda akan menyanyikannya semasa karaoke?",
         "yes_other_key": "Ya, dalam nada yang berbeza",
@@ -1771,7 +1891,10 @@
         "q": "Adakah ia akan sesuai jika…?",
         "warmer": "Suara anda lebih bersedia"
       },
-      "next": "Seterusnya"
+      "next": "Seterusnya",
+      "more": "Tambah butiran lanjut",
+      "moreHint": "Pilihan. Ini membantu kami memilih lagu yang lebih baik untuk anda.",
+      "needBoth": "Jawab kedua-dua soalan untuk meneruskan."
     },
     "reason": {
       "comfortable_start": "Lagu yang mudah sebagai permulaan",
@@ -1792,7 +1915,7 @@
       "keys": "Papan nada menunjukkan julat anda dan bahagian tengah yang selesa",
       "loved": "Lagu yang anda suka",
       "more": "Teruskan",
-      "partial": "Daripada sesi yang singkat, jadi ini hanya anggaran awal.",
+      "partial": "Kami belum pasti lagi, jadi anggaplah ini sebagai tekaan awal.",
       "probably": "Kemungkinan {type}, tetapi kami memerlukan lebih banyak lagu untuk memastikannya",
       "range": "{range}, selesa {comfort}",
       "saved": "Disimpan pada profil muzik anda.",
@@ -1804,7 +1927,9 @@
       "comfortMeasured": "Diukur daripada lagu-lagu yang anda rasa selesa",
       "falsetto": "Falsetto sehingga {note}",
       "adopt": "Gunakan ini sebagai suara saya",
-      "adoptFailed": "Tidak dapat menyimpannya sebagai suara anda. Semak sambungan anda dan cuba lagi."
+      "adoptFailed": "Tidak dapat menyimpannya sebagai suara anda. Semak sambungan anda dan cuba lagi.",
+      "basedOn": "{n, plural, other {Berdasarkan # lagu}}. Lebih banyak lagu boleh mengubahnya.",
+      "noEvidence": "Kami belum dapat menentukan jenis suara anda. Nyanyikan beberapa lagu yang anda tahu dengan baik."
     },
     "setup": {
       "bit_warm": "Sedikit bersedia",
@@ -1912,11 +2037,12 @@
       "cap": "Anda boleh memohon lagi pada {date}",
       "failed": "Gagal memohon sebentar tadi. Cuba lagi sebentar lagi.",
       "nothingToAdd": "Kami sudah mempunyai lagu-lagu popular anda. Cuba lagi selepas anda mendengar lebih banyak muzik.",
-      "paused": "Sistem sedang sibuk, cuba lagi esok",
+      "paused": "Kami telah menyediakan sebanyak mungkin lagu untuk bulan ini. Anda boleh meminta lagi pada {date}.",
       "preparing": "{total, plural, other {Menyediakan # daripada lagu anda…}}",
       "ready": "{ready, plural, other {# daripada lagu anda sudah sedia — temui suara anda}}",
       "request": "Sediakan lagu saya",
-      "title": "Analisis muzik saya"
+      "title": "Analisis muzik saya",
+      "pausedNoDate": "Kami telah menyediakan sebanyak mungkin lagu untuk bulan ini. Anda boleh meminta lagi bulan depan."
     }
   },
   "me": {
@@ -1944,14 +2070,12 @@
     "setlists": {
       "add": "Tambah lagu",
       "addNew": "Cipta dan tambah",
-      "addNewPlaceholder": "Nama setlist baharu",
       "addToTitle": "Tambah ke setlist",
       "addTyped": "Tambah \"{query}\" sebagai lagu baharu",
       "count": "{count, plural, =0 {Tiada lagu} other {# lagu}}",
       "deleteBody": "{name} akan dipadamkan. Tindakan ini tidak boleh dibuat asal.",
       "deleteTitle": "Padam setlist ini?",
       "detailTitle": "Setlist",
-      "editOrder": "Ubah susunan",
       "empty": "Belum ada setlist. Buat satu untuk rancang lagu anda untuk satu malam.",
       "full": "Setlist itu sudah penuh (500 lagu).",
       "itemsEmpty": "Belum ada lagu. Tambah sekarang.",
@@ -1960,7 +2084,6 @@
       "new": "Setlist baharu",
       "newTitle": "Setlist baharu",
       "notFound": "Setlist ini sudah tiada lagi.",
-      "number": "{number}",
       "rename": "Namakan semula",
       "renameTitle": "Namakan semula setlist",
       "saveOrder": "Simpan susunan",
@@ -1973,14 +2096,16 @@
       "delete": "Padam",
       "done": "Selesai",
       "down": "Alih {song} ke bawah",
-      "make": "Buat",
       "nameSave": "Simpan",
-      "remove": "Alih keluar",
       "searchLabel": "Cari lagu",
       "searchPlaceholder": "Cari lagu",
       "songValue": "{title} oleh {artist}",
-      "sung": "Tandakan sebagai pernah dinyanyikan",
-      "up": "Alih {song} ke atas"
+      "up": "Alih {song} ke atas",
+      "deleteSetlist": "Padam senarai set",
+      "menuLabel": "Namakan semula atau padam senarai set ini",
+      "position": "{number}. {song}",
+      "removeFrom": "Alih keluar daripada senarai set",
+      "edit": "Edit"
     },
     "allSongs": "Semua lagu anda",
     "home": {
@@ -2013,7 +2138,15 @@
       "profileTitle": "Profil muzik anda",
       "voiceHint": "Cari lagu yang sesuai dengan suara anda",
       "voiceRange": "Julat {range}",
-      "known": "{count, plural, other {# lagu diketahui}}"
+      "known": "{count, plural, other {# lagu diketahui}}",
+      "mostSungValue": "{song} ({count}×)",
+      "profilePrompt": "Lengkapkan profil anda untuk dapatkan pilihan yang sesuai untuk anda",
+      "statNights": "{count, plural, one {malam} other {malam}}",
+      "statPerformances": "{count, plural, one {persembahan} other {persembahan}}",
+      "statSongs": "{count, plural, one {lagu} other {lagu}}",
+      "statVenues": "{count, plural, one {lokasi} other {lokasi}}",
+      "topArtistLabel": "Artis teratas",
+      "mostSungLabel": "Paling kerap dinyanyikan"
     },
     "songs": {
       "addPast": "Tambah lagu yang pernah saya nyanyikan",
@@ -2043,13 +2176,19 @@
       "timesSung": "{count}×",
       "vibeLabel": "Vibe",
       "crowdPleaser": "Pilihan ramai",
-      "feelLabel": "Penilaian anda",
+      "feelLabel": "Prestasi nyanyian",
       "loadError": "Tidak dapat memuatkan lagu anda.",
       "moodLabel": "Suasana",
       "saved": "Disimpan",
       "searchPlaceholder": "Lagu atau artis",
       "sortLabel": "Susun",
-      "timesSungLabel": "{count, plural, one {Dinyanyikan # kali} other {Dinyanyikan # kali}}"
+      "timesSungLabel": "{count, plural, one {Dinyanyikan # kali} other {Dinyanyikan # kali}}",
+      "filtersCount": "Penapis ({count})",
+      "showSongs": "{count, plural, =0 {Tiada lagu yang sepadan} one {Tunjukkan # lagu} other {Tunjukkan # lagu}}",
+      "sortChip": "Susun: {value}",
+      "clearFilters": "Kosongkan",
+      "filters": "Penapis",
+      "menuOpen": "Lagi pilihan untuk {title}"
     },
     "getMade": {
       "boardVotes": "{count, plural, one {# undian di papan} other {# undian di papan}}",
@@ -2093,6 +2232,14 @@
       "unmatched": "{count, plural, one {# lagi lagu tidak dapat dipadankan} other {# lagi lagu tidak dapat dipadankan}}",
       "songValue": "{title} · {artist}",
       "rateLimited": "Terlalu banyak permintaan serentak. Cuba lagi dalam beberapa minit."
+    },
+    "toast": {
+      "addedTo": "Ditambahkan ke {name}",
+      "removed": "Dialih keluar",
+      "removedFrom": "Dialih keluar daripada {name}",
+      "unsaved": "Simpanan dibatalkan",
+      "saved": "Disimpan",
+      "undo": "Buat asal"
     }
   },
   "push": {
@@ -2115,9 +2262,7 @@
   },
   "settings": {
     "account": {
-      "notifications": "Pemberitahuan",
-      "row": "Akaun dan pemberitahuan",
-      "title": "Akaun dan pemberitahuan"
+      "notifications": "Pemberitahuan"
     },
     "notifications": {
       "askBody": "Hidupkan pemberitahuan untuk mengetahui apabila video anda sudah siap atau memerlukan tindakan anda.",
@@ -2130,7 +2275,7 @@
       },
       "problems": {
         "hint": "Apabila berlaku masalah dengan video.",
-        "label": "Masalah"
+        "label": "Masalah video"
       },
       "ready": {
         "hint": "Apabila video karaoke anda sedia untuk ditonton.",
@@ -2142,8 +2287,23 @@
       },
       "title": "Pemberitahuan",
       "openSettings": "Buka Tetapan",
-      "loadFailed": "Tidak dapat memuatkan tetapan pemberitahuan anda. Periksa sambungan anda dan cuba lagi."
-    }
+      "loadFailed": "Tidak dapat memuatkan tetapan pemberitahuan anda. Periksa sambungan anda dan cuba lagi.",
+      "groups": {
+        "nights": "Malam Nomad",
+        "videos": "Video anda"
+      }
+    },
+    "groups": {
+      "app": "Aplikasi",
+      "help": "Bantuan dan undang-undang",
+      "account": "Akaun"
+    },
+    "help": "Bantuan",
+    "helpHint": "E-mel {email}",
+    "languageHint": "Mengikut bahasa telefon anda",
+    "version": "Versi {version}",
+    "email": "E-mel",
+    "title": "Tetapan"
   },
   "deleteAccount": {
     "appleFailed": "Tidak dapat mengesahkan dengan Apple. Sila cuba lagi.",
@@ -2180,6 +2340,9 @@
     "retryPartWay": "Terdapat masalah di pertengahan proses. Sila cuba lagi — proses pemadaman akan bersambung dari tempat ia terhenti.",
     "row": "Padam akaun",
     "signedOutBody": "Anda telah dilog keluar. Jika anda baru sahaja memadamkan akaun anda, akaun tersebut telah tiada. Jika tidak, sila log masuk dan cuba lagi.",
-    "title": "Padam akaun anda"
+    "title": "Padam akaun anda",
+    "askBody": "Tindakan ini tidak boleh dibuat asal.",
+    "askBodyCredits": "{count, plural, one {Anda akan kehilangan # kredit. Tindakan ini tidak boleh dibuat asal.} other {Anda akan kehilangan # kredit. Tindakan ini tidak boleh dibuat asal.}}",
+    "askTitle": "Padam akaun anda?"
   }
 }

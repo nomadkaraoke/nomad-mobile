@@ -46,6 +46,9 @@ tags:
 - takeScreenshot: ${ME_SHOTS}/me-2-great
 - tapOn:
     id: "me-songs-feel-great"
+# Sort is one chip showing its value; its sheet applies on tap.
+- tapOn:
+    id: "me-songs-sort"
 - tapOn:
     id: "me-songs-sort-az"
 - extendedWaitUntil:

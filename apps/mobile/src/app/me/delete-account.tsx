@@ -61,7 +61,7 @@ function WhatHappens({ preview }: { preview: DeletionPreview }) {
 
 /**
  * Me → Account and notifications → Delete account (Phase 6 spec §6, App Store 5.1.1(v)): gen's preview (credits
- * lost, videos cancelled, what is kept), then the confirm. Apple accounts on iOS re-confirm with Apple first. The
+ * lost, videos cancelled, what is kept), then the red confirm, which asks once more in an alert. Apple accounts on iOS re-confirm with Apple first. The
  * phone is wiped only after gen's 200 (or a 401: the session is gone, ruling R30); offline, timeouts and 503s keep
  * everything and offer a retry.
  */
@@ -111,6 +111,15 @@ export default function DeleteAccountScreen() {
       inFlight.current = false;
       setBusy(false);
     }
+  };
+
+  // One more question before anything is deleted, restating what is lost. Keep is the safe, default choice.
+  const ask = () => {
+    const credits = preview.data?.credits ?? 0;
+    Alert.alert(t('askTitle'), credits > 0 ? t('askBodyCredits', { count: credits }) : t('askBody'), [
+      { text: t('keep'), style: 'cancel' },
+      { text: t('confirm'), style: 'destructive', onPress: () => void confirm() },
+    ]);
   };
 
   const previewBlocked = preview.data?.blocked ?? null;
@@ -164,9 +173,11 @@ export default function DeleteAccountScreen() {
           {failure?.kind !== 'blocked' ? (
             <Button
               testID="delete-account-confirm"
+              // Red: the one action here that destroys something. A retry was already confirmed once.
+              variant="danger"
               label={failure?.kind === 'retry' ? tCommon('retry') : t('confirm')}
               loading={busy}
-              onPress={() => void confirm()}
+              onPress={() => (failure?.kind === 'retry' ? void confirm() : ask())}
             />
           ) : null}
           {keepButton}

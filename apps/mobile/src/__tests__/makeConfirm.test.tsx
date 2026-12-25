@@ -1,6 +1,6 @@
 import * as decide from '@nomad/api-decide';
 import { QueryClient } from '@tanstack/react-query';
-import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import { renderRouter } from 'expo-router/testing-library';
 
@@ -157,6 +157,79 @@ it('402 from create goes to credits and keeps the intent', async () => {
   expect(await screen.findByTestId('credits-stub')).toBeTruthy();
   expect(app.getSearchParams()).toMatchObject({ returnTo: '/make/new' });
   expect(useMakeIntent.getState().get()).toMatchObject({ title: 'Starlight' });
+});
+
+it.each([
+  ['negative_credit_balance', { error: 'negative_credit_balance', credits_available: -1, credits_required: 1 }],
+  ['insufficient_credits', { error: 'insufficient_credits', credits_available: 0, credits_required: 1 }],
+  ['insufficient_credits under detail', { detail: { error: 'insufficient_credits', credits_available: 0, credits_required: 1 } }],
+  ["today's plain string", 'Insufficient credits'],
+])('402 from create (%s) goes to credits', async (_name, body) => {
+  // The balance looked fine when the screen loaded; gen says otherwise at create.
+  gen.createJobFromSearch.mockRejectedValue(apiError(402, body));
+  const app = openMake();
+  await readySubmit();
+  await act(async () => fireEvent.press(screen.getByTestId('make-submit')));
+  expect(await screen.findByTestId('credits-stub')).toBeTruthy();
+  expect(app.getSearchParams()).toMatchObject({ returnTo: '/make/new' });
+  expect(screen.queryByTestId('make-error')).toBeNull();
+});
+
+it('a balance below zero: the cost line shows it with why, and the footer sends them to credits (no create)', async () => {
+  gen.getMe.mockResolvedValue({ email: 'me@example.com', credits: -1 });
+  const app = openMake();
+  expect(await screen.findByTestId('make-pick')).toBeTruthy();
+  expect(await screen.findByText('Cost 1 credit · You have -1')).toBeTruthy();
+  expect(screen.getByTestId('make-negative-balance')).toHaveTextContent(
+    'Your balance is -1 because a purchase was refunded after its credits were used. Buy 2 or more credits to make a new video.',
+  );
+  expect(screen.queryByTestId('make-submit')).toBeNull();
+  fireEvent.press(screen.getByTestId('make-get-credits'));
+  expect(await screen.findByTestId('credits-stub')).toBeTruthy();
+  expect(app.getSearchParams()).toMatchObject({ returnTo: '/make/new' });
+  expect(gen.createJobFromSearch).not.toHaveBeenCalled();
+});
+
+it('after buying too few (still below the cost): back on the pick screen it is Get credits again, not Make it', async () => {
+  gen.getMe.mockResolvedValue({ email: 'me@example.com', credits: -3 });
+  openMake();
+  fireEvent.press(await screen.findByTestId('make-get-credits'));
+  expect(await screen.findByTestId('credits-stub')).toBeTruthy();
+  // Bought 3: the balance is 0, still short of the 1 this video costs.
+  gen.getMe.mockResolvedValue({ email: 'me@example.com', credits: 0 });
+  await act(async () => router.back());
+  expect(await screen.findByText('Cost 1 credit · You have 0')).toBeTruthy();
+  expect(screen.getByTestId('make-get-credits')).toBeTruthy();
+  expect(screen.queryByTestId('make-submit')).toBeNull();
+  expect(screen.queryByTestId('make-negative-balance')).toBeNull();
+  // Bought enough: Make it is back.
+  gen.getMe.mockResolvedValue({ email: 'me@example.com', credits: 1 });
+  act(() => router.push('/credits'));
+  await screen.findByTestId('credits-stub');
+  await act(async () => router.back());
+  expect(await screen.findByTestId('make-submit')).toBeTruthy();
+  expect(screen.queryByTestId('make-get-credits')).toBeNull();
+});
+
+it('the search refused for a balance below zero: the reason shows above Get credits', async () => {
+  gen.searchAudio.mockRejectedValue(apiError(402, { error: 'negative_credit_balance', credits_available: -2, credits_required: 1 }));
+  gen.getMe.mockResolvedValue({ email: 'me@example.com', credits: -2 });
+  openMake();
+  expect(await screen.findByTestId('credits-stub')).toBeTruthy();
+  await act(async () => router.back());
+  expect(await screen.findByTestId('make-get-credits')).toBeTruthy();
+  expect(screen.getByTestId('make-negative-balance')).toHaveTextContent(/Your balance is -2 .* Buy 3 or more credits/);
+});
+
+it('the cost and Make it are pinned in the footer, not in the scrolling content', async () => {
+  openMake();
+  await readySubmit();
+  const footer = within(screen.getByTestId('make-screen-footer'));
+  expect(footer.getByTestId('make-submit')).toBeTruthy();
+  expect(footer.getByTestId('make-cost')).toBeTruthy();
+  // Opening the other sources leaves them there.
+  fireEvent.press(screen.getByTestId('make-other-sources'));
+  expect(within(screen.getByTestId('make-screen-footer')).getByTestId('make-submit')).toBeTruthy();
 });
 
 it('another create error shows a message and Make it works again', async () => {

@@ -16,6 +16,7 @@ import {
   availability,
   categoryKey,
   pickReason,
+  pickSummary,
   pickWarnings,
   sortByTitleMatch,
   sourceRowText,
@@ -43,12 +44,13 @@ function Badge({ testID, className, label }: { testID?: string; className: strin
 }
 
 /** Quality, gen's High/Medium/Low availability badge and the title-match badge, on one wrapping line. */
-function Tags(props: { result: AudioResult; searchTitle: string; showMatch: boolean }) {
+function Tags(props: { result: AudioResult; searchTitle: string; showMatch: boolean; hideWrong?: boolean }) {
   const t = useTranslations('make');
   const r = props.result;
   const quality = formatQuality(r);
   const avail = availability(r.seeders);
-  const badge = titleBadge(r, props.searchTitle, props.showMatch);
+  const found = titleBadge(r, props.searchTitle, props.showMatch);
+  const badge = props.hideWrong && found === 'wrong' ? null : found;
   if (quality === '-' && !avail && !badge) return null;
   return (
     <View className="flex-row flex-wrap items-center gap-1.5">
@@ -88,7 +90,11 @@ function Metadata({ result }: { result: AudioResult }) {
   return meta ? <Text variant="muted">{meta}</Text> : null;
 }
 
-/** Tier 1/2: gen's pick, with a badge, a plain-language reason and the Choose Audio details (spec §4.3, §4.4). */
+/**
+ * Tier 1/2: gen's pick, with a badge, one plain line and any warnings (spec §4.3, §4.4; Phase 7). A singer can't
+ * judge a file name or a release, so those sit behind "Details"; warnings are never collapsed. The full details
+ * stay on every row of "See other sources" and at tier 3, where the person really is choosing.
+ */
 export function PickCard(props: {
   result: AudioResult;
   tier: ConfidenceTier;
@@ -100,43 +106,68 @@ export function PickCard(props: {
   onPress: () => void;
 }) {
   const t = useTranslations('make');
+  const [open, setOpen] = useState(false);
   const perfect = props.tier === 1;
   const r = props.result;
   const warnings = pickWarnings(props.confidence, t);
+  const wrongTrack = titleBadge(r, props.songTitle, false) === 'wrong';
   return (
-    <Tappable
-      testID="make-pick"
-      accessibilityRole="radio"
-      accessibilityState={{ selected: props.selected, disabled: !!props.disabled }}
-      disabled={props.disabled}
-      onPress={props.onPress}
-      className={`gap-1 ${cardClass(props.selected)} ${props.disabled ? 'opacity-60' : ''}`}
-    >
-      <View className="flex-row">
-        <Text
-          testID="make-pick-badge"
-          variant="muted"
-          className={`rounded-full px-2 py-0.5 font-bold ${perfect ? 'bg-success/15 text-success' : 'bg-primary/15 text-primary'}`}
-        >
-          {perfect ? t('perfectMatch') : t('recommended')}
+    <View testID="make-pick-card" className={`${cardClass(props.selected)} ${props.disabled ? 'opacity-60' : ''}`}>
+      <Tappable
+        testID="make-pick"
+        accessibilityRole="radio"
+        accessibilityState={{ selected: props.selected, disabled: !!props.disabled }}
+        disabled={props.disabled}
+        onPress={props.onPress}
+        className="gap-1"
+      >
+        <View className="flex-row flex-wrap items-center gap-1.5">
+          {/* Neutral for "Recommended": pink is the screen's one primary action (Make it). */}
+          <Text
+            testID="make-pick-badge"
+            variant="muted"
+            className={`rounded-full px-2 py-0.5 font-bold ${perfect ? 'bg-success/15 text-success' : 'bg-surface-raised text-text'}`}
+          >
+            {perfect ? t('perfectMatch') : t('recommended')}
+          </Text>
+          {/* A warning, so it stays out here with the others, never behind Details. */}
+          {wrongTrack ? (
+            <Badge testID={`source-wrong-track-${r.index}`} className="bg-gold/15 text-gold" label={t('wrongTrack')} />
+          ) : null}
+        </View>
+        <Text className="font-semibold">{[props.songTitle, getDisplayName(r)].filter(Boolean).join(' · ')}</Text>
+        <Text testID="make-pick-reason" variant="muted">
+          {pickSummary(r, t)}
         </Text>
-      </View>
-      <Text className="font-semibold">{[props.songTitle, getDisplayName(r)].filter(Boolean).join(' · ')}</Text>
-      <Text testID="make-pick-reason" variant="muted">
-        {pickReason(r, t)}
-      </Text>
-      <Filename result={r} />
-      <Text variant="muted">
-        {t('release')} <Text className="text-text">{isolate([getDisplayName(r), r.title].filter(Boolean).join(' - '))}</Text>
-      </Text>
-      <Tags result={r} searchTitle={props.songTitle} showMatch={false} />
-      <Metadata result={r} />
-      {warnings.map((w, i) => (
-        <Text key={i} testID={`make-pick-warning-${i}`} className="rounded bg-gold/10 p-2 text-sm text-gold">
-          {`⚠ ${w}`}
+        {warnings.map((w, i) => (
+          <Text key={i} testID={`make-pick-warning-${i}`} className="rounded bg-gold/10 p-2 text-sm text-gold">
+            {`⚠ ${w}`}
+          </Text>
+        ))}
+      </Tappable>
+      <Tappable
+        testID="make-pick-details"
+        accessibilityRole="button"
+        accessibilityState={{ expanded: open }}
+        onPress={() => setOpen((v) => !v)}
+        className="min-h-11 justify-center self-start"
+      >
+        <Text variant="label" className="text-muted">
+          {open ? t('pickDetailsHide') : t('pickDetails')}
         </Text>
-      ))}
-    </Tappable>
+      </Tappable>
+      {open ? (
+        <View testID="make-pick-details-body" className="gap-1">
+          <Text variant="muted">{pickReason(r, t)}</Text>
+          <Filename result={r} />
+          <Text variant="muted">
+            {t('release')} <Text className="text-text">{isolate([getDisplayName(r), r.title].filter(Boolean).join(' - '))}</Text>
+          </Text>
+          <Tags result={r} searchTitle={props.songTitle} showMatch={false} hideWrong />
+          <Metadata result={r} />
+        </View>
+      ) : null}
+    </View>
   );
 }
 

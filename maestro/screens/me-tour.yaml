@@ -168,8 +168,16 @@ appId: com.nomadkaraoke.mobile
 - takeScreenshot: ${TOUR_SHOTS}/me-08-setlist-order
 - tapOn:
     id: "setlist-order-cancel"
+# Phase 7: per-song actions are in the row's one menu.
 - tapOn:
-    id: "setlist-item-sung-0"
+    id: "setlist-item-menu-0"
+- extendedWaitUntil:
+    visible:
+      id: "song-menu-sung"
+    timeout: 10000
+- takeScreenshot: ${TOUR_SHOTS}/me-08b-setlist-row-menu
+- tapOn:
+    id: "song-menu-sung"
 - extendedWaitUntil:
     visible:
       id: "mark-when-date"
@@ -230,6 +238,15 @@ appId: com.nomadkaraoke.mobile
 - takeScreenshot: ${TOUR_SHOTS}/me-16-songs-great
 - tapOn:
     id: "me-songs-feel-great"
+- tapOn:
+    id: "me-songs-filters"
+- extendedWaitUntil:
+    visible:
+      id: "me-songs-filters-show"
+    timeout: 10000
+- takeScreenshot: ${TOUR_SHOTS}/me-16b-songs-filter-sheet
+- tapOn:
+    id: "me-songs-filters-show"
 - scrollUntilVisible:
     element:
       id: "me-song-4"
@@ -261,14 +278,24 @@ appId: com.nomadkaraoke.mobile
       id: "add-setlist-done"
     timeout: 10000
 - takeScreenshot: ${TOUR_SHOTS}/me-20-add-to-setlist
+# Phase 7: the name field shows only after New setlist is tapped.
+- tapOn:
+    id: "add-setlist-new-row"
+- extendedWaitUntil:
+    visible:
+      id: "add-setlist-new-input"
+    timeout: 10000
+- takeScreenshot: ${TOUR_SHOTS}/me-20b-add-to-setlist-new
 - tapOn:
     id: "add-to-setlist-close"
 # An uncatalogued song's history page.
 - openLink: "nomadkaraoke://me/songs"
 - extendedWaitUntil:
     visible:
-      id: "me-songs-sort-az"
+      id: "me-songs-sort"
     timeout: 20000
+- tapOn:
+    id: "me-songs-sort"
 - tapOn:
     id: "me-songs-sort-az"
 # A to Z ignores a leading "A", so this one sorts under V, near the end.

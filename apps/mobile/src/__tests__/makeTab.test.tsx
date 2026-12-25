@@ -130,6 +130,24 @@ it('signed out: the sign-in prompt and no job request', async () => {
   expect(gen.listMyJobs).not.toHaveBeenCalled();
 });
 
+it('signed out: says what the tab is for, and Find a song goes to Discover', async () => {
+  await useAuth.getState().signOut();
+  const app = openTab();
+  expect(await screen.findByText('Turn any song into a karaoke video')).toBeTruthy();
+  expect(screen.getByText("Your first one's free.")).toBeTruthy();
+  fireEvent.press(screen.getByTestId('make-signed-out-find'));
+  await waitFor(() => expect(app.getSegments()).toEqual(['(tabs)', 'discover']));
+});
+
+it('with songs: Find a song stays in the header and goes to Discover', async () => {
+  gen.listMyJobs.mockResolvedValue([job({ job_id: 'j1', status: 'complete' })]);
+  const app = openTab();
+  expect(await screen.findByTestId('job-card-j1')).toBeTruthy();
+  expect(screen.queryByTestId('make-empty')).toBeNull();
+  fireEvent.press(screen.getByTestId('make-find'));
+  await waitFor(() => expect(app.getSegments()).toEqual(['(tabs)', 'discover']));
+});
+
 describe('states (Phase 7 P1)', () => {
   it('loading shows placeholder cards under the loading testID, named "Loading your songs…" for screen readers', async () => {
     gen.listMyJobs.mockReturnValue(new Promise(() => {}));

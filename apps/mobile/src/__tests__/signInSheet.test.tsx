@@ -66,19 +66,62 @@ it('is titled with the song being made and offers Google, Apple and email', asyn
   expect(screen.queryByTestId('signin-fake-email')).toBeNull();
 });
 
-it('hides Apple when appleAvailable() is false, and uses a generic title without a fresh intent', async () => {
+it('hides Apple when appleAvailable() is false, and names no song without a fresh intent', async () => {
   apple.isAvailableAsync.mockResolvedValue(false);
   useMakeIntent.getState().set({ artist: 'A', title: 'Old', source: 'typed', editedFields: [], createdAt: Date.now() - 31 * 60 * 1000 });
   openSheet();
-  expect(await screen.findByText('Sign in to Nomad Karaoke')).toBeTruthy();
+  expect(await screen.findByText('Sign in to make karaoke videos')).toBeTruthy();
   await waitFor(() => expect(apple.isAvailableAsync).toHaveBeenCalled());
   expect(screen.queryByTestId('signin-apple')).toBeNull();
 });
 
-it('uses the generic title when not opened by the make flow, even with a fresh intent', async () => {
-  renderRouter(signInRoutes(), { initialUrl: '/sign-in?returnTo=/me' });
-  expect(await screen.findByText('Sign in to Nomad Karaoke')).toBeTruthy();
-  expect(screen.queryByText(/Sign in to make/)).toBeNull();
+it.each([
+  ['/me', 'Sign in to keep your songs', 'Your history, setlists and voice, on any device.'],
+  ['/discover', 'Sign in to get your picks', "We'll remember what you like and what you've sung."],
+  ['/tonight/join?t=2121', 'Sign in to join tonight', "Request songs and get told when you're up. Every song you sing is saved for you."],
+  ['/(tabs)/make', 'Sign in to make karaoke videos', 'Same account as nomadkaraoke.com. New here? Your first video is free.'],
+  ['/credits', 'Sign in to buy credits', 'Same account and credits as nomadkaraoke.com.'],
+  ['/song/x', 'Sign in to Nomad Karaoke', 'Same account as nomadkaraoke.com.'],
+])('the title and body follow the reason: %s', async (returnTo, title, body) => {
+  // A fresh make intent is held, but only the make flow's sheet names the song.
+  renderRouter(signInRoutes(), { initialUrl: `/sign-in?returnTo=${encodeURIComponent(returnTo)}` });
+  expect(await screen.findByTestId('signin-title')).toHaveTextContent(title);
+  expect(screen.getByTestId('signin-body')).toHaveTextContent(body);
+  expect(screen.queryByText(/Sign in to make .*Starlight/)).toBeNull();
+});
+
+it('has a close button that leaves the sheet, and no Apple relay note on it', async () => {
+  const app = renderRouter(signInRoutes(), { initialUrl: '/me' });
+  fireEvent.press(await screen.findByTestId('me-signin'));
+  const close = await screen.findByTestId('signin-close');
+  expect(close.props.accessibilityLabel).toBe('Close');
+  expect(await screen.findByText('Continue with Apple')).toBeTruthy();
+  expect(screen.queryByText(/hide your email/i)).toBeNull();
+  fireEvent.press(close);
+  await waitFor(() => expect(app.getPathname()).toBe('/me'));
+  expect(useAuth.getState().state.status).toBe('signedOut');
+});
+
+it('Apple with a hidden email: the relay note shows after sign-in, and only then', async () => {
+  config.fakeSocialEnabled.mockReturnValue(true);
+  gen.exchangeAppleToken.mockResolvedValueOnce(session('x1@privaterelay.appleid.com'));
+  openSheet();
+  fireEvent.changeText(await screen.findByTestId('signin-fake-email'), 'tester@example.com');
+  const appleButton = await screen.findByTestId('signin-apple');
+  await act(async () => fireEvent.press(appleButton));
+  expect(await screen.findByTestId('make-stub')).toBeTruthy();
+  expect(await screen.findByTestId('signin-relay-note')).toHaveTextContent(/not linked to an existing nomadkaraoke.com account/);
+});
+
+it('Apple with a shared email shows no relay note', async () => {
+  config.fakeSocialEnabled.mockReturnValue(true);
+  gen.exchangeAppleToken.mockResolvedValueOnce(session('me@icloud.com'));
+  openSheet();
+  fireEvent.changeText(await screen.findByTestId('signin-fake-email'), 'tester@example.com');
+  const appleButton = await screen.findByTestId('signin-apple');
+  await act(async () => fireEvent.press(appleButton));
+  expect(await screen.findByTestId('make-stub')).toBeTruthy();
+  expect(screen.queryByTestId('signin-relay-note')).toBeNull();
 });
 
 it('email → code → signed in → back in the make flow, with the keyboard put away', async () => {
@@ -178,8 +221,10 @@ it('Me: sign in returns to the Me tab, then sign out', async () => {
   const app = renderRouter(signInRoutes(), { initialUrl: '/me' });
   fireEvent.press(await screen.findByTestId('me-signin'));
   await act(async () => fireEvent.press(await screen.findByTestId('signin-google')));
-  expect(await screen.findByText('Signed in as \u2068g@example.com\u2069')).toBeTruthy();
+  expect(await screen.findByTestId('me-profile-card')).toBeTruthy();
   expect(app.getPathname()).toBe('/me');
+  fireEvent.press(screen.getByTestId('me-settings'));
+  expect(await screen.findByTestId('settings-email')).toHaveTextContent(/g@example\.com/);
   await act(async () => fireEvent.press(screen.getByTestId('me-signout')));
   expect(await screen.findByTestId('me-signin')).toBeTruthy();
 });

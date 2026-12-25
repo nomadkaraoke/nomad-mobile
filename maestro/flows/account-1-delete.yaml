@@ -22,17 +22,12 @@ tags:
 - assertVisible:
     id: "me-credits"
     text: "2 credits"
+- runFlow: ../common/open-settings.yaml
+# Shown only once /me says gen offers deletion (capabilities.account_deletion); it is below Sign out.
 - scrollUntilVisible:
     element:
-      id: "me-signout"  # the row below Account: scrolled this far, Account is clear of the tab bar (a tap on a
-    direction: DOWN       # bottom-edge Account once landed on the Make tab)
-    timeout: 15000
-- tapOn:
-    id: "me-account"
-# Shown only once /me says gen offers deletion (capabilities.account_deletion).
-- extendedWaitUntil:
-    visible:
       id: "account-delete"
+    direction: DOWN
     timeout: 20000
 - tapOn:
     id: "account-delete"
@@ -53,6 +48,17 @@ tags:
     timeout: 10000
 - tapOn:
     id: "delete-account-confirm"
+# Phase 7: the red button asks once more, restating the credits lost.
+- extendedWaitUntil:
+    visible: "Delete your account\\?"
+    timeout: 10000
+- assertVisible: ".*lose 2 credits.*"
+- takeScreenshot: ${PHASE6_SHOTS}/account-1-confirm-alert
+# The alert's destructive button (Android may show it upper-case). Anchored below the alert's title: the screen's own
+# button under the alert has the same label.
+- tapOn:
+    text: "Delete my account|DELETE MY ACCOUNT"
+    below: "Delete your account\\?"
 - extendedWaitUntil:
     visible: "Your account was deleted"
     timeout: 60000
@@ -72,7 +78,7 @@ tags:
       id: "me-signin"
     timeout: 15000
 - assertNotVisible:
-    id: "me-account"
+    id: "me-credits"
 # The same email again: a new, empty account (no second welcome credit).
 - runFlow:
     file: ../common/me-signin.yaml

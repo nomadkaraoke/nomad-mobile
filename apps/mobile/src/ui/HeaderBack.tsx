@@ -41,3 +41,22 @@ export function headerBackWhenFirst(fallback: Href, testID: string) {
       ? { headerLeft: () => <HeaderBack fallback={fallback} testID={testID} /> }
       : {};
 }
+
+/**
+ * A close button for a modal's header (the end side). iOS draws no control on a modal's first screen (only the
+ * swipe down), so a modal that opens by itself needs one. `label` is translated by the caller.
+ */
+export function HeaderClose({ fallback, testID, label }: { fallback: Href; testID: string; label: string }) {
+  return (
+    <Tappable
+      testID={testID}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      hitSlop={8}
+      onPress={() => (router.canGoBack() ? router.back() : router.replace(fallback))}
+      className="min-h-11 min-w-11 items-center justify-center"
+    >
+      <Ionicons name="close" size={26} color={colors.text} />
+    </Tappable>
+  );
+}

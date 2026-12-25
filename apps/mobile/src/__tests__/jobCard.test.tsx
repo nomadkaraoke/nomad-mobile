@@ -1,5 +1,7 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import * as Notifications from 'expo-notifications';
 import * as WebBrowser from 'expo-web-browser';
+import { router } from 'expo-router';
 import { renderRouter } from 'expo-router/testing-library';
 
 import { useAuth } from '../auth/store';
@@ -38,29 +40,59 @@ beforeEach(async () => {
   await useAuth.getState().signInWithSession(session());
   gen.getMe.mockResolvedValue({ email: 'me@example.com', credits: 1 });
   browser.openBrowserAsync.mockResolvedValue(CLOSED);
+  (Notifications.getPermissionsAsync as jest.Mock).mockResolvedValue({ granted: false, status: 'undetermined', canAskAgain: true });
 });
 
 afterAll(() => {
   jobsPoll.intervalMs = 10_000;
 });
 
-it('working: progress bar and five steps, done before the current stage and pending after', async () => {
-  show(job({ job_id: 'w', status: 'some_new_gen_status', progress: 0 }), job({ job_id: 'j', status: 'generating_screens', progress: 45 }));
+it('working: one compact line "Step N of 5 · label", the bar, and no step list or time estimate', async () => {
+  show(
+    job({ job_id: 'w', status: 'some_new_gen_status', progress: 0 }),
+    job({ job_id: 'p', status: 'pending', progress: 0 }),
+    job({ job_id: 'j', status: 'generating_screens', progress: 45 }),
+    job({ job_id: 's', status: 'separating_stage1', progress: 20 }),
+  );
   openTab();
   expect(await screen.findByTestId('job-progress-j')).toBeTruthy();
   expect(screen.getByTestId('job-progress-j').props.accessibilityValue).toMatchObject({ now: 45 });
   // generating_screens is stage 3 ("Syncing lyrics"), as in the mockup.
-  const state = (n: number) => screen.getByTestId(`job-step-j-${n}`).props.accessibilityState;
-  expect(state(1)).toEqual({ checked: true, selected: false });
-  expect(state(2)).toEqual({ checked: true, selected: false });
-  expect(state(3)).toEqual({ checked: false, selected: true });
-  expect(state(4)).toEqual({ checked: false, selected: false });
-  expect(state(5)).toEqual({ checked: false, selected: false });
-  expect(screen.getByTestId('job-step-j-1')).toHaveTextContent('Getting the audio');
-  expect(screen.getByTestId('job-step-j-5')).toHaveTextContent('Posting to YouTube');
+  expect(screen.getByTestId('job-step-line-j')).toHaveTextContent('Step 3 of 5 · Syncing lyrics');
+  expect(screen.getByTestId('job-step-line-s')).toHaveTextContent('Step 2 of 5 · Separating the vocals');
+  // Not started, or a status this build doesn't know: no step is claimed.
+  expect(screen.getByTestId('job-step-line-p')).toHaveTextContent('Starting…');
+  expect(screen.getByTestId('job-step-line-w')).toHaveTextContent('Starting…');
+  // The five steps live on the job screen now.
+  expect(screen.queryByTestId('job-step-j-1')).toBeNull();
   expect(screen.queryByTestId('job-slow-j')).toBeNull();
-  // An unknown status is still "working" and starts with every step pending.
-  expect(screen.getByTestId('job-step-w-1').props.accessibilityState).toEqual({ checked: false, selected: false });
+  expect(screen.queryByText(/minute/i)).toBeNull();
+});
+
+it('working: says the app can be closed, promising a notification only when notifications are allowed', async () => {
+  show(job({ job_id: 'j', status: 'rendering_video', progress: 60 }));
+  openTab();
+  // The test default: permission not granted.
+  expect(await screen.findByTestId('job-can-close-j')).toHaveTextContent(
+    "You can close the app. Check back here to see when it's ready.",
+  );
+});
+
+it('working, notifications allowed: "We\'ll notify you when it\'s ready"', async () => {
+  (Notifications.getPermissionsAsync as jest.Mock).mockResolvedValue({ granted: true, status: 'granted', canAskAgain: true });
+  show(job({ job_id: 'j', status: 'rendering_video', progress: 60 }));
+  openTab();
+  expect(await screen.findByTestId('job-can-close-j')).toHaveTextContent(
+    "You can close the app. We'll notify you when it's ready.",
+  );
+});
+
+it('working: the whole card opens the job screen', async () => {
+  show(job({ job_id: 'j', status: 'rendering_video', progress: 60 }));
+  const app = openTab();
+  fireEvent.press(await screen.findByTestId('job-card-j'));
+  expect(await screen.findByTestId('job-ready-stub')).toBeTruthy();
+  expect(app.getPathname()).toBe('/job/j');
 });
 
 it('working: a job parked on capacity shows the slow line, not an error', async () => {
@@ -183,6 +215,43 @@ it('failed: a retry error is shown on the card', async () => {
   openTab();
   await act(async () => fireEvent.press(await screen.findByTestId('job-retry-f')));
   expect(await screen.findByTestId('job-retry-error-f')).toBeTruthy();
+});
+
+describe('Try again on a failed job without the credits for it', () => {
+  it.each([
+    ['negative_credit_balance', { error: 'negative_credit_balance', credits_available: -1, credits_required: 1 }, '1'],
+    ['insufficient_credits', { error: 'insufficient_credits', credits_available: 0, credits_required: 2 }, '2'],
+    ["today's 402", 'Insufficient credits', '1'],
+  ])('%s: goes to the credits screen with the song and its cost, not "try once more"', async (_name, body, need) => {
+    show(job({ job_id: 'f', status: 'failed', title: 'Starlight', credit_refunded: true }));
+    gen.retryJob.mockRejectedValue(apiError(402, body));
+    const app = openTab();
+    await act(async () => fireEvent.press(await screen.findByTestId('job-retry-f')));
+    expect(await screen.findByTestId('credits-stub')).toBeTruthy();
+    expect(app.getPathname()).toBe('/credits');
+    expect(app.getSearchParams()).toMatchObject({ returnTo: '/(tabs)/make', need, title: 'Starlight' });
+    act(() => router.back());
+    await screen.findByTestId('job-retry-f');
+    expect(screen.queryByTestId('job-retry-error-f')).toBeNull();
+  });
+
+  it('Keep trying on a stalled download does the same', async () => {
+    show(job({ job_id: 's', status: 'failed', title: 'Starlight', error_details: { code: 'audio_download_stalled' } } as never));
+    gen.retryJob.mockRejectedValue(apiError(402, { error: 'negative_credit_balance', credits_available: -1, credits_required: 1 }));
+    const app = openTab();
+    await act(async () => fireEvent.press(await screen.findByTestId('job-keep-trying-s')));
+    expect(await screen.findByTestId('credits-stub')).toBeTruthy();
+    expect(app.getSearchParams()).toMatchObject({ returnTo: '/(tabs)/make', need: '1' });
+  });
+
+  it('any other failure still says to try once more', async () => {
+    show(job({ job_id: 'f', status: 'failed' }));
+    gen.retryJob.mockRejectedValue(apiError(500, 'boom'));
+    const app = openTab();
+    await act(async () => fireEvent.press(await screen.findByTestId('job-retry-f')));
+    expect(await screen.findByTestId('job-retry-error-f')).toBeTruthy();
+    expect(app.getPathname()).toBe('/make');
+  });
 });
 
 it('failed: says the credit was refunded only when credit_refunded is set', async () => {

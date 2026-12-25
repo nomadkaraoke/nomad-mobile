@@ -713,3 +713,15 @@ describe('the top note: falsetto? (batch 1, M10)', () => {
     expect(result.current.result!.falsettoHigh).toBeNull();
   });
 });
+
+describe('levelFromRms (the level meter scale)', () => {
+  it('maps silence to 0, a quiet room near 0, singing near 1, and clamps', () => {
+    const { levelFromRms } = jest.requireActual('../useVoiceTest') as typeof import('../useVoiceTest');
+    expect(levelFromRms(0)).toBe(0);
+    expect(levelFromRms(Number.NaN)).toBe(0);
+    expect(levelFromRms(0.001)).toBe(0); // −60 dBFS
+    expect(levelFromRms(0.01)).toBeCloseTo(20 / 48, 5); // −40 dBFS
+    expect(levelFromRms(0.3 / Math.SQRT2)).toBeGreaterThan(0.9); // a 0.3-amplitude sine
+    expect(levelFromRms(1)).toBe(1);
+  });
+});
