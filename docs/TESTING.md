@@ -96,6 +96,9 @@ its screen are in the **private** workspace doc `docs/BUILD-HOST.md` (workspace 
     at the end of its job aborted the other lanes' qemu in the same second (`std::bad_function_call` in a gRPC callback;
     crash reports in `~/Library/Logs/DiagnosticReports` on the Mac), so their flows died with "device offline".
   - gives Metro its own `TMPDIR` per port: two lanes' `--clear` raced on one `metro-cache` (`ENOTEMPTY`).
+  - gives each lane's emulator its own `TMPDIR` (`/tmp/nomad-emulator-lane<N>`). The emulator finds netsimd through
+    `$TMPDIR/netsim.ini` and ignores its daemon's `--instance`, so lanes booted after lane 0 used lane 0's daemon for
+    Bluetooth, and lane 0 stopping crashed their qemu (five of the nightlies of 2026-12-19 to 25).
   - resets its lane's Firestore project and GCS bucket (gen's `/api/test/reset`, keeping the seed themes) before
     decide starts. Nothing cleared them before: every flow's users, jobs and fake media piled up for days in the
     shared emulators (fake-gcs-server keeps objects in RAM), and the build host reached 47 of 48 GB swap.

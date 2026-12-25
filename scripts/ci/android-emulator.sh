@@ -6,14 +6,15 @@
 #   scripts/ci/android-emulator.sh stop    # `adb emu kill` that emulator, else kill its qemu process (never
 #                                          # `adb kill-server`: other lanes and sessions share the adb server)
 #   scripts/ci/android-emulator.sh alive   # exit 0 when the lane's emulator process is running
+#   scripts/ci/android-emulator.sh ensure [APK]   # before a retry: wait for a reboot already in progress, boot the
+#                                          # emulator if it isn't up, install APK if the app isn't there
 #
 # start waits for memory first (scripts/ci/mem-gate.sh: a boot while another lane's xcodebuild ran froze QEMU), bounds
 # every wait (an unbounded `adb wait-for-device` hung two shards for 73 min) and retries a boot that doesn't finish once.
 #
 # AVD: Pixel 8, system-images;android-35;google_apis;arm64-v8a (the image the flows were written on), 4 cores, booted
 # with 3 GB RAM (EMULATOR_RAM_MB; three lanes share 36 GB), ANR / crash dialogs hidden. Each lane is isolated from the
-# others: its own netsim instance (by default every emulator on a machine shares one netsimd, and when one lane's
-# emulator stopped the others lost their network: "Netsim Wifi … is gone", then device-not-found) and a software GPU
+# others: its own netsimd and TMPDIR (see LANE_TMP) and a software GPU
 # (EMULATOR_GPU; with -gpu host, headless emulators preempted each other's GL contexts).
 set -euo pipefail
 
@@ -24,6 +25,13 @@ source "$ROOT/scripts/e2e-lane.sh"
 SDK="${ANDROID_HOME:?ANDROID_HOME}"
 AVD="nomad_lane$LANE"
 IMAGE="system-images;android-35;google_apis;arm64-v8a"
+# netsimd (the emulator's Bluetooth and Wi-Fi daemon) is found through $TMPDIR/netsim.ini, and the emulator reads that
+# file whatever `--instance` its own daemon got. With a shared TMPDIR every lane booted after lane 0 attached its
+# Bluetooth to lane 0's daemon, so lane 0 stopping aborted their qemu within 2 s (std::bad_function_call while
+# PacketStreamerTransport reconnects): the 2026-12-19, 20, 23, 24 and 25 nightlies. One TMPDIR per lane keeps them apart.
+LANE_TMP="${EMULATOR_TMP_ROOT:-/tmp}/nomad-emulator-lane$LANE"
+START_PID="$LANE_TMP/start.pid"
+APP_ID=com.nomadkaraoke.mobile
 adb_() { "$SDK/platform-tools/adb" -s "$ANDROID_SERIAL" "$@"; }
 
 # The lane's qemu process (adb can't stop an emulator whose transport is offline).
@@ -50,7 +58,7 @@ set_cfg() {
 
 boot() { # -> 0 when booted within BOOT_S
   local log="/tmp/emulator-$AVD.log"
-  nohup "$SDK/emulator/emulator" -avd "$AVD" -port "$EMULATOR_PORT" -no-window -no-audio -no-boot-anim \
+  TMPDIR="$LANE_TMP/" nohup "$SDK/emulator/emulator" -avd "$AVD" -port "$EMULATOR_PORT" -no-window -no-audio -no-boot-anim \
     -no-snapshot -wipe-data -memory "${EMULATOR_RAM_MB:-3072}" -gpu "${EMULATOR_GPU:-swiftshader_indirect}" \
     -netsim-args "--instance=$((LANE + 1))" -feature -WiFiPacketStream >"$log" 2>&1 &
   # The launcher's own pid: qemu starts a moment after it, so "no qemu yet" isn't "exited".
@@ -68,6 +76,10 @@ boot() { # -> 0 when booted within BOOT_S
 }
 
 start() {
+  mkdir -p "$LANE_TMP"
+  # For `ensure`: a start already running. The Android guard's outlives the e2e-local.sh run that launched it.
+  echo $$ >"$START_PID"
+  trap 'rm -f "$START_PID"' EXIT
   if ! "$SDK/emulator/emulator" -list-avds | grep -qx "$AVD"; then
     echo no | "$SDK/cmdline-tools/latest/bin/avdmanager" create avd -n "$AVD" -k "$IMAGE" -d pixel_8 --force >/dev/null
   fi
@@ -116,9 +128,27 @@ stop() {
   rm -f "$HOME/.android/avd/$AVD.avd/"*.lock 2>/dev/null || true
 }
 
+booted() { [[ -n "$(qemu_pid)" && "$(adb_ get-state 2>/dev/null)" == device && "$(adb_ shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == 1 ]]; }
+
+# An emulator that died near the end of a run left the retry without one: the guard that reboots it ends with its run
+# (2026-12-19 and 20: "no adb device within 300 s"; 2026-12-24: the retry raced a half-booted one).
+ensure() {
+  local apk="${1:-}" deadline=$((SECONDS + ${ENSURE_WAIT_S:-900})) pid
+  while pid="$(cat "$START_PID" 2>/dev/null)" && [[ -n "$pid" ]] && kill -0 "$pid" 2>/dev/null; do
+    (( SECONDS < deadline )) || { echo "emulator $AVD: a start (pid $pid) is still running; going on" >&2; break; }
+    sleep 1
+  done
+  # A dropped adb transport comes back within seconds; only an emulator that stays away is booted again.
+  local i
+  for i in $(seq 1 10); do booted && break; [[ -n "$(qemu_pid)" ]] || break; sleep 3; done
+  if ! booted; then echo "emulator $AVD isn't up: booting it"; ( start ); fi
+  if [[ -n "$apk" ]] && ! adb_ shell pm path "$APP_ID" 2>/dev/null | grep -q '^package:'; then adb_ install -r -g "$apk" >/dev/null; fi
+}
+
 case "${1:-}" in
   start) start ;;
   stop) stop ;;
   alive) [[ -n "$(qemu_pid)" ]] ;;
-  *) sed -n '2,14p' "$0"; exit 2 ;;
+  ensure) ensure "${2:-}" ;;
+  *) sed -n '2,16p' "$0"; exit 2 ;;
 esac
