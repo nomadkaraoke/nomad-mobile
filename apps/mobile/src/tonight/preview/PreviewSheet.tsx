@@ -5,13 +5,14 @@ import { Button, colors, Tappable, Text } from '@nomad/ui';
 import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ActivityIndicator, AppState, Linking, View } from 'react-native';
+import { AppState, Linking, View } from 'react-native';
 
 import { openYouTubeUrl } from '../../media/youtube';
 import { safePlay } from '../../review/audio/playback';
 import { singWebUrl } from '../links';
 import { TonightSheet } from '../TonightSheet';
 import { usePreviewStore, type PreviewTarget } from './previewStore';
+import { Loading } from '../../ui/Loading';
 
 type Obj = Record<string, unknown>;
 const obj = (v: unknown): Obj => (v && typeof v === 'object' ? (v as Obj) : {});
@@ -202,7 +203,7 @@ export function PreviewSheet({ owner, focused }: { owner: string; focused: boole
   } else if (current.status === 'loading' || !result) {
     body = (
       <View testID="tonight-preview-loading" className="h-28 items-center justify-center">
-        <ActivityIndicator accessibilityLabel={t('loading')} />
+        <Loading testID="tonight-preview-loading-loader" label={t('loading')} />
       </View>
     );
   } else if ((result.mode === 'native_video' || result.mode === 'hls') && (result.stream_url || result.hls_url)) {

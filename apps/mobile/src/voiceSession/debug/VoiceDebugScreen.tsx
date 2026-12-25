@@ -4,10 +4,11 @@ import { adminRecordingUrl, type UserSongOut } from '@nomad/api-decide';
 import { midiToName } from '@nomad/core';
 import { isolate, useTranslations } from '@nomad/i18n';
 import { Button, List, Screen, Text } from '@nomad/ui';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 
 import { type PlaybackState, useRecordingPlayback } from '../recording/useRecordingPlayback';
 import { useVoiceDebugSongs, useVoiceFlags } from './useVoiceDebug';
+import { Loading } from '../../ui/Loading';
 
 type Translate = ReturnType<typeof useTranslations>;
 type Attempt = UserSongOut['attempts'][number];
@@ -116,13 +117,13 @@ export function VoiceDebugScreen() {
 
   return (
     <Screen testID="vs-debug" underHeader>
-      {flags.isPending ? <ActivityIndicator testID="vs-debug-loading" accessibilityLabel={t('loading')} /> : null}
+      {flags.isPending ? <Loading testID="vs-debug-loading" label={t('loading')} /> : null}
       {!flags.isPending && !isAdmin ? (
         <Text testID="vs-debug-unavailable" variant="muted">
           {t('notAvailable')}
         </Text>
       ) : null}
-      {isAdmin && songs.isPending ? <ActivityIndicator testID="vs-debug-loading" accessibilityLabel={t('loading')} /> : null}
+      {isAdmin && songs.isPending ? <Loading testID="vs-debug-loading" label={t('loading')} /> : null}
       {isAdmin && songs.isError ? (
         <Text testID="vs-debug-error" variant="error">
           {t('error')}

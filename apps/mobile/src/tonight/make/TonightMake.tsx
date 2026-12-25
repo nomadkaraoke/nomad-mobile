@@ -26,6 +26,7 @@ import { newRequestId, useRequestStore } from '../request/requestStore';
 import { kjboxJudge, kjboxSearcher } from './kjboxMake';
 import { clearPendingMake, findMakeRow, getPendingMake, sameSource, setPendingMake, type PendingMake } from './pendingMake';
 import { MakeStillPending, retryable, sendMake } from './sendMake';
+import { Loading } from '../../ui/Loading';
 
 // Only a basic shape check: gen downloads from many sites, and the box asks gen (validate-url) before sending.
 const LINK = /^https?:\/\/\S+$/i;
@@ -162,7 +163,7 @@ function MakeGate(props: TonightMakeProps & { night: NomadNight; userKey: string
   if (info.isPending) {
     body = (
       <View testID="tonight-make-loading" className="items-center py-8">
-        <ActivityIndicator />
+        <Loading testID="tonight-make-loading-loader" />
       </View>
     );
   } else if (info.isError) {
@@ -405,7 +406,7 @@ function ResumeMake({
   if (me.isPending) {
     body = (
       <View testID="tonight-make-checking" className="items-center py-8">
-        <ActivityIndicator />
+        <Loading testID="tonight-make-checking-loader" />
       </View>
     );
   } else if (row) {

@@ -5,7 +5,7 @@ import { ArtTile, Button, Screen, Text, TextField } from '@nomad/ui';
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, type ReactNode } from 'react';
-import { ActivityIndicator, Share, View } from 'react-native';
+import { Share, View } from 'react-native';
 
 import { openSignIn } from '../../auth/signInUi';
 import { useAuth } from '../../auth/store';
@@ -24,6 +24,7 @@ import { SongLibraryActions } from '../../me/SongLibraryActions';
 import { useSongTonightAction } from '../../tonight/other/SongTonightAction';
 import { FooterScreen } from '../../ui/FooterScreen';
 import { SongFitCard } from '../../voice/SongFitCard';
+import { Loading } from '../../ui/Loading';
 
 /** The song from the offline list on this phone, or null (no list, not in it, or a broken file). */
 function offlineDetail(key: string): SongDetail | null {
@@ -234,7 +235,7 @@ function KnownSong({ songKey, also = [] }: { songKey: string; also?: string[] })
       </>
     );
   } else if (local.isLoading || (!offline && cloud.isLoading)) {
-    body = <ActivityIndicator testID="song-loading" />;
+    body = <Loading testID="song-loading" />;
   } else if (offline) {
     body = (
       <Text testID="song-offline-missing" variant="muted">

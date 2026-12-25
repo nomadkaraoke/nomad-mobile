@@ -137,6 +137,7 @@ export default function ReadyScreen() {
           testID="ready-play"
           accessibilityRole="button"
           accessibilityLabel={t('play')}
+          accessibilityState={{ disabled: busy, busy }}
           disabled={busy}
           onPress={() => void onPlay()}
           className="aspect-video items-center justify-center rounded-lg border border-border bg-card"

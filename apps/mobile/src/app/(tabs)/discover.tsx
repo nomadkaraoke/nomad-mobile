@@ -12,7 +12,6 @@ import { router, useIsFocused, type Href } from "expo-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
-  ActivityIndicator,
   AppState,
   Keyboard,
   KeyboardAvoidingView,
@@ -70,6 +69,7 @@ import { track } from "../../observability";
 import { useOfflineIndex } from "../../offline/offlineIndex";
 import { useVoiceStore } from "../../voice/voiceStore";
 import { useFlushVoiceOnDiscoverMount } from "../../voice/useVoiceProfile";
+import { Loading } from "../../ui/Loading";
 
 /** `also`: the other song_keys the card merged with this one, so the song page lists the same versions. */
 const openSong = (songKey: string, also: string[] = []) => {
@@ -768,7 +768,7 @@ export default function DiscoverScreen() {
                 )}
                 ListEmptyComponent={
                   search.loading ? (
-                    <ActivityIndicator testID="discover-loading" />
+                    <Loading testID="discover-loading" searching />
                   ) : undefined
                 }
                 ListFooterComponent={
@@ -804,7 +804,7 @@ export default function DiscoverScreen() {
                 <>
                   {/* A new query's first answer hasn't landed: the previous rows stay (no card) under a spinner. */}
                   {search.loading ? (
-                    <ActivityIndicator testID="discover-loading" />
+                    <Loading testID="discover-loading" searching />
                   ) : null}
                   {(search.resultsQuery?.length ?? 0) >= MIN_QUERY_CHARS ? (
                     <View className="opacity-50" pointerEvents="none">

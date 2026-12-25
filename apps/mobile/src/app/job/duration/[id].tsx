@@ -5,9 +5,10 @@ import { Button, Text } from '@nomad/ui';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 
 import { cachedJobSummary } from '../../../jobs/cachedJob';
+import { Loading } from '../../../ui/Loading';
 
 /**
  * Duration confirm (spec §4.6): a long track costs more than the credit already charged. Confirm
@@ -66,7 +67,7 @@ export default function DurationSheet() {
             <Button testID="duration-reload" variant="secondary" label={tc('retry')} onPress={() => void job.refetch()} />
           </>
         ) : (
-          <ActivityIndicator testID="duration-loading" />
+          <Loading testID="duration-loading" />
         )
       ) : job.data.status !== 'awaiting_duration_confirm' ? (
         <View testID="duration-nothing" className="gap-4">

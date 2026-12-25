@@ -7,6 +7,7 @@ import { ActivityIndicator, View } from 'react-native';
 
 import { useQuizDraft } from '../quizStore';
 import { StepHeading } from './StepHeading';
+import { Loading } from '../../ui/Loading';
 
 export const ARTIST_SEARCH_DEBOUNCE_MS = 300;
 export const ARTIST_SEARCH_LIMIT = 8;
@@ -138,7 +139,7 @@ export function ArtistStep() {
         autoCapitalize="none"
         returnKeyType="search"
       />
-      {results === undefined ? <ActivityIndicator testID="quiz-artist-searching" color={colors.primary} /> : null}
+      {results === undefined ? <Loading testID="quiz-artist-searching" searching /> : null}
       {results && results.length === 0 ? (
         <Text testID="quiz-artist-no-results" variant="muted">
           {t('artistNoResults')}

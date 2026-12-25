@@ -2,6 +2,7 @@
   "common": {
     "retry": "Try again",
     "loading": "Loading…",
+    "searching": "Searching…",
     "error": "Something went wrong.",
     "cancel": "Cancel",
     "continue": "Continue",

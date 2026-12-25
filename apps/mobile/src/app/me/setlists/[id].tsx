@@ -4,7 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Button, Chip, colors, List, MenuRow, Sheet, Tappable, Text, useToast } from '@nomad/ui';
 import { router, Stack, useLocalSearchParams, type Href } from 'expo-router';
 import { useRef, useState } from 'react';
-import { ActivityIndicator, Alert, View } from 'react-native';
+import { Alert, View } from 'react-native';
 
 import { openSignIn } from '../../../auth/signInUi';
 import { useAuth } from '../../../auth/store';
@@ -15,6 +15,7 @@ import { SetlistNameSheet } from '../../../me/SetlistNameSheet';
 import { SetlistSearchSheet } from '../../../me/SetlistSearchSheet';
 import { useSetlists } from '../../../me/useSetlists';
 import { useAfterDismiss } from '../../../ui/useAfterDismiss';
+import { Loading } from '../../../ui/Loading';
 
 /** How long "Removed · Undo" stays. */
 const UNDO_MS = 6_000;
@@ -62,7 +63,7 @@ export default function SetlistScreen() {
     return (
       <View testID="setlist" className="flex-1 bg-bg p-4">
         {loading ? (
-          <ActivityIndicator testID="setlist-loading" />
+          <Loading testID="setlist-loading" />
         ) : (
           <Text testID="setlist-not-found" variant="muted">
             {t('notFound')}

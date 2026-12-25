@@ -5,7 +5,7 @@ import { Button, colors, Text } from '@nomad/ui';
 import { useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 
 import { openSignIn } from '../auth/signInUi';
 import { useAuth } from '../auth/store';
@@ -25,6 +25,7 @@ import { SessionIntro } from './screens/SessionIntro';
 import { EMPTY_DRAFT, SetupScreen, type SetupDraft } from './screens/SetupScreen';
 import { WarmUp } from './screens/WarmUp';
 import { useVoiceSession, type VsErrorKind } from './useVoiceSession';
+import { Loading } from '../ui/Loading';
 
 const ROUTE = '/discover/voice-session';
 
@@ -45,8 +46,7 @@ const draftFrom = (s: SessionSetup | null): SetupDraft => {
 function Waiting({ testID, label }: { testID: string; label?: string }) {
   return (
     <View testID={testID} className="flex-1 items-center justify-center gap-3 bg-bg p-4">
-      <ActivityIndicator color={colors.primary} />
-      {label ? <Text variant="muted">{label}</Text> : null}
+      <Loading testID={`${testID}-loader`} label={label} />
     </View>
   );
 }

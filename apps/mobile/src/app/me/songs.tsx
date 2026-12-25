@@ -5,7 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { colors, List, Tappable, Text } from '@nomad/ui';
 import { router, Stack, type Href } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 
 import { useLibraryFilter } from '../../find/library';
 import { CollectionRow } from '../../me/CollectionRow';
@@ -13,6 +13,7 @@ import { MeSongMenu } from '../../me/MeSongMenu';
 import { INITIAL_FILTER, SongsFilters, toQuery, type SongsFilter } from '../../me/SongsFilters';
 import { useLibrary } from '../../me/useLibrary';
 import { useOffline } from '../../net/useOffline';
+import { Loading } from '../../ui/Loading';
 
 const VIBE_ORDER = ['party', 'ballad', 'warm_up', 'duet', 'emotional', 'rock_out', 'singalong'];
 
@@ -34,7 +35,7 @@ export default function SongsScreen() {
   const rows = useMemo(() => queryLibrary(items, toQuery(filter, library)), [items, filter, library]);
 
   const empty = loading ? (
-    <ActivityIndicator testID="me-songs-loading" />
+    <Loading testID="me-songs-loading" />
   ) : error ? (
     <Tappable testID="me-songs-error" accessibilityRole="button" onPress={refetch} className="min-h-11 px-4 py-3">
       <Text variant="error">{t('loadError')}</Text>

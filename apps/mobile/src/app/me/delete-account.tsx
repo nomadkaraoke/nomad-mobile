@@ -4,10 +4,11 @@ import { Button, Screen, Text } from '@nomad/ui';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { useRef, useState } from 'react';
-import { ActivityIndicator, Alert, Linking, View } from 'react-native';
+import { Alert, Linking, View } from 'react-native';
 
 import { appleCodeIfNeeded, deleteAccount, SUPPORT_EMAIL } from '../../account/deleteAccount';
 import { useAuth } from '../../auth/store';
+import { Loading } from '../../ui/Loading';
 
 const KNOWN_BLOCKS = ['admin', 'referral_balance', 'connect_account', 'order_in_progress', 'unavailable'] as const;
 type KnownBlock = (typeof KNOWN_BLOCKS)[number];
@@ -133,7 +134,7 @@ export default function DeleteAccountScreen() {
     <Screen testID="delete-account-screen" underHeader scroll>
       {/* The native header shows the title (_layout: deleteAccount.title). */}
       {preview.isPending ? (
-        <ActivityIndicator testID="delete-account-loading" />
+        <Loading testID="delete-account-loading" />
       ) : previewOff ? (
         <>
           <Blocked code="unavailable" />

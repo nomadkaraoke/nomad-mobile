@@ -2,11 +2,12 @@ import { useTranslations } from '@nomad/i18n';
 import { Button, colors, Screen, Text } from '@nomad/ui';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useRef } from 'react';
-import { ActivityIndicator, Switch, View } from 'react-native';
+import { Switch, View } from 'react-native';
 
 import { useAuth } from '../../auth/store';
 import { usePushPrefs, type GenPushType } from '../../notifications/usePushPrefs';
 import { ListRow, ListSection } from '../../ui/ListRows';
+import { Loading } from '../../ui/Loading';
 
 const GEN_TYPES: readonly GenPushType[] = ['ready', 'review', 'problems'];
 
@@ -75,7 +76,7 @@ export default function NotificationsScreen() {
           <Button testID="notif-retry" variant="secondary" label={tc('retry')} onPress={reload} />
         </View>
       ) : null}
-      {signedIn && !p.loaded && !p.loadFailed ? <ActivityIndicator testID="notif-loading" /> : null}
+      {signedIn && !p.loaded && !p.loadFailed ? <Loading testID="notif-loading" /> : null}
       {signedIn ? (
         <ListSection title={t('groups.videos')} testID="notif-group-videos">
           {GEN_TYPES.map((type) => (
