@@ -44,7 +44,10 @@ tags:
       ACTION: setlists-assert
       DECIDE_STACK: ${DECIDE_STACK}
       EXPECT_NAME: "Private set"
-- tapOn: "Back|Navigate up"
+- runFlow:
+    file: ../common/header-back.yaml
+    env:
+      LOCALE: en
 - extendedWaitUntil:
     visible:
       id: "me-setlist-.*"

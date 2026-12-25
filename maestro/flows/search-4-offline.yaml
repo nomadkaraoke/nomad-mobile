@@ -70,7 +70,10 @@ tags:
       id: "song-make-offline"
     direction: DOWN
     timeout: 15000
-- tapOn: "Back|Navigate up"
+- runFlow:
+    file: ../common/header-back.yaml
+    env:
+      LOCALE: en
 # Leave no list behind (and exercise Remove's confirm).
 - tapOn:
     id: "tab-me"

@@ -32,6 +32,9 @@ appId: com.nomadkaraoke.mobile
       id: "voice-test"
     direction: DOWN
     timeout: 15000
-- tapOn: "Back|Navigate up"
+- runFlow:
+    file: header-back.yaml
+    env:
+      LOCALE: en
 - tapOn:
     id: "tab-discover"

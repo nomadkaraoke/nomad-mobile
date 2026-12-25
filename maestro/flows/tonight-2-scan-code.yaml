@@ -25,7 +25,10 @@ tags:
       id: "tonight-scan-screen"
     timeout: 10000
 - takeScreenshot: ${TONIGHT_SHOTS}/tonight-2-scan
-- tapOn: "Back|Navigate up"
+- runFlow:
+    file: ../common/header-back.yaml
+    env:
+      LOCALE: en
 - tapOn:
     id: "tonight-enter-code"
 - tapOn:

@@ -76,7 +76,10 @@ name: discover-5-profile
     direction: DOWN
     timeout: 20000
 - takeScreenshot: ${DISCOVER_SHOTS}/discover-5-profile-edited
-- tapOn: "Back|Navigate up"
+- runFlow:
+    file: ../common/header-back.yaml
+    env:
+      LOCALE: en
 - tapOn:
     id: "tab-discover"
 - extendedWaitUntil:

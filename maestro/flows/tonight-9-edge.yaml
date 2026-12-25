@@ -127,7 +127,10 @@ onFlowComplete:
     visible:
       id: "tonight-search-input"
     timeout: 10000
-- tapOn: "Back|Navigate up"
+- runFlow:
+    file: ../common/header-back.yaml
+    env:
+      LOCALE: en
 - extendedWaitUntil:
     visible:
       id: "tonight-refresh"

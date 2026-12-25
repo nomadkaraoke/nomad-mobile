@@ -42,7 +42,10 @@ name: make-5-needs-review
 - assertVisible:
     id: "review-line-0"
 - takeScreenshot: ${SHOTS}/make-native-review
-- tapOn: "Back|Navigate up"
+- runFlow:
+    file: ../common/header-back.yaml
+    env:
+      LOCALE: en
 - extendedWaitUntil:
     visible:
       id: "job-review-.*"
