@@ -187,6 +187,22 @@ logs() {
       gzip -c "$f" >"$WS/e2e-out/stack-logs/$(echo "${f#/}" | tr '/' '_').gz" 2>/dev/null || true
     fi
   done
+  emulator_logs
+}
+
+# Artifact only: the lane's emulator log (this boot and the one before it) and the shared adb server's lines about this
+# lane's emulator. The adb transport still drops mid-flow for an unknown reason ("connection terminated: read failed" on
+# one lane, its emulator alive, 21 times in the nightlies of 2026-12-19 to 25); these show both ends of the next one.
+emulator_logs() {
+  local out="$WS/e2e-out/stack-logs" f adb_log="${TMPDIR:-/tmp}/adb.$(id -u).log"
+  [[ -d "$WS/e2e-out" ]] || return 0
+  mkdir -p "$out"
+  for f in "/tmp/emulator-nomad_lane$LANE.log" "/tmp/emulator-nomad_lane$LANE.prev.log"; do
+    # Only from this job: an iOS shard on this lane would otherwise pick up an old one.
+    [[ -f "$f" && "$f" -nt "$LOGS" ]] || continue
+    grep -v -i -E 'adb public key|adb.pubkey' "$f" | gzip -c >"$out/$(basename "$f").gz" || true
+  done
+  [[ ! -f "$adb_log" ]] || { grep -F "$ANDROID_SERIAL" "$adb_log" | tail -n 300 | gzip -c >"$out/adb-server-$ANDROID_SERIAL.log.gz"; } || true
 }
 
 case "${1:-}" in

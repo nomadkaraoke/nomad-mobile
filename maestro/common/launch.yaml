@@ -29,13 +29,7 @@ appId: com.nomadkaraoke.mobile
     commands:
       - clearState
       - openLink: "exp+nomad-karaoke://expo-development-client/?url=http%3A%2F%2F10.0.2.2%3A${typeof METRO_PORT !== 'undefined' && METRO_PORT ? METRO_PORT : '8081'}"
-- runFlow:
-    when:
-      visible: "DEVELOPMENT SERVERS"
-      platform: iOS
-    commands:
-      - tapOn:
-          text: "http://.*:${typeof METRO_PORT !== 'undefined' && METRO_PORT ? METRO_PORT : '8081'}"
+- runFlow: ios-dev-server.yaml
 - extendedWaitUntil:
     visible: "Runtime version.*|Search songs or artists"
     timeout: "${typeof LAUNCH_TIMEOUT !== 'undefined' && LAUNCH_TIMEOUT ? LAUNCH_TIMEOUT : 60000}"
