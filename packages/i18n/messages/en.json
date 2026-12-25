@@ -241,7 +241,8 @@
     "menuOpenSong": "Open song",
     "linkCopied": "Link copied",
     "copyLink": "Copy link",
-    "shareLink": "Share link"
+    "shareLink": "Share link",
+    "menuMake": "Make it"
   },
   "song": {
     "artistLabel": "Artist",
@@ -2071,7 +2072,6 @@
     },
     "setlists": {
       "title": "Setlists",
-      "detailTitle": "Setlist",
       "empty": "No setlists yet. Make one to plan your songs for a night.",
       "new": "New setlist",
       "newTitle": "New setlist",
@@ -2099,16 +2099,17 @@
       "full": "That setlist is full (500 songs).",
       "itemsEmpty": "No songs yet. Add some.",
       "notFound": "This setlist isn't here any more.",
-      "editOrder": "Edit order",
       "saveOrder": "Save order",
       "cancelOrder": "Cancel",
       "up": "Move {song} up",
       "down": "Move {song} down",
-      "number": "{number}",
       "songValue": "{title} by {artist}",
-      "sung": "Mark as sung",
-      "make": "Make it",
-      "remove": "Remove"
+      "edit": "Edit",
+      "menuLabel": "Rename or delete this setlist",
+      "deleteSetlist": "Delete setlist",
+      "removeFrom": "Remove from setlist",
+      "position": "{number}. {song}",
+      "detailTitle": "Setlist"
     },
     "home": {
       "profileTitle": "Your music profile",
@@ -2177,7 +2178,8 @@
       "emptyFiltered": "No songs match these filters.",
       "offline": "You're offline. Showing the songs saved on this phone.",
       "loadError": "Couldn't load your songs.",
-      "count": "{count, plural, one {# song} other {# songs}}"
+      "count": "{count, plural, one {# song} other {# songs}}",
+      "menuOpen": "More options for {title}"
     },
     "getMade": {
       "title": "Get this made",
@@ -2221,6 +2223,10 @@
       "rateLimited": "Too many at once. Try again in a few minutes.",
       "seeAll": "{count, plural, one {See all # night} other {See all # nights}}",
       "showingRecent": "{count, plural, one {Showing your most recent night} other {Showing your # most recent nights}}"
+    },
+    "toast": {
+      "saved": "Saved",
+      "unsaved": "No longer saved"
     }
   },
   "push": {

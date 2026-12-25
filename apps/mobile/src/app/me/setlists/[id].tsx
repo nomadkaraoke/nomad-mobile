@@ -1,6 +1,7 @@
 import type { PlaylistItemOut } from '@nomad/api-decide';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Button, List, Text } from '@nomad/ui';
+import { Ionicons } from '@expo/vector-icons';
+import { Button, Chip, colors, List, MenuRow, Sheet, Tappable, Text } from '@nomad/ui';
 import { router, Stack, useLocalSearchParams, type Href } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, Alert, View } from 'react-native';
@@ -8,22 +9,33 @@ import { ActivityIndicator, Alert, View } from 'react-native';
 import { openSignIn } from '../../../auth/signInUi';
 import { useAuth } from '../../../auth/store';
 import { identifiedIntent, typedIntent, useMakeIntent } from '../../../make/intentStore';
-import { SetlistItemRow, itemSong } from '../../../me/SetlistItemRow';
-import { MarkSungSheet } from '../../../me/MarkSungSheet';
+import { MeSongMenu } from '../../../me/MeSongMenu';
+import { SetlistItemRow, itemSong, needsMake } from '../../../me/SetlistItemRow';
 import { SetlistNameSheet } from '../../../me/SetlistNameSheet';
 import { SetlistSearchSheet } from '../../../me/SetlistSearchSheet';
 import { useSetlists } from '../../../me/useSetlists';
+import { useAfterDismiss } from '../../../ui/useAfterDismiss';
 
-/** One setlist: its songs with per-song actions, add songs, rename, delete, and an explicit Edit order mode. */
+/** A setlist song as Me's row menu takes it, with the item it came from (Remove and Make it need it). */
+type MenuItem = { item: PlaylistItemOut; artist: string; title: string; song_key?: string };
+
+/**
+ * One setlist. Its name is the screen's title; under it a count line and two chips (Add songs, Edit); Rename and
+ * Delete are in the header's ⋯. Rows are numbered, open the song on tap and have one ⋯ menu each. Edit turns the
+ * rows into a list to reorder with up and down buttons, saved explicitly.
+ */
 export default function SetlistScreen() {
   const t = useTranslations('me.setlists');
+  const tc = useTranslations('common');
   const { id } = useLocalSearchParams<{ id: string }>();
   const signedIn = useAuth((s) => s.state.status === 'signedIn');
   const { setlists, loading, renameSetlist, setItems, addSongs, removeItem, deleteSetlist } = useSetlists();
   const list = setlists.find((s) => s.id === id);
   const [renaming, setRenaming] = useState(false);
   const [adding, setAdding] = useState(false);
-  const [mark, setMark] = useState<{ n: number; song: { artist: string; title: string; song_key?: string } } | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [menu, setMenu] = useState<MenuItem | null>(null);
+  const listMenu = useAfterDismiss();
   const [order, setOrder] = useState<PlaylistItemOut[] | null>(null);
   const [full, setFull] = useState(false);
 
@@ -89,19 +101,23 @@ export default function SetlistScreen() {
   };
 
   const header = (
-    <View className="gap-3 p-4">
-      <Text variant="muted">{t('count', { count: items.length })}</Text>
+    <View className="gap-3 px-4 pb-2 pt-3">
+      <Text testID="setlist-count" variant="muted">
+        {t('count', { count: items.length })}
+      </Text>
       {editing ? (
-        <View className="gap-2">
-          <Button testID="setlist-order-save" label={t('saveOrder')} onPress={saveOrder} />
-          <Button testID="setlist-order-cancel" variant="secondary" label={t('cancelOrder')} onPress={() => setOrder(null)} />
+        <View className="flex-row gap-2">
+          <View className="flex-1">
+            <Button testID="setlist-order-save" label={t('saveOrder')} onPress={saveOrder} />
+          </View>
+          <View className="flex-1">
+            <Button testID="setlist-order-cancel" variant="secondary" label={t('cancelOrder')} onPress={() => setOrder(null)} />
+          </View>
         </View>
       ) : (
         <View className="flex-row flex-wrap gap-2">
-          <Button testID="setlist-add" label={t('add')} onPress={() => setAdding(true)} />
-          {items.length > 1 ? <Button testID="setlist-edit-order" variant="secondary" label={t('editOrder')} onPress={() => setOrder(items)} /> : null}
-          <Button testID="setlist-rename" variant="secondary" label={t('rename')} onPress={() => setRenaming(true)} />
-          <Button testID="setlist-delete" variant="secondary" label={t('delete')} onPress={confirmDelete} />
+          <Chip testID="setlist-add" leading="+" label={t('add')} selected={false} onPress={() => setAdding(true)} />
+          {items.length > 1 ? <Chip testID="setlist-edit-order" label={t('edit')} selected={false} onPress={() => setOrder(items)} /> : null}
         </View>
       )}
       {full ? (
@@ -115,7 +131,16 @@ export default function SetlistScreen() {
   return (
     <View testID="setlist" className="flex-1 bg-bg">
       {/* The setlist's own name is the native header's title (it was "Setlist" over the name in the page). */}
-      <Stack.Screen options={{ title: list.name }} />
+      <Stack.Screen
+        options={{
+          title: list.name,
+          headerRight: () => (
+            <Tappable testID="setlist-menu" accessibilityRole="button" accessibilityLabel={t('menuLabel')} onPress={() => setMenuOpen(true)} className="h-11 w-11 items-center justify-center">
+              <Ionicons name="ellipsis-horizontal" size={22} color={colors.text} />
+            </Tappable>
+          ),
+        }}
+      />
       {/* The header changes height (Edit order swaps the button row for Save / Cancel): with FlashList holding the
           visible rows still, that scrolled the setlist's name and buttons out of view. Let the rows move instead. */}
       <List
@@ -131,20 +156,48 @@ export default function SetlistScreen() {
           </Text>
         }
         renderItem={(item, i) => (
-          <SetlistItemRow
-            item={item}
-            index={i}
-            count={shown.length}
-            editing={editing}
-            onMove={(by) => move(i, by)}
-            onSung={() => {
-              const s = itemSong(item);
-              setMark({ n: i, song: { artist: s.artist, title: s.title, ...(s.song_key ? { song_key: s.song_key } : {}) } });
-            }}
-            onMake={() => make(item)}
-            onRemove={() => removeItem(list.id, item.item_id)}
-          />
+          <View className="px-4">
+            <SetlistItemRow
+              item={item}
+              index={i}
+              count={shown.length}
+              editing={editing}
+              onMove={(by) => move(i, by)}
+              onMenu={() => {
+                const song = itemSong(item);
+                setMenu({ item, artist: song.artist, title: song.title, ...(song.song_key ? { song_key: song.song_key } : {}) });
+              }}
+            />
+          </View>
         )}
+      />
+      <Sheet visible={menuOpen} onClose={() => setMenuOpen(false)} onDismiss={listMenu.onDismiss} testID="setlist-menu-sheet" closeLabel={tc('cancel')} title={isolate(list.name)}>
+        <MenuRow
+          testID="setlist-rename"
+          icon="create-outline"
+          label={t('rename')}
+          onPress={() => {
+            setMenuOpen(false);
+            listMenu.then(() => setRenaming(true));
+          }}
+        />
+        <MenuRow
+          testID="setlist-delete"
+          icon="trash-outline"
+          label={t('deleteSetlist')}
+          onPress={() => {
+            setMenuOpen(false);
+            listMenu.then(confirmDelete);
+          }}
+        />
+      </Sheet>
+      {/* One menu for the list, not one per row: closing after Mark as sung must not remount it, or the survey it
+          offers next is lost. */}
+      <MeSongMenu
+        song={menu}
+        onClose={() => setMenu(null)}
+        onMake={menu && needsMake(menu.item) ? (m) => make(m.item) : undefined}
+        remove={{ label: t('removeFrom'), onPress: (m) => removeItem(list.id, m.item.item_id) }}
       />
       <SetlistNameSheet visible={renaming} initial={list.name} title={t('renameTitle')} onSave={(name) => renameSetlist(list.id, name)} onClose={() => setRenaming(false)} />
       <SetlistSearchSheet
@@ -156,8 +209,6 @@ export default function SetlistScreen() {
           return res.full.length === 0;
         }}
       />
-      {/* Not keyed by the row: closing after Save (song -> null) must not remount it, or the survey it offers next is lost. */}
-      <MarkSungSheet song={mark?.song ?? null} onClose={() => setMark(null)} />
     </View>
   );
 }

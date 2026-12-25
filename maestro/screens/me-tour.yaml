@@ -168,8 +168,16 @@ appId: com.nomadkaraoke.mobile
 - takeScreenshot: ${TOUR_SHOTS}/me-08-setlist-order
 - tapOn:
     id: "setlist-order-cancel"
+# Phase 7: per-song actions are in the row's one menu.
 - tapOn:
-    id: "setlist-item-sung-0"
+    id: "setlist-item-menu-0"
+- extendedWaitUntil:
+    visible:
+      id: "song-menu-sung"
+    timeout: 10000
+- takeScreenshot: ${TOUR_SHOTS}/me-08b-setlist-row-menu
+- tapOn:
+    id: "song-menu-sung"
 - extendedWaitUntil:
     visible:
       id: "mark-when-date"

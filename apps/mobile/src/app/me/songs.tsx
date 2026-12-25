@@ -8,6 +8,7 @@ import { ActivityIndicator, View } from 'react-native';
 
 import { useLibraryFilter } from '../../find/library';
 import { CollectionRow } from '../../me/CollectionRow';
+import { MeSongMenu } from '../../me/MeSongMenu';
 import { INITIAL_FILTER, SongsFilters, toQuery, type SongsFilter } from '../../me/SongsFilters';
 import { useLibrary } from '../../me/useLibrary';
 import { useOffline } from '../../net/useOffline';
@@ -21,6 +22,7 @@ export default function SongsScreen() {
   const { items, loading, error, refetch } = useLibrary();
   const library = useLibraryFilter((s) => s.filter);
   const [filter, setFilter] = useState<SongsFilter>(INITIAL_FILTER);
+  const [menu, setMenu] = useState<MeSong | null>(null);
   const vibesInUse = useMemo(() => {
     const used = new Set(items.flatMap((s) => s.vibes));
     return VIBE_ORDER.filter((v) => used.has(v));
@@ -59,10 +61,15 @@ export default function SongsScreen() {
         testID="me-songs-list"
         data={rows}
         keyExtractor={(s) => s.key}
-        renderItem={(s, i) => <CollectionRow song={s} index={i} />}
+        renderItem={(s, i) => (
+          <View className="px-4">
+            <CollectionRow song={s} index={i} onMenu={setMenu} />
+          </View>
+        )}
         ListHeaderComponent={<SongsFilters value={filter} onChange={setFilter} vibesInUse={vibesInUse} />}
         ListEmptyComponent={empty}
       />
+      <MeSongMenu song={menu} onClose={() => setMenu(null)} />
     </View>
   );
 }

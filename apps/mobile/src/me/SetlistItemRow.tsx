@@ -1,15 +1,16 @@
 import type { PlaylistItemOut } from '@nomad/api-decide';
-import { KARAFUN_LIBRARY_CODE, type LibraryTagged } from '@nomad/core';
+import { KARAFUN_LIBRARY_CODE, libraryKey, type LibraryTagged } from '@nomad/core';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Button, Text } from '@nomad/ui';
-import { View } from 'react-native';
+import { SongRow } from '@nomad/ui';
 
-import { LibraryBadge } from '../find/library';
+import { useLibraryMeta } from '../find/library';
 import { artistLabel } from '../tonight/log/logStore';
+import { useNightStore } from '../tonight/nightStore';
 import { SongTonightAction } from '../tonight/other/SongTonightAction';
 import { ArrowButton } from '../ui/ArrowButton';
+import { openSongHref } from './songHref';
 
-/** The facets as the library badge wants them: community from a community version, KaraFun from its library code. */
+/** The facets as the library meta wants them: community from a community version, KaraFun from its library code. */
 const tagged = (f: PlaylistItemOut['facets']): LibraryTagged => ({
   libraries: f?.karafun ? [KARAFUN_LIBRARY_CODE] : [],
   versions: f?.community ? [{ kind: 'community' as const }] : [],
@@ -23,53 +24,60 @@ export function itemSong(item: PlaylistItemOut) {
 /** No karaoke version known: no facets (not catalogued) or `has_karaoke === false`. */
 export const needsMake = (item: PlaylistItemOut) => !item.facets || item.facets.has_karaoke === false;
 
+/** Opens a setlist song: its song page, or its history page when it isn't catalogued. */
+export function openSetlistItem(item: PlaylistItemOut) {
+  const s = itemSong(item);
+  openSongHref({ key: libraryKey(s.artist, s.title, s.song_key ?? null), song_key: s.song_key ?? null, artist: s.artist, title: s.title });
+}
+
 export type SetlistItemRowProps = {
   item: PlaylistItemOut;
   index: number;
   count: number;
+  /** Edit order: the row is plain text with up and down buttons, and no menu. */
   editing: boolean;
   onMove(by: -1 | 1): void;
-  onSung(): void;
-  onMake(): void;
-  onRemove(): void;
+  onMenu(): void;
 };
 
-export function SetlistItemRow({ item, index: i, count, editing, onMove, onSung, onMake, onRemove }: SetlistItemRowProps) {
+/**
+ * One song of a setlist: its position, the shared song row and one ⋯ menu. Tapping it opens the song. During a
+ * night the Tonight action sits under the row, since requesting the next song is what a setlist is for at the bar.
+ */
+export function SetlistItemRow({ item, index: i, count, editing, onMove, onMenu }: SetlistItemRowProps) {
   const t = useTranslations('me.setlists');
+  const ts = useTranslations('me.songs');
   const tOther = useTranslations('tonight.other');
+  const libraryMeta = useLibraryMeta();
+  const atNight = useNightStore((s) => s.active !== null);
   const s = itemSong(item);
   const artist = s.artist ? artistLabel(s.artist, tOther('unknownArtist')) : '';
   const name = artist ? t('songValue', { title: isolate(s.title || s.song_key || ''), artist: isolate(artist) }) : isolate(s.title);
+  const library = item.facets ? libraryMeta(tagged(item.facets)) : null;
   return (
-    <View testID={`setlist-item-${i}`} className="gap-2 border-b border-border px-4 py-3">
-      <View className="flex-row items-center gap-2">
-        {editing ? <Text className="w-8 text-center font-bold">{t('number', { number: i + 1 })}</Text> : null}
-        <View className="flex-1 gap-1">
-          <Text className="font-semibold" numberOfLines={2}>
-            {isolate(s.title)}
-          </Text>
-          {artist ? (
-            <Text variant="muted" numberOfLines={1}>
-              {isolate(artist)}
-            </Text>
-          ) : null}
-          {item.facets ? <LibraryBadge song={tagged(item.facets)} /> : null}
-        </View>
-        {editing ? (
+    <SongRow
+      testID={`setlist-item-${i}`}
+      index={i + 1}
+      title={isolate(s.title)}
+      artist={isolate(artist)}
+      meta={library ? [library] : []}
+      accessibilityLabel={[t('position', { number: i + 1, song: s.title }), artist, library?.label].filter(Boolean).join(', ')}
+      onPress={editing ? undefined : () => openSetlistItem(item)}
+      onLongPress={editing ? undefined : onMenu}
+      actions={
+        editing ? (
           <>
             <ArrowButton testID={`setlist-item-up-${i}`} glyph="▲" label={t('up', { song: name })} disabled={i === 0} onPress={() => onMove(-1)} />
             <ArrowButton testID={`setlist-item-down-${i}`} glyph="▼" label={t('down', { song: name })} disabled={i === count - 1} onPress={() => onMove(1)} />
           </>
-        ) : null}
-      </View>
-      {editing ? null : (
-        <View className="flex-row flex-wrap gap-2">
+        ) : undefined
+      }
+      menu={editing ? undefined : { testID: `setlist-item-menu-${i}`, accessibilityLabel: ts('menuOpen', { title: isolate(s.title) }), onPress: onMenu }}
+      footer={
+        atNight && !editing ? (
           <SongTonightAction song={{ artist: s.artist, title: s.title, song_key: s.song_key }} testID={`setlist-item-tonight-${i}`} />
-          <Button testID={`setlist-item-sung-${i}`} variant="secondary" label={t('sung')} onPress={onSung} />
-          {needsMake(item) ? <Button testID={`setlist-item-make-${i}`} variant="secondary" label={t('make')} onPress={onMake} /> : null}
-          <Button testID={`setlist-item-remove-${i}`} variant="secondary" label={t('remove')} onPress={onRemove} />
-        </View>
-      )}
-    </View>
+        ) : undefined
+      }
+    />
   );
 }

@@ -90,6 +90,49 @@ describe('setlists list', () => {
 });
 
 describe('setlist detail', () => {
+  // Rows that follow a sheet (Mark as sung, Rename, Delete) start at once on Android; iOS waits for onDismiss.
+  const origOS = Platform.OS;
+  beforeEach(() => {
+    Platform.OS = 'android';
+  });
+  afterEach(() => {
+    Platform.OS = origOS;
+  });
+
+  it('rows are numbered, and a tap opens the song page (the history page for an uncatalogued song)', async () => {
+    api.listSetlists.mockResolvedValue([setlist(SEED, 'Friday', [item(1), item(2, { song_key: null, facets: null })])] as never);
+    const app = renderRouter(appRoutes(), { initialUrl: `/me/setlists/${SEED}` });
+    expect(await screen.findByTestId('setlist-item-0-index')).toHaveTextContent('1');
+    expect(screen.getByTestId('setlist-item-1-index')).toHaveTextContent('2');
+    expect(screen.getByTestId('setlist-count')).toHaveTextContent(/2 songs/);
+    fireEvent.press(screen.getByTestId('setlist-item-1'));
+    await waitFor(() => expect(app.getPathname()).toMatch(/^\/me\/history\//));
+    app.unmount();
+    const again = renderRouter(appRoutes(), { initialUrl: `/me/setlists/${SEED}` });
+    fireEvent.press(await screen.findByTestId('setlist-item-0'));
+    await waitFor(() => expect(again.getPathname()).toBe('/song/sk_1'));
+  });
+
+  it('each row has one menu: no per-row buttons, and no Tonight action outside a night', async () => {
+    renderRouter(appRoutes(), { initialUrl: `/me/setlists/${SEED}` });
+    await screen.findByTestId('setlist-item-0');
+    expect(screen.getByTestId('setlist-item-menu-0')).toBeTruthy();
+    expect(screen.queryByTestId('setlist-item-sung-0')).toBeNull();
+    expect(screen.queryByTestId('setlist-item-remove-0')).toBeNull();
+    expect(screen.queryByTestId('setlist-item-tonight-0')).toBeNull();
+    fireEvent.press(screen.getByTestId('setlist-item-menu-0'));
+    for (const id of ['song-menu-love', 'song-menu-setlist', 'song-menu-sung', 'song-menu-open', 'song-menu-remove']) expect(await screen.findByTestId(id)).toBeTruthy();
+  });
+
+  it('Edit: rows stop opening the song and lose their menu', async () => {
+    const app = renderRouter(appRoutes(), { initialUrl: `/me/setlists/${SEED}` });
+    await screen.findByTestId('setlist-item-0');
+    fireEvent.press(screen.getByTestId('setlist-edit-order'));
+    expect(screen.queryByTestId('setlist-item-menu-0')).toBeNull();
+    expect(screen.getByTestId('setlist-item-0').props.accessibilityRole).toBeUndefined();
+    expect(app.getPathname()).toBe(`/me/setlists/${SEED}`);
+  });
+
   it('reorders (down on the first) and saves the new order', async () => {
     renderRouter(appRoutes(), { initialUrl: `/me/setlists/${SEED}` });
     await screen.findByTestId('setlist-item-0');
@@ -109,25 +152,22 @@ describe('setlist detail', () => {
   });
 
   it('Mark as sung on a row offers the survey after Save (the sheet is not remounted when it closes)', async () => {
-    const orig = Platform.OS;
-    Platform.OS = 'android'; // the survey opens straight from Save (iOS waits for the sheet's onDismiss)
-    try {
-      renderRouter(appRoutes(), { initialUrl: `/me/setlists/${SEED}` });
-      fireEvent.press(await screen.findByTestId('setlist-item-sung-0'));
-      fireEvent.press(await screen.findByTestId('mark-when-ago'));
-      fireEvent.press(screen.getByTestId('mark-save'));
-      expect(await screen.findByTestId('survey-save')).toBeTruthy();
-    } finally {
-      Platform.OS = orig;
-    }
+    renderRouter(appRoutes(), { initialUrl: `/me/setlists/${SEED}` });
+    fireEvent.press(await screen.findByTestId('setlist-item-menu-0'));
+    fireEvent.press(await screen.findByTestId('song-menu-sung'));
+    fireEvent.press(await screen.findByTestId('mark-when-ago'));
+    fireEvent.press(screen.getByTestId('mark-save'));
+    expect(await screen.findByTestId('survey-save')).toBeTruthy();
   });
 
   it('Mark as sung closed without saving starts the next song from Tonight', async () => {
     renderRouter(appRoutes(), { initialUrl: `/me/setlists/${SEED}` });
-    fireEvent.press(await screen.findByTestId('setlist-item-sung-0'));
+    fireEvent.press(await screen.findByTestId('setlist-item-menu-0'));
+    fireEvent.press(await screen.findByTestId('song-menu-sung'));
     fireEvent.press(await screen.findByTestId('mark-when-ago'));
     fireEvent.press(screen.getByTestId('mark-sung-close'));
-    fireEvent.press(screen.getByTestId('setlist-item-sung-1'));
+    fireEvent.press(screen.getByTestId('setlist-item-menu-1'));
+    fireEvent.press(await screen.findByTestId('song-menu-sung'));
     expect((await screen.findByTestId('mark-when-tonight')).props.accessibilityState).toMatchObject({ selected: true });
   });
 
@@ -135,6 +175,9 @@ describe('setlist detail', () => {
     const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
     renderRouter(appRoutes(), { initialUrl: `/me/setlists/${SEED}` });
     await screen.findByTestId('setlist-item-0');
+    expect(screen.queryByTestId('setlist-delete')).toBeNull(); // Rename and Delete live in the header's menu
+    fireEvent.press(screen.getByTestId('setlist-menu'));
+    expect(await screen.findByTestId('setlist-rename')).toBeTruthy();
     fireEvent.press(screen.getByTestId('setlist-delete'));
     expect(alert).toHaveBeenCalled();
     const buttons = alert.mock.calls[0]![2]!;
@@ -162,7 +205,8 @@ describe('setlist detail', () => {
   it('removes an item', async () => {
     renderRouter(appRoutes(), { initialUrl: `/me/setlists/${SEED}` });
     await screen.findByTestId('setlist-item-0');
-    fireEvent.press(screen.getByTestId('setlist-item-remove-1'));
+    fireEvent.press(screen.getByTestId('setlist-item-menu-1'));
+    fireEvent.press(await screen.findByTestId('song-menu-remove'));
     await waitFor(() => expect(queuedFor(SEED)?.items.map((x) => x.title)).toEqual(['Song 1', 'Song 3']));
   });
 
@@ -170,9 +214,12 @@ describe('setlist detail', () => {
     api.listSetlists.mockResolvedValue([setlist(SEED, 'Friday', [item(1), item(2, { facets: { has_karaoke: false } }), item(3, { facets: null })])] as never);
     renderRouter(appRoutes(), { initialUrl: `/me/setlists/${SEED}` });
     await screen.findByTestId('setlist-item-0');
-    expect(screen.queryByTestId('setlist-item-make-0')).toBeNull();
-    expect(screen.getByTestId('setlist-item-make-1')).toBeTruthy();
-    expect(screen.getByTestId('setlist-item-make-2')).toBeTruthy();
+    fireEvent.press(screen.getByTestId('setlist-item-menu-0'));
+    await screen.findByTestId('song-menu-open');
+    expect(screen.queryByTestId('song-menu-make')).toBeNull();
+    fireEvent.press(screen.getByTestId('song-menu-close'));
+    fireEvent.press(screen.getByTestId('setlist-item-menu-1'));
+    expect(await screen.findByTestId('song-menu-make')).toBeTruthy();
   });
 
   it('legacy items with empty names show the song key', async () => {
