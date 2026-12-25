@@ -1,0 +1,419 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-25T22:23:50+00:00",
+  "title": "Design System: Nomad Karaoke (mobile)",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Page",
+        "canonical": "#0f0f0f",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#616161",
+          "#808080",
+          "#9e9e9e",
+          "#bababa",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card",
+        "canonical": "#1a1a1a",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#616161",
+          "#808080",
+          "#9e9e9e",
+          "#bababa",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "Raised surface",
+        "canonical": "#2e2e2e",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#616161",
+          "#808080",
+          "#9e9e9e",
+          "#bababa",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#2a2a2a",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#616161",
+          "#808080",
+          "#9e9e9e",
+          "#bababa",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "Visible boundary",
+        "canonical": "#6b6b6b",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#616161",
+          "#808080",
+          "#9e9e9e",
+          "#bababa",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Text",
+        "canonical": "#e5e5e5",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#616161",
+          "#808080",
+          "#9e9e9e",
+          "#bababa",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted text",
+        "canonical": "#a3a3a3",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#616161",
+          "#808080",
+          "#9e9e9e",
+          "#bababa",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Nomad pink",
+        "canonical": "#ff7acc",
+        "tonalRamp": [
+          "#410b2c",
+          "#8a0055",
+          "#c20077",
+          "#ff009d",
+          "#ff3db5",
+          "#ff75ca",
+          "#ffade0",
+          "#fbe9f4"
+        ]
+      },
+      "primary-fg": {
+        "role": "neutral",
+        "displayName": "Text on pink",
+        "canonical": "#0f0f0f",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#616161",
+          "#808080",
+          "#9e9e9e",
+          "#bababa",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "gold": {
+        "role": "secondary",
+        "displayName": "Needs-you gold",
+        "canonical": "#ffdf6b",
+        "tonalRamp": [
+          "#41350b",
+          "#8a6c00",
+          "#c29800",
+          "#ffc800",
+          "#ffd53d",
+          "#ffe175",
+          "#ffedad",
+          "#fbf7e9"
+        ]
+      },
+      "success": {
+        "role": "secondary",
+        "displayName": "Fit and your-turn green",
+        "canonical": "#22c55e",
+        "tonalRamp": [
+          "#133921",
+          "#147538",
+          "#1da54f",
+          "#26d968",
+          "#5ae28c",
+          "#8aebad",
+          "#b9f3cf",
+          "#ecf9f1"
+        ]
+      },
+      "danger": {
+        "role": "secondary",
+        "displayName": "Danger red",
+        "canonical": "#f87171",
+        "tonalRamp": [
+          "#3f0e0e",
+          "#830606",
+          "#b90909",
+          "#f30c0c",
+          "#f64646",
+          "#f97c7c",
+          "#fbb1b1",
+          "#faeaea"
+        ]
+      },
+      "purple": {
+        "role": "tertiary",
+        "displayName": "Brand purple",
+        "canonical": "#a78bfa",
+        "tonalRamp": [
+          "#1a0e3f",
+          "#260684",
+          "#3508ba",
+          "#460bf4",
+          "#7245f7",
+          "#9b7bf9",
+          "#c4b1fc",
+          "#eeeafa"
+        ]
+      },
+      "orange": {
+        "role": "tertiary",
+        "displayName": "Review orange",
+        "canonical": "#fb923c",
+        "tonalRamp": [
+          "#40240d",
+          "#873e03",
+          "#be5804",
+          "#fa7305",
+          "#fb9541",
+          "#fcb478",
+          "#fdd2af",
+          "#fbf1ea"
+        ]
+      },
+      "waveform": {
+        "role": "neutral",
+        "displayName": "Waveform background",
+        "canonical": "#0d1117",
+        "tonalRamp": [
+          "#1f252e",
+          "#324158",
+          "#465c7c",
+          "#5c78a3",
+          "#8399b9",
+          "#a7b6cd",
+          "#cbd4e2",
+          "#f0f2f5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "display",
+        "purpose": "One big readout (queue place, \"You're on\")."
+      },
+      "screen-title": {
+        "displayName": "screen-title",
+        "purpose": "Largest title; a screen-reader heading."
+      },
+      "title": {
+        "displayName": "title",
+        "purpose": "Tab, page and sheet-level titles; a screen-reader heading."
+      },
+      "subtitle": {
+        "displayName": "subtitle",
+        "purpose": "Section heading; state titles."
+      },
+      "body": {
+        "displayName": "body",
+        "purpose": "Default text."
+      },
+      "body-strong": {
+        "displayName": "body-strong",
+        "purpose": "A row's main line (song title)."
+      },
+      "muted": {
+        "displayName": "muted",
+        "purpose": "Supporting text."
+      },
+      "label": {
+        "displayName": "label",
+        "purpose": "Text links, chip-sized labels."
+      },
+      "caption": {
+        "displayName": "caption",
+        "purpose": "Row metadata, badges."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "press-opacity",
+        "value": "opacity 0.6 while pressed",
+        "purpose": "iOS touch feedback for buttons, links and cards."
+      },
+      {
+        "name": "press-fill",
+        "value": "background #2e2e2e while pressed",
+        "purpose": "iOS touch feedback for flat rows."
+      },
+      {
+        "name": "ripple",
+        "value": "rgba(255,255,255,0.16) foreground ripple",
+        "purpose": "Android touch feedback."
+      },
+      {
+        "name": "skeleton-pulse",
+        "value": "opacity 1 to 0.45, 900ms ease-in-out, repeating",
+        "purpose": "Loading placeholders; off under Reduce Motion."
+      },
+      {
+        "name": "loader-scroll",
+        "value": "linear, 1.5 x strip height px per second",
+        "purpose": "NomadLoader strip; off under Reduce Motion."
+      },
+      {
+        "name": "toast-duration",
+        "value": "4000ms",
+        "purpose": "Default time a toast stays."
+      }
+    ],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action in a view.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Make it</button>",
+      "css": ".ds-btn{font-family:system-ui,-apple-system,Roboto,sans-serif;min-height:48px;padding:10px 16px;border-radius:8px;font-size:16px;line-height:24px;cursor:pointer;width:100%;}.ds-btn-primary{background:#ff7acc;color:#0f0f0f;font-weight:700;border:none;}.ds-btn-primary:active{opacity:.6;}.ds-btn-primary:focus-visible{outline:2px solid #e5e5e5;outline-offset:2px;}.ds-btn-primary:disabled{opacity:.5;}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Every other action in a view.",
+      "html": "<button class=\"ds-btn ds-btn-secondary\">Find a song</button>",
+      "css": ".ds-btn{font-family:system-ui,-apple-system,Roboto,sans-serif;min-height:48px;padding:10px 16px;border-radius:8px;font-size:16px;line-height:24px;cursor:pointer;width:100%;}.ds-btn-secondary{background:#1a1a1a;color:#e5e5e5;font-weight:600;border:1px solid #2a2a2a;}.ds-btn-secondary:active{opacity:.6;}.ds-btn-secondary:focus-visible{outline:2px solid #e5e5e5;outline-offset:2px;}"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "An action that destroys something; at most once per view, behind a confirm.",
+      "html": "<button class=\"ds-btn ds-btn-danger\">Delete account</button>",
+      "css": ".ds-btn{font-family:system-ui,-apple-system,Roboto,sans-serif;min-height:48px;padding:10px 16px;border-radius:8px;font-size:16px;line-height:24px;cursor:pointer;width:100%;}.ds-btn-danger{background:#f87171;color:#0f0f0f;font-weight:700;border:none;}.ds-btn-danger:active{opacity:.6;}.ds-btn-danger:focus-visible{outline:2px solid #e5e5e5;outline-offset:2px;}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "A filter or single choice; selected fills pink.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip ds-chip-on\">1980s</button><button class=\"ds-chip\">Energy</button></div>",
+      "css": ".ds-chips{display:flex;gap:8px;}.ds-chip{font-family:system-ui,-apple-system,Roboto,sans-serif;min-height:44px;padding:8px 16px;border-radius:9999px;border:1px solid #2a2a2a;background:#1a1a1a;color:#e5e5e5;font-size:14px;font-weight:600;cursor:pointer;}.ds-chip-on{background:#ff7acc;border-color:#ff7acc;color:#0f0f0f;font-weight:700;}.ds-chip:active{opacity:.6;}.ds-chip:focus-visible{outline:2px solid #e5e5e5;outline-offset:2px;}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "text-field",
+      "description": "Labelled text input; border is strong at rest, pink focused, red with an error.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Name the host will call</span><input class=\"ds-field-input\" value=\"Wren B\"></label>",
+      "css": ".ds-field{font-family:system-ui,-apple-system,Roboto,sans-serif;display:flex;flex-direction:column;gap:4px;}.ds-field-label{color:#a3a3a3;font-size:14px;line-height:20px;}.ds-field-input{background:#1a1a1a;color:#e5e5e5;border:1px solid #6b6b6b;border-radius:8px;padding:12px;font-size:16px;}.ds-field-input:focus,.ds-field-input:focus-visible{outline:none;border-color:#ff7acc;}"
+    },
+    {
+      "name": "Song Row",
+      "kind": "custom",
+      "description": "A song everywhere: art, title, artist, at most two facts, menu. Green is voice fit only.",
+      "html": "<div class=\"ds-row\"><div class=\"ds-row-art\">ST</div><div class=\"ds-row-text\"><div class=\"ds-row-title\">Starlight</div><div class=\"ds-row-artist\">Muse</div><div class=\"ds-row-meta\"><span class=\"ds-row-fit\">Fits your voice</span> · Community</div></div><button class=\"ds-row-menu\" aria-label=\"More options for Starlight\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\"><circle cx=\"4\" cy=\"10\" r=\"1.6\" fill=\"#a3a3a3\"/><circle cx=\"10\" cy=\"10\" r=\"1.6\" fill=\"#a3a3a3\"/><circle cx=\"16\" cy=\"10\" r=\"1.6\" fill=\"#a3a3a3\"/></svg></button></div>",
+      "css": ".ds-row{font-family:system-ui,-apple-system,Roboto,sans-serif;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0;border-bottom:1px solid #2a2a2a;background:#0f0f0f;}.ds-row:active{background:#2e2e2e;}.ds-row-art{width:48px;height:48px;border-radius:6px;background:linear-gradient(135deg,#a78bfa,#ff7acc80);display:flex;align-items:center;justify-content:center;color:#e5e5e5;font-weight:800;font-size:18px;}.ds-row-text{flex:1;}.ds-row-title{color:#e5e5e5;font-size:16px;line-height:24px;font-weight:600;}.ds-row-artist{color:#a3a3a3;font-size:14px;line-height:20px;}.ds-row-meta{color:#a3a3a3;font-size:12px;line-height:16px;font-weight:600;}.ds-row-fit{color:#22c55e;}.ds-row-menu{width:44px;height:44px;background:none;border:none;cursor:pointer;}.ds-row-menu:active{opacity:.6;}.ds-row-menu:focus-visible{outline:2px solid #e5e5e5;}"
+    },
+    {
+      "name": "Toast",
+      "kind": "custom",
+      "refersTo": "toast",
+      "description": "The one confirmation bar, with an optional Undo.",
+      "html": "<div class=\"ds-toast\"><span class=\"ds-toast-msg\">Sent to the host</span><button class=\"ds-toast-action\">Undo</button></div>",
+      "css": ".ds-toast{font-family:system-ui,-apple-system,Roboto,sans-serif;display:flex;align-items:center;gap:12px;min-height:48px;padding:4px 16px;border-radius:12px;background:#2e2e2e;color:#e5e5e5;font-size:16px;}.ds-toast-msg{flex:1;}.ds-toast-action{min-height:44px;background:none;border:none;color:#ff7acc;font-size:14px;font-weight:700;cursor:pointer;}.ds-toast-action:active{opacity:.6;}.ds-toast-action:focus-visible{outline:2px solid #e5e5e5;}"
+    },
+    {
+      "name": "Empty State",
+      "kind": "custom",
+      "description": "Nothing here yet: what will be here and how to get it.",
+      "html": "<div class=\"ds-empty\"><div class=\"ds-empty-title\">No videos yet</div><div class=\"ds-empty-body\">Find a song and make its karaoke version.</div><button class=\"ds-empty-btn\">Find a song</button></div>",
+      "css": ".ds-empty{font-family:system-ui,-apple-system,Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;gap:8px;padding:48px 16px;background:#0f0f0f;text-align:center;}.ds-empty-title{color:#e5e5e5;font-size:18px;line-height:24px;font-weight:600;}.ds-empty-body{color:#a3a3a3;font-size:14px;line-height:20px;}.ds-empty-btn{margin-top:8px;width:100%;min-height:48px;border:none;border-radius:8px;background:#ff7acc;color:#0f0f0f;font-size:16px;font-weight:700;cursor:pointer;}.ds-empty-btn:active{opacity:.6;}.ds-empty-btn:focus-visible{outline:2px solid #e5e5e5;outline-offset:2px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Readable at arm's length in a dark bar.",
+    "overview": "A near-black page, light text, and one pink thing per view that says what to do next. Everything else is\nneutral. Structure comes from spacing, type weight and hairlines. There are no shadows, no custom fonts and no\nlight theme. Styling is Uniwind (Tailwind v4) class names; the `colors` export is only for code that cannot take\na class (Skia paints, the navigation theme, icon colours).",
+    "keyCharacteristics": [
+      "Dark only. Every text colour passes 4.5:1 on `bg`, `card` and `surface-raised`.",
+      "Pink is spent on the primary action, the selected state and text links.",
+      "Every touch shows: ripple on Android, dim or fill on iOS. System fonts, capped OS text scaling.",
+      "Logical layout (start / end) so Arabic and Hebrew mirror correctly."
+    ],
+    "rules": [
+      {
+        "name": "The One Pink Rule",
+        "body": "One `primary` button per view. Other actions are `secondary`. Pink otherwise means selected or a text link. Headings are never pink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Green Row Rule",
+        "body": "On a `SongRow`, green means the song fits the singer's voice and nothing else; gold means the fit is a stretch; libraries and reasons are neutral. Outside rows green also marks your turn and completed things, so do not add a fourth meaning.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Rule",
+        "body": "`Button variant=\"danger\"` only for actions that destroy something, at most once per view, behind a confirm. A failed load is neutral (`ErrorState`); red text is for the short failure line beside a control.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do use `Tappable`, `Button`, `Chip`, `SongRow` and the state components before writing a new one.",
+      "Do keep one `primary` button per view and make the rest `secondary`.",
+      "Do say what is loading in words, and what an empty screen will hold in a sentence.",
+      "Do use `border-strong` for any boundary a person has to find, and pair colour with an icon or words.",
+      "Do write copy about the singer's task in plain words, and check it in Arabic or Hebrew with a long title."
+    ],
+    "donts": [
+      "Don't add a gradient, glow, shadow, blur or animation that does not show state or hierarchy. The art tile gradient is the only gradient.",
+      "Don't put a monospace or uppercase \"eyebrow\" label, section number or `//` above a heading.",
+      "Don't badge a normal, permanent state, and never pulse a badge. Badges here mean \"needs you\" or \"your turn\".",
+      "Don't surface the stack, the backend's state or internal names in copy (\"queued\", \"synced\", field names). No reliability copy in Tonight.",
+      "Don't write marketing voice (Elevate, Supercharge, Unleash, Seamless) or hint text that repeats the button beside it.",
+      "Don't nest cards in cards (separate with spacing, a hairline or type weight) or put emoji in headings, buttons or navigation (use Ionicons, and only where an icon adds clarity).",
+      "Don't use white text on pink, pink headings, a second pink button, or green on a song row for anything but voice fit.",
+      "Don't import `Pressable`, FlashList or Skia in app code, show a toast any other way, or use left / right."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "4b590ed40503a746101dedc584b48f155b027aa920cb7b82a46983806a3aede9"
+  }
+}
