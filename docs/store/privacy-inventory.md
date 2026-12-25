@@ -43,7 +43,7 @@ without providing it.
 | 5 | **Phone number** for "Text me when I'm up" (kjbox `PhoneSheet`, sent through **Telnyx** SMS, `kj-controller/sms.py`) | Contact Info → Phone Number | AF; **L** | Personal info → Phone number | Yes. AF. **Optional** | Until the singer removes it or deletes the account | Account deletion (kjbox pull, spec §6.3) |
 | 6 | **Purchases.** IAP transactions (RevenueCat → gen `store_payments`, `credit_transactions`) and web checkout (Stripe → `stripe_payments`). Card details go to Apple, Google or Stripe, never to us. | Purchases → Purchase History | AF; **L** | Financial info → Purchase history | Yes. AF. Optional (only when buying) | **Kept after deletion** for accounting, anonymised (spec §2) | Records kept, email removed. Declare "some data may be kept for legal and accounting reasons". |
 | 7 | **Listening history and imported music data.** Apple Music library and recent plays (the MusicKit user token is stored encrypted), Last.fm username, ListenBrainz OAuth or username, playlist links (Spotify embed, YouTube Music), screenshot-derived artists and songs, a Spotify or Apple export file parsed on the phone (only per-song aggregates are uploaded), quiz answers, Love / Not for me (decide `user_songs`, `user_artists`, `music_services`, `lastfm_users`, `user_imports*`, `quiz_progress`, `user_hidden_songs`) | Other Data → Other Data Types ("music listening history and preferences") | AF, PZ; **L** | App activity → Other actions (Play has no music category; describe it as "music listening history" in the form) | Yes. AF, PZ. **Optional** | The user disconnects or deletes it, or deletes the account | Account deletion (decide `USER_DATA_STORES` registry) |
-| 8 | **Voice recordings (3d).** Recorded only with the session's opt-in (`setup.record`), AAC/WAV in the private bucket `nomadkaraoke-voice-recordings`, **no expiry**. Andrew (admin) can listen to them for tuning; the consent copy says "Only you and our team can access it". | User Content → Audio Data | AF, PZ; **L** | Audio → Voice or sound recordings | Yes. AF, PZ. **Optional** (off unless chosen per session) | Until "Delete my recordings" (Me) or account deletion. Bucket soft delete is off, so deletion is real erasure. | Me → Delete my recordings; account deletion |
+| 8 | **Voice recordings (3d; open to everyone in the first release).** Recorded only with the session's opt-in (`setup.record`; the server refuses an upload without it), AAC/WAV in the private bucket `nomadkaraoke-voice-recordings`, **no expiry**. Andrew (admin) can listen to them for tuning; the consent copy says "Only you and our team can access it". | User Content → Audio Data | AF, PZ; **L** | Audio → Voice or sound recordings | Yes. AF, PZ. **Optional** (off unless chosen per session) | Until the user deletes one recording or all of them (Me), or account deletion. Nightly database backups can hold a deleted recording's metadata, never its audio, until they expire. Bucket soft delete is off, so deletion is real erasure. | Me → Delete my recordings; account deletion |
 | 9 | **Pitch and vocal range data.** The mic test computes pitch on the phone; only the range summary, voice type and held notes go to decide (`/api/my/voice`, `voice_sessions`, `voice_attempts`, `voice_labels`). | Other Data → Other Data Types ("vocal range"). This isn't health data. | AF, PZ; **L** | App activity → Other actions (or "Other user-generated content") | Yes. AF, PZ. **Optional** | Until removed (Me → Remove my voice) or account deletion | Account deletion (`erase_voice_data`) |
 | 10 | **Karaoke log, survey answers and notes.** Songs requested or sung, venue name (free text), how it went, key, crowd-pleaser, free-text notes (decide `karaoke_log`, offline outbox on the phone). Nomad night requests, consent answers and tip claims on the box, and past nights a singer claims into their history (kjbox `history_claims`, Phase 4c). | User Content → Other User Content | AF, PZ; **L** | App activity → Other user-generated content | Yes. AF, PZ. **Optional** | Until deleted or account deletion. Crowd-pleaser and survey answers also feed an anonymous per-song tally (decide `song_crowd_stats`, counts only, no user link), which stays after deletion. | Account deletion (the anonymous per-song tally is kept) |
 | 11 | **Photo and clip consent** at Nomad nights, plus an optional **Instagram handle** for tagging (kjbox `singer_photo_consent`, `song_media_consent`, append-only `photo_consent_events`) | User Content → Other User Content | AF; **L** | Personal info → Other info | Yes. AF. **Optional** | Consent rows: the account is deleted. The events log keeps its rows (it's the consent record) but loses the device link (spec §6.3). | Account deletion (link removed) |
@@ -67,7 +67,7 @@ your phone", which wasn't true for the 3d voice session (Apple 5.1.1). `voice.in
 | Service | What it gets | Role | Already in the privacy policy? |
 |---|---|---|---|
 | Google Cloud (Firestore, GCS, Cloud Run, Logging) | Everything above that's stored | Hosting | Yes ("Google Cloud") |
-| **Google Gemini API** (AI Studio, paid key) | Screenshot images (row 12); search text with no match; artist and title for the make-flow match judge; at signup, the **email, signup IP and device fingerprint** for gen's welcome-credit abuse check (`credit_evaluation_service.py`); lyrics for translation when a user asks for it | Processor (AI) | **No** |
+| **Google Gemini API** (AI Studio, paid key) | Screenshot images (row 12); search text with no match; artist and title for the make-flow match judge; at signup, facts with no personal data for gen's welcome-credit abuse check (`credit_evaluation_service.py`, gen v0.306.0: counts, account ages, same or different device); lyrics for translation when a user asks for it | Processor (AI) | **No** |
 | Sentry | Crash data, `app_user_id` | Processor | **No** |
 | PostHog (US cloud) | Anonymous events, plus the IP and device info its SDK sends | Processor | No (the policy names Google Analytics) |
 | RevenueCat | `app_user_id`, store receipts, storefront country, device and OS | Processor (IAP) | **No** |
@@ -96,17 +96,15 @@ Apple's current 5.1.2(i) (read 2026-10-25 at https://developer.apple.com/app-sto
 "You must clearly disclose where personal data will be shared with third parties, including with
 third-party AI, and obtain explicit permission before doing so."
 
-The app sends personal data to Google Gemini in two places:
+The app sends personal data to Google Gemini in **one** place, screenshot import. The second one is closed:
 
 1. **Screenshot import** (row 12): **done in Phase 6.** The screen shows a standing note
    (`connect.screenshot.aiNote`) and, before the first upload, a consent card (`aiConsentTitle`/`aiConsentBody`)
    stored per account (`ScreenshotImport.tsx`).
-2. **gen's welcome-credit check** (`credit_evaluation_service.py`), **still open (Andrew's decision)**. At signup, the prompt includes the
-   **email, signup IP and device fingerprint** of the new user and of matching accounts. **Fix (gen),
-   preferred:** send Gemini pseudonymised signals instead (counts, "same IP as N accounts", hashed ids).
-   Gemini doesn't need the raw email or IP to decide, and then no personal data reaches the AI. The
-   alternative is a disclosure plus consent at sign-up, which is awkward. Either way, add Gemini to the
-   privacy policy (see `privacy-policy-additions.md`).
+2. **gen's welcome-credit check** (`credit_evaluation_service.py`): **closed by gen v0.306.0** (karaoke-gen PR #1300).
+   The prompt used to carry the email, signup IP and device fingerprint of the new user and of matching
+   accounts. It now carries derived facts only (counts, account ages, same or different device, how the
+   addresses relate), and a test fails if anything identifying appears in it.
 
 Song search text (the resolve fallback), the make-flow match judge (artist and title) and lyrics
 translation send no personal data, so a privacy policy mention is enough for those.

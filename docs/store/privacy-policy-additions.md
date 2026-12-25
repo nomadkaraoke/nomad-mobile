@@ -23,7 +23,7 @@ plus a few new `<section>` blocks in `page.tsx`.
 | G3 | **Voice**: vocal range results and optional **voice recordings** (kept privately until deleted; our team can listen to them) | Audio is sensitive. Says who can access it. |
 | G4 | **Karaoke log**, survey answers and free-text notes, venue names | User content stored server-side |
 | G5 | **Nomad night data**: phone number for texts (Telnyx), singer names on the queue and venue screen, photo and clip consent and optional Instagram handle, tip claims; this is kept on the host computer we run (NomadPC), not only in the cloud | Phone numbers and consent records |
-| G6 | **AI processing (Google Gemini)**: screenshots, search text, the abuse check at sign-up (until gen stops sending the email and IP), lyrics translation | Apple 5.1.2(i) requires disclosing third-party AI |
+| G6 | **AI processing (Google Gemini)**: screenshots, search text, lyrics translation (the abuse check at sign-up sends no personal data since gen v0.306.0) | Apple 5.1.2(i) requires disclosing third-party AI |
 | G7 | **Service providers** missing from "Data Sharing": Sentry, PostHog (the policy names Google Analytics), RevenueCat, Apple and Google (stores and push), Expo push, Telnyx, Postmark, Dropbox, YouTube | Play data safety and Apple labels must match the policy |
 | G8 | **Push notifications** and device identifiers (push tokens, a random install id) | |
 | G9 | **Crash reports** | Spec §9 lists "crash data" |
@@ -56,8 +56,9 @@ section covers what the app adds. Everything else in this policy applies to the 
   We don't keep the images: only the songs you confirm are saved.
 - **Your voice.** The vocal range test listens through your microphone and works out the notes on your
   phone. We save the result (your range and voice type), not the audio. In a guided voice session you
-  can choose to record yourself singing. Recordings are kept privately in our storage, only you and our
-  team can access them, and you can delete all of them at any time from Me in the app.
+  can choose to record yourself singing. Recording is off unless you turn it on. Recordings are kept privately in our storage, only you and our
+  team can listen to them, and you can delete one or all of them at any time from Me in the app. We work out
+  your voice type from the notes you sang, and that result stays until you remove it.
 - **Your karaoke log.** Songs you add to tonight's log, your answers to the post-song survey and any
   notes you write are saved to your account to build your karaoke history and improve your
   recommendations.
@@ -84,8 +85,9 @@ section covers what the app adds. Everything else in this policy applies to the 
 
 Add these items to "Data Sharing" (they process data for us and may not use it for anything else):
 
-- Google Gemini (AI), to read music-app screenshots, help with song searches, translate lyrics when you
-  ask for a translation, and help us spot accounts made to claim free credits more than once
+- Google Gemini (AI), to read music-app screenshots, help with song searches, and translate lyrics when you
+  ask for a translation. It also helps us spot accounts made to claim free credits more than once, from
+  counts and patterns only: we don't send it your name, email or IP address
 - Sentry, for crash reports from the app
 - PostHog, for anonymous app usage statistics
 - RevenueCat, Apple and Google, to process in-app purchases (identified by a random id, not your email)
@@ -137,6 +139,9 @@ collect your location.
 `Last updated: <month> 2026`, on the day the additions go live (before the app is submitted).
 
 ## Open questions for Andrew
+
+Question 1 is settled (2026-12-25): support@nomadkaraoke.com for app support, to match the store listing and the new support
+page; the policy keeps andrew@ for privacy requests.
 
 1. Should the policy name **support@nomadkaraoke.com** (the app's address) as the contact, or keep
    andrew@? The two should match the store listing.

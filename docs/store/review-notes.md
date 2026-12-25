@@ -23,7 +23,7 @@ Also before submitting:
 - In-app purchase products `nomad_credits_1/3/5/10` attached to this version (Apple reviews a first IAP
   together with the binary).
 - Guideline 5.1.2(i) (third-party AI): screenshot import discloses Gemini and asks once, and gen's
-  welcome-credit check no longer sends the raw email and IP to Gemini (see `privacy-inventory.md`).
+  welcome-credit check sends Gemini no personal data (gen v0.306.0; see `privacy-inventory.md`).
 - The microphone permission text no longer says "Audio stays on your phone" if voice-session
   recordings are open to reviewers (see `privacy-inventory.md`).
 
@@ -43,6 +43,7 @@ This review address can't receive email, so it accepts this fixed code. Sign in 
 WHAT TO TRY
 - Discover: answer the short quiz (or connect a music service) to see personal karaoke picks. Me > Your music profile > Your voice runs a vocal range test with the microphone.
 - Make: search for a song, tap Make it, and confirm. The review account has credits. Making a video takes a few minutes or more, and you'll get a notification when it's ready or if the lyrics need a quick check.
+- Voice session: Discover > Improve > Find your voice. Pick a song you know, sing along to a karaoke video, answer a short quiz, and after a few songs the app suggests your voice type. Recording yourself is optional and off by default; recordings can be played and deleted under Me.
 - Tonight: "Start logging tonight" keeps a log of songs at any karaoke night, with an optional survey after each sung song.
 
 BUYING CREDITS (sandbox)
@@ -50,7 +51,6 @@ Me > Buy credits. The packs (1, 3, 5 or 10 credits) are consumable in-app purcha
 
 NOMAD KARAOKE NIGHTS
 Part of the Tonight tab only works at a live Nomad Karaoke event run by our own host system: you join by scanning the host's QR code, request songs into the rotation, and get "you're up next" and "it's your turn" notifications. This can't be tried without a live event, so here is a screen recording of it at a real night: <NIGHT VIDEO LINK>
-At these events the app also has "Tip the host". It opens Cash App, Venmo, PayPal or a card page to tip the person running the live show in the venue. It pays for a real-world service at a physical event, not digital content (Guideline 3.1.3(e)).
 
 PERMISSIONS
 - Microphone: only when you start the vocal range test (pitch is measured on the phone) or a voice session where you choose to record. Never in the background.
@@ -77,10 +77,11 @@ The pasted block above is about 3,250 characters. App Store Connect's notes fiel
 - **Sandbox purchases** reach gen's real webhook (RevenueCat sends `environment: SANDBOX`). gen grants the
   credits but doesn't count them in `total_spent` (`iap_service.py`), and `store_payments` marks them
   `is_test`. So the review account's purchases won't skew revenue figures.
-- **Tips.** "Tip {amount} or more and the host moves your next song up a little" is the riskiest
-  sentence in the app for App Review. The argument is 3.1.3(e): a physical service (place in a live
-  queue at a venue), paid person to person. If a reviewer objects, the fallback is to hide the perk line
-  in the iOS app, or tips altogether.
+- **Tips are left out of the iPhone and iPad app for the first release (2026-12-25)**; Android keeps them. **Check that the
+  build being submitted hides them** (Phase 7 P4) before pasting these notes.
+- **Mainland China is excluded** for the app and the credit packs (App Store Connect, 2026-12-25).
+- **Checks before submitting:** first launch of a release build in Arabic (the app restarts itself once to switch
+  direction), and a sandbox purchase on a real device.
 - **US web link on iOS:** allowed by 3.1.1(a) and 3.1.3 for the US storefront since the May 2025
   injunction (details and sources in `fees.md`). The app only shows it when the RevenueCat storefront is
   USA, and gen's `web_link.show_for.ios` controls it from the server.
