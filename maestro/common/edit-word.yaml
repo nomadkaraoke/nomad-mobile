@@ -6,24 +6,28 @@ appId: com.nomadkaraoke.mobile
     file: select-line.yaml
     env:
       LINE: ${LINE}
-# The selected row grows (its toolbar) and a long list can shift under it: bring the word fully back into view
-# (a no-op when it already is; a word half under the steps header takes the tap there instead).
+# The selected row grows (its toolbar) and a long list can shift under it, leaving the word half under the steps header
+# or the player bar, which then takes the tap (a tap on the waveform seeks). So scroll only while the word starts above
+# the list's top edge or below the player's (Maestro compares top edges), and never re-centre: one swipe moves the word
+# half a screen, and "centring" a word that was fine pushed it under the player or the header (review-7-large on iOS).
 - scrollUntilVisible:
     element:
       id: "review-word-${LINE}-${WORD}"
+      below:
+        id: "review-lines"
     direction: UP
     speed: 30
     visibilityPercentage: 100
-    centerElement: true
     timeout: 15000
     optional: true
 - scrollUntilVisible:
     element:
       id: "review-word-${LINE}-${WORD}"
+      above:
+        id: "review-player-play"
     direction: DOWN
     speed: 30
     visibilityPercentage: 100
-    centerElement: true
     timeout: 15000
     optional: true
 - tapOn:
