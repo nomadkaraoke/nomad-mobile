@@ -1,7 +1,7 @@
 import { isolate, useTranslations } from '@nomad/i18n';
 import { Ionicons } from '@expo/vector-icons';
 import { Button, colors, MenuRow, Sheet, Tappable, Text, TextField, useAnnounce, useToast } from '@nomad/ui';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 
 import { artistLabel } from '../tonight/log/logStore';
@@ -49,10 +49,8 @@ export function AddToSetlistSheet({ song, onClose }: { song: AddSong | null; onC
     const fresh = byRecentlyUpdated(setlists.filter((s) => !order.includes(s.id))).map((s) => s.id);
     return [...kept, ...fresh].map((id) => known.get(id)!);
   }, [setlists, order]);
-  const rowIds = rows.map((s) => s.id).join(',');
-  useEffect(() => {
-    if (song) setOrder(rowIds ? rowIds.split(',') : []);
-  }, [song, rowIds]);
+  // Remember the order shown (state from the previous render, adjusted while rendering; it settles in one pass).
+  if (song && rows.length !== order.length) setOrder(rows.map((s) => s.id));
 
   const say = (message: string) => {
     setLast(message);
