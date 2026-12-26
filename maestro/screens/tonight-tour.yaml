@@ -257,11 +257,7 @@ onFlowComplete:
     timeout: 30000
 # The night home with the "Sent" toast and its Undo above the pinned Request a song. From its top: the tour left the
 # list a little way down before it opened search (the title was missing from this shot on iOS).
-- scrollUntilVisible:
-    element:
-      id: "tonight-night-title"
-    direction: UP
-    timeout: 10000
+- runFlow: ../common/tonight-top.yaml
 - takeScreenshot: ${TOUR_SHOTS}/tonight-21-your-song
 # The once-per-night photo question is asked in Your songs (when the host asks it), once a song is in.
 # The 15 s Sent toast lies over the lower part of the list, where the card is: let it go first.
@@ -369,6 +365,7 @@ onFlowComplete:
     visible:
       id: "tonight-your-songs"
     timeout: 60000
+- runFlow: ../common/tonight-top.yaml
 - takeScreenshot: ${TOUR_SHOTS}/tonight-24-being-made
 - repeat:
     times: 20
