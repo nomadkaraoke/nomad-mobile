@@ -190,6 +190,9 @@ export function NightScreen({ night, focused, onRequest, onReorder, onPreviewEnt
   const nearTurn = me.data ? turnSummary(me.data, someoneOnStage).urgent && me.data.songs.some((s) => s.owner !== 'friend' && isLive(s)) : false;
   // The "up next" line lies over the list just under the title row, so nothing moves when it appears.
   const [titleRowHeight, setTitleRowHeight] = useState(44);
+  // Where the hero sits in the list header: the "up next" banner is laid exactly over it. Half over it, the hero's
+  // own line showed under the banner's edge and the two read as one broken box.
+  const [heroBox, setHeroBox] = useState<{ y: number; height: number } | null>(null);
   // A toast ("Sent: …" with Undo) sits above the pinned Request button, not on it.
   const [footerHeight, setFooterHeight] = useState(0);
 
@@ -269,7 +272,9 @@ export function NightScreen({ night, focused, onRequest, onReorder, onPreviewEnt
       ) : null}
       {data && shownMe ? (
         <>
-          <StatusTile me={shownMe} now={now.data} showSong={heroKey === null} />
+          <View onLayout={(e) => setHeroBox({ y: e.nativeEvent.layout.y, height: e.nativeEvent.layout.height })}>
+            <StatusTile me={shownMe} now={now.data} showSong={heroKey === null} />
+          </View>
           {now.data ? <StageTile now={now.data} /> : null}
           {!readOnly && data.unlinked_identity_entries > 0 ? (
             <View testID="tonight-unlinked-hint" className="gap-2 rounded-xl border border-border bg-card p-4">
@@ -363,8 +368,13 @@ export function NightScreen({ night, focused, onRequest, onReorder, onPreviewEnt
         {/* Over the list, not in it or above it: it shows however far down the singer has scrolled, and nothing
             shifts under a thumb when it appears. */}
         {turn.alert && !survey ? (
-          <View testID="tonight-turn-banner-layer" pointerEvents="box-none" className="absolute end-4 start-4" style={{ top: 16 + titleRowHeight + 8 }}>
-            <TurnBanner alert={turn.alert} onDismiss={turn.dismiss} />
+          <View
+            testID="tonight-turn-banner-layer"
+            pointerEvents="box-none"
+            className="absolute end-4 start-4"
+            style={{ top: heroBox ? 16 + heroBox.y : 16 + titleRowHeight + 8 }}
+          >
+            <TurnBanner alert={turn.alert} onDismiss={turn.dismiss} minHeight={heroBox?.height} />
           </View>
         ) : null}
         <PreviewSheet owner="night" focused={focused} />

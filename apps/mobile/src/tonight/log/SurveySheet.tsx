@@ -233,9 +233,11 @@ function SurveyForm({
       </ScrollView>
       <View testID="survey-actions" className="gap-2 pt-3">
         {revealed ? (
-          <Button testID="survey-save" label={t('done')} onPress={save} />
+          // Keys: two different buttons, not one that changes. Reused in place on Android, the pink Done came up
+          // with no label (seen in the Tonight tour right after the first tap).
+          <Button key="save" testID="survey-save" label={t('done')} onPress={save} />
         ) : (
-          <Button testID="survey-skip" variant="secondary" label={t('skip')} onPress={onSkip} />
+          <Button key="skip" testID="survey-skip" variant="secondary" label={t('skip')} onPress={onSkip} />
         )}
       </View>
     </View>

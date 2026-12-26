@@ -9,7 +9,16 @@ import type { TurnAlert } from './useTurnAlerts';
  * nothing moves under a thumb when it appears: its surface is opaque for that. "You're on" is the full-screen
  * `TurnTakeover`, not this.
  */
-export function TurnBanner({ alert, onDismiss }: { alert: TurnAlert; onDismiss: () => void }) {
+export function TurnBanner({
+  alert,
+  onDismiss,
+  minHeight,
+}: {
+  alert: TurnAlert;
+  onDismiss: () => void;
+  /** The height of the hero it lies over, so it covers the hero whole (never half of it). */
+  minHeight?: number;
+}) {
   const t = useTranslations('tonight.night.alert');
   const song = alert.title
     ? alert.artist
@@ -23,6 +32,7 @@ export function TurnBanner({ alert, onDismiss }: { alert: TurnAlert; onDismiss: 
       accessibilityRole="alert"
       accessibilityLiveRegion="assertive"
       className="flex-row items-center gap-3 rounded-xl border border-success bg-surface-raised py-1 pe-2 ps-4"
+      style={minHeight ? { minHeight } : undefined}
     >
       <Text testID="tonight-turn-banner-text" numberOfLines={2} className="flex-1 font-bold text-success">
         {message}

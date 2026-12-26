@@ -549,6 +549,17 @@ onFlowComplete:
 - takeScreenshot: ${TOUR_SHOTS}/tonight-34b-survey-more
 - tapOn:
     id: "survey-save"
+# With the first song sung, the singer's next one can be on already: "You're on" covers the screen again until OK.
+- extendedWaitUntil:
+    visible:
+      id: "tonight-takeover"
+    timeout: 8000
+    optional: true
+- runFlow:
+    when:
+      visible:
+        id: "tonight-takeover"
+    file: ../common/tonight-takeover-ok.yaml
 # "Already sung" is under the rotation and the options now, near the end of the list (so it can't be centred).
 - scrollUntilVisible:
     element:
