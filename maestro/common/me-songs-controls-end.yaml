@@ -1,0 +1,25 @@
+# All your songs: scrolls the controls row (Sort, Filters, Saved, Great) to its end, so its last chip, Great
+# (`me-songs-feel-great`), is wholly on screen. It starts half past the edge, and "Filters (1)" is wider than
+# "Filters", so with one filter on its centre was off screen: the tap that should have turned Great off did nothing
+# (iOS me-tour: the list stayed filtered to one song). Run it before EACH tap on Great. Env: LOCALE (optional; the
+# row runs the other way in ar / he).
+appId: com.nomadkaraoke.mobile
+---
+- runFlow:
+    when:
+      true: ${typeof LOCALE === 'undefined' || (LOCALE != 'ar' && LOCALE != 'he')}
+    commands:
+      - swipe:
+          from:
+            id: "me-songs-controls"
+          direction: LEFT
+- runFlow:
+    when:
+      true: ${typeof LOCALE !== 'undefined' && (LOCALE == 'ar' || LOCALE == 'he')}
+    commands:
+      - swipe:
+          from:
+            id: "me-songs-controls"
+          direction: RIGHT
+- waitForAnimationToEnd:
+    timeout: 3000

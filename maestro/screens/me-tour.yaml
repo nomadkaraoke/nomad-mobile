@@ -233,9 +233,19 @@ appId: com.nomadkaraoke.mobile
     timeout: 20000
 - waitForAnimationToEnd
 - takeScreenshot: ${TOUR_SHOTS}/me-15-songs
+# Great is the row's last chip, half past the screen edge (further once "Filters (1)" widens): bring it on screen
+# before each tap, or the second tap misses and the list stays filtered to one song.
+- runFlow:
+    file: ../common/me-songs-controls-end.yaml
+    env:
+      LOCALE: ${LOCALE}
 - tapOn:
     id: "me-songs-feel-great"
 - takeScreenshot: ${TOUR_SHOTS}/me-16-songs-great
+- runFlow:
+    file: ../common/me-songs-controls-end.yaml
+    env:
+      LOCALE: ${LOCALE}
 - tapOn:
     id: "me-songs-feel-great"
 - tapOn:
@@ -254,7 +264,11 @@ appId: com.nomadkaraoke.mobile
     centerElement: true
 - takeScreenshot: ${TOUR_SHOTS}/me-17-songs-end
 # A song page: library actions and the karaoke history; the Add to setlist sheet.
-- tapOn: ".*Rocket Man.*"
+# The row itself, by id and text: the text alone also matches the row's ⋯ button ("More options for Rocket Man…"),
+# which Android tapped (the menu sheet opened, not the song page).
+- tapOn:
+    id: "me-song-[0-9]+"
+    text: ".*Rocket Man.*"
 - extendedWaitUntil:
     visible:
       id: "song-screen"
@@ -301,10 +315,13 @@ appId: com.nomadkaraoke.mobile
 # A to Z ignores a leading "A", so this one sorts under V, near the end.
 - scrollUntilVisible:
     element:
+      id: "me-song-[0-9]+"
       text: ".*A Very Long Invented Song.*"
     direction: DOWN
     centerElement: true
-- tapOn: ".*A Very Long Invented Song.*"
+- tapOn:
+    id: "me-song-[0-9]+"
+    text: ".*A Very Long Invented Song.*"
 - extendedWaitUntil:
     visible:
       id: "history-screen"

@@ -361,10 +361,17 @@ name: screens-review-tour
     file: ../scripts/wait.js
     env:
       MS: "3500"
+# Two taps inside the line (3 s lead-in, then ~4 s of line at 1×). By position, like common/tap-sync-line.yaml: by id
+# each tap took 4.6 s on a loaded Android lane (a view-hierarchy fetch per tap), so the pass had auto-stopped
+# ("Stopped after the line", no pad) before the second tap. The pad fills the middle of the full-height sheet.
 - tapOn:
-    id: "review-sync-pad"
+    point: "50%,55%"
+    waitToSettleTimeoutMs: 150
+    retryTapIfNoChange: false
 - tapOn:
-    id: "review-sync-pad"
+    point: "50%,55%"
+    waitToSettleTimeoutMs: 150
+    retryTapIfNoChange: false
 - takeScreenshot: ${TOUR_SHOTS}/22-sync-mid
 - runScript:
     file: ../scripts/wait.js

@@ -79,8 +79,23 @@ onFlowComplete:
       id: "no-results-describe"
     timeout: 20000
 - takeScreenshot: ${TOUR_SHOTS}/tour-03c-no-results
-- tapOn:
-    id: "discover-search-input-clear"
+# The field's clear button is at its right end, under the Android dev menu's floating Tools button (the tap opened
+# the dev menu): there, erase the text instead (a tap on the field's centre puts the cursor after this short text),
+# and Enter drops the focus, so the "describe it" link under an empty focused field doesn't push the chip row down.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          id: "discover-search-input-clear"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn:
+          id: "discover-search-input"
+      - eraseText: 12
+      - pressKey: Enter
 - extendedWaitUntil:
     visible:
       id: "rec-row-.*-0"
@@ -89,7 +104,13 @@ onFlowComplete:
     file: ../common/library-filter-set.yaml
     env:
       VALUE: any
-# Every filter sheet (closed with its X). The later chips start past the edge of the row.
+# Every filter sheet (closed with its X). The later chips start past the edge of the row, or half over it (Genre in
+# English), so each is brought fully on screen first.
+- runFlow:
+    file: ../common/filter-chip-show.yaml
+    env:
+      CHIP: sort
+      LOCALE: ${LOCALE}
 - tapOn:
     id: "filter-chip-sort"
 - extendedWaitUntil:
@@ -99,6 +120,11 @@ onFlowComplete:
 - takeScreenshot: ${TOUR_SHOTS}/tour-04-sheet-sort
 - tapOn:
     id: "filter-sheet-sort-close"
+- runFlow:
+    file: ../common/filter-chip-show.yaml
+    env:
+      CHIP: genre
+      LOCALE: ${LOCALE}
 - tapOn:
     id: "filter-chip-genre"
 - extendedWaitUntil:

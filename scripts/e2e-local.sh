@@ -489,12 +489,30 @@ done
 # launch is already mirrored (the app itself only flips them for the next launch). Android: the per-app
 # locale (API 33+), after clearing the app's data here (clearing it wipes the per-app locale too); RN's RTL
 # flag is set by the first launch, so the flow relaunches once to apply it.
+# Android dev builds: the dev menu's floating "Tools button" (top right, over header-right buttons and the search
+# field's clear button) takes taps meant for the app and opens the dev menu. expo-dev-menu 57 keeps the switch in
+# SharedPreferences (`expo.modules.devmenu.sharedpreferences`, key `showFab`, default on unless the manifest has
+# EXDevMenuShowFloatingActionButton=false); it has no JS call or intent for it. A debuggable build lets `run-as`
+# write that file while the app is stopped with its data just cleared, which is the case for a screen tour (the
+# suite's flows clear the app's data inside Maestro, `clearState` in launch.yaml, so they still meet the button and
+# tap around it). Best effort: a release build has no button and no run-as.
+android_hide_dev_tools_button() {
+  adb -s "$DEVICE" shell "run-as com.nomadkaraoke.mobile sh -c 'mkdir -p shared_prefs && cat > shared_prefs/expo.modules.devmenu.sharedpreferences.xml'" >/dev/null 2>&1 <<'XML' ||
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="showFab" value="false" />
+</map>
+XML
+    echo "note: couldn't switch the dev menu's Tools button off (not a debug build?)" >&2
+}
 set_app_locale() {
   local lang="$1"
   if [[ "$PLATFORM" == android ]]; then
     # Clearing the app's data also clears its per-app locale, so the flow can't clearState itself: clear here
     # (signed out, as launch.yaml would), then set the language.
-    if [[ -n "$lang" ]]; then adb -s "$DEVICE" shell pm clear com.nomadkaraoke.mobile >/dev/null
+    if [[ -n "$lang" ]]; then
+      adb -s "$DEVICE" shell pm clear com.nomadkaraoke.mobile >/dev/null
+      android_hide_dev_tools_button
     else adb -s "$DEVICE" shell am force-stop com.nomadkaraoke.mobile; fi
     adb -s "$DEVICE" shell cmd locale set-app-locales com.nomadkaraoke.mobile --locales "$lang"
     return

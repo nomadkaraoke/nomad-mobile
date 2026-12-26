@@ -15,13 +15,9 @@ appId: com.nomadkaraoke.mobile
 name: screens-store-tour
 tags:
   - tonight
+# (No kjbox `OP: start` here: this tour never stops the box, and e2e-local.sh starts stack-control, which that call
+# goes through, only for the Tonight tour, so the step failed a tour that had taken all six shots.)
 onFlowComplete:
-  - runScript:
-      file: ../scripts/stack.js
-      env:
-        ACTION: kjbox
-        KJBOX_STACK: ${KJBOX_STACK}
-        OP: start
   - runFlow: ../common/discover-reset-filters.yaml
 ---
 - runScript:

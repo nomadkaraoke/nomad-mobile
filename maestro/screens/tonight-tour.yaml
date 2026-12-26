@@ -263,12 +263,26 @@ onFlowComplete:
       visible:
         id: "tonight-night-consent"
     commands:
+      # The card's Done was drawn under the pinned Request a song and the tab bar (the hierarchy still lists it), so
+      # the tap landed on the Make tab and the tour carried on there. Bring the card's end to the middle first.
+      - scrollUntilVisible:
+          element:
+            id: "tonight-night-consent-done"
+          direction: DOWN
+          centerElement: true
+          timeout: 15000
+      - waitForAnimationToEnd
       - takeScreenshot: ${TOUR_SHOTS}/tonight-06-consent
       - tapOn:
           id: "tonight-night-consent-yes"
           optional: true
       - tapOn:
           id: "tonight-night-consent-done"
+          optional: true
+      - extendedWaitUntil:
+          notVisible:
+            id: "tonight-night-consent-done"
+          timeout: 10000
           optional: true
 # A second song, so reorder mode has two rows to move.
 - runFlow:
