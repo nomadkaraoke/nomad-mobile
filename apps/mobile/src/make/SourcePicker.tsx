@@ -112,7 +112,14 @@ export function PickCard(props: {
   const warnings = pickWarnings(props.confidence, t);
   const wrongTrack = titleBadge(r, props.songTitle, false) === 'wrong';
   return (
-    <View testID="make-pick-card" className={`${cardClass(props.selected)} ${props.disabled ? 'opacity-60' : ''}`}>
+    // collapsable={false}: the dim switches this plain View between "has its own layer" and not, and Android then
+    // moves the native views inside it to a new parent. That move crashed the night's make screen as the request
+    // went out ("The specified child already has a parent", tonight-7 on Android). Pinned, nothing ever moves.
+    <View
+      testID="make-pick-card"
+      collapsable={false}
+      className={`${cardClass(props.selected)} ${props.disabled ? 'opacity-60' : ''}`}
+    >
       <Tappable
         testID="make-pick"
         accessibilityRole="radio"
