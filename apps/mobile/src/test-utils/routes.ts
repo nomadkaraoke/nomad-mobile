@@ -27,6 +27,7 @@ import * as songHistory from '../app/me/history/[key]';
 import * as sungBefore from '../app/me/sung-before';
 import * as meSongs from '../app/me/songs';
 import * as account from '../app/me/account';
+import * as settings from '../app/me/settings';
 import * as deleteAccount from '../app/me/delete-account';
 import * as notifications from '../app/me/notifications';
 import * as musicProfile from '../app/me/music-profile';
@@ -64,6 +65,7 @@ export function appRoutes() {
     'discover/voice': voice,
     'discover/voice-session': voiceSession,
     'me/account': account,
+    'me/settings': settings,
     'me/delete-account': deleteAccount,
     'me/notifications': notifications,
     'me/music-profile': musicProfile,

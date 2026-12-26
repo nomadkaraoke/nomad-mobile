@@ -64,6 +64,7 @@ tags:
       id: "me-stats-songs"
     direction: DOWN
     centerElement: true
+# Phase 7: the stats are a grid of numbers over labels; each cell's accessibility label is the whole phrase.
 - assertVisible:
     id: "me-stats-songs"
     text: "3 songs"

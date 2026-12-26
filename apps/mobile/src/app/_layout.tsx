@@ -109,7 +109,9 @@ function RootStack() {
         <Stack.Screen name="discover/connect" options={{ headerShown: false }} />
         <Stack.Screen name="me/voice-debug" options={{ title: tVoiceDebug('title') }} />
         {/* Titles that used to be drawn in the page under an empty header (credits and the Tonight screens set theirs). */}
-        <Stack.Screen name="me/account" options={{ title: tSettings('account.title') }} />
+        <Stack.Screen name="me/settings" options={{ title: tSettings('title') }} />
+        {/* The old "Account and notifications" route: it redirects to Settings. */}
+        <Stack.Screen name="me/account" options={{ title: tSettings('title') }} />
         <Stack.Screen name="me/notifications" options={{ title: tSettings('notifications.title') }} />
         <Stack.Screen name="me/delete-account" options={{ title: tDeleteAccount('title') }} />
 

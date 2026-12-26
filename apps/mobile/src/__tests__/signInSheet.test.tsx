@@ -221,8 +221,10 @@ it('Me: sign in returns to the Me tab, then sign out', async () => {
   const app = renderRouter(signInRoutes(), { initialUrl: '/me' });
   fireEvent.press(await screen.findByTestId('me-signin'));
   await act(async () => fireEvent.press(await screen.findByTestId('signin-google')));
-  expect(await screen.findByText('Signed in as \u2068g@example.com\u2069')).toBeTruthy();
+  expect(await screen.findByTestId('me-profile-card')).toBeTruthy();
   expect(app.getPathname()).toBe('/me');
+  fireEvent.press(screen.getByTestId('me-settings'));
+  expect(await screen.findByTestId('settings-email')).toHaveTextContent(/g@example\.com/);
   await act(async () => fireEvent.press(screen.getByTestId('me-signout')));
   expect(await screen.findByTestId('me-signin')).toBeTruthy();
 });

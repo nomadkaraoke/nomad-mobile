@@ -2,7 +2,6 @@
   "account": {
     "signIn": "Mag-sign in",
     "signOut": "Mag-sign out",
-    "signedInAs": "Naka-sign in bilang {email}",
     "language": "Wika",
     "credits": "{credits, plural, one {# credit} other {# credits}}",
     "title": "Ako",
@@ -146,8 +145,6 @@
       "nomadNight": "Nomad night",
       "otherVenue": "Ibang bar",
       "pageTitle": "History ng kanta",
-      "removeBody": "Hindi na ito mabibilang na nakanta.",
-      "removeTitle": "Alisin ang record na ito?",
       "times": "×{count}",
       "title": "Iyong history",
       "edit": "I-edit",
@@ -1152,7 +1149,8 @@
     "picksNoneBody": "Magdagdag ng mga artist at kantang gusto mo para magkaroon ng mga rekomendasyon.",
     "picksNoneTitle": "Wala pang rekomendasyon",
     "shareLink": "Ibahagi ang link",
-    "copyLink": "Kopyahin ang link"
+    "copyLink": "Kopyahin ang link",
+    "menuMake": "Gawin ito"
   },
   "review": {
     "discard": "I-discard ang aking mga edit",
@@ -2072,14 +2070,12 @@
     "setlists": {
       "add": "Magdagdag ng mga kanta",
       "addNew": "Gumawa at magdagdag",
-      "addNewPlaceholder": "Pangalan ng bagong setlist",
       "addToTitle": "Idagdag sa setlist",
       "addTyped": "Idagdag ang \"{query}\" bilang bagong kanta",
       "count": "{count, plural, =0 {Walang kanta} one {# kanta} other {# na kanta}}",
       "deleteBody": "Mabubura ang {name}. Hindi na ito maibabalik.",
       "deleteTitle": "Burahin ang setlist na ito?",
       "detailTitle": "Setlist",
-      "editOrder": "I-edit ang pagkakasunod-sunod",
       "empty": "Wala pang mga setlist. Gumawa ng isa para planuhin ang mga kanta mo para sa isang gabi.",
       "full": "Puno na ang setlist na iyan (500 kanta).",
       "itemsEmpty": "Wala pang kanta. Magdagdag ng ilan.",
@@ -2088,7 +2084,6 @@
       "new": "Bagong setlist",
       "newTitle": "Bagong setlist",
       "notFound": "Wala na rito ang setlist na ito.",
-      "number": "{number}",
       "rename": "Palitan ang pangalan",
       "renameTitle": "Palitan ang pangalan ng setlist",
       "saveOrder": "I-save ang pagkakasunod-sunod",
@@ -2101,14 +2096,16 @@
       "delete": "Burahin",
       "done": "Tapos na",
       "down": "Ilipat pababa ang {song}",
-      "make": "Gawin ito",
       "nameSave": "I-save",
-      "remove": "Alisin",
       "searchLabel": "Maghanap ng kanta",
       "searchPlaceholder": "Maghanap ng mga kanta",
       "songValue": "{title} ni {artist}",
-      "sung": "Markahan bilang nakanta na",
-      "up": "Ilipat pataas ang {song}"
+      "up": "Ilipat pataas ang {song}",
+      "deleteSetlist": "I-delete ang setlist",
+      "menuLabel": "Palitan ang pangalan o i-delete ang setlist na ito",
+      "position": "{number}. {song}",
+      "removeFrom": "Alisin sa setlist",
+      "edit": "I-edit"
     },
     "allSongs": "Lahat ng iyong kanta",
     "home": {
@@ -2141,7 +2138,15 @@
       "profileTitle": "Iyong profile sa musika",
       "voiceHint": "Maghanap ng mga kantang bagay sa boses mo",
       "voiceRange": "Range {range}",
-      "known": "{count, plural, one {# kanta ang alam} other {# kanta ang alam}}"
+      "known": "{count, plural, one {# kanta ang alam} other {# kanta ang alam}}",
+      "mostSungValue": "{song} ({count}×)",
+      "profilePrompt": "Kumpletuhin ang iyong profile para makakuha ng mga babagay na kanta para sa iyo",
+      "statNights": "{count, plural, one {gabi} other {gabi}}",
+      "statPerformances": "{count, plural, one {pagkanta} other {pagkanta}}",
+      "statSongs": "{count, plural, one {kanta} other {kanta}}",
+      "statVenues": "{count, plural, one {venue} other {venue}}",
+      "topArtistLabel": "Nangungunang artist",
+      "mostSungLabel": "Pinakamadalas kantahin"
     },
     "songs": {
       "addPast": "Magdagdag ng mga kantang nakanta ko na",
@@ -2171,13 +2176,19 @@
       "timesSung": "{count}×",
       "vibeLabel": "Vibe",
       "crowdPleaser": "Paborito ng marami",
-      "feelLabel": "Iyong rating",
+      "feelLabel": "Kumusta ang kanta mo",
       "loadError": "Hindi ma-load ang iyong mga kanta.",
       "moodLabel": "Mood",
       "saved": "Nai-save na",
       "searchPlaceholder": "Kanta o artist",
       "sortLabel": "I-sort",
-      "timesSungLabel": "{count, plural, one {# beses kinanta} other {# beses kinanta}}"
+      "timesSungLabel": "{count, plural, one {# beses kinanta} other {# beses kinanta}}",
+      "filtersCount": "Mga Filter ({count})",
+      "showSongs": "{count, plural, =0 {Walang tumutugmang kanta} one {Ipakita ang # kanta} other {Ipakita ang # na kanta}}",
+      "sortChip": "I-sort: {value}",
+      "clearFilters": "I-clear",
+      "filters": "Mga Filter",
+      "menuOpen": "Higit pang opsyon para sa {title}"
     },
     "getMade": {
       "boardVotes": "{count, plural, one {# boto sa board} other {# boto sa board}}",
@@ -2221,6 +2232,14 @@
       "unmatched": "{count, plural, one {# pang kanta ang hindi maitugma} other {# pang kanta ang hindi maitugma}}",
       "songValue": "{title} · {artist}",
       "rateLimited": "Masyadong marami nang sabay-sabay. Subukan muli pagkalipas ng ilang minuto."
+    },
+    "toast": {
+      "addedTo": "Naidagdag sa {name}",
+      "removed": "Naalis na",
+      "removedFrom": "Naalis sa {name}",
+      "unsaved": "Hindi na naka-save",
+      "saved": "Nai-save na",
+      "undo": "I-undo"
     }
   },
   "push": {
@@ -2243,9 +2262,7 @@
   },
   "settings": {
     "account": {
-      "notifications": "Mga Notipikasyon",
-      "row": "Account at mga notipikasyon",
-      "title": "Account at mga notipikasyon"
+      "notifications": "Mga Notipikasyon"
     },
     "notifications": {
       "askBody": "I-on ang mga notipikasyon para malaman kung handa na o kailangan ka ng iyong video.",
@@ -2258,7 +2275,7 @@
       },
       "problems": {
         "hint": "Kapag may naging problema sa video.",
-        "label": "Mga problema"
+        "label": "Mga problema sa video"
       },
       "ready": {
         "hint": "Kapag handa nang panoorin ang iyong karaoke video.",
@@ -2270,8 +2287,23 @@
       },
       "title": "Mga Notipikasyon",
       "openSettings": "Buksan ang Mga Setting",
-      "loadFailed": "Hindi ma-load ang iyong mga setting ng notification. Pakisuri ang iyong koneksyon at subukan ulit."
-    }
+      "loadFailed": "Hindi ma-load ang iyong mga setting ng notification. Pakisuri ang iyong koneksyon at subukan ulit.",
+      "groups": {
+        "nights": "Nomad nights",
+        "videos": "Iyong mga video"
+      }
+    },
+    "groups": {
+      "app": "App",
+      "help": "Tulong at legal",
+      "account": "Account"
+    },
+    "help": "Tulong",
+    "helpHint": "Mag-email sa {email}",
+    "languageHint": "Sumusunod sa wika ng iyong telepono",
+    "version": "Bersyon {version}",
+    "email": "Email",
+    "title": "Mga Setting"
   },
   "deleteAccount": {
     "appleFailed": "Hindi makumpirma sa Apple. Pakisubukang muli.",

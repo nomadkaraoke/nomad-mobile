@@ -6,14 +6,14 @@ import { Platform, Share, View } from 'react-native';
 import { useSongTonightAction } from '../../tonight/other/SongTonightAction';
 
 /** What the menu needs of a song: a pick, a search result or one of the singer's own songs. */
-export type MenuSong = { song_key: string; artist: string; title: string };
+export type MenuSong = { song_key?: string | null; artist: string; title: string };
 
 export type SongMenuSheetProps<S extends MenuSong> = {
   /** The song the menu is open for; null = closed. */
   song: S | null;
   onClose: () => void;
-  /** Save / un-save (the tile reads "Saved" when `saved`). */
-  onLove: (song: S) => void;
+  /** Save / un-save (the tile reads "Saved" when `saved`). Left out for a song that can't be saved (not catalogued). */
+  onLove?: (song: S) => void;
   saved?: boolean;
   /** Shown when provided: opens the Add to setlist sheet. */
   onAddToSetlist?: (song: S) => void;
@@ -21,6 +21,10 @@ export type SongMenuSheetProps<S extends MenuSong> = {
   onMarkSung?: (song: S) => void;
   /** Shown when provided: opens the song page. */
   onOpen?: (song: S) => void;
+  /** Shown when provided: starts a karaoke version of a song that has none. */
+  onMake?: (song: S) => void;
+  /** Shown when provided, after the others: takes the song off the list the row is in (queued, so it works offline). */
+  remove?: { label: string; onPress: (song: S) => void };
   /** Shown when provided, last and muted: "Not for me" (hide from the picks, with undo). */
   onHide?: (song: S) => void;
   /** Save and Not for me need a connection: both are inert while this is set (offline picks). */
@@ -30,13 +34,13 @@ export type SongMenuSheetProps<S extends MenuSong> = {
 /**
  * A song row's menu. The song and artist head it; Save, Add to setlist and Share are tiles; then, during a night,
  * Request tonight / Add to tonight, then Mark as sung and Open song; "Not for me" is last and muted, away from
- * the thumb.
+ * the thumb. Me's rows add Make it (no karaoke version yet) and Remove (from the setlist the row is in).
  */
-export function SongMenuSheet<S extends MenuSong>({ song, onClose, onLove, saved = false, onAddToSetlist, onMarkSung, onOpen, onHide, disabled = false }: SongMenuSheetProps<S>) {
+export function SongMenuSheet<S extends MenuSong>({ song, onClose, onLove, saved = false, onAddToSetlist, onMarkSung, onOpen, onMake, remove, onHide, disabled = false }: SongMenuSheetProps<S>) {
   const t = useTranslations('discover');
   const ts = useTranslations('song');
   const tc = useTranslations('common');
-  const tonight = useSongTonightAction(song);
+  const tonight = useSongTonightAction(song ? { artist: song.artist, title: song.title, ...(song.song_key ? { song_key: song.song_key } : {}) } : null);
   // What follows the menu (another sheet, the share sheet, a screen) starts once this one has finished closing:
   // iOS drops a Modal presented while another dismisses.
   const [after, setAfter] = useState<(() => void) | null>(null);
@@ -73,15 +77,17 @@ export function SongMenuSheet<S extends MenuSong>({ song, onClose, onLove, saved
         </Text>
       ) : null}
       <View className="flex-row gap-2 pb-2 pt-3">
-        <ActionTile
-          testID="song-menu-love"
-          icon={saved ? 'heart' : 'heart-outline'}
-          label={saved ? ts('saved') : ts('saveShort')}
-          accessibilityLabel={saved ? ts('saved') : ts('save')}
-          selected={saved}
-          disabled={disabled}
-          onPress={act(onLove)}
-        />
+        {onLove ? (
+          <ActionTile
+            testID="song-menu-love"
+            icon={saved ? 'heart' : 'heart-outline'}
+            label={saved ? ts('saved') : ts('saveShort')}
+            accessibilityLabel={saved ? ts('saved') : ts('save')}
+            selected={saved}
+            disabled={disabled}
+            onPress={act(onLove)}
+          />
+        ) : null}
         {onAddToSetlist ? (
           <ActionTile testID="song-menu-setlist" icon="list-outline" label={ts('addToSetlist')} onPress={then(onAddToSetlist)} />
         ) : null}
@@ -90,6 +96,19 @@ export function SongMenuSheet<S extends MenuSong>({ song, onClose, onLove, saved
       {tonight ? <MenuRow testID="song-menu-tonight" icon="moon-outline" label={tonight.label} onPress={then(() => tonight.onPress())} /> : null}
       {onMarkSung ? <MenuRow testID="song-menu-sung" icon="mic-outline" label={ts('markSung')} onPress={then(onMarkSung)} /> : null}
       {onOpen ? <MenuRow testID="song-menu-open" icon="musical-note-outline" label={t('menuOpenSong')} onPress={then(onOpen)} /> : null}
+      {onMake ? <MenuRow testID="song-menu-make" icon="add-circle-outline" label={t('menuMake')} onPress={then(onMake)} /> : null}
+      {remove ? (
+        <MenuRow
+          testID="song-menu-remove"
+          icon="remove-circle-outline"
+          label={remove.label}
+          onPress={() => {
+            if (!song) return;
+            onClose();
+            remove.onPress(song);
+          }}
+        />
+      ) : null}
       {onHide ? (
         <View className="mt-1 border-t border-border pt-1">
           <MenuRow testID="song-menu-hide" icon="eye-off-outline" label={t('menuNotForMe')} tone="muted" disabled={disabled} onPress={act(onHide)} />

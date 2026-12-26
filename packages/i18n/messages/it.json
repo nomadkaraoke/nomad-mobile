@@ -2,7 +2,6 @@
   "account": {
     "signIn": "Accedi",
     "signOut": "Esci",
-    "signedInAs": "Accesso effettuato come {email}",
     "language": "Lingua",
     "credits": "{credits, plural, one {# credito} other {# crediti}}",
     "title": "Profilo",
@@ -146,8 +145,6 @@
       "nomadNight": "Serata Nomad",
       "otherVenue": "Un altro locale",
       "pageTitle": "Cronologia brani",
-      "removeBody": "Non risulterà più tra quelli cantati.",
-      "removeTitle": "Rimuovere questa voce?",
       "times": "×{count}",
       "title": "La tua cronologia",
       "edit": "Modifica",
@@ -1152,7 +1149,8 @@
     "picksNoneBody": "Aggiungi artisti e canzoni che ami per riceverne.",
     "picksNoneTitle": "Ancora nessun consiglio",
     "shareLink": "Condividi link",
-    "copyLink": "Copia link"
+    "copyLink": "Copia link",
+    "menuMake": "Crea"
   },
   "review": {
     "discard": "Scarta le mie modifiche",
@@ -2072,14 +2070,12 @@
     "setlists": {
       "add": "Aggiungi brani",
       "addNew": "Crea e aggiungi",
-      "addNewPlaceholder": "Nome della nuova scaletta",
       "addToTitle": "Aggiungi alla scaletta",
       "addTyped": "Aggiungi \"{query}\" come nuovo brano",
       "count": "{count, plural, =0 {Nessun brano} one {# brano} other {# brani}}",
       "deleteBody": "{name} verrà eliminata. Questa azione non può essere annullata.",
       "deleteTitle": "Eliminare questa scaletta?",
       "detailTitle": "Scaletta",
-      "editOrder": "Modifica l'ordine",
       "empty": "Ancora nessuna scaletta. Creane una per organizzare i tuoi brani per una serata.",
       "full": "Questa scaletta è piena (500 brani).",
       "itemsEmpty": "Ancora nessun brano. Aggiungine qualcuno.",
@@ -2088,7 +2084,6 @@
       "new": "Nuova scaletta",
       "newTitle": "Nuova scaletta",
       "notFound": "Questa scaletta non esiste più.",
-      "number": "{number}",
       "rename": "Rinomina",
       "renameTitle": "Rinomina scaletta",
       "saveOrder": "Salva l'ordine",
@@ -2101,14 +2096,16 @@
       "delete": "Elimina",
       "done": "Fatto",
       "down": "Sposta {song} più in basso",
-      "make": "Crea",
       "nameSave": "Salva",
-      "remove": "Rimuovi",
       "searchLabel": "Cerca un brano",
       "searchPlaceholder": "Cerca brani",
       "songValue": "{title} di {artist}",
-      "sung": "Segna come cantata",
-      "up": "Sposta {song} più in alto"
+      "up": "Sposta {song} più in alto",
+      "deleteSetlist": "Elimina scaletta",
+      "menuLabel": "Rinomina o elimina questa scaletta",
+      "position": "{number}. {song}",
+      "removeFrom": "Rimuovi dalla scaletta",
+      "edit": "Modifica"
     },
     "allSongs": "Tutti i tuoi brani",
     "home": {
@@ -2141,7 +2138,15 @@
       "profileTitle": "Il tuo profilo musicale",
       "voiceHint": "Trova brani adatti alla tua voce",
       "voiceRange": "Estensione {range}",
-      "known": "{count, plural, one {# brano conosciuto} other {# brani conosciuti}}"
+      "known": "{count, plural, one {# brano conosciuto} other {# brani conosciuti}}",
+      "mostSungValue": "{song} ({count}×)",
+      "profilePrompt": "Completa il tuo profilo per trovare i brani più adatti a te",
+      "statNights": "{count, plural, one {serata} other {serate}}",
+      "statPerformances": "{count, plural, one {esibizione} other {esibizioni}}",
+      "statSongs": "{count, plural, one {canzone} other {canzoni}}",
+      "statVenues": "{count, plural, one {locale} other {locali}}",
+      "topArtistLabel": "Artista preferito",
+      "mostSungLabel": "Più cantati"
     },
     "songs": {
       "addPast": "Aggiungi brani che ho cantato",
@@ -2171,13 +2176,19 @@
       "timesSung": "{count}×",
       "vibeLabel": "Vibe",
       "crowdPleaser": "Pezzo forte",
-      "feelLabel": "La tua valutazione",
+      "feelLabel": "Com'è andata",
       "loadError": "Impossibile caricare i tuoi brani.",
       "moodLabel": "Umore",
       "saved": "Salvato",
       "searchPlaceholder": "Canzone o artista",
       "sortLabel": "Ordina",
-      "timesSungLabel": "{count, plural, one {Cantata # volta} other {Cantata # volte}}"
+      "timesSungLabel": "{count, plural, one {Cantata # volta} other {Cantata # volte}}",
+      "filtersCount": "Filtri ({count})",
+      "showSongs": "{count, plural, =0 {Nessuna canzone corrispondente} one {Mostra # canzone} other {Mostra # canzoni}}",
+      "sortChip": "Ordina per: {value}",
+      "clearFilters": "Cancella",
+      "filters": "Filtri",
+      "menuOpen": "Altre opzioni per {title}"
     },
     "getMade": {
       "boardVotes": "{count, plural, one {# voto sulla bacheca} other {# voti sulla bacheca}}",
@@ -2221,6 +2232,14 @@
       "unmatched": "{count, plural, one {Non è stato possibile abbinare # altra canzone} other {Non è stato possibile abbinare altre # canzoni}}",
       "songValue": "{title} · {artist}",
       "rateLimited": "Troppe richieste contemporaneamente. Riprova tra qualche minuto."
+    },
+    "toast": {
+      "addedTo": "Aggiunto a {name}",
+      "removed": "Rimosso",
+      "removedFrom": "Rimosso da {name}",
+      "unsaved": "Elemento rimosso dai salvati",
+      "saved": "Salvato",
+      "undo": "Annulla"
     }
   },
   "push": {
@@ -2243,9 +2262,7 @@
   },
   "settings": {
     "account": {
-      "notifications": "Notifiche",
-      "row": "Account e notifiche",
-      "title": "Account e notifiche"
+      "notifications": "Notifiche"
     },
     "notifications": {
       "askBody": "Attiva le notifiche per sapere quando il tuo video è pronto o richiede il tuo intervento.",
@@ -2258,7 +2275,7 @@
       },
       "problems": {
         "hint": "Quando si verifica un problema con un video.",
-        "label": "Problemi"
+        "label": "Problemi con i video"
       },
       "ready": {
         "hint": "Quando il tuo video karaoke è pronto da guardare.",
@@ -2270,8 +2287,23 @@
       },
       "title": "Notifiche",
       "openSettings": "Apri Impostazioni",
-      "loadFailed": "Impossibile caricare le impostazioni delle notifiche. Controlla la tua connessione e riprova."
-    }
+      "loadFailed": "Impossibile caricare le impostazioni delle notifiche. Controlla la tua connessione e riprova.",
+      "groups": {
+        "nights": "Serate Nomad",
+        "videos": "I tuoi video"
+      }
+    },
+    "groups": {
+      "app": "App",
+      "help": "Aiuto e note legali",
+      "account": "Account"
+    },
+    "help": "Aiuto",
+    "helpHint": "Invia un'email a {email}",
+    "languageHint": "Segue la lingua del tuo telefono",
+    "version": "Versione {version}",
+    "email": "Email",
+    "title": "Impostazioni"
   },
   "deleteAccount": {
     "appleFailed": "Impossibile confermare con Apple. Riprova.",

@@ -2,7 +2,6 @@
   "account": {
     "signIn": "Inicia la sessió",
     "signOut": "Tanca la sessió",
-    "signedInAs": "Sessió iniciada com a {email}",
     "language": "Idioma",
     "credits": "{credits, plural, one {# crèdit} other {# crèdits}}",
     "title": "Jo",
@@ -146,8 +145,6 @@
       "nomadNight": "Nit Nomad",
       "otherVenue": "Un altre bar",
       "pageTitle": "Historial de cançons",
-      "removeBody": "Ja no comptarà com a cantada.",
-      "removeTitle": "Vols eliminar aquest registre?",
       "times": "×{count}",
       "title": "El teu historial",
       "edit": "Edita",
@@ -1152,7 +1149,8 @@
     "picksNoneBody": "Afegeix artistes i cançons que t'agradin per rebre seleccions.",
     "picksNoneTitle": "Encara no hi ha cap selecció",
     "shareLink": "Comparteix l'enllaç",
-    "copyLink": "Copia l'enllaç"
+    "copyLink": "Copia l'enllaç",
+    "menuMake": "Crea'l"
   },
   "review": {
     "discard": "Descarta les meves edicions",
@@ -2072,14 +2070,12 @@
     "setlists": {
       "add": "Afegeix cançons",
       "addNew": "Crea i afegeix",
-      "addNewPlaceholder": "Nom del nou repertori",
       "addToTitle": "Afegeix al repertori",
       "addTyped": "Afegeix \"{query}\" com a cançó nova",
       "count": "{count, plural, =0 {Cap cançó} one {# cançó} other {# cançons}}",
       "deleteBody": "S'eliminarà {name}. Aquesta acció no es pot desfer.",
       "deleteTitle": "Vols eliminar aquest repertori?",
       "detailTitle": "Repertori",
-      "editOrder": "Edita l'ordre",
       "empty": "Encara no hi ha cap repertori. Crea'n un per planificar les cançons d'una nit.",
       "full": "Aquest repertori està ple (500 cançons).",
       "itemsEmpty": "Encara no hi ha cançons. Afegeix-ne alguna.",
@@ -2088,7 +2084,6 @@
       "new": "Nou repertori",
       "newTitle": "Nou repertori",
       "notFound": "Aquest repertori ja no existeix.",
-      "number": "{number}",
       "rename": "Canvia el nom",
       "renameTitle": "Canvia el nom del repertori",
       "saveOrder": "Desa l'ordre",
@@ -2101,14 +2096,16 @@
       "delete": "Suprimeix",
       "done": "Fet",
       "down": "Mou {song} cap avall",
-      "make": "Crea'l",
       "nameSave": "Desa",
-      "remove": "Elimina",
       "searchLabel": "Cerca una cançó",
       "searchPlaceholder": "Cerca cançons",
       "songValue": "{title} de {artist}",
-      "sung": "Marca com a cantada",
-      "up": "Mou {song} cap amunt"
+      "up": "Mou {song} cap amunt",
+      "deleteSetlist": "Elimina el repertori",
+      "menuLabel": "Canvia el nom o elimina aquest repertori",
+      "position": "{number}. {song}",
+      "removeFrom": "Elimina del repertori",
+      "edit": "Edita"
     },
     "allSongs": "Totes les teves cançons",
     "home": {
@@ -2141,7 +2138,15 @@
       "profileTitle": "El teu perfil musical",
       "voiceHint": "Troba cançons que s'adaptin a la teva veu",
       "voiceRange": "Tessitura: {range}",
-      "known": "{count, plural, one {# cançó coneguda} other {# cançons conegudes}}"
+      "known": "{count, plural, one {# cançó coneguda} other {# cançons conegudes}}",
+      "mostSungValue": "{song} ({count}×)",
+      "profilePrompt": "Completa el teu perfil per rebre recomanacions fetes a la teva mida",
+      "statNights": "{count, plural, one {nit} other {nits}}",
+      "statPerformances": "{count, plural, one {actuació} other {actuacions}}",
+      "statSongs": "{count, plural, one {cançó} other {cançons}}",
+      "statVenues": "{count, plural, one {local} other {locals}}",
+      "topArtistLabel": "Artista més cantat",
+      "mostSungLabel": "Més cantades"
     },
     "songs": {
       "addPast": "Afegeix cançons que he cantat",
@@ -2171,13 +2176,19 @@
       "timesSung": "{count}×",
       "vibeLabel": "Ambient",
       "crowdPleaser": "Èxit assegurat",
-      "feelLabel": "La teva valoració",
+      "feelLabel": "Com ha anat",
       "loadError": "No s'han pogut carregar les teves cançons.",
       "moodLabel": "Estat d'ànim",
       "saved": "Desat",
       "searchPlaceholder": "Cançó o artista",
       "sortLabel": "Ordena",
-      "timesSungLabel": "{count, plural, one {Cantada # vegada} other {Cantada # vegades}}"
+      "timesSungLabel": "{count, plural, one {Cantada # vegada} other {Cantada # vegades}}",
+      "filtersCount": "Filtres ({count})",
+      "showSongs": "{count, plural, =0 {Cap cançó coincideix} one {Mostra # cançó} other {Mostra # cançons}}",
+      "sortChip": "Ordena per: {value}",
+      "clearFilters": "Neteja",
+      "filters": "Filtres",
+      "menuOpen": "Més opcions per a {title}"
     },
     "getMade": {
       "boardVotes": "{count, plural, one {# vot al tauler} other {# vots al tauler}}",
@@ -2221,6 +2232,14 @@
       "unmatched": "{count, plural, one {No s'ha pogut fer coincidir # cançó més} other {No s'han pogut fer coincidir # cançons més}}",
       "songValue": "{title} · {artist}",
       "rateLimited": "Massa intents alhora. Torna-ho a provar d'aquí a uns minuts."
+    },
+    "toast": {
+      "addedTo": "S'ha afegit a {name}",
+      "removed": "S'ha suprimit",
+      "removedFrom": "S'ha suprimit de {name}",
+      "unsaved": "S'ha tret de desats",
+      "saved": "Desat",
+      "undo": "Desfer"
     }
   },
   "push": {
@@ -2243,9 +2262,7 @@
   },
   "settings": {
     "account": {
-      "notifications": "Notificacions",
-      "row": "Compte i notificacions",
-      "title": "Compte i notificacions"
+      "notifications": "Notificacions"
     },
     "notifications": {
       "askBody": "Activa les notificacions per saber quan el teu vídeo estigui a punt o necessiti la teva atenció.",
@@ -2258,7 +2275,7 @@
       },
       "problems": {
         "hint": "Quan hi hagi algun problema amb un vídeo.",
-        "label": "Problemes"
+        "label": "Problemes amb els vídeos"
       },
       "ready": {
         "hint": "Quan el teu vídeo de karaoke estigui a punt per mirar.",
@@ -2270,8 +2287,23 @@
       },
       "title": "Notificacions",
       "openSettings": "Obre la configuració",
-      "loadFailed": "No s'ha pogut carregar la teva configuració de notificacions. Comprova la connexió i torna-ho a provar."
-    }
+      "loadFailed": "No s'ha pogut carregar la teva configuració de notificacions. Comprova la connexió i torna-ho a provar.",
+      "groups": {
+        "nights": "Nits Nomad",
+        "videos": "Els teus vídeos"
+      }
+    },
+    "groups": {
+      "app": "App",
+      "help": "Ajuda i avisos legals",
+      "account": "Compte"
+    },
+    "help": "Ajuda",
+    "helpHint": "Envia un correu a {email}",
+    "languageHint": "Utilitza l'idioma del teu telèfon",
+    "version": "Versió {version}",
+    "email": "Correu electrònic",
+    "title": "Configuració"
   },
   "deleteAccount": {
     "appleFailed": "No s'ha pogut confirmar amb Apple. Torna-ho a provar.",

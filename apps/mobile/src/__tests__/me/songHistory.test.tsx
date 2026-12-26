@@ -1,13 +1,17 @@
 // SongHistory (Phase 4a, B9): one song's records from the mirror (or decide), with Edit and Remove.
 import * as decide from '@nomad/api-decide';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
-import { Alert } from 'react-native';
+import { toast as uiToast } from '@nomad/ui';
+import { AppState, type AppStateStatus } from 'react-native';
 
-import { SongHistory } from '../../me/SongHistory';
+import { useAuth } from '../../auth/store';
+import { userKeyFor } from '../../auth/userKey';
+import { HISTORY_UNDO_MS, SongHistory } from '../../me/SongHistory';
+import { appStorage } from '../../storage';
 import { useLogStore } from '../../tonight/log/logStore';
 import { outboxIdle, useOutbox } from '../../tonight/log/outbox';
 import { renderTonight } from '../../test-utils/tonightFixtures';
-import { resetMe } from './helpers';
+import { resetMe, signIn } from './helpers';
 
 jest.mock('@nomad/api-decide', () => ({
   ...jest.requireActual('@nomad/api-decide'),
@@ -121,15 +125,103 @@ it('Edit on a kj_ record opens the survey only, with its answers; saving queues 
   await act(async () => { await outboxIdle(); });
 });
 
-it('Remove asks, then queues a delete (kj_ too) and the row disappears', async () => {
-  api.listKaraokeLog.mockResolvedValue({ entries: [rec('kj_abc', { source: 'kjbox' })] });
-  const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
-  renderTonight(<SongHistory libraryKey="sk_1" />);
-  fireEvent.press(await screen.findByTestId('song-history-remove-kj_abc'));
-  const buttons = alert.mock.calls[0]![2]!;
-  act(() => buttons.find((b) => b.style === 'destructive')!.onPress!());
-  expect(useOutbox.getState().items[0]).toMatchObject({ id: 'kj_abc', op: 'delete' });
-  await waitFor(() => expect(screen.queryByTestId('song-history-kj_abc')).toBeNull());
+describe('Remove with Undo', () => {
+  beforeEach(() => {
+    jest.spyOn(uiToast, 'show');
+    api.listKaraokeLog.mockResolvedValue({ entries: [rec('kj_abc', { source: 'kjbox' })] });
+  });
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  it('hides the record at once and says "Removed" with Undo; nothing is sent yet', async () => {
+    renderTonight(<SongHistory libraryKey="sk_1" />);
+    fireEvent.press(await screen.findByTestId('song-history-remove-kj_abc'));
+    expect(screen.queryByTestId('song-history-kj_abc')).toBeNull();
+    expect(uiToast.show).toHaveBeenCalledWith(expect.objectContaining({ message: 'Removed', action: expect.objectContaining({ label: 'Undo', testID: 'history-undo' }) }));
+    expect(useOutbox.getState().items).toEqual([]);
+  });
+
+  it('Undo brings it back and no delete is ever queued', async () => {
+    jest.useFakeTimers();
+    renderTonight(<SongHistory libraryKey="sk_1" />);
+    fireEvent.press(await screen.findByTestId('song-history-remove-kj_abc'));
+    const { action } = (uiToast.show as jest.Mock).mock.calls.at(-1)![0];
+    act(() => action.onPress());
+    expect(screen.getByTestId('song-history-kj_abc')).toBeTruthy();
+    act(() => jest.advanceTimersByTime(HISTORY_UNDO_MS * 2));
+    expect(useOutbox.getState().items).toEqual([]);
+  });
+
+  it('without Undo the delete is queued when the toast goes (kj_ too)', async () => {
+    jest.useFakeTimers();
+    renderTonight(<SongHistory libraryKey="sk_1" />);
+    fireEvent.press(await screen.findByTestId('song-history-remove-kj_abc'));
+    act(() => jest.advanceTimersByTime(HISTORY_UNDO_MS));
+    expect(useOutbox.getState().items[0]).toMatchObject({ id: 'kj_abc', op: 'delete' });
+    expect(screen.queryByTestId('song-history-kj_abc')).toBeNull();
+  });
+
+  it('leaving the page before the toast goes still removes the record', async () => {
+    const view = renderTonight(<SongHistory libraryKey="sk_1" />);
+    fireEvent.press(await screen.findByTestId('song-history-remove-kj_abc'));
+    view.unmount();
+    expect(useOutbox.getState().items[0]).toMatchObject({ id: 'kj_abc', op: 'delete' });
+  });
+  // react-native's jest setup mocks AppState.addEventListener; its calls hold the listeners.
+  const appStateTo = (next: AppStateStatus) =>
+    act(() => {
+      for (const [type, fn] of (AppState.addEventListener as jest.Mock).mock.calls) if (type === 'change') (fn as (s: AppStateStatus) => void)(next);
+    });
+
+  it.each(['inactive', 'background'] as const)('leaving the app (%s) during the hold queues the delete at once', async (next) => {
+    jest.useFakeTimers();
+    renderTonight(<SongHistory libraryKey="sk_1" />);
+    fireEvent.press(await screen.findByTestId('song-history-remove-kj_abc'));
+    expect(useOutbox.getState().items).toEqual([]);
+    appStateTo(next);
+    expect(useOutbox.getState().items).toEqual([expect.objectContaining({ id: 'kj_abc', op: 'delete' })]);
+    // Written to storage in the same tick: it survives the app being killed.
+    expect(appStorage.getString(`tonight.outbox.v1.${userKeyFor('a@example.com')}`)).toContain('kj_abc');
+    expect(screen.queryByTestId('song-history-kj_abc')).toBeNull();
+  });
+
+  it('Undo before leaving the app cancels the delete: nothing is queued on background', async () => {
+    jest.useFakeTimers();
+    renderTonight(<SongHistory libraryKey="sk_1" />);
+    fireEvent.press(await screen.findByTestId('song-history-remove-kj_abc'));
+    const { action } = (uiToast.show as jest.Mock).mock.calls.at(-1)![0];
+    act(() => action.onPress());
+    appStateTo('inactive');
+    appStateTo('background');
+    act(() => jest.advanceTimersByTime(HISTORY_UNDO_MS * 2));
+    expect(useOutbox.getState().items).toEqual([]);
+    expect(screen.getByTestId('song-history-kj_abc')).toBeTruthy();
+  });
+
+  it('a sign-out during the hold still queues the delete for the account that asked, and nothing for another', async () => {
+    jest.useFakeTimers();
+    const a = userKeyFor('a@example.com');
+    const b = userKeyFor('b@example.com');
+    renderTonight(<SongHistory libraryKey="sk_1" />);
+    fireEvent.press(await screen.findByTestId('song-history-remove-kj_abc'));
+    act(() => useAuth.setState({ state: { status: 'signedOut' } }));
+    expect(useLogStore.getState().userKey).toBeNull();
+    act(() => jest.advanceTimersByTime(HISTORY_UNDO_MS));
+    expect(JSON.parse(appStorage.getString(`tonight.outbox.v1.${a}`) ?? '[]')).toEqual([expect.objectContaining({ id: 'kj_abc', op: 'delete' })]);
+    expect(useOutbox.getState().items).toEqual([]);
+
+    api.deleteKaraokeLog.mockClear();
+    act(() => signIn('b@example.com'));
+    expect(useOutbox.getState().items).toEqual([]);
+    expect(appStorage.getString(`tonight.outbox.v1.${b}`)).toBeUndefined();
+    await act(async () => { await outboxIdle(); });
+    expect(api.deleteKaraokeLog).not.toHaveBeenCalled();
+
+    // The same person signing back in gets it sent.
+    act(() => signIn('a@example.com'));
+    expect(useOutbox.getState().items).toEqual([expect.objectContaining({ id: 'kj_abc', op: 'delete' })]);
+  });
 });
 
 it('renders nothing when the song has no records', async () => {

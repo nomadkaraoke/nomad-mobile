@@ -57,3 +57,22 @@ it('takes a leading index and a trailing status, and can drop the artwork', () =
   expect(screen.queryByTestId('row-art', H)).toBeNull();
   expect(screen.queryByTestId('row-menu')).toBeNull();
 });
+
+it('without onPress the row is plain text, with its own actions and a footer', () => {
+  const up = jest.fn();
+  render(
+    <SongRow
+      testID="row"
+      title="Hello"
+      artist="Adele"
+      accessibilityLabel="1. Hello, Adele"
+      actions={<Text testID="row-up" onPress={up}>{'up'}</Text>}
+      footer={<Text testID="row-footer">{'Request tonight'}</Text>}
+    />,
+  );
+  expect(screen.getByTestId('row').props.accessibilityRole).toBeUndefined();
+  expect(screen.getByTestId('row').props.accessibilityLabel).toBe('1. Hello, Adele');
+  fireEvent.press(screen.getByTestId('row-up'));
+  expect(up).toHaveBeenCalled();
+  expect(screen.getByTestId('row-footer')).toBeTruthy();
+});

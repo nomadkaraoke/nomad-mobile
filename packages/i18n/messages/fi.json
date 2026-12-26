@@ -2,7 +2,6 @@
   "account": {
     "signIn": "Kirjaudu sisään",
     "signOut": "Kirjaudu ulos",
-    "signedInAs": "Kirjautuneena: {email}",
     "language": "Kieli",
     "credits": "{credits, plural, one {# krediitti} other {# krediittiä}}",
     "title": "Minä",
@@ -146,8 +145,6 @@
       "nomadNight": "Nomad-ilta",
       "otherVenue": "Toinen baari",
       "pageTitle": "Kappalehistoria",
-      "removeBody": "Tätä ei enää lasketa lauletuksi.",
-      "removeTitle": "Poistetaanko tämä merkintä?",
       "times": "×{count}",
       "title": "Oma historiasi",
       "edit": "Muokkaa",
@@ -1152,7 +1149,8 @@
     "picksNoneBody": "Lisää lempiesiintyjiäsi ja -kappaleitasi saadaksesi suosituksia.",
     "picksNoneTitle": "Ei vielä suosituksia",
     "shareLink": "Jaa linkki",
-    "copyLink": "Kopioi linkki"
+    "copyLink": "Kopioi linkki",
+    "menuMake": "Luo versio"
   },
   "review": {
     "discard": "Hylkää muokkaukseni",
@@ -2072,14 +2070,12 @@
     "setlists": {
       "add": "Lisää kappaleita",
       "addNew": "Luo ja lisää",
-      "addNewPlaceholder": "Uuden settilistan nimi",
       "addToTitle": "Lisää settilistaan",
       "addTyped": "Lisää \"{query}\" uutena kappaleena",
       "count": "{count, plural, =0 {Ei kappaleita} one {# kappale} other {# kappaletta}}",
       "deleteBody": "{name} poistetaan. Tätä toimintoa ei voi kumota.",
       "deleteTitle": "Poistetaanko tämä settilista?",
       "detailTitle": "Settilista",
-      "editOrder": "Muokkaa järjestystä",
       "empty": "Ei vielä settilistoja. Luo lista ja suunnittele illan kappaleesi.",
       "full": "Settilista on täynnä (500 kappaletta).",
       "itemsEmpty": "Ei vielä kappaleita. Lisää muutama!",
@@ -2088,7 +2084,6 @@
       "new": "Uusi settilista",
       "newTitle": "Uusi settilista",
       "notFound": "Tätä settilistaa ei enää löydy.",
-      "number": "{number}",
       "rename": "Nimeä uudelleen",
       "renameTitle": "Nimeä settilista uudelleen",
       "saveOrder": "Tallenna järjestys",
@@ -2101,14 +2096,16 @@
       "delete": "Poista",
       "done": "Valmis",
       "down": "Siirrä kappaletta {song} alemmas",
-      "make": "Luo versio",
       "nameSave": "Tallenna",
-      "remove": "Poista",
       "searchLabel": "Etsi kappale",
       "searchPlaceholder": "Etsi kappaleita",
       "songValue": "{title} – {artist}",
-      "sung": "Merkitse lauletuksi",
-      "up": "Siirrä kappaletta {song} ylemmäs"
+      "up": "Siirrä kappaletta {song} ylemmäs",
+      "deleteSetlist": "Poista settilista",
+      "menuLabel": "Nimeä uudelleen tai poista tämä settilista",
+      "position": "{number}. {song}",
+      "removeFrom": "Poista settilistasta",
+      "edit": "Muokkaa"
     },
     "allSongs": "Kaikki kappaleesi",
     "home": {
@@ -2141,7 +2138,15 @@
       "profileTitle": "Musiikkiprofiilisi",
       "voiceHint": "Löydä äänellesi sopivia kappaleita",
       "voiceRange": "Ääniala {range}",
-      "known": "{count, plural, one {# tuttu kappale} other {# tuttua kappaletta}}"
+      "known": "{count, plural, one {# tuttu kappale} other {# tuttua kappaletta}}",
+      "mostSungValue": "{song} ({count}×)",
+      "profilePrompt": "Viimeistele profiilisi saadaksesi sinulle sopivia suosituksia",
+      "statNights": "{count, plural, one {ilta} other {iltaa}}",
+      "statPerformances": "{count, plural, one {esitys} other {esitystä}}",
+      "statSongs": "{count, plural, one {kappale} other {kappaletta}}",
+      "statVenues": "{count, plural, one {paikka} other {paikkaa}}",
+      "topArtistLabel": "Suosituin artisti",
+      "mostSungLabel": "Eniten lauletut"
     },
     "songs": {
       "addPast": "Lisää aiemmin laulamiani kappaleita",
@@ -2171,13 +2176,19 @@
       "timesSung": "{count}×",
       "vibeLabel": "Fiilis",
       "crowdPleaser": "Yleisön suosikki",
-      "feelLabel": "Arviosi",
+      "feelLabel": "Miten meni",
       "loadError": "Kappaleitasi ei voitu ladata.",
       "moodLabel": "Tunnelma",
       "saved": "Tallennettu",
       "searchPlaceholder": "Kappale tai esittäjä",
       "sortLabel": "Lajittele",
-      "timesSungLabel": "{count, plural, one {Laulettu # kerran} other {Laulettu # kertaa}}"
+      "timesSungLabel": "{count, plural, one {Laulettu # kerran} other {Laulettu # kertaa}}",
+      "filtersCount": "Suodattimet ({count})",
+      "showSongs": "{count, plural, =0 {Ei vastaavia kappaleita} one {Näytä # kappale} other {Näytä # kappaletta}}",
+      "sortChip": "Järjestä: {value}",
+      "clearFilters": "Tyhjennä",
+      "filters": "Suodattimet",
+      "menuOpen": "Lisää vaihtoehtoja kappaleelle {title}"
     },
     "getMade": {
       "boardVotes": "{count, plural, one {# ääni toivelistalla} other {# ääntä toivelistalla}}",
@@ -2221,6 +2232,14 @@
       "unmatched": "{count, plural, one {Vielä # kappaletta ei voitu yhdistää} other {Vielä # muuta kappaletta ei voitu yhdistää}}",
       "songValue": "{title} · {artist}",
       "rateLimited": "Liian monta kerralla. Yritä uudelleen muutaman minuutin kuluttua."
+    },
+    "toast": {
+      "addedTo": "Lisätty kohteeseen {name}",
+      "removed": "Poistettu",
+      "removedFrom": "Poistettu kohteesta {name}",
+      "unsaved": "Tallennus poistettu",
+      "saved": "Tallennettu",
+      "undo": "Kumoa"
     }
   },
   "push": {
@@ -2243,9 +2262,7 @@
   },
   "settings": {
     "account": {
-      "notifications": "Ilmoitukset",
-      "row": "Tili ja ilmoitukset",
-      "title": "Tili ja ilmoitukset"
+      "notifications": "Ilmoitukset"
     },
     "notifications": {
       "askBody": "Ota ilmoitukset käyttöön, niin saat tiedon, kun videosi on valmis tai kaipaa huomiotasi.",
@@ -2258,7 +2275,7 @@
       },
       "problems": {
         "hint": "Kun videon kanssa ilmenee ongelmia.",
-        "label": "Ongelmat"
+        "label": "Video-ongelmat"
       },
       "ready": {
         "hint": "Kun karaokevideosi on valmis katsottavaksi.",
@@ -2270,8 +2287,23 @@
       },
       "title": "Ilmoitukset",
       "openSettings": "Avaa asetukset",
-      "loadFailed": "Ilmoitusasetuksiasi ei voitu ladata. Tarkista internetyhteytesi ja yritä uudelleen."
-    }
+      "loadFailed": "Ilmoitusasetuksiasi ei voitu ladata. Tarkista internetyhteytesi ja yritä uudelleen.",
+      "groups": {
+        "nights": "Nomad-illat",
+        "videos": "Omat videot"
+      }
+    },
+    "groups": {
+      "app": "Sovellus",
+      "help": "Ohje ja oikeudelliset tiedot",
+      "account": "Tili"
+    },
+    "help": "Ohje",
+    "helpHint": "Sähköposti {email}",
+    "languageHint": "Noudattaa puhelimen kieltä",
+    "version": "Versio {version}",
+    "email": "Sähköposti",
+    "title": "Asetukset"
   },
   "deleteAccount": {
     "appleFailed": "Vahvistus Applelta epäonnistui. Yritä uudelleen.",

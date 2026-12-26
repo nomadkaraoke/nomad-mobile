@@ -1,9 +1,10 @@
 import type { MeSong } from '@nomad/core';
 import { useTranslations } from '@nomad/i18n';
-import { BrandIcon, colors, PianoStrip, StartText, Text, type BrandId, Tappable } from '@nomad/ui';
+import { Ionicons } from '@expo/vector-icons';
+import { ActionTile, BrandIcon, colors, PianoStrip, StartText, Text, type BrandId, Tappable } from '@nomad/ui';
 import { router, type Href } from 'expo-router';
 import { useMemo } from 'react';
-import { View } from 'react-native';
+import { I18nManager, View } from 'react-native';
 
 import { brandFor, useSourceName } from '../discover/connect/ConnectedSources';
 import { useServicesSummary } from '../discover/connect/queries';
@@ -13,30 +14,31 @@ import { stripBounds } from '../voice/VoiceResult';
 
 const go = (href: string) => () => router.push(href as Href);
 
+/** One setup step still to do, as a plain row: neutral, so the page's pink stays for what is selected. */
 function Cta({ testID, title, hint, onPress }: { testID: string; title: string; hint: string; onPress: () => void }) {
   return (
     <Tappable
       testID={testID}
+      feedback="fill"
       accessibilityRole="button"
       accessibilityLabel={title}
       accessibilityHint={hint}
       onPress={onPress}
-      className="min-h-11 flex-row items-center justify-between gap-2 rounded-lg border border-dashed border-primary px-3 py-2"
+      className="min-h-11 flex-row items-center justify-between gap-2 rounded-lg bg-surface-raised px-3 py-2"
     >
       <View className="flex-1">
-        <Text className="font-semibold text-primary">{title}</Text>
+        <Text variant="bodyStrong">{title}</Text>
         <Text variant="muted">{hint}</Text>
       </View>
-      <Text importantForAccessibility="no" className="text-lg text-primary">
-        {'›'}
-      </Text>
+      <Ionicons name={I18nManager.isRTL ? 'chevron-back' : 'chevron-forward'} size={18} color={colors.muted} accessibilityElementsHidden importantForAccessibility="no" />
     </Tappable>
   );
 }
 
 /**
- * The top of Me: a compact music profile (voice range, connected sources, counts) with Manage. Anything not set up
- * yet is a button straight into its setup (voice test, Connect), so the profile is easy to find and finish.
+ * The top of Me: a compact music profile (voice range, connected sources, counts) with Manage. With neither a
+ * voice nor any music yet, one prompt offers the two steps side by side; with one of them missing, that step is
+ * a single row. Each goes straight into its setup (voice test, Connect).
  */
 export function ProfileSummaryCard({ items }: { items: MeSong[] }) {
   const t = useTranslations('me.home');
@@ -83,24 +85,36 @@ export function ProfileSummaryCard({ items }: { items: MeSong[] }) {
           accessibilityLabel={t('manage')}
           accessibilityHint={t('manageHint')}
           onPress={go('/me/music-profile')}
-          className="min-h-11 justify-center rounded-full border border-primary px-4"
+          className="min-h-11 justify-center px-2"
         >
           <Text className="font-semibold text-primary">{t('manage')}</Text>
         </Tappable>
       </View>
-      {strip ?? <Cta testID="me-profile-voice-cta" title={t('voiceCta')} hint={t('voiceHint')} onPress={go('/discover/voice')} />}
-      {connected.length > 0 ? (
-        <View testID="me-profile-sources" accessibilityLabel={t('sourcesLabel')} className="flex-row flex-wrap items-center gap-2">
-          {/* The marks stand alone here (no names next to them), so each one is announced by its service's name. */}
-          {brands.map((b) => (
-            <View key={b} testID={`me-profile-source-${b}`} accessible accessibilityRole="image" accessibilityLabel={sourceName(b)}>
-              <BrandIcon brand={b} size={24} />
-            </View>
-          ))}
+      {!profile && connected.length === 0 && summary.data ? (
+        <View testID="me-profile-setup" className="gap-2">
+          <Text variant="muted">{t('profilePrompt')}</Text>
+          <View className="flex-row gap-2">
+            <ActionTile testID="me-profile-voice-cta" icon="mic-outline" label={t('voiceCta')} onPress={go('/discover/voice')} />
+            <ActionTile testID="me-profile-connect" icon="musical-notes-outline" label={t('connectCta')} onPress={go('/discover/connect')} />
+          </View>
         </View>
-      ) : summary.data ? (
-        <Cta testID="me-profile-connect" title={t('connectCta')} hint={t('connectHint')} onPress={go('/discover/connect')} />
-      ) : null}
+      ) : (
+        <>
+          {strip ?? <Cta testID="me-profile-voice-cta" title={t('voiceCta')} hint={t('voiceHint')} onPress={go('/discover/voice')} />}
+          {connected.length > 0 ? (
+            <View testID="me-profile-sources" accessibilityLabel={t('sourcesLabel')} className="flex-row flex-wrap items-center gap-2">
+              {/* The marks stand alone here (no names next to them), so each one is announced by its service's name. */}
+              {brands.map((b) => (
+                <View key={b} testID={`me-profile-source-${b}`} accessible accessibilityRole="image" accessibilityLabel={sourceName(b)}>
+                  <BrandIcon brand={b} size={24} />
+                </View>
+              ))}
+            </View>
+          ) : summary.data ? (
+            <Cta testID="me-profile-connect" title={t('connectCta')} hint={t('connectHint')} onPress={go('/discover/connect')} />
+          ) : null}
+        </>
+      )}
       <View className="flex-row flex-wrap gap-x-4 gap-y-1">
         {typeof known === 'number' ? (
           <Text testID="me-profile-known" variant="muted">

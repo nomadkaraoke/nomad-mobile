@@ -57,8 +57,13 @@ tags:
     centerElement: true
 - tapOn:
     id: "me-all-songs"
+# Phase 7: How often is in the Filters sheet (filters apply as they are tapped; Show closes it).
+- tapOn:
+    id: "me-songs-filters"
 - tapOn:
     id: "me-songs-often-once"
+- tapOn:
+    id: "me-songs-filters-show"
 - extendedWaitUntil:
     visible:
       id: "me-song-1"

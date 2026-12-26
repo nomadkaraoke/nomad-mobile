@@ -2,7 +2,6 @@
   "account": {
     "signIn": "เข้าสู่ระบบ",
     "signOut": "ออกจากระบบ",
-    "signedInAs": "เข้าสู่ระบบด้วย {email}",
     "language": "ภาษา",
     "credits": "{credits, plural, one {# เครดิต} other {# เครดิต}}",
     "title": "บัญชีของฉัน",
@@ -146,8 +145,6 @@
       "nomadNight": "คืน Nomad",
       "otherVenue": "บาร์อื่น",
       "pageTitle": "ประวัติเพลง",
-      "removeBody": "ระบบจะไม่นับว่าเคยร้องเพลงนี้อีกต่อไป",
-      "removeTitle": "ต้องการลบประวัตินี้หรือไม่?",
       "times": "×{count}",
       "title": "ประวัติของคุณ",
       "edit": "แก้ไข",
@@ -1152,7 +1149,8 @@
     "picksNoneBody": "เพิ่มศิลปินและเพลงที่คุณชอบเพื่อรับรายการเพลงแนะนำ",
     "picksNoneTitle": "ยังไม่มีเพลงแนะนำ",
     "shareLink": "แชร์ลิงก์",
-    "copyLink": "คัดลอกลิงก์"
+    "copyLink": "คัดลอกลิงก์",
+    "menuMake": "สร้างเลย"
   },
   "review": {
     "discard": "ละทิ้งการแก้ไขของฉัน",
@@ -2072,14 +2070,12 @@
     "setlists": {
       "add": "เพิ่มเพลง",
       "addNew": "สร้างและเพิ่ม",
-      "addNewPlaceholder": "ชื่อเซ็ตลิสต์ใหม่",
       "addToTitle": "เพิ่มลงในเซ็ตลิสต์",
       "addTyped": "เพิ่ม \"{query}\" เป็นเพลงใหม่",
       "count": "{count, plural, =0 {ไม่มีเพลง} other {# เพลง}}",
       "deleteBody": "{name} จะถูกลบ การดำเนินการนี้ไม่สามารถยกเลิกได้",
       "deleteTitle": "ต้องการลบเซ็ตลิสต์นี้หรือไม่?",
       "detailTitle": "เซ็ตลิสต์",
-      "editOrder": "จัดเรียงลำดับ",
       "empty": "ยังไม่มีเซ็ตลิสต์ สร้างเซ็ตลิสต์เพื่อเตรียมเพลงสำหรับค่ำคืนนี้กัน",
       "full": "เซ็ตลิสต์นี้เต็มแล้ว (500 เพลง)",
       "itemsEmpty": "ยังไม่มีเพลง เพิ่มเพลงได้เลย",
@@ -2088,7 +2084,6 @@
       "new": "เซ็ตลิสต์ใหม่",
       "newTitle": "เซ็ตลิสต์ใหม่",
       "notFound": "ไม่พบเซ็ตลิสต์นี้แล้ว",
-      "number": "{number}",
       "rename": "เปลี่ยนชื่อ",
       "renameTitle": "เปลี่ยนชื่อเซ็ตลิสต์",
       "saveOrder": "บันทึกลำดับ",
@@ -2101,14 +2096,16 @@
       "delete": "ลบ",
       "done": "เสร็จสิ้น",
       "down": "เลื่อน {song} ลง",
-      "make": "สร้างเลย",
       "nameSave": "บันทึก",
-      "remove": "นำออก",
       "searchLabel": "ค้นหาเพลง",
       "searchPlaceholder": "ค้นหาเพลง",
       "songValue": "{title} โดย {artist}",
-      "sung": "ทำเครื่องหมายว่าร้องแล้ว",
-      "up": "เลื่อน {song} ขึ้น"
+      "up": "เลื่อน {song} ขึ้น",
+      "deleteSetlist": "ลบเซ็ตลิสต์",
+      "menuLabel": "เปลี่ยนชื่อหรือลบเซ็ตลิสต์นี้",
+      "position": "{number}. {song}",
+      "removeFrom": "ลบออกจากเซ็ตลิสต์",
+      "edit": "แก้ไข"
     },
     "allSongs": "เพลงทั้งหมดของคุณ",
     "home": {
@@ -2141,7 +2138,15 @@
       "profileTitle": "โปรไฟล์เพลงของคุณ",
       "voiceHint": "ค้นหาเพลงที่เหมาะกับเสียงของคุณ",
       "voiceRange": "ช่วงเสียง {range}",
-      "known": "{count, plural, one {รู้จัก # เพลง} other {รู้จัก # เพลง}}"
+      "known": "{count, plural, one {รู้จัก # เพลง} other {รู้จัก # เพลง}}",
+      "mostSungValue": "{song} ({count}×)",
+      "profilePrompt": "กรอกข้อมูลโปรไฟล์ให้ครบเพื่อรับเพลงแนะนำที่เหมาะกับคุณ",
+      "statNights": "{count, plural, one {คืน} other {คืน}}",
+      "statPerformances": "{count, plural, one {รอบ} other {รอบ}}",
+      "statSongs": "{count, plural, one {เพลง} other {เพลง}}",
+      "statVenues": "{count, plural, one {สถานที่} other {สถานที่}}",
+      "topArtistLabel": "ศิลปินที่ร้องบ่อยสุด",
+      "mostSungLabel": "ร้องบ่อยที่สุด"
     },
     "songs": {
       "addPast": "เพิ่มเพลงที่ฉันเคยร้อง",
@@ -2171,13 +2176,19 @@
       "timesSung": "{count}×",
       "vibeLabel": "มู้ดเพลง",
       "crowdPleaser": "เพลงฮิตถูกใจคนดู",
-      "feelLabel": "คะแนนของคุณ",
+      "feelLabel": "ฟีลลิ่งเป็นไงบ้าง",
       "loadError": "โหลดเพลงของคุณไม่สำเร็จ",
       "moodLabel": "อารมณ์เพลง",
       "saved": "บันทึกแล้ว",
       "searchPlaceholder": "ชื่อเพลงหรือศิลปิน",
       "sortLabel": "เรียงลำดับ",
-      "timesSungLabel": "{count, plural, one {ร้องไปแล้ว # ครั้ง} other {ร้องไปแล้ว # ครั้ง}}"
+      "timesSungLabel": "{count, plural, one {ร้องไปแล้ว # ครั้ง} other {ร้องไปแล้ว # ครั้ง}}",
+      "filtersCount": "ตัวกรอง ({count})",
+      "showSongs": "{count, plural, =0 {ไม่มีเพลงที่ตรงกัน} one {แสดง # เพลง} other {แสดง # เพลง}}",
+      "sortChip": "จัดเรียง: {value}",
+      "clearFilters": "ล้าง",
+      "filters": "ตัวกรอง",
+      "menuOpen": "ตัวเลือกเพิ่มเติมสำหรับ {title}"
     },
     "getMade": {
       "boardVotes": "{count, plural, one {# โหวตบนบอร์ด} other {# โหวตบนบอร์ด}}",
@@ -2221,6 +2232,14 @@
       "unmatched": "{count, plural, one {ยังมีอีก # เพลงที่ไม่สามารถจับคู่ได้} other {ยังมีอีก # เพลงที่ไม่สามารถจับคู่ได้}}",
       "songValue": "{title} · {artist}",
       "rateLimited": "ทำรายการบ่อยเกินไป กรุณาลองใหม่อีกครั้งในอีกสักครู่"
+    },
+    "toast": {
+      "addedTo": "เพิ่มลงใน {name} แล้ว",
+      "removed": "ลบออกแล้ว",
+      "removedFrom": "ลบออกจาก {name} แล้ว",
+      "unsaved": "ยกเลิกการบันทึกแล้ว",
+      "saved": "บันทึกแล้ว",
+      "undo": "เลิกทำ"
     }
   },
   "push": {
@@ -2243,9 +2262,7 @@
   },
   "settings": {
     "account": {
-      "notifications": "การแจ้งเตือน",
-      "row": "บัญชีและการแจ้งเตือน",
-      "title": "บัญชีและการแจ้งเตือน"
+      "notifications": "การแจ้งเตือน"
     },
     "notifications": {
       "askBody": "เปิดการแจ้งเตือนเพื่อรับทราบเมื่อวิดีโอของคุณพร้อมหรือต้องการให้คุณเข้ามาตรวจสอบ",
@@ -2258,7 +2275,7 @@
       },
       "problems": {
         "hint": "เมื่อเกิดปัญหากับวิดีโอ",
-        "label": "ปัญหาและข้อผิดพลาด"
+        "label": "ปัญหาเกี่ยวกับวิดีโอ"
       },
       "ready": {
         "hint": "เมื่อวิดีโอคาราโอเกะของคุณพร้อมให้รับชม",
@@ -2270,8 +2287,23 @@
       },
       "title": "การแจ้งเตือน",
       "openSettings": "เปิดการตั้งค่า",
-      "loadFailed": "ไม่สามารถโหลดการตั้งค่าการแจ้งเตือนได้ โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่อีกครั้ง"
-    }
+      "loadFailed": "ไม่สามารถโหลดการตั้งค่าการแจ้งเตือนได้ โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่อีกครั้ง",
+      "groups": {
+        "nights": "ค่ำคืนกับ Nomad",
+        "videos": "วิดีโอของคุณ"
+      }
+    },
+    "groups": {
+      "app": "แอป",
+      "help": "ความช่วยเหลือและข้อกำหนดทางกฎหมาย",
+      "account": "บัญชี"
+    },
+    "help": "ความช่วยเหลือ",
+    "helpHint": "อีเมล {email}",
+    "languageHint": "อิงตามภาษาในโทรศัพท์ของคุณ",
+    "version": "เวอร์ชัน {version}",
+    "email": "อีเมล",
+    "title": "การตั้งค่า"
   },
   "deleteAccount": {
     "appleFailed": "ไม่สามารถยืนยันกับ Apple ได้ โปรดลองอีกครั้ง",

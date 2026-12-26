@@ -122,6 +122,8 @@ type LogStore = {
   skipSurvey(id: string): void;
   /** Removes a mistaken log (soft delete in decide). */
   remove(id: string): void;
+  /** `remove` for the account that asked for it, even if it has signed out since (writes that account's log and outbox only). */
+  removeFor(userKey: string, id: string): void;
   rehydrate(email: string | null): void;
 };
 
@@ -258,6 +260,16 @@ export const useLogStore = create<LogStore>((set, get) => {
       const { [id]: _gone, ...rest } = get().entries;
       saveEntries(rest);
       useOutbox.getState().enqueue(id, 'delete');
+    },
+
+    removeFor(userKey, id) {
+      if (get().userKey === userKey) return get().remove(id);
+      const entries = loadEntries(userKey);
+      if (id in entries) {
+        const { [id]: _gone, ...rest } = entries;
+        appStorage.set(logKey(userKey), JSON.stringify(rest));
+      }
+      useOutbox.getState().enqueueFor(userKey, { key: id, id, op: 'delete' });
     },
 
     rehydrate(email) {

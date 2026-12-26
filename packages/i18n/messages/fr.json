@@ -2,7 +2,6 @@
   "account": {
     "signIn": "Se connecter",
     "signOut": "Se déconnecter",
-    "signedInAs": "Connecté en tant que {email}",
     "language": "Langue",
     "credits": "{credits, plural, one {# crédit} other {# crédits}}",
     "title": "Moi",
@@ -146,8 +145,6 @@
       "nomadNight": "Soirée Nomad",
       "otherVenue": "Autre bar",
       "pageTitle": "Historique du morceau",
-      "removeBody": "Il ne sera plus comptabilisé comme chanté.",
-      "removeTitle": "Supprimer cette entrée ?",
       "times": "×{count}",
       "title": "Ton historique",
       "edit": "Modifier",
@@ -1152,7 +1149,8 @@
     "picksNoneBody": "Ajoute des artistes et des morceaux que tu adores pour en obtenir.",
     "picksNoneTitle": "Aucune suggestion pour l'instant",
     "shareLink": "Partager le lien",
-    "copyLink": "Copier le lien"
+    "copyLink": "Copier le lien",
+    "menuMake": "Créer"
   },
   "review": {
     "discard": "Ignorer mes modifications",
@@ -2072,14 +2070,12 @@
     "setlists": {
       "add": "Ajouter des chansons",
       "addNew": "Créer et ajouter",
-      "addNewPlaceholder": "Nom de la nouvelle setlist",
       "addToTitle": "Ajouter à la setlist",
       "addTyped": "Ajouter « {query} » comme nouvelle chanson",
       "count": "{count, plural, =0 {Aucune chanson} one {# chanson} other {# chansons}}",
       "deleteBody": "{name} sera supprimée. Cette action est irréversible.",
       "deleteTitle": "Supprimer cette setlist ?",
       "detailTitle": "Setlist",
-      "editOrder": "Modifier l'ordre",
       "empty": "Pas encore de setlists. Crées-en une pour préparer tes morceaux pour une soirée.",
       "full": "Cette setlist est pleine (500 chansons).",
       "itemsEmpty": "Pas encore de chansons. Ajoutes-en.",
@@ -2088,7 +2084,6 @@
       "new": "Nouvelle setlist",
       "newTitle": "Nouvelle setlist",
       "notFound": "Cette setlist n'existe plus.",
-      "number": "{number}",
       "rename": "Renommer",
       "renameTitle": "Renommer la setlist",
       "saveOrder": "Enregistrer l'ordre",
@@ -2101,14 +2096,16 @@
       "delete": "Supprimer",
       "done": "Terminé",
       "down": "Descendre {song}",
-      "make": "Créer",
       "nameSave": "Enregistrer",
-      "remove": "Retirer",
       "searchLabel": "Trouver un morceau",
       "searchPlaceholder": "Rechercher des morceaux",
       "songValue": "{title} par {artist}",
-      "sung": "Marquer comme chantée",
-      "up": "Monter {song}"
+      "up": "Monter {song}",
+      "deleteSetlist": "Supprimer la setlist",
+      "menuLabel": "Renommer ou supprimer cette setlist",
+      "position": "{number}. {song}",
+      "removeFrom": "Retirer de la setlist",
+      "edit": "Modifier"
     },
     "allSongs": "Toutes tes chansons",
     "home": {
@@ -2141,7 +2138,15 @@
       "profileTitle": "Ton profil musical",
       "voiceHint": "Trouve des chansons adaptées à ta voix",
       "voiceRange": "Tessiture {range}",
-      "known": "{count, plural, one {# chanson connue} other {# chansons connues}}"
+      "known": "{count, plural, one {# chanson connue} other {# chansons connues}}",
+      "mostSungValue": "{song} ({count}×)",
+      "profilePrompt": "Complète ton profil pour obtenir des recommandations faites pour toi",
+      "statNights": "{count, plural, one {soirée} other {soirées}}",
+      "statPerformances": "{count, plural, one {interprétation} other {interprétations}}",
+      "statSongs": "{count, plural, one {morceau} other {morceaux}}",
+      "statVenues": "{count, plural, one {lieu} other {lieux}}",
+      "topArtistLabel": "Artiste préféré",
+      "mostSungLabel": "Plus chantées"
     },
     "songs": {
       "addPast": "Ajouter des chansons que j'ai chantées",
@@ -2171,13 +2176,19 @@
       "timesSung": "{count}×",
       "vibeLabel": "Ambiance",
       "crowdPleaser": "Succès garanti",
-      "feelLabel": "Ton avis",
+      "feelLabel": "Comment ça s'est passé",
       "loadError": "Impossible de charger tes morceaux.",
       "moodLabel": "Ambiance",
       "saved": "Enregistré",
       "searchPlaceholder": "Chanson ou artiste",
       "sortLabel": "Trier",
-      "timesSungLabel": "{count, plural, one {Chantée # fois} other {Chantée # fois}}"
+      "timesSungLabel": "{count, plural, one {Chantée # fois} other {Chantée # fois}}",
+      "filtersCount": "Filtres ({count})",
+      "showSongs": "{count, plural, =0 {Aucun morceau correspondant} one {Afficher # morceau} other {Afficher # morceaux}}",
+      "sortChip": "Trier par : {value}",
+      "clearFilters": "Effacer",
+      "filters": "Filtres",
+      "menuOpen": "Plus d'options pour {title}"
     },
     "getMade": {
       "boardVotes": "{count, plural, one {# vote sur le tableau} other {# votes sur le tableau}}",
@@ -2221,6 +2232,14 @@
       "unmatched": "{count, plural, one {# autre chanson n'a pas pu être associée} other {# autres chansons n'ont pas pu être associées}}",
       "songValue": "{title} · {artist}",
       "rateLimited": "Trop de tentatives à la fois. Réessaie dans quelques minutes."
+    },
+    "toast": {
+      "addedTo": "Ajouté à {name}",
+      "removed": "Retiré",
+      "removedFrom": "Retiré de {name}",
+      "unsaved": "Retiré des favoris",
+      "saved": "Enregistré",
+      "undo": "Annuler"
     }
   },
   "push": {
@@ -2243,9 +2262,7 @@
   },
   "settings": {
     "account": {
-      "notifications": "Notifications",
-      "row": "Compte et notifications",
-      "title": "Compte et notifications"
+      "notifications": "Notifications"
     },
     "notifications": {
       "askBody": "Active les notifications pour savoir quand ta vidéo est prête ou si ton intervention est nécessaire.",
@@ -2258,7 +2275,7 @@
       },
       "problems": {
         "hint": "Quand un problème survient avec une vidéo.",
-        "label": "Problèmes"
+        "label": "Problèmes de vidéo"
       },
       "ready": {
         "hint": "Quand ta vidéo karaoké est prête à être visionnée.",
@@ -2270,8 +2287,23 @@
       },
       "title": "Notifications",
       "openSettings": "Ouvrir les Réglages",
-      "loadFailed": "Impossible de charger tes paramètres de notification. Vérifie ta connexion et réessaie."
-    }
+      "loadFailed": "Impossible de charger tes paramètres de notification. Vérifie ta connexion et réessaie.",
+      "groups": {
+        "nights": "Soirées Nomad",
+        "videos": "Tes vidéos"
+      }
+    },
+    "groups": {
+      "app": "Application",
+      "help": "Aide et mentions légales",
+      "account": "Compte"
+    },
+    "help": "Aide",
+    "helpHint": "Écrire à {email}",
+    "languageHint": "Suit la langue de ton téléphone",
+    "version": "Version {version}",
+    "email": "E-mail",
+    "title": "Paramètres"
   },
   "deleteAccount": {
     "appleFailed": "Impossible de confirmer auprès d'Apple. Réessaie.",

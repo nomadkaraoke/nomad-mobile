@@ -3,13 +3,14 @@ import { libraryKey as toLibraryKey } from '@nomad/core';
 import { isolate, useFormatter, useTranslations } from '@nomad/i18n';
 import { Tappable, Text } from '@nomad/ui';
 import { useQuery } from '@tanstack/react-query';
-import { useMemo, useState } from 'react';
-import { Alert, View } from 'react-native';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AppState, View } from 'react-native';
 
 import { useAuth } from '../auth/store';
 import { artistLabel, useLogStore, type LogEntry } from '../tonight/log/logStore';
 import { useOutbox } from '../tonight/log/outbox';
 import { SurveySheet } from '../tonight/log/SurveySheet';
+import { useStateToast } from '../ui/useStateToast';
 import { useUserKey } from './account';
 import { useLogMirror } from './useLogMirror';
 
@@ -92,22 +93,73 @@ function useWhen() {
   };
 }
 
-/** Your history with one song: when and where you sang it, how it went, with Edit (the survey) and Remove. */
+/** How long a removed record can be brought back. */
+export const HISTORY_UNDO_MS = 6_000;
+
+/**
+ * Your history with one song: when and where you sang it, how it went, with Edit (the survey) and Remove.
+ * Remove hides the record at once and shows "Removed · Undo". The delete is only queued when the toast goes
+ * (or the page or the app is left, or another record is removed): a delete decide has taken can't be reversed for an app
+ * record, so Undo works by never sending it.
+ */
 export function SongHistory({ libraryKey }: { libraryKey: string }) {
   const t = useTranslations('song.history');
+  const tm = useTranslations('me.toast');
   const ts = useTranslations('tonight.survey');
-  const tc = useTranslations('common');
   const tu = useTranslations('tonight.other');
-  const records = useSongHistory(libraryKey);
+  const all = useSongHistory(libraryKey);
   const when = useWhen();
   const [editing, setEditing] = useState<KaraokeLogEntry | null>(null);
-  if (records.length === 0) return null;
+  const [removing, setRemoving] = useState<string | null>(null);
+  const held = useRef<{ id: string; owner: string; timer: ReturnType<typeof setTimeout> } | null>(null);
 
-  const remove = (e: KaraokeLogEntry) =>
-    Alert.alert(t('removeTitle'), t('removeBody'), [
-      { text: tc('cancel'), style: 'cancel' },
-      { text: t('remove'), style: 'destructive', onPress: () => useLogStore.getState().remove(e.id) },
-    ]);
+  /** Sends the held removal, if any, for the account that asked for it (it may have signed out since). */
+  const commit = useCallback(() => {
+    const h = held.current;
+    if (!h) return;
+    clearTimeout(h.timer);
+    held.current = null;
+    useLogStore.getState().removeFor(h.owner, h.id);
+  }, []);
+  useEffect(() => commit, [commit]); // leaving the page: the removal stands
+  // Leaving the app (iOS goes 'inactive' first): the removal stands now, since the app may be killed before the
+  // timer fires and a removal that was never queued would bring the record back.
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (next) => {
+      if (next === 'active' || !held.current) return;
+      commit();
+      setRemoving(null);
+    });
+    return () => sub.remove();
+  }, [commit]);
+
+  const remove = (e: KaraokeLogEntry) => {
+    commit();
+    const owner = useLogStore.getState().userKey;
+    if (!owner) return;
+    held.current = {
+      id: e.id,
+      owner,
+      timer: setTimeout(() => {
+        commit();
+        setRemoving(null);
+      }, HISTORY_UNDO_MS),
+    };
+    setRemoving(e.id);
+  };
+  const undo = () => {
+    if (held.current) clearTimeout(held.current.timer);
+    held.current = null;
+    setRemoving(null);
+  };
+  useStateToast(removing, {
+    message: tm('removed'),
+    testID: 'history-removed-toast',
+    action: { label: tm('undo'), testID: 'history-undo', onPress: undo },
+  });
+
+  const records = removing ? all.filter((e) => e.id !== removing) : all;
+  if (records.length === 0) return null;
 
   return (
     <View testID="song-history" className="gap-2">
@@ -137,7 +189,7 @@ export function SongHistory({ libraryKey }: { libraryKey: string }) {
                 <Text className="font-bold text-primary">{t('edit')}</Text>
               </Tappable>
               <Tappable testID={`song-history-remove-${e.id}`} accessibilityRole="button" onPress={() => remove(e)} className="min-h-11 justify-center">
-                <Text className="font-bold text-primary">{t('remove')}</Text>
+                <Text className="font-bold text-text">{t('remove')}</Text>
               </Tappable>
             </View>
           </View>

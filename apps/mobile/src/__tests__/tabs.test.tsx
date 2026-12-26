@@ -1,5 +1,6 @@
 import * as decide from '@nomad/api-decide';
 import { act, fireEvent, screen } from '@testing-library/react-native';
+import { router } from 'expo-router';
 import { renderRouter } from 'expo-router/testing-library';
 import { GoogleAuth } from 'react-native-google-auth';
 
@@ -49,16 +50,22 @@ it('Tonight with no night shows the ways in (E3)', async () => {
   expect(screen.getByTestId('tonight-start-other')).toBeTruthy();
 });
 
-it('Me (signed in): credits from gen, Buy credits, language, email and sign out', async () => {
+it('Me (signed in): one credits row from gen with Buy credits; the email and language are in Settings', async () => {
   await useAuth.getState().signInWithSession(session());
   const app = renderRouter(makeRoutes(), { initialUrl: '/me' });
   expect(await screen.findByText('3 credits')).toBeTruthy();
   expect(screen.getByTestId('me-credits')).toHaveTextContent('3 credits');
-  expect(screen.getByText('Signed in as \u2068me@example.com\u2069')).toBeTruthy();
-  expect(screen.getByTestId('me-language')).toHaveTextContent('English');
+  // Me ends at the credits row: no utilities on the page any more.
+  for (const id of ['me-signout', 'me-language', 'me-offline', 'me-account', 'me-music-profile']) expect(screen.queryByTestId(id)).toBeNull();
   fireEvent.press(screen.getByTestId('me-buy'));
   expect(await screen.findByTestId('credits-stub')).toBeTruthy();
   expect(app.getPathname()).toBe('/credits');
+  act(() => router.back());
+  fireEvent.press(await screen.findByTestId('me-settings'));
+  expect(await screen.findByTestId('settings-email')).toHaveTextContent(/me@example\.com/);
+  expect(app.getPathname()).toBe('/me/settings');
+  expect(screen.getByTestId('me-language')).toHaveTextContent(/English/);
+  expect(screen.getByTestId('me-language')).toHaveTextContent(/Follows your phone's language/);
 });
 
 it('Me shows a balance below zero as it is (a refund after the credits were used)', async () => {
@@ -70,15 +77,20 @@ it('Me shows a balance below zero as it is (a refund after the credits were used
 
 it('Me: sign out returns to the signed-out state', async () => {
   await useAuth.getState().signInWithSession(session());
-  renderRouter(makeRoutes(), { initialUrl: '/me' });
+  const app = renderRouter(makeRoutes(), { initialUrl: '/me' });
+  fireEvent.press(await screen.findByTestId('me-settings'));
   await act(async () => fireEvent.press(await screen.findByTestId('me-signout')));
+  // Sign out lands back on Me, signed out.
   expect(await screen.findByTestId('me-signin')).toBeTruthy();
+  expect(app.getPathname()).toBe('/me');
   expect(screen.queryByTestId('me-credits')).toBeNull();
-  // Signed out, Me says what it holds; the offline list and language stay below.
   expect(screen.getByText('Keep every song you sing')).toBeTruthy();
   expect(screen.getByTestId('me-signed-out-line-2')).toHaveTextContent('Song picks that fit your taste and your voice.');
-  expect(screen.getByTestId('me-offline')).toBeTruthy();
-  expect(screen.getByTestId('me-language')).toBeTruthy();
+  // The gear is there signed out too: the offline list, language, help and privacy need no account.
+  fireEvent.press(screen.getByTestId('me-settings'));
+  expect(await screen.findByTestId('me-offline')).toBeTruthy();
+  for (const id of ['me-language', 'settings-signin', 'account-notifications', 'settings-help', 'settings-privacy']) expect(screen.getByTestId(id)).toBeTruthy();
+  for (const id of ['me-signout', 'account-delete', 'settings-email']) expect(screen.queryByTestId(id)).toBeNull();
 });
 
 it('Make tab (signed out) offers sign-in that returns to the Make tab', async () => {

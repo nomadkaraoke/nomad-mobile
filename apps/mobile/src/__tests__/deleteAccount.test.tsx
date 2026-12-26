@@ -298,15 +298,16 @@ it('a Google account, or an Apple account on Android, is never asked to sign in 
 
 it('row hidden without capability', async () => {
   gen.getMe.mockResolvedValue({ email: 'me@example.com', credits: 3 });
-  renderRouter(appRoutes(), { initialUrl: '/me/account' });
+  renderRouter(appRoutes(), { initialUrl: '/me/settings' });
   await screen.findByTestId('account-notifications');
   await waitFor(() => expect(gen.getMe).toHaveBeenCalled());
   await act(async () => {});
   expect(screen.queryByTestId('account-delete')).toBeNull();
 });
 
-it('row shown with capability opens the delete screen', async () => {
-  renderRouter(appRoutes(), { initialUrl: '/me/account' });
+it('row shown with capability opens the delete screen; the old /me/account link lands on Settings', async () => {
+  const app = renderRouter(appRoutes(), { initialUrl: '/me/account' });
   fireEvent.press(await screen.findByTestId('account-delete'));
+  expect(app.getSegments()).not.toContain('account');
   expect(await screen.findByTestId('delete-account-screen')).toBeTruthy();
 });

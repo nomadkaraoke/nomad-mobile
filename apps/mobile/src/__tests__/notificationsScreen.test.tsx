@@ -1,7 +1,7 @@
 // Me → Account and notifications → Notifications (Phase 6 M3): gen's three switches (optimistic, revert on error),
 // the Nomad night switch (MMKV; off leaves the box), and the OS-permission banners.
 import * as kjbox from '@nomad/api-kjbox';
-import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import { renderRouter } from 'expo-router/testing-library';
 import * as Notifications from 'expo-notifications';
@@ -206,16 +206,19 @@ it('permission granted: no banner', async () => {
   expect(screen.queryByTestId('notif-ask')).toBeNull();
 });
 
-it('Me hides the account row when signed out', async () => {
+it('signed out, Settings still reaches Notifications (the Nomad night alerts need no account)', async () => {
   await useAuth.getState().signOut();
   renderRouter(appRoutes(), { initialUrl: '/me' });
   await screen.findByTestId('me-signin');
-  expect(screen.queryByTestId('me-account')).toBeNull();
+  fireEvent.press(screen.getByTestId('me-settings'));
+  fireEvent.press(await screen.findByTestId('account-notifications'));
+  expect(await screen.findByTestId('notif-night')).toBeTruthy();
+  expect(screen.queryByTestId('notif-ready')).toBeNull();
 });
 
-it('Me links to Account, which links to Notifications', async () => {
+it("Me's gear opens Settings, which links to Notifications", async () => {
   renderRouter(appRoutes(), { initialUrl: '/me' });
-  fireEvent.press(await screen.findByTestId('me-account'));
+  fireEvent.press(await screen.findByTestId('me-settings'));
   fireEvent.press(await screen.findByTestId('account-notifications'));
   expect(await screen.findByTestId('notifications-screen')).toBeTruthy();
 });
@@ -237,7 +240,7 @@ it('coming back to the screen re-reads gen\'s switches', async () => {
   renderRouter(appRoutes(), { initialUrl: '/me/notifications' });
   await screen.findByTestId('notif-ready');
   await waitFor(() => expect(sw('notif-ready').props.disabled).toBeFalsy());
-  await act(async () => router.push('/me/account'));
+  await act(async () => router.push('/me/settings'));
   await act(async () => {});
   // Whatever the screen on top fetched, the change lands only after the notifications screen is back in focus.
   const beforeBack = gen.getMe.mock.calls.length;
@@ -245,4 +248,15 @@ it('coming back to the screen re-reads gen\'s switches', async () => {
   await act(async () => router.back());
   await waitFor(() => expect(gen.getMe.mock.calls.length).toBeGreaterThan(beforeBack));
   await waitFor(() => expect(sw('notif-problems').props.value).toBe(false));
+});
+
+it('two labelled groups: Your videos (ready, needs review, Video problems) and Nomad nights', async () => {
+  renderRouter(appRoutes(), { initialUrl: '/me/notifications' });
+  const videos = await screen.findByTestId('notif-group-videos');
+  expect(screen.getByText('Your videos')).toBeTruthy();
+  expect(screen.getByText('Nomad nights')).toBeTruthy();
+  for (const id of ['notif-ready', 'notif-review', 'notif-problems']) expect(within(videos).getByTestId(id)).toBeTruthy();
+  expect(within(videos).queryByTestId('notif-night')).toBeNull();
+  expect(within(videos).getByTestId('notif-problems-row')).toHaveTextContent(/^Video problems/);
+  expect(within(screen.getByTestId('notif-group-nights')).getByTestId('notif-night')).toBeTruthy();
 });

@@ -1,4 +1,4 @@
-# Signed in: Me → Account and notifications → Notifications, once gen's switches have loaded. Then, while the OS can
+# Signed in: Me → the gear → Settings → Notifications, once gen's switches have loaded. Then, while the OS can
 # still ask (a fresh install), "Turn on notifications" → the OS prompt → Allow: askPermission registers this device
 # with gen (and the box, at a night), so the fake push outboxes record sends (EXPO_PUBLIC_PUSH=0, fake token). Leaves
 # the Notifications screen open. A no-op prompt-wise once notifications are allowed.
@@ -6,13 +6,7 @@ appId: com.nomadkaraoke.mobile
 ---
 - tapOn:
     id: "tab-me"
-- scrollUntilVisible:
-    element:
-      id: "me-signout"  # the row below Account: scrolled this far, Account is clear of the tab bar (a tap on a
-    direction: DOWN       # bottom-edge Account once landed on the Make tab)
-    timeout: 15000
-- tapOn:
-    id: "me-account"
+- runFlow: open-settings.yaml
 - tapOn:
     id: "account-notifications"
 - extendedWaitUntil:

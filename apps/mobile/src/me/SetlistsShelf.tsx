@@ -1,5 +1,6 @@
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Tappable, Text } from '@nomad/ui';
+import { Ionicons } from '@expo/vector-icons';
+import { colors, Tappable, Text } from '@nomad/ui';
 import { router, type Href } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView } from 'react-native';
@@ -38,9 +39,10 @@ export function SetlistsShelf() {
           testID="me-setlist-new"
           accessibilityRole="button"
           onPress={() => setNaming(true)}
-          className="min-h-20 w-40 items-center justify-center rounded-xl border border-dashed border-primary p-3"
+          className="min-h-20 w-40 items-center justify-center gap-1 rounded-xl bg-surface-raised p-3"
         >
-          <Text className="font-semibold text-primary">{t('new')}</Text>
+          <Ionicons name="add" size={22} color={colors.text} />
+          <Text variant="bodyStrong">{t('new')}</Text>
         </Tappable>
       </ScrollView>
       <SetlistNameSheet

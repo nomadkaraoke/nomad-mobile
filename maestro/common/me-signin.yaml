@@ -14,7 +14,8 @@ appId: com.nomadkaraoke.mobile
     file: google-signin.yaml
     env:
       EMAIL: ${EMAIL}
-# Since Phase 4a's Me (profile card, go-tos, setlists, songs) the balance row sits below the fold: scroll to it.
+# The credits row is the last thing on Me (Phase 7: one row, "N credits" with Buy credits at its end), below the
+# fold: scroll to it.
 - extendedWaitUntil:
     notVisible:
       id: "me-signin"
@@ -23,5 +24,4 @@ appId: com.nomadkaraoke.mobile
     element:
       id: "me-credits"
     direction: DOWN
-    centerElement: true  # Buy credits sits just below the balance
     timeout: 30000

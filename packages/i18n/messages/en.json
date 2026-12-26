@@ -241,7 +241,8 @@
     "menuOpenSong": "Open song",
     "linkCopied": "Link copied",
     "copyLink": "Copy link",
-    "shareLink": "Share link"
+    "shareLink": "Share link",
+    "menuMake": "Make it"
   },
   "song": {
     "artistLabel": "Artist",
@@ -266,9 +267,7 @@
       "key": "Key: {value}",
       "crowd": "Crowd-pleaser",
       "edit": "Edit",
-      "remove": "Remove",
-      "removeTitle": "Remove this record?",
-      "removeBody": "It will no longer count as sung."
+      "remove": "Remove"
     },
     "crowd": {
       "bucket": {
@@ -368,7 +367,6 @@
   "account": {
     "signIn": "Sign in",
     "signOut": "Sign out",
-    "signedInAs": "Signed in as {email}",
     "language": "Language",
     "title": "Me",
     "credits": "{credits, plural, one {# credit} other {# credits}}",
@@ -2071,7 +2069,6 @@
     },
     "setlists": {
       "title": "Setlists",
-      "detailTitle": "Setlist",
       "empty": "No setlists yet. Make one to plan your songs for a night.",
       "new": "New setlist",
       "newTitle": "New setlist",
@@ -2093,22 +2090,22 @@
       "addTyped": "Add \"{query}\" as a new song",
       "added": "Added",
       "addToTitle": "Add to setlist",
-      "addNewPlaceholder": "New setlist name",
       "addNew": "Create and add",
       "done": "Done",
       "full": "That setlist is full (500 songs).",
       "itemsEmpty": "No songs yet. Add some.",
       "notFound": "This setlist isn't here any more.",
-      "editOrder": "Edit order",
       "saveOrder": "Save order",
       "cancelOrder": "Cancel",
       "up": "Move {song} up",
       "down": "Move {song} down",
-      "number": "{number}",
       "songValue": "{title} by {artist}",
-      "sung": "Mark as sung",
-      "make": "Make it",
-      "remove": "Remove"
+      "edit": "Edit",
+      "menuLabel": "Rename or delete this setlist",
+      "deleteSetlist": "Delete setlist",
+      "removeFrom": "Remove from setlist",
+      "position": "{number}. {song}",
+      "detailTitle": "Setlist"
     },
     "home": {
       "profileTitle": "Your music profile",
@@ -2140,7 +2137,15 @@
       "topArtist": "Top artist: {artist}",
       "mostSung": "Most sung: {song} ({count}×)",
       "greatShare": "{percent}% went great",
-      "statsEmpty": "Nothing sung yet. Mark a song as sung to start your stats."
+      "statsEmpty": "Nothing sung yet. Mark a song as sung to start your stats.",
+      "statSongs": "{count, plural, one {song} other {songs}}",
+      "statPerformances": "{count, plural, one {performance} other {performances}}",
+      "statNights": "{count, plural, one {night} other {nights}}",
+      "statVenues": "{count, plural, one {venue} other {venues}}",
+      "topArtistLabel": "Top artist",
+      "mostSungLabel": "Most sung",
+      "mostSungValue": "{song} ({count}×)",
+      "profilePrompt": "Finish your profile to get picks that fit you"
     },
     "allSongs": "All your songs",
     "songs": {
@@ -2154,7 +2159,7 @@
         "rated": "Best rated",
         "az": "A to Z"
       },
-      "feelLabel": "Your rating",
+      "feelLabel": "How it went",
       "feel": {
         "great": "Great",
         "ok": "OK",
@@ -2177,7 +2182,13 @@
       "emptyFiltered": "No songs match these filters.",
       "offline": "You're offline. Showing the songs saved on this phone.",
       "loadError": "Couldn't load your songs.",
-      "count": "{count, plural, one {# song} other {# songs}}"
+      "count": "{count, plural, one {# song} other {# songs}}",
+      "menuOpen": "More options for {title}",
+      "sortChip": "Sort: {value}",
+      "filters": "Filters",
+      "filtersCount": "Filters ({count})",
+      "clearFilters": "Clear",
+      "showSongs": "{count, plural, =0 {No songs match} one {Show # song} other {Show # songs}}"
     },
     "getMade": {
       "title": "Get this made",
@@ -2221,6 +2232,14 @@
       "rateLimited": "Too many at once. Try again in a few minutes.",
       "seeAll": "{count, plural, one {See all # night} other {See all # nights}}",
       "showingRecent": "{count, plural, one {Showing your most recent night} other {Showing your # most recent nights}}"
+    },
+    "toast": {
+      "saved": "Saved",
+      "unsaved": "No longer saved",
+      "removed": "Removed",
+      "undo": "Undo",
+      "addedTo": "Added to {name}",
+      "removedFrom": "Removed from {name}"
     }
   },
   "push": {
@@ -2243,8 +2262,6 @@
   },
   "settings": {
     "account": {
-      "row": "Account and notifications",
-      "title": "Account and notifications",
       "notifications": "Notifications"
     },
     "notifications": {
@@ -2262,7 +2279,7 @@
         "hint": "When the lyrics need a quick check from you."
       },
       "problems": {
-        "label": "Problems",
+        "label": "Video problems",
         "hint": "When something goes wrong with a video."
       },
       "night": {
@@ -2270,8 +2287,23 @@
         "hint": "When you're up next and when it's your turn to sing."
       },
       "error": "Couldn't save that change. Check your connection and try again.",
-      "loadFailed": "Couldn't load your notification settings. Check your connection and try again."
-    }
+      "loadFailed": "Couldn't load your notification settings. Check your connection and try again.",
+      "groups": {
+        "videos": "Your videos",
+        "nights": "Nomad nights"
+      }
+    },
+    "title": "Settings",
+    "groups": {
+      "account": "Account",
+      "app": "App",
+      "help": "Help and legal"
+    },
+    "email": "Email",
+    "languageHint": "Follows your phone's language",
+    "help": "Help",
+    "helpHint": "Email {email}",
+    "version": "Version {version}"
   },
   "deleteAccount": {
     "row": "Delete account",

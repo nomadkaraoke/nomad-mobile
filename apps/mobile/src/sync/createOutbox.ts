@@ -44,6 +44,8 @@ export type OutboxStore<I extends { key: string }> = {
   /** Writes the server has accepted this session. */
   synced: number;
   enqueue(item: I): void;
+  /** Queues a write for `userKey` even when that account is no longer signed in (a delete held for Undo across a sign-out). Never touches another account's queue. */
+  enqueueFor(userKey: string, item: I): void;
   /** Sends the queue in order; resolves when it is empty, blocked (401 / transient error) or the user changed. */
   flush(): Promise<void>;
   rehydrate(email: string | null): void;
@@ -122,6 +124,29 @@ export function createOutbox<I extends { key: string }>(cfg: OutboxConfig<I>): O
     return out;
   };
 
+  /** `items` with `item` coalesced onto a queued write for the same key (or appended); null when nothing changes. */
+  const coalesce = (queue: Stored<I>[], item: I): Stored<I>[] | null => {
+    const items = [...queue];
+    const i = items.findIndex((x) => x.key === item.key);
+    const prev = i >= 0 ? items[i] : undefined;
+    if (prev) {
+      const { rev: _r, ...queued } = prev;
+      const merged = cfg.merge(queued as unknown as I & { attempted?: boolean }, item);
+      if ((merged as unknown) === (queued as unknown)) return null;
+      const sending = inFlight?.key === item.key;
+      if (merged === null && !sending) {
+        items.splice(i, 1);
+      } else {
+        // A send already in flight cannot be recalled: keep a follow-up so it reaches the server.
+        const { attempted: _a, ...rest } = (merged ?? item) as Stored<I>;
+        items[i] = { ...(rest as unknown as I), rev: ++rev, ...(prev.attempted ? { attempted: true } : {}) };
+      }
+    } else {
+      items.push({ ...item, rev: ++rev });
+    }
+    return items;
+  };
+
   const store = create<OutboxStore<I>>((set, get) => {
     const persist = (items: Stored<I>[]) => {
       const { userKey } = get();
@@ -185,26 +210,19 @@ export function createOutbox<I extends { key: string }>(cfg: OutboxConfig<I>): O
 
       enqueue(item) {
         if (!get().userKey) return;
-        const items = [...get().items];
-        const i = items.findIndex((x) => x.key === item.key);
-        const prev = i >= 0 ? items[i] : undefined;
-        if (prev) {
-          const { rev: _r, ...queued } = prev;
-          const merged = cfg.merge(queued as unknown as I & { attempted?: boolean }, item);
-          if ((merged as unknown) === (queued as unknown)) return; // nothing changed (the write was dropped)
-          const sending = inFlight?.key === item.key;
-          if (merged === null && !sending) {
-            items.splice(i, 1);
-          } else {
-            // A send already in flight cannot be recalled: keep a follow-up so it reaches the server.
-            const { attempted: _a, ...rest } = (merged ?? item) as Stored<I>;
-            items[i] = { ...(rest as unknown as I), rev: ++rev, ...(prev.attempted ? { attempted: true } : {}) };
-          }
-        } else {
-          items.push({ ...item, rev: ++rev });
-        }
+        const items = coalesce(get().items, item);
+        if (!items) return; // nothing changed (the write was dropped)
         persist(items);
         void get().flush();
+      },
+
+      enqueueFor(userKey, item) {
+        if (get().userKey === userKey) return get().enqueue(item);
+        // Not the signed-in account (it signed out first): its stored queue only, sent when it signs back in.
+        const items = coalesce(load(userKey), item);
+        if (!items) return;
+        if (items.length) appStorage.set(cfg.storageKey(userKey), JSON.stringify(items));
+        else appStorage.remove(cfg.storageKey(userKey));
       },
 
       flush() {

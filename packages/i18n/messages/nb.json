@@ -2,7 +2,6 @@
   "account": {
     "signIn": "Logg inn",
     "signOut": "Logg ut",
-    "signedInAs": "Logget inn som {email}",
     "language": "Språk",
     "credits": "{credits, plural, one {# kreditt} other {# kreditter}}",
     "title": "Meg",
@@ -146,8 +145,6 @@
       "nomadNight": "Nomad-kveld",
       "otherVenue": "En annen bar",
       "pageTitle": "Sanghistorikk",
-      "removeBody": "Den vil ikke lenger telle som sunget.",
-      "removeTitle": "Fjerne denne oppføringen?",
       "times": "×{count}",
       "title": "Historikken din",
       "edit": "Rediger",
@@ -1152,7 +1149,8 @@
     "picksNoneBody": "Legg til artister og sanger du liker for å få anbefalinger.",
     "picksNoneTitle": "Ingen utvalgte sanger ennå",
     "shareLink": "Del lenke",
-    "copyLink": "Kopier lenke"
+    "copyLink": "Kopier lenke",
+    "menuMake": "Lag den"
   },
   "review": {
     "discard": "Forkast endringene mine",
@@ -2072,14 +2070,12 @@
     "setlists": {
       "add": "Legg til sanger",
       "addNew": "Opprett og legg til",
-      "addNewPlaceholder": "Navn på ny spilleliste",
       "addToTitle": "Legg til i spilleliste",
       "addTyped": "Legg til «{query}» som en ny sang",
       "count": "{count, plural, =0 {Ingen sanger} one {# sang} other {# sanger}}",
       "deleteBody": "{name} vil bli slettet. Dette kan ikke angres.",
       "deleteTitle": "Slette denne spillelisten?",
       "detailTitle": "Spilleliste",
-      "editOrder": "Endre rekkefølge",
       "empty": "Ingen spillelister ennå. Lag en for å planlegge sangene dine for kvelden.",
       "full": "Den spillelisten er full (500 sanger).",
       "itemsEmpty": "Ingen sanger ennå. Legg til noen.",
@@ -2088,7 +2084,6 @@
       "new": "Ny spilleliste",
       "newTitle": "Ny spilleliste",
       "notFound": "Denne spillelisten finnes ikke lenger.",
-      "number": "{number}",
       "rename": "Gi nytt navn",
       "renameTitle": "Gi spillelisten nytt navn",
       "saveOrder": "Lagre rekkefølge",
@@ -2101,14 +2096,16 @@
       "delete": "Slett",
       "done": "Ferdig",
       "down": "Flytt {song} ned",
-      "make": "Lag den",
       "nameSave": "Lagre",
-      "remove": "Fjern",
       "searchLabel": "Finn en sang",
       "searchPlaceholder": "Søk etter sanger",
       "songValue": "{title} av {artist}",
-      "sung": "Marker som sunget",
-      "up": "Flytt {song} opp"
+      "up": "Flytt {song} opp",
+      "deleteSetlist": "Slett spilleliste",
+      "menuLabel": "Gi nytt navn til eller slett denne spillelisten",
+      "position": "{number}. {song}",
+      "removeFrom": "Fjern fra spilleliste",
+      "edit": "Rediger"
     },
     "allSongs": "Alle sangene dine",
     "home": {
@@ -2141,7 +2138,15 @@
       "profileTitle": "Musikkprofilen din",
       "voiceHint": "Finn sanger som passer til stemmen din",
       "voiceRange": "Toneomfang {range}",
-      "known": "{count, plural, one {# sang du kan} other {# sanger du kan}}"
+      "known": "{count, plural, one {# sang du kan} other {# sanger du kan}}",
+      "mostSungValue": "{song} ({count}×)",
+      "profilePrompt": "Fullfør profilen din for å få anbefalinger som passer for deg",
+      "statNights": "{count, plural, one {kveld} other {kvelder}}",
+      "statPerformances": "{count, plural, one {opptreden} other {opptredener}}",
+      "statSongs": "{count, plural, one {sang} other {sanger}}",
+      "statVenues": "{count, plural, one {utested} other {utesteder}}",
+      "topArtistLabel": "Toppartist",
+      "mostSungLabel": "Mest sunget"
     },
     "songs": {
       "addPast": "Legg til sanger jeg har sunget",
@@ -2171,13 +2176,19 @@
       "timesSung": "{count}×",
       "vibeLabel": "Vibe",
       "crowdPleaser": "Publikumsfavoritt",
-      "feelLabel": "Din vurdering",
+      "feelLabel": "Hvordan det gikk",
       "loadError": "Kunne ikke laste inn sangene dine.",
       "moodLabel": "Stemning",
       "saved": "Lagret",
       "searchPlaceholder": "Sang eller artist",
       "sortLabel": "Sorter",
-      "timesSungLabel": "{count, plural, one {Sunget # gang} other {Sunget # ganger}}"
+      "timesSungLabel": "{count, plural, one {Sunget # gang} other {Sunget # ganger}}",
+      "filtersCount": "Filter ({count})",
+      "showSongs": "{count, plural, =0 {Ingen sanger matcher} one {Vis # sang} other {Vis # sanger}}",
+      "sortChip": "Sortering: {value}",
+      "clearFilters": "Nullstill",
+      "filters": "Filtre",
+      "menuOpen": "Flere alternativer for {title}"
     },
     "getMade": {
       "boardVotes": "{count, plural, one {# stemme på tavlen} other {# stemmer på tavlen}}",
@@ -2221,6 +2232,14 @@
       "unmatched": "{count, plural, one {# sang til kunne ikke matches} other {# sanger til kunne ikke matches}}",
       "songValue": "{title} · {artist}",
       "rateLimited": "For mange på en gang. Prøv igjen om noen minutter."
+    },
+    "toast": {
+      "addedTo": "Lagt til i {name}",
+      "removed": "Fjernet",
+      "removedFrom": "Fjernet fra {name}",
+      "unsaved": "Ikke lenger lagret",
+      "saved": "Lagret",
+      "undo": "Angre"
     }
   },
   "push": {
@@ -2243,9 +2262,7 @@
   },
   "settings": {
     "account": {
-      "notifications": "Varsler",
-      "row": "Konto og varsler",
-      "title": "Konto og varsler"
+      "notifications": "Varsler"
     },
     "notifications": {
       "askBody": "Slå på varsler for å få beskjed når videoen din er klar eller trenger en sjekk.",
@@ -2258,7 +2275,7 @@
       },
       "problems": {
         "hint": "Når noe går galt med en video.",
-        "label": "Problemer"
+        "label": "Videoproblemer"
       },
       "ready": {
         "hint": "Når karaokevideoen din er klar til å ses.",
@@ -2270,8 +2287,23 @@
       },
       "title": "Varsler",
       "openSettings": "Åpne Innstillinger",
-      "loadFailed": "Kunne ikke laste inn varslingsinnstillingene dine. Sjekk internettforbindelsen din og prøv igjen."
-    }
+      "loadFailed": "Kunne ikke laste inn varslingsinnstillingene dine. Sjekk internettforbindelsen din og prøv igjen.",
+      "groups": {
+        "nights": "Nomad-kvelder",
+        "videos": "Dine videoer"
+      }
+    },
+    "groups": {
+      "app": "App",
+      "help": "Hjelp og juridisk",
+      "account": "Konto"
+    },
+    "help": "Hjelp",
+    "helpHint": "Send e-post til {email}",
+    "languageHint": "Følger språket på telefonen din",
+    "version": "Versjon {version}",
+    "email": "E-post",
+    "title": "Innstillinger"
   },
   "deleteAccount": {
     "appleFailed": "Kunne ikke bekrefte med Apple. Prøv igjen.",

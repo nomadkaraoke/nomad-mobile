@@ -2,7 +2,6 @@
   "account": {
     "signIn": "로그인",
     "signOut": "로그아웃",
-    "signedInAs": "{email}(으)로 로그인됨",
     "language": "언어",
     "credits": "{credits, plural, one {# 크레딧} other {# 크레딧}}",
     "title": "마이페이지",
@@ -146,8 +145,6 @@
       "nomadNight": "Nomad 나이트",
       "otherVenue": "다른 바",
       "pageTitle": "노래 기록",
-      "removeBody": "더 이상 부른 횟수에 포함되지 않습니다.",
-      "removeTitle": "이 기록을 삭제하시겠어요?",
       "times": "×{count}",
       "title": "내 기록",
       "edit": "편집",
@@ -1152,7 +1149,8 @@
     "picksNoneBody": "좋아하는 아티스트와 노래를 추가하면 맞춤 곡을 추천해 드려요.",
     "picksNoneTitle": "아직 추천 곡이 없습니다",
     "shareLink": "링크 공유",
-    "copyLink": "링크 복사"
+    "copyLink": "링크 복사",
+    "menuMake": "만들기"
   },
   "review": {
     "discard": "수정 내용 삭제",
@@ -2072,14 +2070,12 @@
     "setlists": {
       "add": "노래 추가",
       "addNew": "만들고 추가하기",
-      "addNewPlaceholder": "새 세트리스트 이름",
       "addToTitle": "세트리스트에 추가",
       "addTyped": "\"{query}\"을(를) 새 노래로 추가",
       "count": "{count, plural, =0 {노래 없음} one {노래 #곡} other {노래 #곡}}",
       "deleteBody": "{name} 세트리스트가 삭제됩니다. 삭제 후에는 되돌릴 수 없습니다.",
       "deleteTitle": "이 세트리스트를 삭제하시겠어요?",
       "detailTitle": "세트리스트",
-      "editOrder": "순서 편집",
       "empty": "아직 세트리스트가 없습니다. 세트리스트를 만들어 오늘 부를 노래들을 계획해 보세요.",
       "full": "세트리스트가 가득 찼습니다(최대 500곡).",
       "itemsEmpty": "아직 노래가 없습니다. 노래를 추가해 보세요.",
@@ -2088,7 +2084,6 @@
       "new": "새 세트리스트",
       "newTitle": "새 세트리스트",
       "notFound": "이 세트리스트는 더 이상 존재하지 않습니다.",
-      "number": "{number}",
       "rename": "이름 변경",
       "renameTitle": "세트리스트 이름 변경",
       "saveOrder": "순서 저장",
@@ -2101,14 +2096,16 @@
       "delete": "삭제",
       "done": "완료",
       "down": "{song} 아래로 이동",
-      "make": "만들기",
       "nameSave": "저장",
-      "remove": "제거",
       "searchLabel": "노래 찾기",
       "searchPlaceholder": "노래 검색",
       "songValue": "{artist}의 {title}",
-      "sung": "부른 곡으로 표시",
-      "up": "{song} 위로 이동"
+      "up": "{song} 위로 이동",
+      "deleteSetlist": "세트리스트 삭제",
+      "menuLabel": "세트리스트 이름 변경 또는 삭제",
+      "position": "{number}. {song}",
+      "removeFrom": "세트리스트에서 제거",
+      "edit": "편집"
     },
     "allSongs": "내 모든 곡",
     "home": {
@@ -2141,7 +2138,15 @@
       "profileTitle": "내 음악 프로필",
       "voiceHint": "내 음역대에 맞는 노래 찾기",
       "voiceRange": "음역대 {range}",
-      "known": "{count, plural, other {아는 곡 #곡}}"
+      "known": "{count, plural, other {아는 곡 #곡}}",
+      "mostSungValue": "{song} ({count}회)",
+      "profilePrompt": "프로필을 완성하고 나에게 꼭 맞는 추천 곡을 받아보세요",
+      "statNights": "{count, plural, other {일}}",
+      "statPerformances": "{count, plural, other {회 완곡}}",
+      "statSongs": "{count, plural, other {곡}}",
+      "statVenues": "{count, plural, other {곳}}",
+      "topArtistLabel": "최다 애창 아티스트",
+      "mostSungLabel": "많이 부른 순"
     },
     "songs": {
       "addPast": "불러본 노래 추가하기",
@@ -2171,13 +2176,19 @@
       "timesSung": "{count}회",
       "vibeLabel": "분위기",
       "crowdPleaser": "분위기 메이커",
-      "feelLabel": "내 평가",
+      "feelLabel": "부른 소감",
       "loadError": "노래를 불러오지 못했습니다.",
       "moodLabel": "분위기",
       "saved": "저장됨",
       "searchPlaceholder": "곡명 또는 아티스트",
       "sortLabel": "정렬",
-      "timesSungLabel": "{count, plural, one {#회 부름} other {#회 부름}}"
+      "timesSungLabel": "{count, plural, one {#회 부름} other {#회 부름}}",
+      "filtersCount": "필터 ({count})",
+      "showSongs": "{count, plural, =0 {일치하는 곡 없음} other {#개 곡 보기}}",
+      "sortChip": "정렬: {value}",
+      "clearFilters": "지우기",
+      "filters": "필터",
+      "menuOpen": "{title}의 옵션 더보기"
     },
     "getMade": {
       "boardVotes": "{count, plural, one {게시판 투표 #표} other {게시판 투표 #표}}",
@@ -2221,6 +2232,14 @@
       "unmatched": "{count, plural, one {다른 #곡은 매칭할 수 없습니다} other {다른 #곡은 매칭할 수 없습니다}}",
       "songValue": "{title} · {artist}",
       "rateLimited": "한 번에 너무 많은 요청이 발생했습니다. 몇 분 후에 다시 시도해 주세요."
+    },
+    "toast": {
+      "addedTo": "{name}에 추가됨",
+      "removed": "제거됨",
+      "removedFrom": "{name}에서 제거됨",
+      "unsaved": "저장이 취소됨",
+      "saved": "저장됨",
+      "undo": "실행 취소"
     }
   },
   "push": {
@@ -2243,9 +2262,7 @@
   },
   "settings": {
     "account": {
-      "notifications": "알림",
-      "row": "계정 및 알림",
-      "title": "계정 및 알림"
+      "notifications": "알림"
     },
     "notifications": {
       "askBody": "알림을 켜고 동영상이 완성되었거나 확인이 필요할 때 바로 소식을 받아보세요.",
@@ -2258,7 +2275,7 @@
       },
       "problems": {
         "hint": "동영상에 문제가 발생했을 때 알려드립니다.",
-        "label": "문제 발생"
+        "label": "동영상 문제 알림"
       },
       "ready": {
         "hint": "노래방 동영상이 완성되어 감상할 수 있을 때 알려드립니다.",
@@ -2270,8 +2287,23 @@
       },
       "title": "알림",
       "openSettings": "설정 열기",
-      "loadFailed": "알림 설정을 불러오지 못했습니다. 네트워크 연결을 확인하고 다시 시도해 주세요."
-    }
+      "loadFailed": "알림 설정을 불러오지 못했습니다. 네트워크 연결을 확인하고 다시 시도해 주세요.",
+      "groups": {
+        "nights": "Nomad nights",
+        "videos": "내 동영상"
+      }
+    },
+    "groups": {
+      "app": "앱",
+      "help": "도움말 및 법적 고지",
+      "account": "계정"
+    },
+    "help": "도움말",
+    "helpHint": "이메일: {email}",
+    "languageHint": "휴대폰 언어 설정을 따릅니다",
+    "version": "버전 {version}",
+    "email": "이메일",
+    "title": "설정"
   },
   "deleteAccount": {
     "appleFailed": "Apple을 통해 확인할 수 없습니다. 다시 시도해 주세요.",

@@ -2,7 +2,6 @@
   "account": {
     "signIn": "登录",
     "signOut": "退出登录",
-    "signedInAs": "已登录为 {email}",
     "language": "语言",
     "credits": "{credits, plural, one {# 点积分} other {# 点积分}}",
     "title": "我的",
@@ -146,8 +145,6 @@
       "nomadNight": "Nomad之夜",
       "otherVenue": "其他酒吧",
       "pageTitle": "点唱历史",
-      "removeBody": "此记录将不再计入已唱歌曲。",
-      "removeTitle": "删除这条记录？",
       "times": "×{count}",
       "title": "你的点唱历史",
       "edit": "编辑",
@@ -1152,7 +1149,8 @@
     "picksNoneBody": "添加你喜爱的艺人和歌曲来获取推荐。",
     "picksNoneTitle": "暂无精选推荐",
     "shareLink": "分享链接",
-    "copyLink": "复制链接"
+    "copyLink": "复制链接",
+    "menuMake": "立即制作"
   },
   "review": {
     "discard": "放弃我的修改",
@@ -2072,14 +2070,12 @@
     "setlists": {
       "add": "添加歌曲",
       "addNew": "创建并添加",
-      "addNewPlaceholder": "新歌单名称",
       "addToTitle": "添加到歌单",
       "addTyped": "将“{query}”添加为新歌曲",
       "count": "{count, plural, =0 {暂无歌曲} other {# 首歌曲}}",
       "deleteBody": "“{name}”将被删除。此操作无法撤销。",
       "deleteTitle": "删除此歌单？",
       "detailTitle": "歌单",
-      "editOrder": "调整顺序",
       "empty": "还没有歌单。创建一个来规划今晚要唱的歌吧。",
       "full": "该歌单已满（最多 500 首歌曲）。",
       "itemsEmpty": "还没有歌曲，快去添加一些吧。",
@@ -2088,7 +2084,6 @@
       "new": "新建歌单",
       "newTitle": "新建歌单",
       "notFound": "该歌单已不存在。",
-      "number": "{number}",
       "rename": "重命名",
       "renameTitle": "重命名歌单",
       "saveOrder": "保存顺序",
@@ -2101,14 +2096,16 @@
       "delete": "删除",
       "done": "完成",
       "down": "下移《{song}》",
-      "make": "立即制作",
       "nameSave": "保存",
-      "remove": "移除",
       "searchLabel": "查找歌曲",
       "searchPlaceholder": "搜索歌曲",
       "songValue": "{artist}《{title}》",
-      "sung": "标记为已唱",
-      "up": "上移《{song}》"
+      "up": "上移《{song}》",
+      "deleteSetlist": "删除歌单",
+      "menuLabel": "重命名或删除此歌单",
+      "position": "{number}. {song}",
+      "removeFrom": "从歌单中移除",
+      "edit": "编辑"
     },
     "allSongs": "你的所有歌曲",
     "home": {
@@ -2141,7 +2138,15 @@
       "profileTitle": "你的音乐偏好",
       "voiceHint": "查找适合你声线的歌曲",
       "voiceRange": "音域 {range}",
-      "known": "{count, plural, one {# 首会唱} other {# 首会唱}}"
+      "known": "{count, plural, one {# 首会唱} other {# 首会唱}}",
+      "mostSungValue": "{song} ({count} 次)",
+      "profilePrompt": "完善个人资料，获取为你量身定制的推荐",
+      "statNights": "{count, plural, one {个夜晚} other {个夜晚}}",
+      "statPerformances": "{count, plural, one {次演唱} other {次演唱}}",
+      "statSongs": "{count, plural, one {首歌} other {首歌}}",
+      "statVenues": "{count, plural, one {个场地} other {个场地}}",
+      "topArtistLabel": "最常唱歌手",
+      "mostSungLabel": "唱得最多"
     },
     "songs": {
       "addPast": "添加我唱过的歌",
@@ -2171,13 +2176,19 @@
       "timesSung": "{count}次",
       "vibeLabel": "曲风氛围",
       "crowdPleaser": "全场嗨唱",
-      "feelLabel": "你的评分",
+      "feelLabel": "演唱感受",
       "loadError": "无法加载您的歌曲。",
       "moodLabel": "心情",
       "saved": "已保存",
       "searchPlaceholder": "歌名或歌手",
       "sortLabel": "排序",
-      "timesSungLabel": "{count, plural, one {唱过 # 次} other {唱过 # 次}}"
+      "timesSungLabel": "{count, plural, one {唱过 # 次} other {唱过 # 次}}",
+      "filtersCount": "筛选 ({count})",
+      "showSongs": "{count, plural, =0 {没有匹配的歌曲} one {显示 # 首歌曲} other {显示 # 首歌曲}}",
+      "sortChip": "排序：{value}",
+      "clearFilters": "清除",
+      "filters": "筛选",
+      "menuOpen": "查看《{title}》的更多选项"
     },
     "getMade": {
       "boardVotes": "{count, plural, one {看板上已有 # 票} other {看板上已有 # 票}}",
@@ -2221,6 +2232,14 @@
       "unmatched": "{count, plural, one {还有 # 首歌未能匹配} other {还有 # 首歌未能匹配}}",
       "songValue": "{title} · {artist}",
       "rateLimited": "操作过于频繁，请几分钟后再试。"
+    },
+    "toast": {
+      "addedTo": "已添加到 {name}",
+      "removed": "已移除",
+      "removedFrom": "已从 {name} 移除",
+      "unsaved": "已取消保存",
+      "saved": "已保存",
+      "undo": "撤销"
     }
   },
   "push": {
@@ -2243,9 +2262,7 @@
   },
   "settings": {
     "account": {
-      "notifications": "通知",
-      "row": "账户与通知",
-      "title": "账户与通知"
+      "notifications": "通知"
     },
     "notifications": {
       "askBody": "开启通知，以便在视频制作完成或需要你协助时及时收到消息。",
@@ -2258,7 +2275,7 @@
       },
       "problems": {
         "hint": "当视频处理出现问题时提醒。",
-        "label": "异常问题"
+        "label": "视频问题通知"
       },
       "ready": {
         "hint": "当你的卡拉OK视频制作完成可供观看时提醒。",
@@ -2270,8 +2287,23 @@
       },
       "title": "通知",
       "openSettings": "打开设置",
-      "loadFailed": "无法加载通知设置。请检查网络连接后重试。"
-    }
+      "loadFailed": "无法加载通知设置。请检查网络连接后重试。",
+      "groups": {
+        "nights": "Nomad 之夜",
+        "videos": "您的视频"
+      }
+    },
+    "groups": {
+      "app": "应用",
+      "help": "帮助与条款",
+      "account": "账户"
+    },
+    "help": "帮助",
+    "helpHint": "发送邮件至 {email}",
+    "languageHint": "跟随手机系统语言",
+    "version": "版本 {version}",
+    "email": "邮箱",
+    "title": "设置"
   },
   "deleteAccount": {
     "appleFailed": "无法通过 Apple 进行确认。请重试。",

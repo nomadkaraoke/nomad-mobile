@@ -1,13 +1,14 @@
 import type { RecSong } from '@nomad/api-decide';
 import { isGoTo, queryLibrary, type MeSong } from '@nomad/core';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Button, Tappable, Text } from '@nomad/ui';
+import { Button, SongRow, Text } from '@nomad/ui';
 import { router, type Href } from 'expo-router';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { View } from 'react-native';
 
 import { artistLabel } from '../tonight/log/logStore';
-import { FitBadge, type BadgeFit } from '../voice/FitBadge';
+import { useFitMeta, type BadgeFit } from '../voice/FitBadge';
+import { MeSongMenu } from './MeSongMenu';
 import { Shelf } from './Shelf';
 import { openSongHref } from './songHref';
 import { useRecsGoTos } from './useRecsGoTos';
@@ -48,7 +49,10 @@ export function goToRows(items: MeSong[], recs: RecSong[] | null, pending: Reado
 /** Your go-tos: the songs you reliably sing well (the shared isGoTo rule), most-sung first, five at most. */
 export function GoTosShelf({ items, pending }: { items: MeSong[]; pending: ReadonlySet<string> }) {
   const t = useTranslations('me.home');
+  const ts = useTranslations('me.songs');
   const tu = useTranslations('tonight.other');
+  const fitMeta = useFitMeta();
+  const [menu, setMenu] = useState<GoToRow | null>(null);
   const recs = useRecsGoTos();
   const goTos = useMemo(() => goToRows(items, recs, pending), [items, recs, pending]);
   return (
@@ -65,25 +69,27 @@ export function GoTosShelf({ items, pending }: { items: MeSong[]; pending: Reado
         ) : undefined
       }
     >
-      {goTos.map((s, i) => (
-        <Tappable
-          key={s.key}
-          testID={`me-goto-${i}`}
-          accessibilityRole="button"
-          onPress={() => openSongHref(s)}
-          className="min-h-11 flex-row items-center justify-between gap-2 rounded-xl border border-border bg-card p-3"
-        >
-          <View className="flex-1">
-            <Text className="font-semibold" numberOfLines={1}>
-              {isolate(s.title)}
-            </Text>
-            <Text variant="muted" numberOfLines={1}>
-              {isolate(artistLabel(s.artist, tu('unknownArtist')))}
-            </Text>
-          </View>
-          <FitBadge fit={s.fit} testID={`me-goto-fit-${i}`} />
-        </Tappable>
-      ))}
+      {/* Flat rows, the same as Discover's picks: no card around each song. */}
+      <View>
+        {goTos.map((s, i) => {
+          const fit = fitMeta(s.fit, `me-goto-fit-${i}`);
+          const artist = artistLabel(s.artist, tu('unknownArtist'));
+          return (
+            <SongRow
+              key={s.key}
+              testID={`me-goto-${i}`}
+              title={isolate(s.title)}
+              artist={isolate(artist)}
+              meta={fit ? [fit] : []}
+              accessibilityLabel={[s.title, artist, fit?.label].filter(Boolean).join(', ')}
+              onPress={() => openSongHref(s)}
+              onLongPress={() => setMenu(s)}
+              menu={{ testID: `me-goto-menu-${i}`, accessibilityLabel: ts('menuOpen', { title: isolate(s.title) }), onPress: () => setMenu(s) }}
+            />
+          );
+        })}
+      </View>
+      <MeSongMenu song={menu} onClose={() => setMenu(null)} />
     </Shelf>
   );
 }

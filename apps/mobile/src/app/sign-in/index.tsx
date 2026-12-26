@@ -13,9 +13,9 @@ import { appleAvailable, signInWithApple, signInWithGoogle, type SocialResult } 
 import { useAuth } from '../../auth/store';
 import { fakeSocialEnabled } from '../../config';
 import { holdRelayNoteForQuiz } from '../../discover/quizAutoOpen';
+import { PRIVACY_URL } from '../../legal';
 import { isFreshIntent, useMakeIntent } from '../../make/intentStore';
 
-const PRIVACY_URL = 'https://nomadkaraoke.com/privacy';
 
 /** Title and body keys per reason (`makeSong` takes the song's title). */
 const COPY: Record<SignInReason, { title: string; body: string }> = {

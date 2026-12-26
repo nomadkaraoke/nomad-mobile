@@ -116,7 +116,8 @@ export function GetMadeRow({ row, index: i, offline, makeDisabled, onRequest, on
       ) : null}
       <View className="flex-row gap-2">
         <View className="flex-1">
-          <Button testID={`getmade-make-${i}`} label={t('makeIt')} disabled={offline || makeDisabled} onPress={() => makeFromRow(row, signedIn)} />
+          {/* Neutral, like Request it free: up to 30 rows of a solid pink button read as a wall, not as one next step. */}
+          <Button testID={`getmade-make-${i}`} label={t('makeIt')} variant="secondary" disabled={offline || makeDisabled} onPress={() => makeFromRow(row, signedIn)} />
         </View>
         {canRequest ? (
           <View className="flex-1">
