@@ -258,6 +258,11 @@ onFlowComplete:
 # The night home with the "Sent" toast and its Undo above the pinned Request a song.
 - takeScreenshot: ${TOUR_SHOTS}/tonight-21-your-song
 # The once-per-night photo question is asked in Your songs (when the host asks it), once a song is in.
+# The 15 s Sent toast lies over the lower part of the list, where the card is: let it go first.
+- extendedWaitUntil:
+    notVisible:
+      id: "tonight-sent-toast"
+    timeout: 25000
 - runFlow:
     when:
       visible:

@@ -34,6 +34,9 @@ tags:
       id: "me-song-3"
     timeout: 20000
 - takeScreenshot: ${ME_SHOTS}/me-2-collection
+# Great is the last chip of the controls row and starts half past the screen edge (further once "Filters (1)" is
+# wider): bring the row's end on screen before each tap, or the tap lands on its off-screen centre and does nothing.
+- runFlow: ../common/me-songs-controls-end.yaml
 - tapOn:
     id: "me-songs-feel-great"
 # By text, not by me-song-1: the list keeps recycled row views around (hidden), which Maestro still finds by id.
@@ -44,6 +47,7 @@ tags:
 - assertNotVisible: ".*Zzq Unknown Tune.*"
 - assertVisible: ".*Hello.*"
 - takeScreenshot: ${ME_SHOTS}/me-2-great
+- runFlow: ../common/me-songs-controls-end.yaml
 - tapOn:
     id: "me-songs-feel-great"
 # Sort is one chip showing its value; its sheet applies on tap.
@@ -68,7 +72,11 @@ tags:
     above:
       text: ".*Zzq Unknown Tune.*"
 - takeScreenshot: ${ME_SHOTS}/me-2-az
-- tapOn: ".*Zzq Unknown Tune.*"
+# By the row's id as well as its text: the row's ⋯ button is labelled "More options for Zzq Unknown Tune", and a tap
+# on the text alone can land on it and open the menu instead of the page.
+- tapOn:
+    id: "me-song-[0-9]+"
+    text: ".*Zzq Unknown Tune.*"
 - extendedWaitUntil:
     visible:
       id: "history-screen"

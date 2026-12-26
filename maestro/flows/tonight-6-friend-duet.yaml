@@ -51,6 +51,12 @@ tags:
     timeout: 20000
 - assertVisible: ".*Sent for .*Mira.*: .*Hello.*"
 - takeScreenshot: ${TONIGHT_SHOTS}/tonight-6-friend-sent
+# The list is still scrolled to its end, where "Song for a friend" is (under the rotation): Your songs and the
+# status hero are at its top.
+- scrollUntilVisible:
+    element:
+      id: "tonight-night-title"
+    direction: UP
 - extendedWaitUntil:
     visible:
       id: "tonight-song-owner-r.*"

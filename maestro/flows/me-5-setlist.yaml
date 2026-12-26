@@ -117,8 +117,10 @@ tags:
       EXPECT_NAME: "Friday"
       EXPECT_TITLES: "Starlight,Hello"
       EXPECT_COUNT: "1"
-# Phase 7: a row opens the song page (versions and the YouTube link, at the bar).
+# Phase 7: a row opens the song page (versions and the YouTube link, at the bar). By the row's id as well as its
+# text: the row's ⋯ button is labelled "More options for Hello", and a tap on that text alone opened the menu.
 - tapOn:
+    id: "setlist-item-[0-9]+"
     text: ".*Hello.*"
 - extendedWaitUntil:
     visible:

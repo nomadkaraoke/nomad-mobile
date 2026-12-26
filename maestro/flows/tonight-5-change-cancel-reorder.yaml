@@ -72,7 +72,12 @@ tags:
       EXPECT_ENTRY_TITLE: "Starlight"
       EXPECT_ENTRY_SINGER: "Remy"
 - takeScreenshot: ${TONIGHT_SHOTS}/tonight-5-changed
-# Reorder: move the first song down, save.
+# Reorder: move the first song down, save. (The button is under the songs, where the "Swapped" toast can still lie
+# over the list: let it go first.)
+- extendedWaitUntil:
+    notVisible:
+      id: "tonight-sent-toast"
+    timeout: 20000
 - tapOn:
     id: "tonight-reorder"
 - extendedWaitUntil:

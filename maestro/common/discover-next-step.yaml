@@ -10,14 +10,21 @@ appId: com.nomadkaraoke.mobile
     timeout: 30000
 - waitForAnimationToEnd:
     timeout: 3000
+# Only an earlier step is dismissed. The card can be empty for a moment between steps (the session step waits for
+# decide's voice flags): a dismiss tap that waited there for the button would then dismiss the wanted step itself.
 - repeat:
-    times: 3
+    times: 4
     while:
       notVisible:
         id: "${STEP}"
     commands:
-      - tapOn:
-          id: "discover-next-step-dismiss"
+      - runFlow:
+          when:
+            visible:
+              id: "discover-improve-stale|discover-improve-connect|discover-improve-voice"
+          commands:
+            - tapOn:
+                id: "discover-next-step-dismiss"
       - waitForAnimationToEnd:
           timeout: 3000
 - extendedWaitUntil:
