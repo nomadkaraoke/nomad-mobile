@@ -27,3 +27,5 @@ minimumReleaseAgeExclude:
 nodeLinker: hoisted
 overrides:
   expo: 57.0.34
+patchedDependencies:
+  react-native-screens@4.26.2: patches/react-native-screens@4.26.2.patch
