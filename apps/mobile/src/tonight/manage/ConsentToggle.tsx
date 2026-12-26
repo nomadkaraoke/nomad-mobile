@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 
 import { songKey } from '../nomad/model';
-import { recordNightOptOut } from './NightConsent';
+import { loadNightConsent, recordNightOptOut } from './NightConsent';
 import { errorCopy } from '../request/errorCopy';
 import { manageTiming, useInvalidateNight, useManage, type ManageContextValue } from './SongActions';
 
@@ -33,6 +33,14 @@ export const showsConsent = (song: Song): boolean =>
 export function ConsentToggle({ song }: { song: Song }) {
   const m = useManage();
   if (!m || !m.askConsent || m.readOnly || !showsConsent(song)) return null;
+  // Until the night's question has an answer (from the box, this phone, or a choice on this song), the card in Your
+  // songs is the one place that asks. A "Don't post" chip on the row beside the unanswered question read as a
+  // decision already made.
+  const nightAnswered =
+    m.profile?.photo_consent === 'yes' ||
+    m.profile?.photo_consent === 'no' ||
+    loadNightConsent(m.userKey, m.night.nightId).consent !== undefined;
+  if (!nightAnswered && song.request.media_consent == null) return null;
   return <ConsentButton song={song} m={m} />;
 }
 

@@ -19,6 +19,9 @@ const api = kjbox as jest.Mocked<typeof kjbox>;
 const asking = (on: boolean) =>
   nightOpen({ features: { make: true, simple_mode: false, ask_photo_consent: on, quick_version: true, tips: true } });
 
+// The night's photo question already has an answer: the row toggle only shows once it does.
+const ANSWERED = { name: 'Sam', phone: null, photo_consent: 'no' as const, instagram: null };
+
 let night: NomadNight;
 beforeEach(() => {
   night = setupNight(api);
@@ -31,7 +34,7 @@ afterAll(restoreTiming);
 it('shows only when the host asks (ask_photo_consent), on own songs, never on friend songs (A.92, A.94)', async () => {
   api.getNight.mockResolvedValue(asking(false));
   api.getMe.mockResolvedValue(
-    me({ songs: [song({ request: { id: 1 }, estimate: at(3) }), song({ owner: 'friend', request: { id: 2, for_friend: true, singer_name: 'Bob' }, estimate: at(5) })] }),
+    me({ me: ANSWERED, songs: [song({ request: { id: 1 }, estimate: at(3) }), song({ owner: 'friend', request: { id: 2, for_friend: true, singer_name: 'Bob' }, estimate: at(5) })] }),
   );
   const view = showNight(night);
   expect(await screen.findByTestId('tonight-song-r1')).toBeTruthy();
@@ -45,14 +48,27 @@ it('shows only when the host asks (ask_photo_consent), on own songs, never on fr
   expect(screen.queryByTestId('tonight-song-consent-r2')).toBeNull();
 });
 
+it('the row toggle waits for the night question: no chip beside the unanswered card', async () => {
+  api.getMe.mockResolvedValue(me({ songs: [song({ request: { id: 1 }, estimate: at(3) })] }));
+  const view = showNight(night);
+  expect(await screen.findByTestId('tonight-night-consent')).toBeTruthy();
+  expect(screen.queryByTestId('tonight-song-consent-r1')).toBeNull();
+  view.unmount();
+
+  // A choice already made on this song shows, whatever the night's answer.
+  api.getMe.mockResolvedValue(me({ songs: [song({ request: { id: 1, media_consent: 'yes' }, estimate: at(3) })] }));
+  showNight(night);
+  expect(await screen.findByTestId('tonight-song-consent-r1')).toBeTruthy();
+});
+
 it('unknown consent reads as no (A.91)', async () => {
-  api.getMe.mockResolvedValue(me({ songs: [song({ request: { id: 1, media_consent: null }, estimate: at(3) })] }));
+  api.getMe.mockResolvedValue(me({ me: ANSWERED, songs: [song({ request: { id: 1, media_consent: null }, estimate: at(3) })] }));
   showNight(night);
   expect(await screen.findByTestId('tonight-song-consent-r1')).toHaveTextContent("Don't post");
 });
 
 it('consent debounced and skips unchanged (A.95, ruling E6-R4)', async () => {
-  api.getMe.mockResolvedValue(me({ songs: [song({ request: { id: 1 }, estimate: at(3) })] }));
+  api.getMe.mockResolvedValue(me({ me: ANSWERED, songs: [song({ request: { id: 1 }, estimate: at(3) })] }));
   showNight(night);
   const toggle = await screen.findByTestId('tonight-song-consent-r1');
   // Five fast taps end on "yes": one PUT, after the debounce.
@@ -71,7 +87,7 @@ it('consent debounced and skips unchanged (A.95, ruling E6-R4)', async () => {
 });
 
 it('a failed save puts the toggle back and says so', async () => {
-  api.getMe.mockResolvedValue(me({ songs: [song({ request: { id: 1 }, estimate: at(3) })] }));
+  api.getMe.mockResolvedValue(me({ me: ANSWERED, songs: [song({ request: { id: 1 }, estimate: at(3) })] }));
   api.setSongConsent.mockRejectedValue(new Error('boom'));
   showNight(night);
   const toggle = await screen.findByTestId('tonight-song-consent-r1');
@@ -125,7 +141,7 @@ describe('yes→no after singing asks "Just this song" / "Nothing from tonight" 
 it('consent is hidden on host, partner and web rows', async () => {
   const other = (owner: 'host' | 'partner' | 'web', entry: number) =>
     song({ owner, request: { id: null, source_type: 'rotation', linked_entry_id: null }, entry_id: entry, estimate: at(entry) });
-  api.getMe.mockResolvedValue(me({ songs: [song({ request: { id: 1 }, estimate: at(2) }), other('host', 3), other('partner', 4), other('web', 5)] }));
+  api.getMe.mockResolvedValue(me({ me: ANSWERED, songs: [song({ request: { id: 1 }, estimate: at(2) }), other('host', 3), other('partner', 4), other('web', 5)] }));
   showNight(night);
   expect(await screen.findByTestId('tonight-song-consent-r1')).toBeTruthy();
   for (const k of ['e3', 'e4', 'e5']) {
