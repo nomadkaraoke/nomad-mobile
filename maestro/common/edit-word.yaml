@@ -17,22 +17,15 @@ appId: com.nomadkaraoke.mobile
     centerElement: true
     timeout: 15000
     optional: true
-# Down only if that lost the word: after the first scroll has centred it, a second one pushed it up under the steps
-# header, which then took the tap (review-7-large on iOS, 2026-12-25).
-- runFlow:
-    when:
-      notVisible:
-        id: "review-word-${LINE}-${WORD}"
-    commands:
-      - scrollUntilVisible:
-          element:
-            id: "review-word-${LINE}-${WORD}"
-          direction: DOWN
-          speed: 30
-          visibilityPercentage: 100
-          centerElement: true
-          timeout: 15000
-          optional: true
+- scrollUntilVisible:
+    element:
+      id: "review-word-${LINE}-${WORD}"
+    direction: DOWN
+    speed: 30
+    visibilityPercentage: 100
+    centerElement: true
+    timeout: 15000
+    optional: true
 - tapOn:
     id: "review-word-${LINE}-${WORD}"
 - extendedWaitUntil:
