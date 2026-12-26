@@ -27,7 +27,13 @@ export function useKeyboardHeight(): number {
     const hide = Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide';
     const onFrame = (e: KeyboardEvent) => setHeight(covered(e.endCoordinates));
     const subs = [Keyboard.addListener(show, onFrame), Keyboard.addListener(hide, () => setHeight(0))];
-    if (Platform.OS === 'ios') subs.push(Keyboard.addListener('keyboardWillChangeFrame', onFrame));
+    if (Platform.OS === 'ios') {
+      subs.push(Keyboard.addListener('keyboardWillChangeFrame', onFrame));
+      // A screen that mounts while the keyboard is on its way down (the sign-in code screen closing onto credits)
+      // starts with the keyboard's height and has already missed keyboardWillHide: the footer stayed a keyboard's
+      // height up the screen with nothing under it. keyboardDidHide ends every dismissal.
+      subs.push(Keyboard.addListener('keyboardDidHide', () => setHeight(0)));
+    }
     return () => subs.forEach((s) => s?.remove());
   }, []);
   return height > 0 ? height + navBar : 0;

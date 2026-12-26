@@ -41,7 +41,12 @@ export function SongLibraryActions({ song, signedIn = true, onShare }: { song: L
           <ActionTile testID="song-mark-sung" icon="mic-outline" label={t('sungShort')} accessibilityLabel={t('markSung')} onPress={() => setSheet('sung')} />
         </>
       ) : null}
-      {onShare ? <ActionTile testID="song-share" icon="share-outline" label={t('share')} onPress={onShare} /> : null}
+      {onShare ? (
+        // Signed out, Share is the only tile: keep it tile-sized instead of one bar across the screen.
+        <View className={signedIn ? 'flex-1' : 'w-24'}>
+          <ActionTile testID="song-share" icon="share-outline" label={t('share')} onPress={onShare} />
+        </View>
+      ) : null}
       {signedIn ? (
         <>
           <AddToSetlistSheet song={sheet === 'setlist' ? song : null} onClose={close} />
