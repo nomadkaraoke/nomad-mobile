@@ -38,7 +38,7 @@ it('is the keyboard height while it is up and 0 once it hides (iOS: the will-eve
   act(() => handlers.keyboardWillHide!(shown(0)));
   expect(result.current).toBe(0);
   unmount();
-  expect(remove).toHaveBeenCalledTimes(3); // show, hide and change-frame
+  expect(remove).toHaveBeenCalledTimes(4); // show, hide, change-frame and did-hide
 });
 
 it('follows keyboardWillChangeFrame on iOS (taller with the suggestion bar, 0 once the frame is off screen)', () => {
@@ -80,4 +80,16 @@ it('listens to the did-events on Android and adds the navigation bar under the k
   } finally {
     Object.defineProperty(Platform, 'OS', { value: os, configurable: true });
   }
+});
+
+it('drops to 0 on keyboardDidHide when it mounted mid-dismissal and missed keyboardWillHide (iOS)', () => {
+  // The sign-in code screen closes onto credits: the keyboard still counts as visible at mount, its will-hide has
+  // already fired, and without the did-hide the pinned footer stayed a keyboard's height up the screen.
+  const { handlers } = captureListeners();
+  jest.spyOn(Keyboard, 'isVisible').mockReturnValue(true);
+  jest.spyOn(Keyboard, 'metrics').mockReturnValue({ height: 291, screenX: 0, screenY: 509, width: 400 });
+  const { result } = renderHook(() => useKeyboardHeight());
+  expect(result.current).toBe(291);
+  act(() => handlers.keyboardDidHide!(shown(0)));
+  expect(result.current).toBe(0);
 });
