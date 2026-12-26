@@ -23,7 +23,7 @@ import {
 import { useShowRelayNote } from "../../auth/relayNote";
 import { openSignIn } from "../../auth/signInUi";
 import { useAuth } from "../../auth/store";
-import { ImproveCard } from "../../discover/components/ImproveCard";
+import { NextStepCard } from "../../discover/components/NextStepCard";
 import { PicksState } from "../../discover/components/PicksState";
 import { QuizCard } from "../../discover/components/QuizCard";
 import { markQuizAutoOpened, shouldAutoOpenQuiz, takeHeldRelayNote } from "../../discover/quizAutoOpen";
@@ -42,12 +42,13 @@ import { useSongFeedback } from "../../discover/useSongFeedback";
 import { useStateToast } from "../../ui/useStateToast";
 import { MakeBar } from "../../find/components/MakeBar";
 import { MissingCard } from "../../find/components/MissingCard";
+import { NoResults } from "../../find/components/NoResults";
 import { OfflineBanner } from "../../find/components/OfflineBanner";
-import { SimilarList } from "../../find/components/SimilarList";
+import { SimilarList, SongGroupRow } from "../../find/components/SimilarList";
 import { SongCard } from "../../find/components/SongCard";
 import { VersionList } from "../../find/components/VersionList";
 import { WhichOne } from "../../find/components/WhichOne";
-import { LibraryFilterPicker, useLibraryFilter } from "../../find/library";
+import { LIBRARY_LABEL_KEY, useLibraryFilter } from "../../find/library";
 import {
   describeOutcome,
   makeOfferWhere,
@@ -69,36 +70,6 @@ import { track } from "../../observability";
 import { useOfflineIndex } from "../../offline/offlineIndex";
 import { useVoiceStore } from "../../voice/voiceStore";
 import { useFlushVoiceOnDiscoverMount } from "../../voice/useVoiceProfile";
-
-/** A popular-list row (empty search box). */
-function SongRow({
-  song,
-  index,
-  onOpen,
-}: {
-  song: SongGroup;
-  index: number;
-  onOpen: (s: SongGroup) => void;
-}) {
-  const t = useTranslations("find");
-  return (
-    <Tappable
-      testID={`song-row-${index}`}
-      accessibilityRole="button"
-      onPress={() => onOpen(song)}
-      className="border-b border-border py-3"
-    >
-      <Text className="font-semibold">{song.title}</Text>
-      <Text variant="muted">{song.artist}</Text>
-      <Text
-        variant="muted"
-        className={song.version_count > 0 ? "text-gold" : ""}
-      >
-        {t("karaokeVersions", { count: song.version_count })}
-      </Text>
-    </Tappable>
-  );
-}
 
 /** `also`: the other song_keys the card merged with this one, so the song page lists the same versions. */
 const openSong = (songKey: string, also: string[] = []) => {
@@ -183,6 +154,7 @@ export default function DiscoverScreen() {
   const hasVoice = useVoiceStore((s) => s.profile !== null);
   const filters = hasVoice ? storedFilters : withoutVoiceFilters(storedFilters);
   const library = useLibraryFilter((s) => s.filter);
+  const libraryName = t(LIBRARY_LABEL_KEY[library]);
   const recs = useRecommendations(filters);
   const feedback = useSongFeedback();
   // "Hidden from your picks · Undo", for as long as useSongFeedback keeps the hidden song (5 s).
@@ -295,6 +267,7 @@ export default function DiscoverScreen() {
     choice: Choice;
   }>({ key: "", choice: NO_CHOICE });
   const [describe, setDescribe] = useState<Describe>(DESCRIBE_CLOSED);
+  const [searchFocused, setSearchFocused] = useState(false);
   const describing = describe.result !== null && describe.submitted !== "";
   const answerSource = describing ? "describe" : "search";
   const answerQuery = describing ? describe.submitted : search.query;
@@ -408,6 +381,11 @@ export default function DiscoverScreen() {
         unreachable: false,
       }));
     }
+  };
+
+  const closeDescribe = () => {
+    describeRequest.current += 1;
+    setDescribe(DESCRIBE_CLOSED);
   };
 
   const clearFilters = () => {
@@ -571,11 +549,12 @@ export default function DiscoverScreen() {
             onOpen={guard((g: SongGroup) => openSong(g.song_key))}
           />
         ) : noResultsAreReal ? (
-          <Text variant="muted">
-            {t("find.noResults", {
-              query: describing ? describe.submitted : search.query,
-            })}
-          </Text>
+          <NoResults
+            query={describing ? describe.submitted : search.query}
+            library={library === "any" ? null : libraryName}
+            onAllLibraries={() => useLibraryFilter.getState().set("any")}
+            onDescribe={describe.open ? undefined : () => setDescribe((d) => ({ ...d, open: true }))}
+          />
         ) : null;
     }
   };
@@ -614,18 +593,20 @@ export default function DiscoverScreen() {
           onDownload={() => void offlineIndex.download()}
         />
       ) : null}
-      <View className="gap-1">
+      <View className="gap-2">
         <TextField
+          variant="search"
           testID="discover-search-input"
           label={t("find.searchPlaceholder")}
           placeholder={t("find.searchPlaceholder")}
+          clearLabel={t("find.clearSearch")}
           value={query}
           onChangeText={onQuery}
+          onFocusChange={setSearchFocused}
           autoCapitalize="none"
-          returnKeyType="search"
         />
         {describe.open ? (
-          <View className="gap-2 pt-2">
+          <View className="gap-2">
             <TextField
               testID="describe-input"
               label={t("discover.describeLabel")}
@@ -635,28 +616,48 @@ export default function DiscoverScreen() {
               returnKeyType="search"
               onSubmitEditing={submitDescribe}
             />
-            <Button
-              testID="describe-submit"
-              label={t("discover.describeSubmit")}
-              onPress={submitDescribe}
-              loading={describe.loading}
-              disabled={describe.text.trim() === ""}
-            />
+            <View className="flex-row items-center gap-4">
+              <View className="flex-1">
+                <Button
+                  testID="describe-submit"
+                  label={t("discover.describeSubmit")}
+                  onPress={submitDescribe}
+                  loading={describe.loading}
+                  disabled={describe.text.trim() === ""}
+                />
+              </View>
+              <Tappable
+                testID="describe-cancel"
+                accessibilityRole="button"
+                onPress={closeDescribe}
+                className="min-h-11 justify-center"
+              >
+                <Text variant="label">{t("common.cancel")}</Text>
+              </Tappable>
+            </View>
           </View>
-        ) : (
+        ) : searchFocused && query === "" ? (
+          // Only while the empty field is in use: the other way in is the no-results state.
           <Tappable
             testID="describe-link"
             accessibilityRole="button"
-            hitSlop={8}
             onPress={() => setDescribe((d) => ({ ...d, open: true }))}
+            className="min-h-11 justify-center"
           >
-            <Text className="text-sm text-primary">
+            <Text variant="label" className="text-primary">
               {t("discover.describeLink")}
             </Text>
           </Tappable>
-        )}
+        ) : null}
       </View>
-      <LibraryFilterPicker />
+      <FilterBar
+        filters={filters}
+        onChange={(patch) => useRecFilters.getState().set(patch)}
+        library={library}
+        onLibrary={(next) => useLibraryFilter.getState().set(next)}
+        picks={popular && !describing && showFilterBar}
+        onClearAll={clearFilters}
+      />
       {describe.loading ? (
         <Text variant="muted" testID="discover-figuring-out">
           {t("discover.figuringOut")}
@@ -682,9 +683,6 @@ export default function DiscoverScreen() {
         behavior="padding"
         keyboardVerticalOffset={insets.top}
       >
-        {popular && !describing && showFilterBar ? (
-          <FilterBar filters={filters} onChange={(patch) => useRecFilters.getState().set(patch)} />
-        ) : null}
         {popular && !describing && picks === "picks" ? (
           <View className="flex-1">
             {recs.offlineSnapshot ? (
@@ -695,6 +693,11 @@ export default function DiscoverScreen() {
             <List
               ref={picksList}
               testID="discover-picks"
+              // New picks render from the top. FlashList's default holds the old rows' position, and when the picks
+              // were replaced while Discover was at its top (back from an import: "Songs you know" gains rows above
+              // the old first row) the viewport stayed blank until a scroll, with the new top rows above it
+              // (connect-3 on both platforms).
+              showNewRowsAtTop
               data={picksItems}
               keyExtractor={(it) =>
                 it.kind === "header" ? `h:${it.section.id}` : `r:${it.section.id}:${it.song.song_key}`
@@ -707,6 +710,7 @@ export default function DiscoverScreen() {
                 ) : (
                   <RecSongRow
                     song={it.song}
+                    sectionId={it.section.id}
                     idPart={`${sectionTestId(it.section.id)}-${it.index}`}
                     loved={feedback.loved.has(it.song.song_key)}
                     onOpen={() => openPick(it.section, it.song)}
@@ -718,14 +722,20 @@ export default function DiscoverScreen() {
                 onlySingable && recs.data?.voiceProfile ? (
                   <PicksState kind="singableEmpty" onClear={() => useRecFilters.getState().set({ singable: false })} />
                 ) : filtersActive ? (
-                  <PicksState kind="empty" onClear={clearFilters} />
+                  <PicksState
+                    kind="empty"
+                    onClear={clearFilters}
+                    library={library === "any" ? undefined : libraryName}
+                    onAllLibraries={library === "any" ? undefined : () => useLibraryFilter.getState().set("any")}
+                  />
                 ) : (
-                  <PicksState kind="none" />
+                  <PicksState kind="none" onAddArtists={() => router.push("/discover/quiz?step=3" as Href)} />
                 )
               }
+              // The one setup step worth doing next. Not over last picks shown offline: every step needs a connection.
+              ListHeaderComponent={recs.offlineSnapshot ? undefined : <NextStepCard />}
               ListFooterComponent={
-                <View className="pb-4">
-                  <ImproveCard onAddArtists={() => router.push("/discover/quiz?step=3" as Href)} />
+                <View className="py-4">
                   <Button
                     testID="discover-make-any"
                     label={t("find.makeAnySong")}
@@ -755,9 +765,9 @@ export default function DiscoverScreen() {
                 data={fresh ? search.groups : []}
                 keyExtractor={(s) => s.song_key}
                 renderItem={(s, i) => (
-                  <SongRow
-                    song={s}
-                    index={i}
+                  <SongGroupRow
+                    group={s}
+                    testID={`song-row-${i}`}
                     onOpen={guard((g: SongGroup) => openSong(g.song_key))}
                   />
                 )}
@@ -833,6 +843,7 @@ export default function DiscoverScreen() {
         saved={menuSong ? feedback.loved.has(menuSong.song_key) : false}
         onAddToSetlist={(song) => setSetlistSong(song)}
         onMarkSung={(song) => setSungSong(song)}
+        onOpen={(song) => openSong(song.song_key)}
         disabled={recs.offlineSnapshot}
       />
       <AddToSetlistSheet song={setlistSong} onClose={() => setSetlistSong(null)} />

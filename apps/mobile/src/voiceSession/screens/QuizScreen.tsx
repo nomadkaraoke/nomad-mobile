@@ -20,8 +20,9 @@ import {
   type QuizWouldWorkIf,
 } from '@nomad/core';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Button, Text } from '@nomad/ui';
-import { useEffect } from 'react';
+import { Ionicons } from '@expo/vector-icons';
+import { Button, colors, Tappable, Text } from '@nomad/ui';
+import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 
 import { StepLayout } from '../../voice/StepLayout';
@@ -60,9 +61,21 @@ export type QuizScreenProps = {
 };
 
 /**
- * The after-song quiz (spec §4.3 step 3): one scrolling screen, Q1–Q2 required (Next stays off until both), the rest
- * optional. Q2 is pre-filled from the recording when the singer reached both ends of the song.
+ * The after-song quiz (spec §4.3 step 3): the two required questions (how it felt, where it sat) on screen, the
+ * optional ones under "Add more detail", closed for each new song unless one of them is already answered. Next stays
+ * off until both required answers are in, and says so beside the button. Q2 is pre-filled from the recording when the
+ * singer reached both ends of the song.
  */
+const hasDetail = (q: QuizAnswers) =>
+  q.difficulty !== null ||
+  q.knew !== null ||
+  q.wouldSing !== null ||
+  q.wouldWorkIf.length > 0 ||
+  q.voiceNow !== null ||
+  q.versionQuality !== null ||
+  q.versionIssues.length > 0 ||
+  q.tags.length > 0;
+
 export function QuizScreen({
   song,
   quiz,
@@ -78,6 +91,11 @@ export function QuizScreen({
 }: QuizScreenProps) {
   const t = useTranslations('voiceSession.quiz');
 
+  // Per song: a new song starts closed; answers restored for this song (a resumed session) show at once.
+  const [opened, setOpened] = useState<{ song: string; open: boolean } | null>(null);
+  const more = opened?.song === song.song_key ? opened.open : hasDetail(quiz);
+  const ready = canSubmitQuiz(quiz);
+
   const suggested = prefill?.suggested ?? null;
   useEffect(() => {
     if (suggested && quiz.position === null) setAnswer({ position: suggested });
@@ -88,14 +106,20 @@ export function QuizScreen({
   return (
     <StepLayout
       testID="vs-quiz"
-      footer={<Button testID="vs-quiz-next" label={t('next')} disabled={!canSubmitQuiz(quiz) || busy} onPress={onNext} />}
+      footer={
+        <>
+          {ready ? null : (
+            <Text testID="vs-quiz-need" variant="muted" className="text-center">
+              {t('needBoth')}
+            </Text>
+          )}
+          <Button testID="vs-quiz-next" label={t('next')} disabled={!ready || busy} onPress={onNext} />
+        </>
+      }
     >
-      <View className="gap-1">
-        <Text testID="vs-quiz-title" className="text-xl font-bold">
-          {isolate(song.title)}
-        </Text>
-        <Text variant="muted">{t('required')}</Text>
-      </View>
+      <Text testID="vs-quiz-title" variant="title">
+        {isolate(song.title)}
+      </Text>
       {catchUp.length > 0 ? (
         <FalsettoCatchUp
           candidates={catchUp}
@@ -128,79 +152,102 @@ export function QuizScreen({
           </Text>
         ) : null}
       </View>
-      <ChoiceGroup
-        title={t('difficulty.q')}
-        values={DIFFICULTY}
-        selected={quiz.difficulty}
-        label={(v) => t(`difficulty.${v}`)}
-        onPick={(v) => setAnswer({ difficulty: pick(quiz.difficulty, v) })}
-        idPrefix="vs-q-difficulty"
-      />
-      <ChoiceGroup
-        title={t('knew.q')}
-        values={KNEW}
-        selected={quiz.knew}
-        label={(v) => t(`knew.${v}`)}
-        onPick={(v) => setAnswer({ knew: pick(quiz.knew, v) })}
-        idPrefix="vs-q-knew"
-      />
-      <ChoiceGroup
-        title={t('sing.q')}
-        values={SING}
-        selected={quiz.wouldSing}
-        label={(v) => t(`sing.${v}`)}
-        onPick={(v) => setAnswer({ wouldSing: pick(quiz.wouldSing, v) })}
-        idPrefix="vs-q-sing"
-      />
-      <ChoiceGroup
-        title={t('work.q')}
-        values={WORK}
-        selected={quiz.wouldWorkIf}
-        label={(v) => t(`work.${v}`)}
-        onPick={(v) => setAnswer({ wouldWorkIf: toggleWouldWorkIf(quiz, v).wouldWorkIf })}
-        idPrefix="vs-q-work"
-        multi
-      />
-      <ChoiceGroup
-        title={t('voice.q')}
-        values={VOICE}
-        selected={quiz.voiceNow}
-        label={(v) => t(`voice.${v}`)}
-        onPick={(v) => setAnswer({ voiceNow: pick(quiz.voiceNow, v) })}
-        idPrefix="vs-q-voice"
-      />
-      <View className="gap-2">
-        <ChoiceGroup
-          title={t('version.q')}
-          values={VERSION}
-          selected={quiz.versionQuality}
-          label={(v) => t(`version.${v}`)}
-          onPick={(v) => {
-            const next = pick(quiz.versionQuality, v);
-            setAnswer(next === 'not_great' ? { versionQuality: next } : { versionQuality: next, versionIssues: [] });
-          }}
-          idPrefix="vs-q-version"
+      <Tappable
+        testID="vs-quiz-more"
+        accessibilityRole="button"
+        accessibilityState={{ expanded: more }}
+        onPress={() => setOpened({ song: song.song_key, open: !more })}
+        className="min-h-11 flex-row items-center justify-between gap-2 border-t border-border pt-3"
+      >
+        <View className="flex-1">
+          <Text variant="bodyStrong">{t('more')}</Text>
+          <Text variant="muted">{t('moreHint')}</Text>
+        </View>
+        <Ionicons
+          name={more ? 'chevron-up' : 'chevron-down'}
+          size={20}
+          color={colors.muted}
+          accessibilityElementsHidden
+          importantForAccessibility="no"
         />
-        {quiz.versionQuality === 'not_great' ? (
+      </Tappable>
+      {more ? (
+        <View testID="vs-quiz-detail" className="gap-5">
           <ChoiceGroup
-            values={ISSUE}
-            selected={quiz.versionIssues}
-            label={(v) => t(`issue.${v}`)}
-            onPick={(v) => setAnswer({ versionIssues: toggle(quiz.versionIssues, v) })}
-            idPrefix="vs-q-issue"
+            title={t('difficulty.q')}
+            values={DIFFICULTY}
+            selected={quiz.difficulty}
+            label={(v) => t(`difficulty.${v}`)}
+            onPick={(v) => setAnswer({ difficulty: pick(quiz.difficulty, v) })}
+            idPrefix="vs-q-difficulty"
+          />
+          <ChoiceGroup
+            title={t('knew.q')}
+            values={KNEW}
+            selected={quiz.knew}
+            label={(v) => t(`knew.${v}`)}
+            onPick={(v) => setAnswer({ knew: pick(quiz.knew, v) })}
+            idPrefix="vs-q-knew"
+          />
+          <ChoiceGroup
+            title={t('sing.q')}
+            values={SING}
+            selected={quiz.wouldSing}
+            label={(v) => t(`sing.${v}`)}
+            onPick={(v) => setAnswer({ wouldSing: pick(quiz.wouldSing, v) })}
+            idPrefix="vs-q-sing"
+          />
+          <ChoiceGroup
+            title={t('work.q')}
+            values={WORK}
+            selected={quiz.wouldWorkIf}
+            label={(v) => t(`work.${v}`)}
+            onPick={(v) => setAnswer({ wouldWorkIf: toggleWouldWorkIf(quiz, v).wouldWorkIf })}
+            idPrefix="vs-q-work"
             multi
           />
-        ) : null}
-      </View>
-      <ChoiceGroup
-        title={t('tag.q')}
-        values={TAG}
-        selected={quiz.tags}
-        label={(v) => t(`tag.${v}`)}
-        onPick={(v) => setAnswer({ tags: toggle(quiz.tags, v) })}
-        idPrefix="vs-q-tag"
-        multi
-      />
+          <ChoiceGroup
+            title={t('voice.q')}
+            values={VOICE}
+            selected={quiz.voiceNow}
+            label={(v) => t(`voice.${v}`)}
+            onPick={(v) => setAnswer({ voiceNow: pick(quiz.voiceNow, v) })}
+            idPrefix="vs-q-voice"
+          />
+          <View className="gap-2">
+            <ChoiceGroup
+              title={t('version.q')}
+              values={VERSION}
+              selected={quiz.versionQuality}
+              label={(v) => t(`version.${v}`)}
+              onPick={(v) => {
+                const next = pick(quiz.versionQuality, v);
+                setAnswer(next === 'not_great' ? { versionQuality: next } : { versionQuality: next, versionIssues: [] });
+              }}
+              idPrefix="vs-q-version"
+            />
+            {quiz.versionQuality === 'not_great' ? (
+              <ChoiceGroup
+                values={ISSUE}
+                selected={quiz.versionIssues}
+                label={(v) => t(`issue.${v}`)}
+                onPick={(v) => setAnswer({ versionIssues: toggle(quiz.versionIssues, v) })}
+                idPrefix="vs-q-issue"
+                multi
+              />
+            ) : null}
+          </View>
+          <ChoiceGroup
+            title={t('tag.q')}
+            values={TAG}
+            selected={quiz.tags}
+            label={(v) => t(`tag.${v}`)}
+            onPick={(v) => setAnswer({ tags: toggle(quiz.tags, v) })}
+            idPrefix="vs-q-tag"
+            multi
+          />
+        </View>
+      ) : null}
     </StepLayout>
   );
 }

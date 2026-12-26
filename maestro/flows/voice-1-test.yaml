@@ -20,15 +20,11 @@ onFlowComplete:
       EMAIL: ${output.email}
       PROFILE: '{"genres":["rock"],"decades":["2000s"],"energy":"high","artists":[{"name":"Muse","affinity":"love"}]}'
 - runFlow: ../common/voice-clear-local.yaml
-# The improve card is last on the picks list.
-- scrollUntilVisible:
-    element:
-      id: "discover-improve-voice"
-    direction: DOWN
-    timeout: 30000
-# The link can count as visible while it still sits under the tab bar: one more scroll reaches the list's end.
-- scroll
-- waitForAnimationToEnd
+# The next-step card above the picks offers Connect your music first: dismissed, the voice test is next.
+- runFlow:
+    file: ../common/discover-next-step.yaml
+    env:
+      STEP: discover-improve-voice
 - tapOn:
     id: "discover-improve-voice"
 - extendedWaitUntil:
@@ -118,11 +114,10 @@ onFlowComplete:
       EXPECT_METHOD: mic
 - tapOn:
     id: "voice-close"
-# Back on Discover (still scrolled to the improve card, under the make-it rows that have no range), the picks reload
-# with fit badges for the measured range.
+# Back on Discover (the picks list at its top), the picks reload with fit badges for the measured range.
 - scrollUntilVisible:
     element:
       id: "fit-badge-.*"
-    direction: UP
+    direction: DOWN
     timeout: 30000
 - takeScreenshot: ${VOICE_SHOTS}/voice-1-picks-badges

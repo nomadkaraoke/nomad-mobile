@@ -15,7 +15,7 @@ import {
   skipVoiceSong,
   voiceErrorCode,
   type AttemptIn,
-  type ResultOut,
+  type VoiceResult,
   type SessionPatch,
   type SessionSetup,
   type SkipIn,
@@ -81,7 +81,7 @@ export type VoiceSession = {
   quiz: QuizAnswers;
   /** Q2's prefill from the song's pitch summary (null without one). */
   prefill: PositionPrefill | null;
-  result: ResultOut | null;
+  result: VoiceResult | null;
   /** The live "High note: falsetto?" chip's note (play only), null when no chip shows. */
   falsettoChip: FalsettoCandidate | null;
   /**
@@ -253,7 +253,7 @@ export function useVoiceSession(): VoiceSession {
     recorderRef.current = recorder;
   });
   const playerRef = useRef<PlayerHandle | null>(null);
-  const [result, setResult] = useState<ResultOut | null>(null);
+  const [result, setResult] = useState<VoiceResult | null>(null);
   const [error, setError] = useState<VsErrorKind | null>(null);
   const [restoring, setRestoring] = useState(true);
   const retryRef = useRef<(() => Promise<void>) | null>(null);

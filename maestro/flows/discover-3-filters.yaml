@@ -18,8 +18,8 @@ onFlowComplete:
       EMAIL: ${output.email}
       PROFILE: '{"genres":["rock"],"decades":["2000s"],"energy":"high","artists":[{"name":"Muse","affinity":"love"}]}'
 - assertVisible:
-    id: "library-filter-any"
-    selected: true
+    id: "library-filter"
+    text: ".*Any.*"
 # Songs are compared by TITLE: each row's menu button is labelled "More options for <title>" (the row's own
 # label also carries its badges, so the same song gaining a "KaraFun" badge would look like a change).
 # Row 1 (row 0 is Muse "Starlight", which KaraFun has too).
@@ -33,10 +33,17 @@ onFlowComplete:
 - takeScreenshot: ${DISCOVER_SHOTS}/discover-3-picks
 # KaraFun only: the list changes and the rows show the KaraFun badge.
 - tapOn:
-    id: "library-filter-karafun"
+    id: "library-filter"
 - extendedWaitUntil:
     visible:
       id: "library-filter-info"
+    timeout: 5000
+- tapOn:
+    id: "library-filter-karafun"
+- extendedWaitUntil:
+    visible:
+      id: "library-filter"
+      text: ".*KaraFun.*"
     timeout: 5000
 - extendedWaitUntil:
     notVisible:
@@ -51,7 +58,7 @@ onFlowComplete:
     id: "rec-row-.*-1"
     text: ".*KaraFun.*"
 - assertVisible:
-    id: "library-badge-karafun"
+    id: "library-badge-(karafun|both)"
 # Re-checked with the new rows on screen (the wait above also passes while the list is reloading).
 - assertNotVisible:
     id: "rec-menu-.*-1"
@@ -65,6 +72,11 @@ onFlowComplete:
       NAME: karafun
 - takeScreenshot: ${DISCOVER_SHOTS}/discover-3-karafun
 # Decade sheet → 1980s → Apply: the first row is a different song again.
+- runFlow:
+    file: ../common/filter-chip-show.yaml
+    env:
+      CHIP: decade
+      LOCALE: en
 - tapOn:
     id: "filter-chip-decade"
 - extendedWaitUntil:
@@ -91,7 +103,7 @@ onFlowComplete:
     id: "rec-menu-.*-0"
     text: ${output.karafun}
 - assertVisible:
-    id: "library-badge-karafun"
+    id: "library-badge-(karafun|both)"
 - waitForAnimationToEnd:
     timeout: 5000
 - takeScreenshot: ${DISCOVER_SHOTS}/discover-3-karafun-1980s

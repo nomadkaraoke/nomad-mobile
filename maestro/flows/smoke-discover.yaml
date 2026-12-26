@@ -31,10 +31,14 @@ name: smoke-discover
     id: "song-card"
 - extendedWaitUntil:
     visible:
-      id: "song-badge"
+      id: "song-share"
     timeout: 20000
-- assertVisible:
-    id: "song-make"
+# With a version to play, Play best version is the sticky primary and Make it sits under the version list.
+- scrollUntilVisible:
+    element:
+      id: "song-make"
+    direction: DOWN
+    timeout: 15000
 # iOS has no hardware back: the pushed song screen must offer a visible back button ("Navigate up" on Android).
 - runFlow:
     file: ../common/header-back.yaml

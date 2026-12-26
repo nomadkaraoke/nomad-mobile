@@ -3,7 +3,8 @@ import * as decide from '@nomad/api-decide';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import { renderRouter } from 'expo-router/testing-library';
-import { Modal, View } from 'react-native';
+import { Modal, Share, View } from 'react-native';
+import { useNightStore } from '../tonight/nightStore';
 
 import { useAuth } from '../auth/store';
 import { noteSignInFinished, resetQuizAutoOpen } from '../discover/quizAutoOpen';
@@ -278,13 +279,13 @@ describe('discoverRecs', () => {
     const known = screen.getByTestId('rec-row-songs_you_know-0');
     expect(within(known).getByText('Starlight')).toBeTruthy();
     expect(within(known).getByText('Muse')).toBeTruthy();
-    expect(within(known).getByText('You know this')).toBeTruthy();
-    expect(within(known).getByTestId('library-badge-karafun')).toBeTruthy();
-    expect(within(known).getByTestId('library-badge-community')).toBeTruthy();
-    expect(within(screen.getByTestId('rec-row-because_the-20-killers-0')).getByText('Like \u2068The Killers\u2069')).toBeTruthy();
-    expect(within(screen.getByTestId('rec-row-crowd_pleasers-1')).getByText('Crowd pleaser')).toBeTruthy();
-    expect(within(screen.getByTestId('rec-row-make_it-0')).getByText('No karaoke version yet')).toBeTruthy();
-    expect(screen.getByTestId('discover-improve-card')).toBeTruthy();
+    // The section header already says why, so the row doesn't repeat it; flows still match it in the row's label.
+    expect(within(known).queryByText('You know this')).toBeNull();
+    expect(known.props.accessibilityLabel).toBe('Starlight, Muse, You know this, Community, KaraFun');
+    expect(within(known).getByTestId('library-badge-both')).toHaveTextContent('Community, KaraFun');
+    expect(screen.getByTestId('rec-row-because_the-20-killers-0').props.accessibilityLabel).toContain('Like \u2068The Killers\u2069');
+    expect(screen.getByTestId('rec-row-crowd_pleasers-1').props.accessibilityLabel).toContain('Crowd pleaser');
+    expect(screen.getByTestId('rec-row-make_it-0').props.accessibilityLabel).toContain('No karaoke version yet');
     // With picks, the popular list makes way.
     expect(screen.queryByText('Lionel Richie')).toBeNull();
   });
@@ -305,7 +306,17 @@ describe('discoverRecs', () => {
     expect(screen.getByText('Songs you keep coming back to')).toBeTruthy();
     const row = screen.getByTestId('rec-row-go_tos-0');
     expect(within(row).getByText('Uprising')).toBeTruthy();
-    expect(within(row).getByText('Your go-to')).toBeTruthy();
+    expect(row.props.accessibilityLabel).toContain('Your go-to');
+  });
+
+  it('a row shows its reason when the section header does not give it, and a long press opens the menu', async () => {
+    await signIn();
+    getRecs.mockResolvedValue(recs([section('all', 'all', [song('Muse', 'Uprising', { reason_type: 'known_artist', reason_artist: 'Muse' })])]));
+    open();
+    const row = await screen.findByTestId('rec-row-all-0');
+    expect(within(row).getByTestId('rec-reason-all-0')).toHaveTextContent('You like \u2068Muse\u2069');
+    fireEvent(row, 'longPress');
+    expect(await screen.findByTestId('song-menu-hide')).toBeTruthy();
   });
 
   it('tapping a picks row opens the song page', async () => {
@@ -392,13 +403,48 @@ describe('discoverRecs', () => {
     expect(screen.queryByTestId('discover-hidden-toast')).toBeNull();
   });
 
-  it('the menu offers Save to My songs, Add to setlist and Mark as sung', async () => {
+  it('the menu is headed by the song, with Save, Add to setlist and Share first and Not for me last', async () => {
     await signIn();
     open();
     fireEvent.press(await screen.findByTestId('rec-menu-crowd_pleasers-1'));
-    expect(await screen.findByTestId('song-menu-love')).toHaveTextContent(/Save to My songs/);
-    expect(screen.getByTestId('song-menu-setlist')).toBeTruthy();
-    expect(screen.getByTestId('song-menu-sung')).toBeTruthy();
+    expect(await screen.findByTestId('song-menu-love')).toHaveTextContent('Save');
+    expect(screen.getByTestId('song-menu-love').props.accessibilityLabel).toBe('Save to My songs');
+    expect(screen.getByTestId('song-menu-artist')).toHaveTextContent('\u2068Band B\u2069');
+    const order = screen.getAllByTestId(/^song-menu-(love|setlist|share|tonight|sung|open|hide)$/).map((n) => n.props.testID as string);
+    // No night is on, so no tonight action.
+    expect(order).toEqual(['song-menu-love', 'song-menu-setlist', 'song-menu-share', 'song-menu-sung', 'song-menu-open', 'song-menu-hide']);
+  });
+
+  it('during a night the menu leads its rows with the tonight action', async () => {
+    await signIn();
+    act(() => useNightStore.getState().startOther('The Anchor'));
+    try {
+      open();
+      fireEvent.press(await screen.findByTestId('rec-menu-crowd_pleasers-1'));
+      expect(await screen.findByTestId('song-menu-tonight')).toHaveTextContent('Add to tonight');
+      const rows = screen.getAllByTestId(/^song-menu-(tonight|sung|open|hide)$/).map((n) => n.props.testID as string);
+      expect(rows[0]).toBe('song-menu-tonight');
+    } finally {
+      act(() => useNightStore.getState().end());
+    }
+  });
+
+  it('Open song and Share act once the menu has dismissed', async () => {
+    const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: 'sharedAction' });
+    await signIn();
+    const app = open();
+    const dismiss = () => act(() => screen.UNSAFE_getAllByType(Modal).find((m) => m.props.testID === 'song-menu')!.props.onDismiss());
+    fireEvent.press(await screen.findByTestId('rec-menu-crowd_pleasers-1'));
+    fireEvent.press(await screen.findByTestId('song-menu-share'));
+    expect(share).not.toHaveBeenCalled();
+    dismiss();
+    expect(share).toHaveBeenCalledWith({ message: 'Song B · Band B' });
+    fireEvent.press(screen.getByTestId('rec-menu-crowd_pleasers-1'));
+    fireEvent.press(await screen.findByTestId('song-menu-open'));
+    dismiss();
+    expect(await screen.findByTestId('song-stub')).toBeTruthy();
+    expect(app.getSearchParams()).toEqual(expect.objectContaining({ id: 'band b|song b' }));
+    share.mockRestore();
   });
 
   it('Mark as sung opens its sheet for that song once the menu has dismissed', async () => {
@@ -425,7 +471,7 @@ describe('discoverRecs', () => {
     expect(useMeOutbox.getState().items.find((i) => i.key === 'love:band b|song b')).toMatchObject({ op: 'love', loved: false });
     await waitFor(() => expect(screen.queryByTestId('rec-loved-crowd_pleasers-1')).toBeNull());
     fireEvent.press(screen.getByTestId('rec-menu-crowd_pleasers-1'));
-    expect(await screen.findByTestId('song-menu-love')).toHaveTextContent(/Save to My songs/);
+    expect((await screen.findByTestId('song-menu-love')).props.accessibilityState.selected).toBe(false);
   });
 
   it('Love it calls loveSong and marks the row loved', async () => {
@@ -498,13 +544,13 @@ describe('discoverRecs', () => {
     expect(getRecs).toHaveBeenCalledTimes(2);
   });
 
-  it('no picks and no filters shows a one-line state; Make any song is still there', async () => {
+  it('no picks and no filters says so and offers to add artists; Make any song is still there', async () => {
     await signIn();
     getRecs.mockResolvedValue(recs([]));
     open();
-    expect(await screen.findByTestId('discover-picks-none')).toBeTruthy();
+    expect(await screen.findByTestId('discover-picks-none')).toHaveTextContent(/No picks yet/);
+    expect(screen.getByTestId('discover-picks-add-artists')).toBeTruthy();
     expect(screen.queryByTestId('discover-picks-empty')).toBeNull();
-    expect(screen.getByTestId('discover-improve-card')).toBeTruthy();
     expect(screen.getByTestId('discover-make-any')).toBeTruthy();
   });
 

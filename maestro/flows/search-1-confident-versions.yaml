@@ -37,8 +37,17 @@ name: search-1-confident-versions
     visible:
       id: "version-list"
     timeout: 20000
+# A community version is on YouTube: playing it is the page's primary, and its row offers Copy link and Share.
 - assertVisible:
-    id: "song-make"
+    id: "song-play-best"
+- assertVisible:
+    id: "version-row-.*-copy"
+# With a version to play, Play best version is the sticky primary and Make it sits under the version list.
+- scrollUntilVisible:
+    element:
+      id: "song-make"
+    direction: DOWN
+    timeout: 15000
 - assertNotVisible:
     id: "song-offline-note"
 - takeScreenshot: ${SHOTS}/search-song-page

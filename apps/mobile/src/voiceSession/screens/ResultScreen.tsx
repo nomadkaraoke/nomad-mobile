@@ -1,4 +1,4 @@
-import type { ResultOut } from '@nomad/api-decide';
+import type { VoiceResult } from '@nomad/api-decide';
 import { midiToName, type VoiceType } from '@nomad/core';
 import { isolate, useTranslations } from '@nomad/i18n';
 import { Button, colors, PianoStrip, StartText, Tappable, Text } from '@nomad/ui';
@@ -38,7 +38,7 @@ function SongRow({ testID, title, artist, onPress }: { testID: string; title: st
 }
 
 export type ResultScreenProps = {
-  result: ResultOut;
+  result: VoiceResult;
   busy: boolean;
   onDone: () => void;
   /** Another session with the same setup (offered when the singer finished early). */
@@ -49,7 +49,9 @@ export type ResultScreenProps = {
 
 /**
  * The session's result (spec §4.4): the hedged voice type, the range and its comfortable middle on a keyboard,
- * confidence and what would raise it, then songs that suit the singer and the ones they loved.
+ * confidence, how many songs it rests on and what would raise it, then songs that suit the singer and the ones they
+ * loved. With no evidence at all (decide's `unknown` type on 0 songs) one sentence replaces the type and range. While
+ * the result is unsure and the session can go on, "Keep going" is the primary button; otherwise Done is.
  */
 export function ResultScreen({ result: r, busy, onDone, onMore, onAdopt }: ResultScreenProps) {
   const t = useTranslations('voiceSession.result');
@@ -73,43 +75,70 @@ export function ResultScreen({ result: r, busy, onDone, onMore, onAdopt }: Resul
   for (let m = r.low; m <= r.high; m++) marks.push({ midi: m, color: colors.primary });
   // The session is over by itself (confident, tired, out of songs): no "Keep going".
   const ended = r.done_reason !== null;
+  // decide v0.39; an older decide sends no count (null: say nothing about it).
+  const evidence = r.evidence_attempts ?? null;
+  const noEvidence = evidence === 0 && !isType(r.voice_type);
+  const unsure = r.confidence_label === 'low' || noEvidence;
+  // A first guess: decide's own flag, and a session that ran to its last song without getting sure.
+  const firstGuess = !noEvidence && (r.partial || (r.done_reason === 'max_attempts' && r.confidence_label === 'low'));
+  const keepGoing = !ended && unsure;
 
   return (
     <StepLayout
       testID="vs-result"
       footer={
         <>
-          <Button testID="vs-result-done" label={t('done')} onPress={onDone} />
-          {ended ? null : <Button testID="vs-result-more" variant="secondary" label={t('more')} disabled={busy} onPress={onMore} />}
+          {keepGoing ? <Button testID="vs-result-more" label={t('more')} disabled={busy} onPress={onMore} /> : null}
+          <Button testID="vs-result-done" variant={keepGoing ? 'secondary' : 'primary'} label={t('done')} onPress={onDone} />
+          {ended || keepGoing ? null : (
+            <Button testID="vs-result-more" variant="secondary" label={t('more')} disabled={busy} onPress={onMore} />
+          )}
         </>
       }
     >
-      <Text testID="vs-result-type" className="text-3xl font-bold">
-        {typeLine}
-      </Text>
-      <StartText testID="vs-result-range" className="text-xl font-bold text-primary">
-        {t('range', { range: noteRange(r.low, r.high), comfort: noteRange(r.comfort_low, r.comfort_high) })}
-      </StartText>
-      <PianoStrip
-        testID="vs-result-keys"
-        lowMidi={lo}
-        highMidi={hi}
-        height={72}
-        marks={marks}
-        band={{ from: r.comfort_low, to: r.comfort_high, color: colors.gold }}
-        accessibilityLabel={t('keys')}
-      />
-      <View className="gap-1">
-        <Text testID="vs-result-comfort-source" variant="muted">
-          {r.comfort_source === 'measured' ? t('comfortMeasured') : t('comfortEstimated')}
+      {noEvidence ? (
+        <Text testID="vs-result-no-evidence" variant="title">
+          {t('noEvidence')}
         </Text>
-        {r.falsetto_high != null ? (
-          <StartText testID="vs-result-falsetto">{t('falsetto', { note: isolate(midiToName(r.falsetto_high)) })}</StartText>
-        ) : null}
-      </View>
+      ) : (
+        <>
+          <Text testID="vs-result-type" className="text-3xl font-bold">
+            {typeLine}
+          </Text>
+          <StartText testID="vs-result-range" className="text-xl font-bold text-primary">
+            {t('range', { range: noteRange(r.low, r.high), comfort: noteRange(r.comfort_low, r.comfort_high) })}
+          </StartText>
+          <PianoStrip
+            testID="vs-result-keys"
+            lowMidi={lo}
+            highMidi={hi}
+            height={72}
+            marks={marks}
+            band={{ from: r.comfort_low, to: r.comfort_high, color: colors.gold }}
+            accessibilityLabel={t('keys')}
+          />
+          <View className="gap-1">
+            <Text testID="vs-result-comfort-source" variant="muted">
+              {r.comfort_source === 'measured' ? t('comfortMeasured') : t('comfortEstimated')}
+            </Text>
+            {r.falsetto_high != null ? (
+              <StartText testID="vs-result-falsetto">{t('falsetto', { note: isolate(midiToName(r.falsetto_high)) })}</StartText>
+            ) : null}
+          </View>
+        </>
+      )}
       <View className="gap-1">
-        <Text testID="vs-result-confidence">{t(CONFIDENCE_KEY[r.confidence_label])}</Text>
-        {r.partial ? <Text variant="muted">{t('partial')}</Text> : null}
+        {noEvidence ? null : <Text testID="vs-result-confidence">{t(CONFIDENCE_KEY[r.confidence_label])}</Text>}
+        {evidence !== null && evidence > 0 ? (
+          <Text testID="vs-result-based-on" variant="muted">
+            {t('basedOn', { n: evidence })}
+          </Text>
+        ) : null}
+        {firstGuess ? (
+          <Text testID="vs-result-partial" variant="muted">
+            {t('partial')}
+          </Text>
+        ) : null}
         {r.improve_hint ? (
           <Text testID="vs-result-hint" className="text-gold">
             {t(`hint.${r.improve_hint}`)}

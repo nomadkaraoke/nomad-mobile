@@ -103,11 +103,34 @@ it('shows an error with a working retry button once search is unreachable', asyn
   expect(popularSongs).toHaveBeenCalled();
 });
 
-it('shows a no-results message for an empty search', async () => {
+it('an empty search says so and offers to describe the song', async () => {
   searchSongs.mockReset().mockResolvedValue(searchResponse([]));
   renderRouter(appRoutes(), { initialUrl: '/discover' });
   fireEvent.changeText(await screen.findByTestId('discover-search-input'), 'zzzz');
-  expect(await screen.findByText('No songs found for “zzzz”.', {}, { timeout: 2000 })).toBeTruthy();
+  expect(await screen.findByText('No songs found for “\u2068zzzz\u2069”', {}, { timeout: 2000 })).toBeTruthy();
+  expect(screen.queryByTestId('no-results-all-libraries')).toBeNull();
+  fireEvent.press(screen.getByTestId('no-results-describe'));
+  expect(await screen.findByTestId('describe-input')).toBeTruthy();
+});
+
+it('an empty search in one venue library leads with the same search in all of them', async () => {
+  const { useLibraryFilter } = jest.requireActual('../find/library') as typeof import('../find/library');
+  act(() => useLibraryFilter.getState().set('karafun'));
+  try {
+    searchSongs.mockReset().mockResolvedValue(searchResponse([]));
+    renderRouter(appRoutes(), { initialUrl: '/discover' });
+    fireEvent.changeText(await screen.findByTestId('discover-search-input'), 'zzzz');
+    expect(await screen.findByText('Only KaraFun songs were searched.', {}, { timeout: 2000 })).toBeTruthy();
+    expect(screen.getByTestId('no-results-describe')).toBeTruthy();
+    expect(screen.getByTestId('make-bar')).toBeTruthy();
+    fireEvent.press(screen.getByTestId('no-results-all-libraries'));
+    expect(useLibraryFilter.getState().filter).toBe('any');
+    // The query is kept and runs again for every library.
+    expect(screen.getByTestId('discover-search-input').props.value).toBe('zzzz');
+    await waitFor(() => expect(searchSongs).toHaveBeenLastCalledWith('zzzz', expect.not.objectContaining({ library: 'karafun' })));
+  } finally {
+    act(() => useLibraryFilter.getState().set('any'));
+  }
 });
 
 it('dismisses the search keyboard when a result is opened', async () => {

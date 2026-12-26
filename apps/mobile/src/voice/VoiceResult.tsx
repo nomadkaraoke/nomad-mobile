@@ -27,10 +27,15 @@ export type VoiceResultProps = {
   onSave: () => void;
   onTryAgain: () => void;
   onClose: () => void;
+  /** After Save: Discover with Singable on. */
+  onSeeSongs: () => void;
 };
 
-/** The result: range on a keyboard, the hedged voice type, a confidence line, then Save / Try again. */
-export function VoiceResult({ profile: p, saved, signedIn, onSave, onTryAgain, onClose }: VoiceResultProps) {
+/**
+ * The result: range on a keyboard, the hedged voice type, a confidence line, then Save / Try again. Once saved, the
+ * way on is the songs that fit (Done stays as the quiet exit).
+ */
+export function VoiceResult({ profile: p, saved, signedIn, onSave, onTryAgain, onClose, onSeeSongs }: VoiceResultProps) {
   const t = useTranslations('voice');
   const labels = useVoiceLabels();
   const [lo, hi] = stripBounds(p.lowMidi, p.highMidi);
@@ -49,7 +54,10 @@ export function VoiceResult({ profile: p, saved, signedIn, onSave, onTryAgain, o
             <Text testID="voice-saved" className="text-center">
               {t('saved')}
             </Text>
-            <Button testID="voice-close" label={t('close')} onPress={onClose} />
+            <View className="gap-2">
+              <Button testID="voice-see-songs" label={t('seeSongs')} onPress={onSeeSongs} />
+              <Button testID="voice-close" variant="secondary" label={t('close')} onPress={onClose} />
+            </View>
           </>
         ) : (
           <>

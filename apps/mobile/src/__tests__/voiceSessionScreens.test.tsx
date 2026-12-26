@@ -1,6 +1,6 @@
 // Voice session screens at /discover/voice-session (Phase 3d Task D6): each step over a mocked useVoiceSession, one
 // run through the real hook (mocked decide, fake recorder, fake player), the entry points and RTL isolation.
-import type { NextSongOut, ResultOut, SessionSetup } from '@nomad/api-decide';
+import type { NextSongOut, SessionSetup, VoiceResult } from '@nomad/api-decide';
 import { EMPTY_SESSION_QUIZ } from '@nomad/core';
 import { IntlProvider, isolate } from '@nomad/i18n';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -8,11 +8,13 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-
 import { router } from 'expo-router';
 import { renderRouter } from 'expo-router/testing-library';
 import { createRef, type ReactNode } from 'react';
-import { AppState, type AppStateStatus } from 'react-native';
+import { Alert, AppState, BackHandler, type AppStateStatus } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { useAuth } from '../auth/store';
-import { ImproveCard } from '../discover/components/ImproveCard';
+import { NextStepCard } from '../discover/components/NextStepCard';
+import { userKeyFor } from '../auth/userKey';
+import { useNextStepStore } from '../discover/nextStep';
 import { appStorage } from '../storage';
 import { gen, session } from '../test-utils/genAuthMock';
 import { appRoutes } from '../test-utils/routes';
@@ -130,7 +132,7 @@ const SONG: NextSongOut = {
   max_attempts: 12,
 };
 
-const RESULT: ResultOut = {
+const RESULT: VoiceResult = {
   voice_type: 'baritone',
   between: null,
   confidence_label: 'medium',
@@ -215,6 +217,12 @@ const text = (id: string) => {
   const kids = screen.getByTestId(id).props.children;
   return Array.isArray(kids) ? kids.join('') : String(kids);
 };
+/** The pink buttons on screen (the Button's `bg-primary` box): each view should have exactly one. */
+const primaryIds = () =>
+  screen
+    .UNSAFE_root.findAll((n) => typeof n.props.testID === 'string' && typeof n.props.className === 'string' && /(^|\s)bg-primary(\s|$)/.test(n.props.className) && typeof n.type !== 'string')
+    .map((n) => n.props.testID as string)
+    .filter((id, i, all) => all.indexOf(id) === i);
 const METRICS_EN = { frame: { x: 0, y: 0, width: 390, height: 844 }, insets: { top: 0, left: 0, right: 0, bottom: 0 } };
 const Shell = ({ children }: { children: ReactNode }) => (
   <SafeAreaProvider initialMetrics={METRICS_EN}>
@@ -426,6 +434,16 @@ describe('voiceSessionScreens: steps', () => {
     expect(screen.getByTestId('vs-finish')).toBeTruthy();
     expect(screen.getByTestId('vs-pick-know')).toBeDisabled();
     expect(screen.getByTestId('vs-finish')).toBeDisabled();
+    expect(screen.getByTestId('vs-pick-dont-know')).toBeDisabled();
+  });
+
+  it('pick: Finish (after the first song) ends the session', async () => {
+    const vs = fakeVs({ step: 'pick', song: { ...SONG, attempt_n: 2 }, attemptN: 2 });
+    mockVs.current = vs;
+    open();
+    await screen.findByTestId('vs-pick');
+    await press('vs-finish');
+    expect(vs.finish).toHaveBeenCalled();
   });
 
   it('play: the player, recording dot, stop early; the context sheet patches the session', async () => {
@@ -447,8 +465,40 @@ describe('voiceSessionScreens: steps', () => {
     expect(vs.patchContext).toHaveBeenCalledWith({ warmth: 'warm' });
     await press('vs-ctx-record-off');
     expect(vs.patchContext).toHaveBeenCalledWith({ record: false });
+    // Stop early asks first and says what is kept; "Keep singing" changes nothing.
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
     await press('vs-stop-early');
-    expect(vs.stopEarly).toHaveBeenCalled();
+    expect(vs.stopEarly).not.toHaveBeenCalled();
+    const [title, body, buttons] = alert.mock.calls[0]!;
+    expect(title).toBe('Stop this song?');
+    expect(body).toBe("What you've sung so far still counts. Next, you'll say how it felt.");
+    expect(buttons!.map((b) => b.text)).toEqual(['Keep singing', 'Stop']);
+    buttons![0]!.onPress?.();
+    expect(vs.stopEarly).not.toHaveBeenCalled();
+    buttons![1]!.onPress?.();
+    expect(vs.stopEarly).toHaveBeenCalledTimes(1);
+    alert.mockRestore();
+  });
+
+  it('play: the Android back button raises the same confirm instead of leaving', async () => {
+    const add = jest.spyOn(BackHandler, 'addEventListener');
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+    mockVs.current = fakeVs({ step: 'play', song: SONG, attemptN: 1 });
+    open();
+    await screen.findByTestId('vs-play');
+    // The navigators listen too: ours is the listener that raises the confirm, and it claims the press.
+    const handled = add.mock.calls.map(([, fn]) => {
+      const before = alert.mock.calls.length;
+      let claimed: boolean | null | undefined;
+      act(() => {
+        claimed = (fn as () => boolean | null | undefined)();
+      });
+      return alert.mock.calls.length > before ? claimed : null;
+    });
+    expect(handled.filter((h) => h !== null)).toEqual([true]);
+    expect(alert).toHaveBeenCalledWith('Stop this song?', expect.any(String), expect.any(Array));
+    add.mockRestore();
+    alert.mockRestore();
   });
 
   it('play: with recording off, no dot and the sheet only says so (no way to turn it back on)', async () => {
@@ -530,11 +580,20 @@ describe('voiceSessionScreens: steps', () => {
     open();
     await screen.findByTestId('vs-quiz');
     expect(text('vs-prefill')).toBe(`Your highest held note was ${isolate('G4')}, lowest ${isolate('C3')}`);
+    expect(screen.getByText('How did that feel?')).toBeTruthy();
     expect(screen.getByText('Where did it sit for your voice?')).toBeTruthy();
-    expect(screen.getByText('Only if I\'m in the mood')).toBeTruthy();
+    // The optional questions start closed, under "Add more detail".
+    expect(screen.queryByTestId('vs-quiz-detail')).toBeNull();
+    expect(screen.queryByText('Only if I\'m in the mood')).toBeNull();
+    expect(screen.getByTestId('vs-quiz-more').props.accessibilityState).toEqual({ expanded: false });
+    // Next is off, and the reason sits beside it.
     expect(screen.getByTestId('vs-quiz-next')).toBeDisabled();
+    expect(text('vs-quiz-need')).toBe('Answer both questions to carry on.');
     await press('vs-q-feel-loved');
     expect(vs.setAnswer).toHaveBeenCalledWith({ feel: 'loved' });
+    await press('vs-quiz-more');
+    expect(screen.getByTestId('vs-quiz-more').props.accessibilityState).toEqual({ expanded: true });
+    expect(screen.getByText('Only if I\'m in the mood')).toBeTruthy();
     await press('vs-q-work-warmer');
     expect(vs.setAnswer).toHaveBeenCalledWith(expect.objectContaining({ wouldWorkIf: ['warmer'] }));
 
@@ -543,8 +602,19 @@ describe('voiceSessionScreens: steps', () => {
     open();
     await screen.findByTestId('vs-quiz');
     expect(screen.getByTestId('vs-quiz-next')).toBeEnabled();
+    expect(screen.queryByTestId('vs-quiz-need')).toBeNull();
     await press('vs-quiz-next');
     expect(mockVs.current.submitQuiz).toHaveBeenCalled();
+  });
+
+  it('quiz: optional answers already given for this song open "Add more detail"; a tap closes it', async () => {
+    mockVs.current = fakeVs({ step: 'quiz', song: SONG, attemptN: 1, quiz: { ...EMPTY_SESSION_QUIZ, difficulty: 'easy' } });
+    open();
+    await screen.findByTestId('vs-quiz');
+    expect(screen.getByTestId('vs-quiz-detail')).toBeTruthy();
+    expect(screen.getByTestId('vs-q-difficulty-easy')).toBeTruthy();
+    await press('vs-quiz-more');
+    expect(screen.queryByTestId('vs-quiz-detail')).toBeNull();
   });
 
   it('quiz: the falsetto catch-up shows only with missed high notes, answers go to the session as quiz labels, Next is not blocked', async () => {
@@ -612,10 +682,73 @@ describe('voiceSessionScreens: steps', () => {
     expect(text('vs-result-hint')).toBe("Sing 2 more higher songs when you're warmed up");
     expect(screen.getByTestId('vs-result-song-0')).toBeTruthy();
     expect(screen.getByTestId('vs-result-loved-0')).toBeTruthy();
-    // done_reason set: the session is over, no "Keep going".
+    // done_reason set: the session is over, no "Keep going"; Done is the one primary.
     expect(screen.queryByTestId('vs-result-more')).toBeNull();
+    expect(primaryIds()).toEqual(['vs-result-done']);
+    // An older decide sends no evidence count: no "Based on" line.
+    expect(screen.queryByTestId('vs-result-based-on')).toBeNull();
     await press('vs-result-done');
     expect(vs.reset).toHaveBeenCalled();
+  });
+
+  it('result: low confidence and not over, "Keep going" is the primary and Done the secondary', async () => {
+    const vs = fakeVs({ step: 'result', result: { ...RESULT, confidence_label: 'low', done_reason: null, partial: true, evidence_attempts: 2 } });
+    mockVs.current = vs;
+    open();
+    await screen.findByTestId('vs-result');
+    expect(primaryIds()).toEqual(['vs-result-more']);
+    expect(screen.getAllByTestId('vs-result-more')).toHaveLength(1);
+    expect(text('vs-result-based-on')).toBe('Based on 2 songs. More songs can change this.');
+    expect(text('vs-result-partial')).toBe("We're not sure yet, so take this as a first guess.");
+    await press('vs-result-more');
+    expect(vs.openSetup).toHaveBeenCalled();
+    await press('vs-result-done');
+    expect(vs.reset).toHaveBeenCalled();
+  });
+
+  it('result: one song reads "Based on 1 song"; a confident early finish keeps Done primary', async () => {
+    mockVs.current = fakeVs({ step: 'result', result: { ...RESULT, confidence_label: 'high', done_reason: null, evidence_attempts: 1 } });
+    open();
+    await screen.findByTestId('vs-result');
+    expect(text('vs-result-based-on')).toBe('Based on 1 song. More songs can change this.');
+    expect(primaryIds()).toEqual(['vs-result-done']);
+    expect(screen.getByTestId('vs-result-more')).toBeTruthy();
+    expect(screen.queryByTestId('vs-result-partial')).toBeNull();
+  });
+
+  it('result: still unsure after the last song says it is a first guess (not "a short session")', async () => {
+    mockVs.current = fakeVs({
+      step: 'result',
+      result: { ...RESULT, confidence_label: 'low', done_reason: 'max_attempts', partial: false, evidence_attempts: 12 },
+    });
+    open();
+    await screen.findByTestId('vs-result');
+    expect(text('vs-result-partial')).toBe("We're not sure yet, so take this as a first guess.");
+    expect(text('vs-result-based-on')).toBe('Based on 12 songs. More songs can change this.');
+    expect(primaryIds()).toEqual(['vs-result-done']);
+  });
+
+  it('result: no evidence (type unknown on 0 songs) replaces the type and range with one sentence', async () => {
+    mockVs.current = fakeVs({
+      step: 'result',
+      result: { ...RESULT, voice_type: 'unknown', confidence_label: 'low', done_reason: null, profile_saved: false, evidence_attempts: 0, suited: [], loved: [] },
+    });
+    open();
+    await screen.findByTestId('vs-result');
+    expect(text('vs-result-no-evidence')).toBe("We can't tell your voice type yet. Sing a few songs you know well.");
+    for (const id of ['vs-result-type', 'vs-result-range', 'vs-result-keys', 'vs-result-comfort-source', 'vs-result-confidence', 'vs-result-based-on', 'vs-result-adopt']) {
+      expect(screen.queryByTestId(id)).toBeNull();
+    }
+    expect(screen.queryByText(/unknown/i)).toBeNull();
+    expect(primaryIds()).toEqual(['vs-result-more']);
+  });
+
+  it('result: type unknown from an older decide (no evidence count) keeps the generic line', async () => {
+    mockVs.current = fakeVs({ step: 'result', result: { ...RESULT, voice_type: 'unknown' } });
+    open();
+    await screen.findByTestId('vs-result');
+    expect(text('vs-result-type')).toBe('Your voice type');
+    expect(screen.queryByTestId('vs-result-no-evidence')).toBeNull();
   });
 
   it('result: falsetto line, measured comfort copy; saved, so no adopt', async () => {
@@ -796,26 +929,32 @@ describe('voiceSessionScreens: entry points', () => {
     </QueryClientProvider>
   );
 
-  it('Discover improve card: the session entry only when session_enabled', async () => {
+  it('Discover next-step card: the session entry only when session_enabled, after the voice test step', async () => {
     await signIn();
+    const userKey = userKeyFor(session().email);
     mockApi.getVoiceFlags.mockResolvedValue(flags(false));
     const first = render(
       <Providers>
-        <ImproveCard onAddArtists={jest.fn()} />
+        <NextStepCard />
       </Providers>,
     );
     await waitFor(() => expect(mockApi.getVoiceFlags).toHaveBeenCalled());
+    // No voice on the phone: the voice test comes first. Dismissed, nothing is left while the session is off.
+    fireEvent.press(await screen.findByTestId('discover-improve-voice'));
+    fireEvent.press(screen.getByTestId('discover-next-step-dismiss'));
+    expect(screen.queryByTestId('discover-next-step')).toBeNull();
     expect(screen.queryByTestId('vs-entry-discover')).toBeNull();
     first.unmount();
 
     mockApi.getVoiceFlags.mockResolvedValue(flags(true));
     render(
       <Providers>
-        <ImproveCard onAddArtists={jest.fn()} />
+        <NextStepCard />
       </Providers>,
     );
-    expect(await screen.findByText('Find your voice (30 min)')).toBeTruthy();
+    expect(await screen.findByText('Find your voice')).toBeTruthy();
     expect(screen.getByTestId('vs-entry-discover')).toBeTruthy();
+    expect(useNextStepStore.getState().dismissed[userKey]).toEqual(['voice']);
   });
 });
 

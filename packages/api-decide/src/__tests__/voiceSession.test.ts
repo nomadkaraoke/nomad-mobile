@@ -152,8 +152,25 @@ describe('session facades', () => {
   it('getVoiceResult', async () => {
     const res = { voice_type: 'tenor', between: null, confidence_label: 'low', top_p: 0.5, low: 45, high: 69, comfort_low: 50, comfort_high: 65, attempts: 3, partial: false, improve_hint: null, done_reason: 'confident', profile_saved: true, suited: [], loved: [] };
     fetchMock.mockResolvedValue(json(res));
-    await expect(getVoiceResult('s1')).resolves.toEqual(res);
+    // An older decide sends no evidence count: read as "not known".
+    await expect(getVoiceResult('s1')).resolves.toEqual({ ...res, evidence_attempts: null });
     expect(path()).toBe('/api/voice/sessions/s1/result');
+  });
+
+  it.each([
+    [2, 2],
+    [0, 0],
+    [-1, null],
+    [1.5, null],
+    ['3', null],
+    [null, null],
+  ])('getVoiceResult reads evidence_attempts %j as %j', async (sent, read) => {
+    const res = { voice_type: 'unknown', between: null, confidence_label: 'low', top_p: 0, low: 48, high: 60, comfort_low: 50, comfort_high: 58, attempts: 1, partial: true, improve_hint: 'more_songs', done_reason: null, profile_saved: false, suited: [], loved: [], evidence_attempts: sent };
+    fetchMock.mockResolvedValue(json(res));
+    const out = await getVoiceResult('s1');
+    expect(out.evidence_attempts).toBe(read);
+    // decide's `unknown` type passes through as it is (the screens decide what to say).
+    expect(out.voice_type).toBe('unknown');
   });
 });
 
@@ -312,9 +329,34 @@ describe('personal pool', () => {
 
   it('getPersonalPool reads the pool', async () => {
     fetchMock.mockResolvedValue(json(POOL));
-    await expect(getPersonalPool()).resolves.toEqual(POOL);
+    // An older decide has no budget fields: not paused.
+    await expect(getPersonalPool()).resolves.toEqual({ ...POOL, budget_paused: false, budget_resets_at: null });
     expect(last().method).toBe('GET');
     expect(path()).toBe('/api/voice/personal-pool');
+  });
+
+  it('getPersonalPool reads the monthly budget pause and when it opens again', async () => {
+    fetchMock.mockResolvedValue(json({ ...POOL, budget_paused: true, budget_resets_at: '2027-01-01T00:00:00+00:00' }));
+    await expect(getPersonalPool()).resolves.toMatchObject({ budget_paused: true, budget_resets_at: '2027-01-01T00:00:00+00:00' });
+  });
+
+  it.each([
+    [{ budget_paused: 'yes', budget_resets_at: 'soon' }, false, null],
+    [{ budget_paused: 1 }, false, null],
+    [{ budget_paused: true, budget_resets_at: 42 }, true, null],
+    [{ budget_paused: true, budget_resets_at: 'not a date' }, true, null],
+  ])('getPersonalPool ignores malformed budget fields %j', async (extra, paused, resets) => {
+    fetchMock.mockResolvedValue(json({ ...POOL, ...extra }));
+    await expect(getPersonalPool()).resolves.toMatchObject({ budget_paused: paused, budget_resets_at: resets });
+  });
+
+  it('a 503 budget_paused refusal carries budget_resets_at when decide sends it', () => {
+    const resets = '2027-01-01T00:00:00+00:00';
+    expect(personalPoolRefusal(new ApiError(503, { reason: 'budget_paused', budget_resets_at: resets }))).toEqual({
+      reason: 'budget_paused',
+      nextAllowedAt: null,
+      budgetResetsAt: resets,
+    });
   });
 
   it('requestPersonalPool POSTs with no body', async () => {
@@ -330,7 +372,7 @@ describe('personal pool', () => {
     fetchMock.mockResolvedValue(json({ detail: { reason: 'cap', next_allowed_at: next } }, 429));
     const err = await requestPersonalPool().catch((e) => e);
     expect(err).toBeInstanceOf(ApiError);
-    expect(personalPoolRefusal(err)).toEqual({ reason: 'cap', nextAllowedAt: next });
+    expect(personalPoolRefusal(err)).toEqual({ reason: 'cap', nextAllowedAt: next, budgetResetsAt: null });
   });
 
   it.each([
@@ -341,7 +383,7 @@ describe('personal pool', () => {
     [503, 'warming_up', 'warming_up'],
     [403, 'voice_session_disabled', 'voice_session_disabled'],
   ] as const)('%i %j', (status, detail, reason) => {
-    expect(personalPoolRefusal(new ApiError(status, detail))).toEqual({ reason, nextAllowedAt: null });
+    expect(personalPoolRefusal(new ApiError(status, detail))).toEqual({ reason, nextAllowedAt: null, budgetResetsAt: null });
   });
 
   it.each([

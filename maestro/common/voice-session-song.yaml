@@ -1,5 +1,5 @@
 # One sung song: "I know this" → the fake player (40 s, see e2e-local.sh; the session starts it once the recorder runs) → the quiz →
-# Q1 loved, Q2 comfortable unless the recording pre-filled it, Q3 easy → Next → the next pick or the result.
+# Q1 loved, Q2 comfortable unless the recording pre-filled it, "Add more detail" → Q3 easy → Next → the next pick or the result.
 # Env: EXPECT_PREFILL ("true": the recording's highest/lowest line shows), SHOT (optional: quiz screenshot path),
 # FALSETTO ("yes": wait for the live "High note: falsetto?" chip on the fake mic's held A4, about 8 s in, and answer
 # Yes within its 5 s; needs a chest reference, e.g. a seeded profile; FALSETTO_SHOT optional screenshot of it),
@@ -69,6 +69,20 @@ appId: com.nomadkaraoke.mobile
     commands:
       - tapOn:
           id: "vs-q-position-comfortable"
+# The optional questions sit under "Add more detail" (closed for each new song).
+- scrollUntilVisible:
+    element:
+      id: "vs-quiz-more"
+    direction: DOWN
+    timeout: 10000
+    centerElement: true
+- runFlow:
+    when:
+      notVisible:
+        id: "vs-quiz-detail"
+    commands:
+      - tapOn:
+          id: "vs-quiz-more"
 - scrollUntilVisible:
     element:
       id: "vs-q-difficulty-easy"

@@ -76,9 +76,23 @@ export const skipVoiceSong = async (id: string, body: SkipIn): Promise<void> => 
 export const postVoiceAttempt = async (id: string, body: AttemptIn): Promise<AttemptOut> =>
   (await addAttemptApiVoiceSessionsSessionIdAttemptsPost({ path: { session_id: id }, body })).data;
 
+/**
+ * decide v0.39 fields the committed OpenAPI snapshot doesn't have yet. `evidence_attempts`: how many songs the result
+ * rests on (null from an older decide). `voice_type` may also be `unknown` (no evidence); it is already a string.
+ */
+export type VoiceResult = ResultOut & { evidence_attempts?: number | null };
+
+const wholeNumber = (v: unknown): number | null => (typeof v === 'number' && Number.isInteger(v) && v >= 0 ? v : null);
+const isoDate = (v: unknown): string | null => (typeof v === 'string' && !Number.isNaN(Date.parse(v)) ? v : null);
+
+/** Reads the v0.39 result fields defensively: anything but a whole number of songs is "not known". */
+export function parseVoiceResult(raw: ResultOut): VoiceResult {
+  return { ...raw, evidence_attempts: wholeNumber((raw as { evidence_attempts?: unknown }).evidence_attempts) };
+}
+
 /** The result; on an active session this also ends it and saves the `session` profile when confident enough. */
-export const getVoiceResult = async (id: string): Promise<ResultOut> =>
-  (await sessionResultApiVoiceSessionsSessionIdResultGet({ path: { session_id: id } })).data;
+export const getVoiceResult = async (id: string): Promise<VoiceResult> =>
+  parseVoiceResult((await sessionResultApiVoiceSessionsSessionIdResultGet({ path: { session_id: id } })).data);
 
 /**
  * Makes this session's result the user's voice profile, even at low confidence (session flag on). 409 `no_evidence`
@@ -174,8 +188,21 @@ export const voiceRecordingCount = async (): Promise<number> =>
 
 // --- Personal pool ("Analyse my music", Part F) ---
 
+/**
+ * The pool plus decide v0.39's monthly budget state (not in the committed OpenAPI snapshot): `budget_paused` when this
+ * month's preparation budget is used up, `budget_resets_at` when it opens again (null: not known).
+ */
+export type PersonalPool = PersonalPoolOut & { budget_paused: boolean; budget_resets_at: string | null };
+
+/** Reads the budget fields defensively: an older decide sends neither (not paused). */
+export function parsePersonalPool(raw: PersonalPoolOut): PersonalPool {
+  const r = raw as { budget_paused?: unknown; budget_resets_at?: unknown };
+  return { ...raw, budget_paused: r.budget_paused === true, budget_resets_at: isoDate(r.budget_resets_at) };
+}
+
 /** Eligibility, the 30-day cap (`used` of `cap`, `next_allowed_at` once used up) and the batches, newest first. */
-export const getPersonalPool = async (): Promise<PersonalPoolOut> => (await personalPoolApiVoicePersonalPoolGet()).data;
+export const getPersonalPool = async (): Promise<PersonalPool> =>
+  parsePersonalPool((await personalPoolApiVoicePersonalPoolGet()).data);
 
 /** Queues up to `cap` of the user's most-played songs for analysis (no body). 201. Refusals: `personalPoolRefusal`. */
 export const requestPersonalPool = async (): Promise<PersonalBatchCreated> =>
@@ -191,7 +218,12 @@ export const PERSONAL_POOL_REFUSALS = [
   'voice_session_disabled',
 ] as const;
 export type PersonalPoolRefusalReason = (typeof PERSONAL_POOL_REFUSALS)[number];
-export type PersonalPoolRefusal = { reason: PersonalPoolRefusalReason; nextAllowedAt: string | null };
+export type PersonalPoolRefusal = {
+  reason: PersonalPoolRefusalReason;
+  nextAllowedAt: string | null;
+  /** `budget_paused` only, when decide says when the monthly budget opens again. */
+  budgetResetsAt: string | null;
+};
 
 const REFUSALS: ReadonlySet<string> = new Set(PERSONAL_POOL_REFUSALS);
 
@@ -203,11 +235,15 @@ const REFUSALS: ReadonlySet<string> = new Set(PERSONAL_POOL_REFUSALS);
 export function personalPoolRefusal(e: unknown): PersonalPoolRefusal | null {
   if (!(e instanceof ApiError)) return null;
   const d = e.detail;
-  if (typeof d === 'string') return REFUSALS.has(d) ? { reason: d as PersonalPoolRefusalReason, nextAllowedAt: null } : null;
+  if (typeof d === 'string') return REFUSALS.has(d) ? { reason: d as PersonalPoolRefusalReason, nextAllowedAt: null, budgetResetsAt: null } : null;
   if (!d || typeof d !== 'object' || !('reason' in d)) return null;
-  const { reason, next_allowed_at: next } = d as { reason: unknown; next_allowed_at?: unknown };
+  const { reason, next_allowed_at: next, budget_resets_at: resets } = d as { reason: unknown; next_allowed_at?: unknown; budget_resets_at?: unknown };
   if (typeof reason !== 'string' || !REFUSALS.has(reason)) return null;
-  return { reason: reason as PersonalPoolRefusalReason, nextAllowedAt: typeof next === 'string' ? next : null };
+  return {
+    reason: reason as PersonalPoolRefusalReason,
+    nextAllowedAt: typeof next === 'string' ? next : null,
+    budgetResetsAt: isoDate(resets),
+  };
 }
 
 // --- Admin ---

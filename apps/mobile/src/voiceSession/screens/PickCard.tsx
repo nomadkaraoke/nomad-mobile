@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
 import { StepLayout } from '../../voice/StepLayout';
+import { TextButton } from './TextButton';
 import type { SkipReason } from '../useVoiceSession';
 
 export type PickCardProps = {
@@ -19,7 +20,7 @@ export type PickCardProps = {
   context?: ReactNode;
 };
 
-/** The offered song (spec §4.3 step 1): why it was picked, then sing it, skip it, or finish (after the first song). */
+/** The offered song (spec §4.3 step 1): why it was picked, one primary (sing it), two quiet ways to skip it, and Finish at the top once a song is in. */
 export function PickCard({ song, attemptN, busy, onKnow, onSkip, onFinish, context }: PickCardProps) {
   const t = useTranslations('voiceSession');
   const canFinish = attemptN > 1;
@@ -29,23 +30,19 @@ export function PickCard({ song, attemptN, busy, onKnow, onSkip, onFinish, conte
       footer={
         <>
           <Button testID="vs-pick-know" label={t('pick.know')} disabled={busy} onPress={onKnow} />
-          <View className="flex-row gap-3">
-            <View className="flex-1">
-              <Button testID="vs-pick-dont-know" variant="secondary" label={t('pick.dontKnow')} disabled={busy} onPress={() => onSkip('dont_know')} />
-            </View>
-            <View className="flex-1">
-              <Button testID="vs-pick-else" variant="secondary" label={t('pick.else')} disabled={busy} onPress={() => onSkip('something_else')} />
-            </View>
+          <View className="flex-row flex-wrap justify-center gap-x-4">
+            <TextButton testID="vs-pick-dont-know" label={t('pick.dontKnow')} disabled={busy} onPress={() => onSkip('dont_know')} />
+            <TextButton testID="vs-pick-else" label={t('pick.else')} disabled={busy} onPress={() => onSkip('something_else')} />
           </View>
-          {canFinish ? <Button testID="vs-finish" variant="secondary" label={t('pick.finish')} disabled={busy} onPress={onFinish} /> : null}
         </>
       }
     >
+      {/* The screen's top row: where the session is, and the way out of it once a song is in. */}
       <View className="flex-row items-center justify-between gap-2">
-        <Text testID="vs-progress" variant="muted">
+        <Text testID="vs-progress" variant="muted" className="flex-1">
           {t('progress', { n: attemptN })}
         </Text>
-        {context}
+        {canFinish ? <TextButton testID="vs-finish" label={t('pick.finish')} disabled={busy} onPress={onFinish} /> : null}
       </View>
       <View className="gap-2 rounded-2xl border border-border bg-card p-4">
         <Text testID="vs-pick-reason" className="font-semibold text-gold">
@@ -59,6 +56,7 @@ export function PickCard({ song, attemptN, busy, onKnow, onSkip, onFinish, conte
         </Text>
         <Text variant="muted">{t('pick.version', { brand: isolate(song.version.brand_name) })}</Text>
       </View>
+      {context ? <View className="items-start">{context}</View> : null}
     </StepLayout>
   );
 }

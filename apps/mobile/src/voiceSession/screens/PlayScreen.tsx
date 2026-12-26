@@ -2,8 +2,8 @@ import type { NextSongOut, SessionPatch, SessionSetup } from '@nomad/api-decide'
 import type { FalsettoCandidate, NoteLabel } from '@nomad/core';
 import { isolate, useTranslations } from '@nomad/i18n';
 import { Button, Chip, colors, PianoStrip, Text } from '@nomad/ui';
-import { useState, type RefObject } from 'react';
-import { View } from 'react-native';
+import { useCallback, useEffect, useState, type RefObject } from 'react';
+import { Alert, BackHandler, View } from 'react-native';
 
 import { StepLayout } from '../../voice/StepLayout';
 import { ContextChip } from '../ContextChip';
@@ -50,10 +50,25 @@ export function PlayScreen({
 }: PlayScreenProps) {
   const t = useTranslations('voiceSession');
   const [ribbon, setRibbon] = useState(false);
+  // Stopping can't be taken back (the song's take ends here), so it asks once and says what is kept.
+  const confirmStop = useCallback(() => {
+    Alert.alert(t('play.stopTitle'), t('play.stopBody'), [
+      { text: t('play.stopCancel'), style: 'cancel' },
+      { text: t('play.stopConfirm'), onPress: onStopEarly },
+    ]);
+  }, [t, onStopEarly]);
+  // Android's back button mid-song asks the same question instead of closing the session under the singer.
+  useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      confirmStop();
+      return true;
+    });
+    return () => sub?.remove();
+  }, [confirmStop]);
   return (
     <StepLayout
       testID="vs-play"
-      footer={<Button testID="vs-stop-early" variant="secondary" label={t('play.stopEarly')} onPress={onStopEarly} />}
+      footer={<Button testID="vs-stop-early" variant="secondary" label={t('play.stopEarly')} onPress={confirmStop} />}
     >
       <View className="flex-row items-center justify-between gap-2">
         <View className="flex-1">

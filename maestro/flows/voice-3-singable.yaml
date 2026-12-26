@@ -26,8 +26,10 @@ onFlowComplete:
     env:
       EMAIL: ${output.email}
       PROFILE: '{"genres":["rock","pop"],"decades":["2000s","2010s"],"energy":"high","artists":[{"name":"Muse","affinity":"love"},{"name":"Adele","affinity":"love"}]}'
-- tapOn:
-    id: "library-filter-any"
+- runFlow:
+    file: ../common/library-filter-set.yaml
+    env:
+      VALUE: any
 # The phone adopts decide's profile: the Singable chip (not its voice-test CTA) and the badges.
 - extendedWaitUntil:
     visible:

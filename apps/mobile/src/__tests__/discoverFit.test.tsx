@@ -7,6 +7,7 @@ import { renderRouter } from 'expo-router/testing-library';
 import { View } from 'react-native';
 
 import { useAuth } from '../auth/store';
+import { useNextStepStore } from '../discover/nextStep';
 import { useRecFilters } from '../discover/filtersStore';
 import { useLibraryFilter } from '../find/library';
 import { resetSearchCacheForTests } from '../find/useSearch';
@@ -25,6 +26,11 @@ jest.mock('@nomad/api-decide', () => ({
   getSong: jest.fn(),
   configureClient: jest.fn(),
   getRecommendationsV2: jest.fn(),
+  // Music is connected, so the next-step card moves on to the voice test.
+  getServicesSummary: jest.fn(async () => ({
+    sources: [{ source: 'lastfm', connected: true, username: 'u', artists: 1, songs: 1, last_import_at: null, status: 'ok', auth: 'username', pending_listenbrainz_import: null }],
+    capabilities: { screenshot_import: false, listenbrainz_oauth: false },
+  })),
   // decide holds what this phone synced (a synced profile with none on decide is cleared as removed elsewhere).
   getVoiceProfiles: jest.fn(async () => {
     const voice = jest.requireActual<typeof import('../voice/voiceStore')>('../voice/voiceStore');
@@ -220,9 +226,8 @@ describe('the "Fits my voice" sort', () => {
     withVoice();
     await open();
     fireEvent.press(screen.getByTestId('filter-chip-sort'));
-    fireEvent.press(await screen.findByTestId('filter-opt-sort-fit'));
     const calls = getRecs.mock.calls.length;
-    fireEvent.press(screen.getByTestId('filter-apply-sort'));
+    fireEvent.press(await screen.findByTestId('filter-opt-sort-fit'));
     await waitFor(() => expect(getRecs.mock.calls.length).toBeGreaterThan(calls));
     expect(lastQuery()).toEqual({ sort: 'fit' });
   });
@@ -237,17 +242,27 @@ describe('the "Fits my voice" sort', () => {
   });
 });
 
-describe('the Improve card', () => {
+describe('the next-step card', () => {
   it('offers the voice test without a profile', async () => {
     const app = await open();
     fireEvent.press(await screen.findByTestId('discover-improve-voice'));
     await waitFor(() => expect(app.getPathname()).toBe('/discover/voice'));
   });
 
+  it('sits above the picks, and dismissing it keeps it gone for this account', async () => {
+    await open();
+    expect(await screen.findByTestId('discover-improve-voice')).toBeTruthy();
+    fireEvent.press(screen.getByTestId('discover-next-step-dismiss'));
+    await waitFor(() => expect(screen.queryByTestId('discover-next-step')).toBeNull());
+    expect(Object.values(useNextStepStore.getState().dismissed)).toEqual([['voice']]);
+    // Only Make any song is left under the picks.
+    expect(screen.getByTestId('discover-make-any')).toBeTruthy();
+  });
+
   it('hides it once there is a profile', async () => {
     withVoice();
     await open();
-    expect(await screen.findByTestId('discover-improve-artists')).toBeTruthy();
+    expect(await screen.findByTestId('rec-row-crowd_pleasers-0')).toBeTruthy();
     expect(screen.queryByTestId('discover-improve-voice')).toBeNull();
   });
 });

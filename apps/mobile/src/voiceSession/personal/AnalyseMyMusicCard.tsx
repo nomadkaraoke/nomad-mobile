@@ -19,6 +19,9 @@ export function AnalyseMyMusicCard({ onFindVoice }: { onFindVoice?: () => void }
   // The refusal's own date wins (it is the newest word); else the pool's.
   const capUntil = problem?.kind === 'cap' ? (problem.nextAllowedAt ?? view.capUntil) : view.capUntil;
   const capped = !!capUntil && view.preparing === null;
+  // The monthly budget is used up: from the pool's own status, or from the refusal of a request just made.
+  const paused = view.paused || problem?.kind === 'paused';
+  const pausedUntil = (problem?.kind === 'paused' ? problem.resetsAt : null) ?? view.pausedUntil;
   const findVoice = onFindVoice ?? (() => router.push('/discover/voice-session' as Href));
 
   return (
@@ -37,12 +40,12 @@ export function AnalyseMyMusicCard({ onFindVoice }: { onFindVoice?: () => void }
           {t('cap', { date: date(capUntil) })}
         </Text>
       ) : null}
-      {view.canRequest && !capped ? (
+      {view.canRequest && !capped && !paused ? (
         <Button testID="vs-personal-request" label={t('request')} onPress={() => void request()} loading={busy} />
       ) : null}
-      {problem?.kind === 'paused' ? (
+      {paused ? (
         <Text testID="vs-personal-paused" variant="muted">
-          {t('paused')}
+          {pausedUntil ? t('paused', { date: date(pausedUntil) }) : t('pausedNoDate')}
         </Text>
       ) : null}
       {problem?.kind === 'nothingToAdd' ? (

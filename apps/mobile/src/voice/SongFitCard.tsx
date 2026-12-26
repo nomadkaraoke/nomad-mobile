@@ -31,15 +31,17 @@ export function SongFitCard({ songKey }: { songKey: string }) {
         onPress={() => router.push('/discover/voice' as Href)}
         className="min-h-11 justify-center"
       >
-        <Text className="text-primary">{t('songCta')}</Text>
+        <Text variant="label" className="text-primary">
+          {t('songCta')}
+        </Text>
       </Tappable>
     );
   }
   if (!fitCopy(fit)) return null;
   return (
-    <View testID="fit-card" className="items-start gap-1">
-      <FitBadge fit={fit} testID="fit-badge-song" />
-      <Text testID="fit-tier" variant="muted" className="text-xs">
+    <View testID="fit-card" className="flex-row flex-wrap items-center gap-x-2 gap-y-1">
+      <FitBadge fit={fit} testID="fit-badge-song" size="line" />
+      <Text testID="fit-tier" variant="muted">
         {t(TIER_KEY[range.tier])}
       </Text>
     </View>

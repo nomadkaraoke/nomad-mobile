@@ -1,4 +1,4 @@
-# Back to Discover's default picks filters (library Any, no decade, Singable off): both persist on the phone, and on iOS the app's
+# Back to Discover's default picks filters (library Any, no filters, best sort, Singable off): both persist on the phone, and on iOS the app's
 # data survives launch.yaml, so a flow that changes them puts them back (as onFlowComplete, so a failure can't leak
 # them into the next flow; search and make flows depend on the library being Any).
 appId: com.nomadkaraoke.mobile
@@ -17,29 +17,27 @@ appId: com.nomadkaraoke.mobile
     commands:
       - tapOn:
           id: "filter-sheet-.*-close"
+# The leading clear chip resets the picks' filters, the sort and the venue library. The row may have been scrolled
+# sideways (More is at its end), so it goes back to its start first.
 - runFlow:
     when:
       visible:
-        id: "library-filter-any"
+        id: "filter-bar"
     commands:
-      - tapOn:
-          id: "library-filter-any"
+      - swipe:
+          from:
+            id: "filter-bar"
+          direction: RIGHT
+      - swipe:
+          from:
+            id: "filter-bar"
+          direction: RIGHT
+      - waitForAnimationToEnd:
+          timeout: 3000
 - runFlow:
     when:
       visible:
-        id: "filter-chip-decade"
+        id: "filter-clear-all"
     commands:
       - tapOn:
-          id: "filter-chip-decade"
-      - tapOn:
-          id: "filter-clear-decade"
-      - tapOn:
-          id: "filter-apply-decade"
-- runFlow:
-    when:
-      visible:
-        id: "filter-chip-singable"
-        selected: true
-    commands:
-      - tapOn:
-          id: "filter-chip-singable"
+          id: "filter-clear-all"

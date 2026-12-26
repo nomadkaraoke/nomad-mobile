@@ -64,7 +64,7 @@ tags:
       id: "song-offline-note"
     timeout: 20000
 - takeScreenshot: ${SHOTS}/search-offline-song-page
-# Below the versions (and, with a voice profile on the phone, the fit badge and tier line): scroll to it.
+# In the sticky footer since Phase 7 (the scroll is a no-op when it is already on screen).
 - scrollUntilVisible:
     element:
       id: "song-make-offline"

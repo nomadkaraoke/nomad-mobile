@@ -1,7 +1,9 @@
+import { Ionicons } from '@expo/vector-icons';
 import type { ReactNode } from 'react';
 import { ScrollView, Text } from 'react-native';
 
 import { Tappable } from './Tappable';
+import { colors } from './tokens';
 
 export type ChipProps = {
   label: string;
@@ -15,10 +17,12 @@ export type ChipProps = {
   leading?: string;
   /** 'radio' for a single-choice group (also reports checked); default 'button'. */
   role?: 'button' | 'radio';
+  /** A down caret after the label: the chip opens a list of choices, and its label is the current one. */
+  caret?: boolean;
 };
 
 /** A selectable pill (filters, segmented choices). Selected = the primary pink, as gen web's active filter. */
-export function Chip({ label, selected, onPress, testID, accessibilityHint, accessibilityLabel, leading, role = 'button' }: ChipProps) {
+export function Chip({ label, selected, onPress, testID, accessibilityHint, accessibilityLabel, leading, role = 'button', caret }: ChipProps) {
   return (
     <Tappable
       testID={testID}
@@ -41,7 +45,22 @@ export function Chip({ label, selected, onPress, testID, accessibilityHint, acce
           {leading}
         </Text>
       ) : null}
-      <Text className={`text-sm ${selected ? 'font-bold text-primary-fg' : 'font-semibold text-text'}`}>{label}</Text>
+      <Text
+        numberOfLines={caret ? 1 : undefined}
+        className={`text-sm ${caret ? 'max-w-44 shrink' : ''} ${selected ? 'font-bold text-primary-fg' : 'font-semibold text-text'}`}
+      >
+        {label}
+      </Text>
+      {caret ? (
+        <Ionicons
+          testID={`chip-caret-${testID}`}
+          name="chevron-down"
+          size={14}
+          color={selected ? colors.primaryFg : colors.muted}
+          accessibilityElementsHidden
+          importantForAccessibility="no"
+        />
+      ) : null}
     </Tappable>
   );
 }

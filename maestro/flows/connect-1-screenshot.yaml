@@ -1,4 +1,4 @@
-# Connect 1 (Phase 3b spec §5.2): Discover → Improve → Connect → Screenshot import → pick a photo (pushed by
+# Connect 1 (Phase 3b spec §5.2): Discover → next-step card → Connect → Screenshot import → pick a photo (pushed by
 # maestro/scripts/push-fixtures.sh) → decide's fake extractor reads Muse (artist), Adele "Hello" (song) and
 # "The Invented Band" (not in the catalog) → confirm all → what it added → decide has the screenshot source's song.
 appId: com.nomadkaraoke.mobile

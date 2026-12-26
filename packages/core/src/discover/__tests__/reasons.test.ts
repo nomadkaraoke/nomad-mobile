@@ -37,3 +37,17 @@ describe('sectionTitle', () => {
     expect(sectionTitle({ title_key: 'recs.section.allReason.title' }).key).toBe('discover.section.crowd_pleasers');
   });
 });
+
+describe('sectionSaysReason', () => {
+  const { sectionSaysReason } = jest.requireActual('../reasons') as typeof import('../reasons');
+  it('is true when the header already gives the row reason', () => {
+    expect(sectionSaysReason('artists_you_love', 'known_artist')).toBe(true);
+    expect(sectionSaysReason('because_muse', 'similar_artist')).toBe(true);
+    expect(sectionSaysReason('go_tos', 'sung_before')).toBe(true);
+  });
+  it('is false in the mixed section, for another reason, and for a section it does not know', () => {
+    expect(sectionSaysReason('all', 'known_artist')).toBe(false);
+    expect(sectionSaysReason('songs_you_know', 'crowd_pleaser')).toBe(false);
+    expect(sectionSaysReason('new_section', 'known_song')).toBe(false);
+  });
+});

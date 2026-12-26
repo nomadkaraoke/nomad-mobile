@@ -8,6 +8,7 @@ import { AppState, Linking, type AppStateStatus } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { useAuth } from '../auth/store';
+import { useRecFilters } from '../discover/filtersStore';
 import { appStorage } from '../storage';
 import { gen, session } from '../test-utils/genAuthMock';
 import { appRoutes } from '../test-utils/routes';
@@ -460,11 +461,68 @@ const Shell = ({ locale, children }: { locale: 'ar' | 'en'; children: ReactNode 
   </SafeAreaProvider>
 );
 
+describe('voice test: Phase 7 (level meter, way out, progress, payoff)', () => {
+  it('each listening step shows segmented progress, a level meter and "Can\'t sing now"', async () => {
+    open();
+    await screen.findByTestId('voice-start');
+    await press('voice-start');
+
+    const steps = screen.getByTestId('voice-step');
+    expect(steps.props.accessibilityLabel).toBe('Step 1 of 3');
+    expect(steps.props.accessibilityValue).toEqual({ min: 0, max: 3, now: 1 });
+    // The scripted low section ends on a held 0.3-amplitude tone: the meter has moved off zero.
+    const meter = screen.getByTestId('voice-level');
+    expect(meter.props.accessibilityLabel).toBe('Microphone level');
+    expect(meter.props.accessibilityValue.now).toBeGreaterThan(0);
+    expect(screen.getByText("Can't sing now")).toBeTruthy();
+
+    await press('voice-low-done');
+    expect((await screen.findByTestId('voice-step')).props.accessibilityValue.now).toBe(2);
+    expect(screen.getByTestId('voice-cant-sing')).toBeTruthy();
+    await press('voice-high-done');
+    await press('voice-high-falsetto-skip');
+    // Waiting for "I'm ready": the mic is off, so no meter, but the way out is still there.
+    expect(screen.getByTestId('voice-step').props.accessibilityValue.now).toBe(3);
+    expect(screen.queryByTestId('voice-level')).toBeNull();
+    expect(screen.getByTestId('voice-cant-sing')).toBeTruthy();
+  });
+
+  it('"Can\'t sing now" mid-step stops the mic and opens the self-report', async () => {
+    open();
+    await screen.findByTestId('voice-start');
+    await press('voice-start');
+    const stops = mockSource.current!.stops;
+
+    await press('voice-cant-sing');
+
+    expect(await screen.findByTestId('voice-self')).toBeTruthy();
+    expect(mockSource.current!.stops).toBeGreaterThan(stops);
+  });
+
+  it('after Save, "See songs that fit you" turns Singable on and goes to Discover; Done stays', async () => {
+    act(() => useRecFilters.getState().set({ singable: false }));
+    await signIn();
+    const r = open();
+    await screen.findByTestId('voice-start');
+    await runToResult();
+    expect(screen.queryByTestId('voice-see-songs')).toBeNull();
+
+    await press('voice-save');
+    expect(screen.getByText('See songs that fit you')).toBeTruthy();
+    expect(screen.getByTestId('voice-close')).toBeTruthy();
+    await press('voice-see-songs');
+
+    expect(useRecFilters.getState().filters.singable).toBe(true);
+    await waitFor(() => expect(r.getPathname()).toBe('/discover'));
+    act(() => useRecFilters.getState().set({ singable: false }));
+  });
+});
+
 describe('VoiceResult', () => {
   it('RTL (ar): the range and comfort notes are bidi-isolated', () => {
     render(
       <Shell locale="ar">
-        <VoiceResult profile={profileFromSelfReport('baritone', '')} saved={false} signedIn onSave={jest.fn()} onTryAgain={jest.fn()} onClose={jest.fn()} />
+        <VoiceResult profile={profileFromSelfReport('baritone', '')} saved={false} signedIn onSave={jest.fn()} onTryAgain={jest.fn()} onClose={jest.fn()} onSeeSongs={jest.fn()} />
       </Shell>,
     );
     expect(text('voice-result-range')).toBe(isolate('A2–A4'));
@@ -481,6 +539,7 @@ describe('VoiceResult', () => {
           onSave={jest.fn()}
           onTryAgain={jest.fn()}
           onClose={jest.fn()}
+          onSeeSongs={jest.fn()}
         />
       </Shell>,
     );

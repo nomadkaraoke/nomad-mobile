@@ -46,34 +46,52 @@ async function requestTonight(code: string, nightId: string, song: LogSong): Pro
   router.push({ pathname: '/tonight/search' as never, params: { q } });
 }
 
+export type TonightAction = { kind: 'nomad' | 'other'; label: string; onPress: () => void; busy: boolean };
+
 /**
- * The song page's one Tonight action (spec §6.2, ruling E9-R5): "Request tonight" during a Nomad night, "Add to
- * tonight" during an Other night, nothing otherwise.
+ * A song's one Tonight action (spec §6.2, ruling E9-R5), or null outside a night: "Request tonight" during a Nomad
+ * night (the box's search, then the confirm or the results), "Add to tonight" during an Other night.
  */
-export function SongTonightAction({ song, testID = 'song-tonight-action' }: { song: LogSong; testID?: string }) {
+export function useSongTonightAction(song: LogSong | null): TonightAction | null {
   const t = useTranslations('tonight.other');
   const night = useNightStore((s) => s.active);
   const [busy, setBusy] = useState(false);
-  if (!night) return null;
+  if (!night || !song) return null;
   if (night.kind === 'other') {
-    return (
-      <Button
-        testID={testID}
-        variant="secondary"
-        label={t('addToTonight')}
-        onPress={() =>
-          router.push({
-            pathname: ADD_ROUTE as never,
-            params: { artist: song.artist, title: song.title, ...(song.song_key ? { song_key: song.song_key } : {}) },
-          })
-        }
-      />
-    );
+    return {
+      kind: 'other',
+      label: t('addToTonight'),
+      busy: false,
+      onPress: () =>
+        router.push({
+          pathname: ADD_ROUTE as never,
+          params: { artist: song.artist, title: song.title, ...(song.song_key ? { song_key: song.song_key } : {}) },
+        }),
+    };
   }
-  const onPress = () => {
-    if (busy) return;
-    setBusy(true);
-    void requestTonight(night.code, night.nightId, song).finally(() => setBusy(false));
+  return {
+    kind: 'nomad',
+    label: t('requestTonight'),
+    busy,
+    onPress: () => {
+      if (busy) return;
+      setBusy(true);
+      void requestTonight(night.code, night.nightId, song).finally(() => setBusy(false));
+    },
   };
-  return <Button testID={testID} variant="secondary" label={t('requestTonight')} onPress={onPress} loading={busy} />;
+}
+
+/** The Tonight action as a button; nothing outside a night. `primary` where it is the screen's main action. */
+export function SongTonightAction({
+  song,
+  testID = 'song-tonight-action',
+  variant = 'secondary',
+}: {
+  song: LogSong;
+  testID?: string;
+  variant?: 'primary' | 'secondary';
+}) {
+  const action = useSongTonightAction(song);
+  if (!action) return null;
+  return <Button testID={testID} variant={variant} label={action.label} onPress={action.onPress} loading={action.busy} />;
 }

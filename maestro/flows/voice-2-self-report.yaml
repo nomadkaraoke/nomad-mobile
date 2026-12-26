@@ -19,14 +19,11 @@ onFlowComplete:
       EMAIL: ${output.email}
       PROFILE: '{"genres":["rock"],"decades":["2000s"],"energy":"high","artists":[{"name":"Muse","affinity":"love"}]}'
 - runFlow: ../common/voice-clear-local.yaml
-- scrollUntilVisible:
-    element:
-      id: "discover-improve-voice"
-    direction: DOWN
-    timeout: 30000
-# The link can count as visible while it still sits under the tab bar: one more scroll reaches the list's end.
-- scroll
-- waitForAnimationToEnd
+# The next-step card above the picks offers Connect your music first: dismissed, the voice test is next.
+- runFlow:
+    file: ../common/discover-next-step.yaml
+    env:
+      STEP: discover-improve-voice
 - tapOn:
     id: "discover-improve-voice"
 - extendedWaitUntil:

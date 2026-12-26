@@ -94,6 +94,12 @@ beforeEach(() => {
   mockState = state();
 });
 
+/** The describe link shows while the empty search field is in use. */
+const openDescribe = () => {
+  fireEvent(screen.getByTestId('discover-search-input'), 'focus');
+  fireEvent.press(screen.getByTestId('describe-link'));
+};
+
 describe('1 · confident, has karaoke versions', () => {
   beforeEach(() => {
     mockState = state({
@@ -455,7 +461,7 @@ describe('Describe it', () => {
       alternatives: [],
     });
     await renderDiscover();
-    fireEvent.press(screen.getByTestId('describe-link'));
+    openDescribe();
     fireEvent.changeText(screen.getByTestId('describe-input'), 'is this the real life');
     await act(async () => fireEvent.press(screen.getByTestId('describe-submit')));
     expect(resolveQuery).toHaveBeenCalledWith('is this the real life', 'sid-1');
@@ -471,7 +477,7 @@ describe('Describe it', () => {
     let answer!: (v: unknown) => void;
     resolveQuery.mockReturnValue(new Promise((res) => (answer = res)));
     await renderDiscover();
-    fireEvent.press(screen.getByTestId('describe-link'));
+    openDescribe();
     fireEvent.changeText(screen.getByTestId('describe-input'), 'is this the real life');
     await act(async () => fireEvent.press(screen.getByTestId('describe-submit')));
     fireEvent.changeText(screen.getByTestId('discover-search-input'), 'starlite muse');
@@ -486,7 +492,7 @@ describe('Describe it', () => {
     const answers: ((v: unknown) => void)[] = [];
     resolveQuery.mockImplementation(() => new Promise((res) => answers.push(res)));
     await renderDiscover();
-    fireEvent.press(screen.getByTestId('describe-link'));
+    openDescribe();
     fireEvent.changeText(screen.getByTestId('describe-input'), 'first');
     await act(async () => fireEvent.press(screen.getByTestId('describe-submit')));
     fireEvent.changeText(screen.getByTestId('describe-input'), 'second');
@@ -501,17 +507,29 @@ describe('Describe it', () => {
   it('alternatives render as "Did you mean?" chips', async () => {
     resolveQuery.mockResolvedValue({ kind: null, corrected: null, groups: [], alternatives: [ref('A', 'One'), ref('B', 'Two')] });
     await renderDiscover();
-    fireEvent.press(screen.getByTestId('describe-link'));
+    openDescribe();
     fireEvent.changeText(screen.getByTestId('describe-input'), 'a sad one');
     await act(async () => fireEvent.press(screen.getByTestId('describe-submit')));
     expect(await screen.findByText('Did you mean?')).toBeTruthy();
     expect(screen.getByTestId('which-one-chip-1')).toBeTruthy();
   });
 
+  it('the link shows only while the empty search field is in use, and Cancel closes the box', async () => {
+    await renderDiscover();
+    expect(screen.queryByTestId('describe-link')).toBeNull();
+    openDescribe();
+    expect(screen.queryByTestId('describe-link')).toBeNull();
+    fireEvent.changeText(screen.getByTestId('describe-input'), 'the one about');
+    fireEvent.press(screen.getByTestId('describe-cancel'));
+    expect(screen.queryByTestId('describe-input')).toBeNull();
+    fireEvent(screen.getByTestId('discover-search-input'), 'blur');
+    expect(screen.queryByTestId('describe-link')).toBeNull();
+  });
+
   it('nothing found says so', async () => {
     resolveQuery.mockResolvedValue({ kind: null, corrected: null, groups: [], alternatives: [] });
     await renderDiscover();
-    fireEvent.press(screen.getByTestId('describe-link'));
+    openDescribe();
     fireEvent.changeText(screen.getByTestId('describe-input'), 'hmm');
     await act(async () => fireEvent.press(screen.getByTestId('describe-submit')));
     expect(await screen.findByTestId('describe-nothing')).toBeTruthy();
@@ -550,7 +568,7 @@ describe('errors', () => {
   it('Describe it: a network failure says search is unreachable, not "couldn\'t work out the song"', async () => {
     resolveQuery.mockRejectedValue(new Error('Network request failed'));
     await renderDiscover();
-    fireEvent.press(screen.getByTestId('describe-link'));
+    openDescribe();
     fireEvent.changeText(screen.getByTestId('describe-input'), 'hmm');
     await act(async () => fireEvent.press(screen.getByTestId('describe-submit')));
     expect(await screen.findByTestId('describe-unreachable')).toBeTruthy();
@@ -561,7 +579,7 @@ describe('errors', () => {
   it('Describe it: a 4xx refusal still says it could not work the song out', async () => {
     resolveQuery.mockRejectedValue({ status: 422 });
     await renderDiscover();
-    fireEvent.press(screen.getByTestId('describe-link'));
+    openDescribe();
     fireEvent.changeText(screen.getByTestId('describe-input'), 'hmm');
     await act(async () => fireEvent.press(screen.getByTestId('describe-submit')));
     expect(await screen.findByTestId('describe-nothing')).toBeTruthy();
@@ -594,7 +612,7 @@ describe('the cloud resolve fallback', () => {
   it('nothing at all: the no-results line and the make bar', async () => {
     mockState = state({ query: 'zzzz', resultsQuery: 'zzzz', identification: NONE });
     await renderDiscover();
-    expect(screen.getByText('No songs found for “zzzz”.')).toBeTruthy();
+    expect(screen.getByTestId('discover-no-results')).toHaveTextContent(/No songs found for “\u2068zzzz\u2069”/);
     expect(screen.getByTestId('make-bar')).toBeTruthy();
   });
 });

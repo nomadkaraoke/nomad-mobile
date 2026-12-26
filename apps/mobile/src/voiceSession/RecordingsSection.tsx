@@ -50,7 +50,7 @@ function SessionHeader({ testID, session }: { testID: string; session: HistorySe
         </Text>
       ) : null}
       <Text testID={`${testID}-result`} variant="muted">
-        {r ? t('resultChip', { type: labels.session(r), confidence: tr(CONFIDENCE_KEY[r.confidence_label]) }) : t('noResult')}
+        {r ? t('resultChip', { type: labels.session(r, { short: true }), confidence: tr(CONFIDENCE_KEY[r.confidence_label]) }) : t('noResult')}
       </Text>
     </View>
   );

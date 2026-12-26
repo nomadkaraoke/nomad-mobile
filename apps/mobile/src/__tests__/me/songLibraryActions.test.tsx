@@ -20,10 +20,24 @@ beforeEach(() => resetMe());
 
 it('Save toggles to Saved and queues a love', () => {
   renderTonight(<SongLibraryActions song={SONG} />);
-  expect(screen.getByTestId('song-save')).toHaveTextContent('Save to My songs');
+  expect(screen.getByTestId('song-save')).toHaveTextContent('Save');
+  expect(screen.getByTestId('song-save').props.accessibilityLabel).toBe('Save to My songs');
   fireEvent.press(screen.getByTestId('song-save'));
   expect(screen.getByTestId('song-save')).toHaveTextContent('Saved');
+  expect(screen.getByTestId('song-save').props.accessibilityState.selected).toBe(true);
   expect(useMeOutbox.getState().items[0]).toMatchObject({ op: 'love', song_key: 'sk_1', loved: true });
+});
+
+it('signed out there is only Share; without Share, nothing', () => {
+  const onShare = jest.fn();
+  const first = renderTonight(<SongLibraryActions song={SONG} signedIn={false} onShare={onShare} />);
+  expect(screen.queryByTestId('song-save')).toBeNull();
+  expect(screen.queryByTestId('song-add-setlist')).toBeNull();
+  fireEvent.press(screen.getByTestId('song-share'));
+  expect(onShare).toHaveBeenCalledTimes(1);
+  first.unmount();
+  renderTonight(<SongLibraryActions song={SONG} signedIn={false} />);
+  expect(screen.queryByTestId('song-library-actions')).toBeNull();
 });
 
 it('an uncatalogued song has no Save (decide loves by song_key) but keeps the other actions', () => {

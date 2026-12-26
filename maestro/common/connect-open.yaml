@@ -1,4 +1,4 @@
-# Signed in on Discover with a seeded profile (so there are picks), then Improve → "Connect your music".
+# Signed in on Discover with a seeded profile (so there are picks), then the next-step card → "Connect your music".
 # Resets decide's fakes first (seeded fake users, knobs). Env: EMAIL.
 appId: com.nomadkaraoke.mobile
 ---
@@ -12,21 +12,11 @@ appId: com.nomadkaraoke.mobile
     env:
       EMAIL: ${EMAIL}
       PROFILE: '{"genres":["pop","rock"]}'
-# The Improve card is last on the picks. scrollUntilVisible missed its row now and then on iOS (on screen, the 100%
-# visibility check failing), and a row that only just showed sits under the tab bar, where the tap lands on a tab:
-# scroll until it shows, then once more (as common/voice-session-scroll-to-entry.yaml does).
-- repeat:
-    times: 8
-    while:
-      notVisible:
-        id: "discover-improve-connect"
-    commands:
-      - scroll
-- scroll
-- extendedWaitUntil:
-    visible:
-      id: "discover-improve-connect"
-    timeout: 20000
+# The next-step card sits above the picks; with no music connected its step is Connect your music.
+- runFlow:
+    file: discover-next-step.yaml
+    env:
+      STEP: discover-improve-connect
 - tapOn:
     id: "discover-improve-connect"
 - extendedWaitUntil:

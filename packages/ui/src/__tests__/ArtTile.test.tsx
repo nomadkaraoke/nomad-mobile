@@ -34,3 +34,16 @@ it('shows an image instead of initials when one is given', () => {
   expect(screen.getByTestId('art-image', H).props.source).toEqual({ uri: 'https://example.com/a.jpg' });
   expect(screen.queryByText('S', H)).toBeNull();
 });
+
+it('size makes a square tile with initials sized to it', () => {
+  render(<ArtTile testID="art" title="Mr. Brightside" size={48} />);
+  const style = StyleSheet.flatten(screen.getByTestId('art', H).props.style);
+  expect(style).toMatchObject({ width: 48, height: 48 });
+  expect(screen.getByTestId('art', H)).toHaveTextContent('MB');
+});
+
+it('initials: ignores the invisible direction marks isolate() wraps titles in', () => {
+  expect(initials('\u2068Hello\u2069')).toBe('H');
+  expect(initials('\u2068Rocket Man (I Think)\u2069')).toBe('RM');
+  expect(initials('\u200FStarlight')).toBe('S');
+});

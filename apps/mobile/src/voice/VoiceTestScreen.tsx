@@ -1,12 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
 import { midiToName, type Register, type VoiceType } from '@nomad/core';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Button, colors, PianoStrip, StartText, Text } from '@nomad/ui';
+import { Button, colors, LevelMeter, PianoStrip, StartText, StepProgress, Tappable, Text } from '@nomad/ui';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Linking, View } from 'react-native';
 
 import { openSignIn } from '../auth/signInUi';
+import { useRecFilters } from '../discover/filtersStore';
 import { useAuth } from '../auth/store';
 import { track } from '../observability';
 import { SelfReportStep } from './SelfReportStep';
@@ -100,6 +101,11 @@ export function VoiceTestScreen() {
   };
 
   const close = () => (router.canGoBack() ? router.back() : router.replace('/discover'));
+  /** The payoff: Discover with Singable on, so the picks are the songs that fit the voice just saved. */
+  const seeSongs = () => {
+    useRecFilters.getState().set({ singable: true });
+    router.dismissTo('/discover');
+  };
 
   const shown = chosen ?? (kept ? profileFromResult(kept.range, kept.voice, '', kept.falsettoHigh) : null);
   if (shown) {
@@ -124,6 +130,7 @@ export function VoiceTestScreen() {
           }
         }}
         onClose={close}
+        onSeeSongs={seeSongs}
       />
     );
   }
@@ -281,9 +288,7 @@ function TestStep({ test, onSkip }: { test: ReturnType<typeof useVoiceTest>; onS
           />
         }
       >
-        <Text testID="voice-step" variant="muted">
-          {t('stepOf', { step: 2, total: CAPTURE_STEPS })}
-        </Text>
+        <StepProgress testID="voice-step" current={2} total={CAPTURE_STEPS} accessibilityLabel={t('stepOf', { step: 2, total: CAPTURE_STEPS })} />
         <Text className="text-2xl font-bold">{t('highFalsettoTitle')}</Text>
         <Text>{t('highFalsettoBody', { note: isolate(midiToName(test.highTop ?? 0)) })}</Text>
         <View className="gap-3">
@@ -322,22 +327,33 @@ function TestStep({ test, onSkip }: { test: ReturnType<typeof useVoiceTest>; onS
     <StepLayout
       testID={`voice-${step}`}
       footer={
-        singWaiting ? (
-          <>
-            <Button testID="voice-sing-ready" label={t('singReady')} onPress={() => void test.ready()} />
-            {/* The sing is optional: Finish skips it with the low and high notes. */}
+        <>
+          {singWaiting ? (
+            <>
+              <Button testID="voice-sing-ready" label={t('singReady')} onPress={() => void test.ready()} />
+              {/* The sing is optional: Finish skips it with the low and high notes. */}
+              <Button testID="voice-sing-skip" variant="secondary" label={t('singFinish')} onPress={test.skipSing} />
+            </>
+          ) : step === 'sing' ? (
             <Button testID="voice-sing-skip" variant="secondary" label={t('singFinish')} onPress={test.skipSing} />
-          </>
-        ) : step === 'sing' ? (
-          <Button testID="voice-sing-skip" variant="secondary" label={t('singFinish')} onPress={test.skipSing} />
-        ) : (
-          <Button testID={`voice-${step}-done`} label={t('done')} disabled={!test.canDone} onPress={test.done} />
-        )
+          ) : (
+            <Button testID={`voice-${step}-done`} label={t('done')} disabled={!test.canDone} onPress={test.done} />
+          )}
+          {/* The way out stays on every step: a loud bar or a sore throat is no reason to lose the fit badges. */}
+          <Tappable
+            testID="voice-cant-sing"
+            accessibilityRole="button"
+            onPress={onSkip}
+            className="min-h-11 items-center justify-center"
+          >
+            <Text variant="label" className="text-center text-muted">
+              {t('cantSing')}
+            </Text>
+          </Tappable>
+        </>
       }
     >
-      <Text testID="voice-step" variant="muted">
-        {t('stepOf', { step: index, total: CAPTURE_STEPS })}
-      </Text>
+      <StepProgress testID="voice-step" current={index} total={CAPTURE_STEPS} accessibilityLabel={t('stepOf', { step: index, total: CAPTURE_STEPS })} />
       <Text className="text-2xl font-bold">{prompt}</Text>
       {step === 'sing' ? (
         <>
@@ -360,6 +376,9 @@ function TestStep({ test, onSkip }: { test: ReturnType<typeof useVoiceTest>; onS
         live={listening ? test.livePitch : null}
         accessibilityLabel={t('keyboardLabel')}
       />
+      {singWaiting ? null : (
+        <LevelMeter testID="voice-level" level={listening ? test.level : 0} accessibilityLabel={t('levelLabel')} />
+      )}
       {singWaiting ? null : (
         <StartText testID="voice-status" className={`text-base ${listening ? 'text-text' : 'text-gold'}`}>
           {status}

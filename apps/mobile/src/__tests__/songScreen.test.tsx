@@ -3,11 +3,11 @@
 import * as decide from '@nomad/api-decide';
 import type { SongDetail, Version } from '@nomad/api-decide';
 import type { SqlReader } from '@nomad/core';
-import { fireEvent, screen, waitFor, within } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 import Database from 'better-sqlite3';
 import { renderRouter } from 'expo-router/testing-library';
 import path from 'node:path';
-import { Linking, View } from 'react-native';
+import { Linking, Share, View } from 'react-native';
 
 import { useAuth } from '../auth/store';
 import { logEvent } from '../find/searchSession';
@@ -93,11 +93,13 @@ describe('a song (online: decide getSongDetail)', () => {
   it('shows the title, artist and every version from getSongDetail', async () => {
     getSongDetail.mockResolvedValue(detail([0, 1, 2, 3, 4, 5, 6].map((i) => version(i, i % 2 ? 'commercial' : 'community', i % 2 === 0))));
     renderRouter(routes(), { initialUrl: KEY_URL });
-    expect(screen.getByTestId('song-make')).toBeDisabled();
+    // Nothing to act on until the song is known.
+    expect(screen.queryByTestId('song-make')).toBeNull();
     expect(await screen.findByText('Starlight')).toBeTruthy();
     expect(getSongDetail).toHaveBeenCalledWith('muse|starlight');
     expect(screen.getByText('Muse')).toBeTruthy();
-    expect(screen.getByTestId('song-badge')).toHaveTextContent('Karaoke versions exist');
+    // The list says versions exist: no status card above it.
+    expect(screen.queryByTestId('song-badge')).toBeNull();
     expect(screen.getByText('Karaoke versions (7)')).toBeTruthy();
     expect(screen.getByTestId('version-row-0-youtube')).toBeTruthy();
     expect(screen.getByTestId('version-row-1')).toHaveTextContent(/In a library or on disc/);
@@ -135,13 +137,70 @@ describe('a song (online: decide getSongDetail)', () => {
     expect(getSongDetail).toHaveBeenCalledTimes(1);
   });
 
-  it('a song with no karaoke version: gold badge, no version list, Make it still offered', async () => {
+  it('a version on YouTube: Play best version is the one sticky primary, Make it the secondary under the list', async () => {
+    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+    getSongDetail.mockResolvedValue(detail([version(0, 'commercial', false), version(1, 'community', true)]));
+    renderRouter(routes(), { initialUrl: KEY_URL });
+    const play = await screen.findByTestId('song-play-best');
+    expect(play).toHaveTextContent('Play best version');
+    expect(within(screen.getByTestId('song-screen-footer')).queryByTestId('song-make')).toBeNull();
+    expect(within(screen.getByTestId('song-make-own')).getByTestId('song-make')).toHaveTextContent('Make it · 1 credit');
+    fireEvent.press(play);
+    // The first version that is on YouTube, in decide's order.
+    await waitFor(() => expect(open).toHaveBeenCalledTimes(1));
+    open.mockRestore();
+  });
+
+  it('versions but none on YouTube: Make it is the sticky primary', async () => {
+    getSongDetail.mockResolvedValue(detail([version(0, 'commercial', false)]));
+    renderRouter(routes(), { initialUrl: KEY_URL });
+    expect(await screen.findByTestId('version-list')).toBeTruthy();
+    expect(within(screen.getByTestId('song-screen-footer')).getByTestId('song-make')).toBeEnabled();
+    expect(screen.queryByTestId('song-play-best')).toBeNull();
+    expect(screen.queryByTestId('song-make-own')).toBeNull();
+  });
+
+  it('during a night the tonight action is the sticky primary and Make it moves under the list', async () => {
+    const { useNightStore } = jest.requireActual('../tonight/nightStore') as typeof import('../tonight/nightStore');
+    await useAuth.getState().signInWithSession(session('night@example.com'));
+    act(() => useNightStore.getState().startOther('The Anchor'));
+    try {
+      getSongDetail.mockResolvedValue(detail([version(0, 'community', true)]));
+      renderRouter(routes(), { initialUrl: KEY_URL });
+      expect(await screen.findByTestId('song-tonight-action')).toHaveTextContent('Add to tonight');
+      expect(within(screen.getByTestId('song-screen-footer')).getByTestId('song-tonight-action')).toBeTruthy();
+      expect(screen.queryByTestId('song-play-best')).toBeNull();
+      expect(within(screen.getByTestId('song-make-own')).getByTestId('song-make')).toBeTruthy();
+    } finally {
+      act(() => useNightStore.getState().end());
+    }
+  });
+
+  it('version rows on YouTube offer Copy link and Share', async () => {
+    const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: 'sharedAction' });
+    getSongDetail.mockResolvedValue(detail([version(0, 'community', true), version(1, 'commercial', false)]));
+    renderRouter(routes(), { initialUrl: KEY_URL });
+    fireEvent.press(await screen.findByTestId('version-row-0-copy'));
+    const Clipboard = jest.requireMock('expo-clipboard') as { setStringAsync: jest.Mock };
+    expect(Clipboard.setStringAsync).toHaveBeenCalledWith(expect.stringContaining('http'));
+    fireEvent.press(screen.getByTestId('version-row-0-share'));
+    expect(share).toHaveBeenCalledWith({ message: expect.stringContaining('http') });
+    expect(screen.queryByTestId('version-row-1-copy')).toBeNull();
+    // The page's own Share carries the best link too.
+    fireEvent.press(screen.getByTestId('song-share'));
+    expect(share).toHaveBeenLastCalledWith({ message: expect.stringMatching(/^Starlight · Muse\nhttp/) });
+    share.mockRestore();
+  });
+
+  it('a song with no karaoke version: says so in one line, no version list, Make it is the sticky primary', async () => {
     getSongDetail.mockResolvedValue(detail([]));
     renderRouter(routes(), { initialUrl: KEY_URL });
     expect(await screen.findByText('Starlight')).toBeTruthy();
-    expect(screen.getByTestId('song-badge')).toHaveTextContent('No karaoke version found');
-    expect(screen.getByTestId('song-badge-card')).toHaveTextContent(/Make your own karaoke video/);
+    expect(screen.getByTestId('song-badge')).toHaveTextContent('No karaoke version yet');
+    expect(screen.getByText(/Make your own karaoke video/)).toBeTruthy();
     expect(screen.queryByTestId('version-list')).toBeNull();
+    expect(screen.queryByTestId('song-make-own')).toBeNull();
+    expect(screen.getAllByTestId('song-make')).toHaveLength(1);
     expect(screen.getByTestId('song-make')).toHaveTextContent('Make it · 1 credit');
     expect(screen.getByTestId('song-make')).toBeEnabled();
   });
@@ -200,7 +259,7 @@ describe('Make it', () => {
 });
 
 describe('crowd singability (Phase 4b)', () => {
-  it('signed in: the crowd line sits in the badge card', async () => {
+  it('signed in: the crowd line is one of the facts under the header, in words', async () => {
     getSongCrowd.mockResolvedValue({
       singers: 6, comfortable_share: 0.8333, too_high_share: 0.1667, too_low_share: 0,
       bucket: 'baritone', bucket_singers: 5, bucket_comfortable_share: 1, crowd_pleaser_share: null,
@@ -208,8 +267,8 @@ describe('crowd singability (Phase 4b)', () => {
     await useAuth.getState().signInWithSession(session('crowd@example.com'));
     renderRouter(routes(), { initialUrl: KEY_URL });
     const line = await screen.findByTestId('song-crowd');
-    expect(line).toHaveTextContent('100% of baritones found the key comfortable');
-    expect(within(screen.getByTestId('song-badge-card')).getByTestId('song-crowd')).toBe(line);
+    expect(line).toHaveTextContent('Most baritones found the key comfortable');
+    expect(within(screen.getByTestId('song-facts')).getByTestId('song-crowd')).toBe(line);
     expect(getSongCrowd).toHaveBeenCalledWith('muse|starlight');
   });
 

@@ -2,7 +2,7 @@
 // Tonight while they are up next or on stage. The badges read what other screens already loaded: no fetch of their own.
 import { Ionicons } from '@expo/vector-icons';
 import * as kjbox from '@nomad/api-kjbox';
-import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 import { renderRouter } from 'expo-router/testing-library';
 
 import { useAuth } from '../auth/store';
@@ -36,7 +36,11 @@ const api = kjbox as jest.Mocked<typeof kjbox>;
 const NIGHT = 'bbbbbbbbbbbbbbbb';
 const DEFAULT_POLL = { ...nightPoll };
 
-const iconNames = () => screen.UNSAFE_getAllByType(Ionicons).map((i) => i.props.name as string);
+/** The tab buttons' own icons (screens draw icons too). */
+const iconNames = () =>
+  ['discover', 'tonight', 'make', 'me'].flatMap((tab) =>
+    within(screen.getByTestId(`tab-${tab}`)).UNSAFE_getAllByType(Ionicons).map((i) => i.props.name as string),
+  );
 const label = (tab: string) => screen.getByTestId(`tab-${tab}`).props.accessibilityLabel as string;
 
 beforeEach(async () => {

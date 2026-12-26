@@ -1,8 +1,10 @@
+import { Ionicons } from '@expo/vector-icons';
 import type { Version } from '@nomad/api-decide';
 import { useTranslations } from '@nomad/i18n';
-import { Tappable, Text } from '@nomad/ui';
+import { colors, Tappable, Text, useToast } from '@nomad/ui';
+import * as Clipboard from 'expo-clipboard';
 import { useState } from 'react';
-import { View } from 'react-native';
+import { Share, View } from 'react-native';
 
 import { openYouTubeUrl } from '../../media/youtube';
 
@@ -24,33 +26,60 @@ const openExternal = (url: string) => void openYouTubeUrl(url).catch(() => {});
 
 function VersionRow({ v, index, openUrl }: { v: Version; index: number; openUrl: (url: string) => void }) {
   const t = useTranslations('discover');
+  const toast = useToast();
   const community = v.kind === 'community';
+  const url = v.youtube_url;
+  const copy = (link: string) =>
+    void Clipboard.setStringAsync(link).then(
+      () => toast.show({ message: t('linkCopied'), testID: 'version-link-copied' }),
+      () => {},
+    );
+  const share = (link: string) => void Share.share({ message: `${v.brand_name}\n${link}` }).catch(() => {});
   return (
-    <View testID={`version-row-${index}`} className="flex-row items-center justify-between gap-2 rounded-lg bg-card px-3 py-2">
-      <View className="flex-1 flex-row items-center gap-2">
-        <Text
-          testID={`version-row-${index}-kind`}
-          className={`overflow-hidden rounded-full px-2 py-0.5 text-xs font-bold ${
-            community ? 'bg-success/15 text-success' : 'bg-purple/20 text-purple'
-          }`}
-        >
+    <View testID={`version-row-${index}`} className="flex-row items-center justify-between gap-1 rounded-lg bg-card py-1 pe-1 ps-3">
+      <View className="min-h-11 flex-1 flex-row items-center gap-2">
+        {/* Neutral: a library is not a judgement, and green is kept for voice fit. */}
+        <Text testID={`version-row-${index}-kind`} variant="caption" className="overflow-hidden rounded-full bg-surface-raised px-2 py-0.5">
           {community ? t('community') : t('commercial')}
         </Text>
         <Text className="flex-1" numberOfLines={1}>
           {v.brand_name}
         </Text>
       </View>
-      {v.youtube_url ? (
-        <Tappable
-          testID={`version-row-${index}-youtube`}
-          accessibilityRole="link"
-          hitSlop={8}
-          onPress={() => openUrl(v.youtube_url!)}
-        >
-          <Text className="text-sm font-semibold text-primary">{t('youtube')}</Text>
-        </Tappable>
+      {url ? (
+        <>
+          <Tappable
+            testID={`version-row-${index}-youtube`}
+            accessibilityRole="link"
+            onPress={() => openUrl(url)}
+            className="min-h-11 justify-center px-2"
+          >
+            <Text variant="label" className="text-primary">
+              {t('youtube')}
+            </Text>
+          </Tappable>
+          {/* For handing the link to the KJ or a friend. */}
+          <Tappable
+            testID={`version-row-${index}-copy`}
+            accessibilityRole="button"
+            accessibilityLabel={t('copyLink')}
+            onPress={() => copy(url)}
+            className="h-11 w-10 items-center justify-center"
+          >
+            <Ionicons name="copy-outline" size={18} color={colors.muted} />
+          </Tappable>
+          <Tappable
+            testID={`version-row-${index}-share`}
+            accessibilityRole="button"
+            accessibilityLabel={t('shareLink')}
+            onPress={() => share(url)}
+            className="h-11 w-10 items-center justify-center"
+          >
+            <Ionicons name="share-outline" size={18} color={colors.muted} />
+          </Tappable>
+        </>
       ) : (
-        <Text variant="muted" className="text-xs">
+        <Text variant="muted" className="pe-2 text-xs">
           {t('libraryOrDisc')}
         </Text>
       )}
@@ -58,7 +87,10 @@ function VersionRow({ v, index, openUrl }: { v: Version; index: number; openUrl:
   );
 }
 
-/** "Karaoke versions (N)": Community / Commercial pills, the full brand name, YouTube or "in a library or on disc". */
+/**
+ * "Karaoke versions (N)": Community / Commercial, the full brand name, and for a version on YouTube the link with
+ * Copy link and Share; otherwise "in a library or on disc".
+ */
 export function VersionList({ versions, total, onShowAll, openUrl = openExternal }: VersionListProps) {
   const t = useTranslations('discover');
   const [expanded, setExpanded] = useState(false);
@@ -67,7 +99,9 @@ export function VersionList({ versions, total, onShowAll, openUrl = openExternal
   const canShowAll = !expanded && count > VERSIONS_SHOWN;
   return (
     <View testID="version-list" className="gap-1.5">
-      <Text className="text-xs font-bold uppercase text-muted">{t('versionsHeading', { count })}</Text>
+      <Text variant="caption" className="uppercase">
+        {t('versionsHeading', { count })}
+      </Text>
       {shown.map((v, i) => (
         <VersionRow key={`${v.brand_code}-${i}`} v={v} index={i} openUrl={openUrl} />
       ))}
@@ -78,7 +112,9 @@ export function VersionList({ versions, total, onShowAll, openUrl = openExternal
           hitSlop={8}
           onPress={() => (versions.length >= count || !onShowAll ? setExpanded(true) : onShowAll())}
         >
-          <Text className="text-sm font-semibold text-primary">{t('showAll', { count })}</Text>
+          <Text variant="label" className="text-primary">
+            {t('showAll', { count })}
+          </Text>
         </Tappable>
       ) : null}
     </View>
