@@ -11,6 +11,7 @@ import { ProfileSection } from '../../discover/profile/ProfileSection';
 import { useAppleMusic } from '../../discover/profile/useAppleMusic';
 import { useMusicProfile } from '../../discover/profile/useMusicProfile';
 import { VoiceProfileSection } from '../../voice/VoiceProfileSection';
+import { useVoiceStore } from '../../voice/voiceStore';
 import { RecordingsSection } from '../../voiceSession/RecordingsSection';
 import { useVoiceFlags } from '../../voiceSession/debug/useVoiceDebug';
 import { AnalyseMyMusicCard } from '../../voiceSession/personal/AnalyseMyMusicCard';
@@ -42,6 +43,7 @@ export default function MusicProfileScreen() {
   const tvs = useTranslations('voiceSession');
   const voiceFlags = useVoiceFlags().data;
   const isAdmin = voiceFlags?.is_admin === true;
+  const hasVoice = useVoiceStore((v) => v.profile !== null);
 
   if (!signedIn) {
     return (
@@ -71,7 +73,13 @@ export default function MusicProfileScreen() {
       <VoiceProfileSection />
 
       {voiceFlags?.session_enabled ? (
-        <Button testID="vs-entry-me" label={tvs('entry')} onPress={() => router.push('/discover/voice-session' as Href)} />
+        // One primary at a time: with no voice yet, the quick test above is the first step and this is the longer option.
+        <Button
+          testID="vs-entry-me"
+          label={tvs('entry')}
+          variant={hasVoice ? 'primary' : 'secondary'}
+          onPress={() => router.push('/discover/voice-session' as Href)}
+        />
       ) : null}
 
       {/* Deleting recordings stays available to every signed-in person, whatever the session flag says. */}
