@@ -693,6 +693,11 @@ export default function DiscoverScreen() {
             <List
               ref={picksList}
               testID="discover-picks"
+              // New picks render from the top. FlashList's default holds the old rows' position, and when the picks
+              // were replaced while Discover was at its top (back from an import: "Songs you know" gains rows above
+              // the old first row) the viewport stayed blank until a scroll, with the new top rows above it
+              // (connect-3 on both platforms).
+              showNewRowsAtTop
               data={picksItems}
               keyExtractor={(it) =>
                 it.kind === "header" ? `h:${it.section.id}` : `r:${it.section.id}:${it.song.song_key}`
