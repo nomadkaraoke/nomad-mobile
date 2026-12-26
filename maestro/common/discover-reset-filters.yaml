@@ -18,26 +18,28 @@ appId: com.nomadkaraoke.mobile
       - tapOn:
           id: "filter-sheet-.*-close"
 # The leading clear chip resets the picks' filters, the sort and the venue library. The row may have been scrolled
-# sideways (More is at its end), so it goes back to its start first.
-- runFlow:
-    when:
-      visible:
-        id: "filter-bar"
-    commands:
-      - swipe:
-          from:
-            id: "filter-bar"
-          direction: RIGHT
-      - swipe:
-          from:
-            id: "filter-bar"
-          direction: RIGHT
-      - waitForAnimationToEnd:
-          timeout: 3000
-- runFlow:
-    when:
+# sideways (More is at its end), so it goes back to its start first. Two swipes did not always get there: on iOS the
+# chip was left half off the left edge (x -7…36), the tap at x 14 did nothing, and KaraFun plus a decade leaked into
+# the next flow (discover-5 saw two rows and no change). So: swipe back, tap, and repeat while the chip is still there.
+- repeat:
+    times: 3
+    while:
       visible:
         id: "filter-clear-all"
     commands:
+      - repeat:
+          times: 4
+          commands:
+            - swipe:
+                from:
+                  id: "filter-bar"
+                direction: RIGHT
+      - waitForAnimationToEnd:
+          timeout: 3000
       - tapOn:
           id: "filter-clear-all"
+      - extendedWaitUntil:
+          notVisible:
+            id: "filter-clear-all"
+          timeout: 4000
+          optional: true

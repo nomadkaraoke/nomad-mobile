@@ -90,6 +90,7 @@ tags:
     index: 0
 - tapOn:
     id: "tonight-reorder-save"
+- takeScreenshot: ${TONIGHT_SHOTS}/tonight-5-after-save
 - extendedWaitUntil:
     visible:
       text: ".*New order saved.*|.*went to the host.*"

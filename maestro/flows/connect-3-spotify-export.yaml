@@ -54,7 +54,15 @@ tags:
 - runFlow: ../common/connect-back-to-tabs.yaml
 - tapOn:
     id: "tab-discover"
-# The picks list is at its top (the next-step card is above it), and "Songs you know" is the first shelf.
+# The picks list is at its top (the next-step card is above it), and "Songs you know" is the first shelf. The
+# import invalidated the picks, so wait for the refetch before scrolling: scrolling down at once went past the
+# shelf while the old picks were still showing, and the row was never found.
+- extendedWaitUntil:
+    visible:
+      id: "rec-row-songs_you_know-.*"
+      text: ".*Starlight.*"
+    timeout: 20000
+    optional: true
 - scrollUntilVisible:
     element:
       id: "rec-row-songs_you_know-.*"
