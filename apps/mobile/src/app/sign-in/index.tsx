@@ -76,7 +76,7 @@ export default function SignInSheet() {
   };
 
   return (
-    <Screen testID="signin-sheet" scroll>
+    <Screen testID="signin-sheet" scroll bottomInset>
       <View className="flex-row items-start gap-2">
         <Text variant="title" testID="signin-title" className="flex-1">
           {hasSong && intent ? t(copy.title, { title: isolate(intent.title) }) : t(copy.title)}
