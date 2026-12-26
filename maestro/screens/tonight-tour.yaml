@@ -268,8 +268,24 @@ onFlowComplete:
       visible:
         id: "tonight-night-consent"
     commands:
-      # The card's Done was drawn under the pinned Request a song and the tab bar (the hierarchy still lists it), so
-      # the tap landed on the Make tab and the tour carried on there. Bring the card's end to the middle first.
+      # The card is the question and its two answers; Done (and the optional Instagram handle) exist only after
+      # "OK to post" is tapped (NightConsentCard: a yes saves at once and keeps the card up for the handle; a no
+      # closes it). The tour used to scroll to Done first: it was not in the tree, so the scroll ran to the end of
+      # the list and failed. Answer yes, then bring Done to the middle: on iOS it was reported "visible" while drawn
+      # under the pinned Request a song and the tab bar, and the tap landed on the Make tab.
+      - scrollUntilVisible:
+          element:
+            id: "tonight-night-consent-yes"
+          direction: DOWN
+          centerElement: true
+          timeout: 15000
+      - waitForAnimationToEnd
+      - tapOn:
+          id: "tonight-night-consent-yes"
+      - extendedWaitUntil:
+          visible:
+            id: "tonight-night-consent-done"
+          timeout: 10000
       - scrollUntilVisible:
           element:
             id: "tonight-night-consent-done"
@@ -279,16 +295,11 @@ onFlowComplete:
       - waitForAnimationToEnd
       - takeScreenshot: ${TOUR_SHOTS}/tonight-06-consent
       - tapOn:
-          id: "tonight-night-consent-yes"
-          optional: true
-      - tapOn:
           id: "tonight-night-consent-done"
-          optional: true
       - extendedWaitUntil:
           notVisible:
-            id: "tonight-night-consent-done"
+            id: "tonight-night-consent"
           timeout: 10000
-          optional: true
 # A second song, so reorder mode has two rows to move.
 - runFlow:
     file: ../common/tonight-request.yaml

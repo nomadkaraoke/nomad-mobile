@@ -31,6 +31,10 @@ appId: com.nomadkaraoke.mobile
           when:
             visible: "Runtime version.*"
           file: close-dev-menu.yaml
+# iOS: the dev launcher can give up on opening Metro by itself and stay on its server list (the Discover tour in CI:
+# "Searching for development servers…" for the whole 60 s wait below). ios-dev-server.yaml waits for the list to go and
+# taps the server only if it is still there, as common/launch.yaml does. Nothing to do when the app is already up.
+- runFlow: ios-dev-server.yaml
 # The dev menu can also come up late (a cold Metro bundle): close it if it is in front now.
 - extendedWaitUntil:
     visible:

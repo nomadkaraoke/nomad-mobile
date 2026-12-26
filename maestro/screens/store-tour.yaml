@@ -75,6 +75,15 @@ onFlowComplete:
 # 1. Discover: picks with a fit badge.
 - tapOn:
     id: "tab-discover"
+# iOS keeps the app's data between runs: this tour found "Library: KaraFun" (and a decade) left on by an earlier
+# flow, so the picks were two rows with no fit badge and the tour stopped before its first shot. The chip row's own
+# chips show once the picks do; then put every filter back.
+- extendedWaitUntil:
+    visible:
+      id: "filter-chip-sort"
+    timeout: 15000
+    optional: true
+- runFlow: ../common/discover-reset-filters.yaml
 - extendedWaitUntil:
     visible:
       id: "rec-row-.*-0"
