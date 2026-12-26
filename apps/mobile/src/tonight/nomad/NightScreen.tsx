@@ -348,6 +348,9 @@ export function NightScreen({ night, focused, onRequest, onReorder, onPreviewEnt
           extraData={elapsedS}
           ListHeaderComponent={header}
           ListFooterComponent={footer}
+          // The header grows when a song is added or a notice shows. FlashList's default holds the visible rows
+          // still, which on iOS scrolled the title and the top of the hero out of view after a request.
+          showNewRowsAtTop
           refreshing={refreshing}
           onRefresh={reordering ? undefined : () => void refresh()}
         />
