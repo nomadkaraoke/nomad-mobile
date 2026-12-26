@@ -1,8 +1,8 @@
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
+import { Tappable, Text } from '@nomad/ui';
 import { router, type Href } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView } from 'react-native';
+import { ScrollView } from 'react-native';
 
 import { SetlistNameSheet } from './SetlistNameSheet';
 import { Shelf } from './Shelf';
@@ -21,7 +21,7 @@ export function SetlistsShelf() {
       {setlists.length === 0 ? <Text variant="muted">{th('setlistsEmpty')}</Text> : null}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={ROW_STYLE} contentContainerClassName="gap-2" keyboardShouldPersistTaps="handled">
         {setlists.map((s) => (
-          <Pressable
+          <Tappable
             key={s.id}
             testID={`me-setlist-${s.id}`}
             accessibilityRole="button"
@@ -32,16 +32,16 @@ export function SetlistsShelf() {
               {isolate(s.name)}
             </Text>
             <Text variant="muted">{t('count', { count: s.items?.length ?? s.song_count })}</Text>
-          </Pressable>
+          </Tappable>
         ))}
-        <Pressable
+        <Tappable
           testID="me-setlist-new"
           accessibilityRole="button"
           onPress={() => setNaming(true)}
           className="min-h-20 w-40 items-center justify-center rounded-xl border border-dashed border-primary p-3"
         >
           <Text className="font-semibold text-primary">{t('new')}</Text>
-        </Pressable>
+        </Tappable>
       </ScrollView>
       <SetlistNameSheet
         visible={naming}

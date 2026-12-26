@@ -154,7 +154,10 @@
     "discover": "Descobrir",
     "make": "Criar",
     "me": "Perfil",
-    "tonight": "Hoje à noite"
+    "tonight": "Hoje à noite",
+    "makeBadge": "{count, plural, one {# música precisa de você} other {# músicas precisam de você}}",
+    "tonightOnStage": "Você está no palco",
+    "tonightUpNext": "Você é o próximo"
   },
   "make": {
     "cost": "Custa 1 crédito · Você tem {credits}",
@@ -245,7 +248,8 @@
     "emptyBody": "As músicas que você criar aparecerão aqui.",
     "loadFailed": "Não foi possível carregar suas músicas.",
     "findSong": "Buscar uma música",
-    "refreshFailed": "Não foi possível atualizar. Puxe para baixo para tentar novamente."
+    "refreshFailed": "Não foi possível atualizar. Puxe para baixo para tentar novamente.",
+    "loading": "Carregando suas músicas…"
   },
   "tonight": {
     "title": "Hoje à noite",

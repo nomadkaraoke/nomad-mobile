@@ -154,7 +154,10 @@
     "discover": "Descoperă",
     "make": "Creează",
     "me": "Eu",
-    "tonight": "În această seară"
+    "tonight": "În această seară",
+    "makeBadge": "{count, plural, one {# melodie are nevoie de tine} few {# melodii au nevoie de tine} other {# de melodii au nevoie de tine}}",
+    "tonightOnStage": "Ești pe scenă",
+    "tonightUpNext": "Urmezi la rând"
   },
   "make": {
     "cost": "Cost: 1 credit · Ai {credits}",
@@ -245,7 +248,8 @@
     "emptyBody": "Melodiile pe care le creezi vor apărea aici.",
     "loadFailed": "Nu s-au putut încărca piesele tale.",
     "findSong": "Găsește o piesă",
-    "refreshFailed": "Nu s-a putut actualiza. Trage în jos pentru a încerca din nou."
+    "refreshFailed": "Nu s-a putut actualiza. Trage în jos pentru a încerca din nou.",
+    "loading": "Se încarcă piesele tale…"
   },
   "tonight": {
     "title": "În această seară",

@@ -154,7 +154,10 @@
     "discover": "Objevovat",
     "make": "Vytvořit",
     "me": "Já",
-    "tonight": "Dnes večer"
+    "tonight": "Dnes večer",
+    "makeBadge": "{count, plural, one {# písnička tě potřebuje} few {# písničky tě potřebují} other {# písniček tě potřebuje}}",
+    "tonightOnStage": "Jsi na pódiu",
+    "tonightUpNext": "Jsi na řadě"
   },
   "make": {
     "cost": "Stojí 1 kredit · Máš {credits}",
@@ -245,7 +248,8 @@
     "emptyBody": "Tady se zobrazí skladby, které vytvoříš.",
     "loadFailed": "Nepodařilo se načíst tvoje skladby.",
     "findSong": "Najít skladbu",
-    "refreshFailed": "Obnovení se nezdařilo. Potáhni dolů a zkus to znovu."
+    "refreshFailed": "Obnovení se nezdařilo. Potáhni dolů a zkus to znovu.",
+    "loading": "Načítám tvé písně…"
   },
   "tonight": {
     "title": "Dnes večer",

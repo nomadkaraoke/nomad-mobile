@@ -1,7 +1,7 @@
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Text, TextField } from '@nomad/ui';
+import { Tappable, Text, TextField } from '@nomad/ui';
 import { useMemo, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { useSearch } from '../../find/useSearch';
 import { useQuizDraft } from '../quizStore';
@@ -14,7 +14,7 @@ type QuizSong = { songKey: string; artist: string; title: string };
 function SongRow({ testID, song, selected, onPress }: { testID: string; song: QuizSong; selected: boolean; onPress: () => void }) {
   const t = useTranslations('quiz');
   return (
-    <Pressable
+    <Tappable
       testID={testID}
       accessibilityRole="button"
       accessibilityState={{ selected }}
@@ -27,7 +27,7 @@ function SongRow({ testID, song, selected, onPress }: { testID: string; song: Qu
         {isolate(t('songValue', { title: song.title, artist: song.artist }))}
       </Text>
       {selected ? <Text className="text-xs font-bold text-primary">{t('badgeLove')}</Text> : null}
-    </Pressable>
+    </Tappable>
   );
 }
 

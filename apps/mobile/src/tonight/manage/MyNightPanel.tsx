@@ -1,9 +1,9 @@
 import type { MeProfile } from '@nomad/api-kjbox';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Button, Text } from '@nomad/ui';
+import { Button, Tappable, Text } from '@nomad/ui';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import type { NomadNight } from '../nightStore';
 import { FriendNameSheet } from './FriendBanner';
@@ -40,9 +40,9 @@ export function MyNightPanel({ night, userKey, profile, hasOwnSongs, tips, notif
       {name ? (
         <View className="flex-row flex-wrap items-center gap-2">
           <Text testID="tonight-singing-as">{t('name.singingAs', { name: isolate(name) })}</Text>
-          <Pressable testID="tonight-edit-name" accessibilityRole="button" hitSlop={8} onPress={() => setSheet('name')} className="min-h-11 justify-center">
+          <Tappable testID="tonight-edit-name" accessibilityRole="button" hitSlop={8} onPress={() => setSheet('name')} className="min-h-11 justify-center">
             <Text className="text-sm font-semibold text-primary">{t('name.edit')}</Text>
-          </Pressable>
+          </Tappable>
         </View>
       ) : null}
       {phone ? (
@@ -50,9 +50,9 @@ export function MyNightPanel({ night, userKey, profile, hasOwnSongs, tips, notif
           <Text testID="tonight-phone-status" variant="muted" className="flex-1">
             {hasOwnSongs ? t('phone.status', { phone: isolate(phone) }) : t('phone.statusNext', { phone: isolate(phone) })}
           </Text>
-          <Pressable testID="tonight-phone-change" accessibilityRole="button" hitSlop={8} onPress={() => setSheet('phone')} className="min-h-11 justify-center">
+          <Tappable testID="tonight-phone-change" accessibilityRole="button" hitSlop={8} onPress={() => setSheet('phone')} className="min-h-11 justify-center">
             <Text className="text-sm font-semibold text-primary">{t('phone.change')}</Text>
-          </Pressable>
+          </Tappable>
         </View>
       ) : (
         <Button testID="tonight-phone-add" variant="secondary" label={t('phone.add')} onPress={() => setSheet('phone')} />

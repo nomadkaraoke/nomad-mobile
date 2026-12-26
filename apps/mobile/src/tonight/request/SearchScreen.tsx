@@ -1,9 +1,9 @@
 import { logSearchEvent, type ArtistTitle, type SearchSong, type SearchVersion } from '@nomad/api-kjbox';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Button, colors, Text, TextField } from '@nomad/ui';
+import { Button, colors, Tappable, Text, TextField } from '@nomad/ui';
 import { router, useFocusEffect, useIsFocused } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, View } from 'react-native';
+import { ActivityIndicator, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { IdeasPanel } from '../log/IdeasPanel';
@@ -135,9 +135,9 @@ export function SearchScreen({ change, friend, initialQuery }: SearchScreenProps
           <View testID="tonight-replacing" className="gap-1 rounded-xl border border-gold/40 bg-gold/10 p-3">
             <Text className="font-semibold">{t('replacing', { title: isolate(replaces.title) })}</Text>
             <Text variant="muted">{t('replacingHint')}</Text>
-            <Pressable testID="tonight-replacing-keep" accessibilityRole="button" hitSlop={8} onPress={() => router.back()}>
+            <Tappable testID="tonight-replacing-keep" accessibilityRole="button" hitSlop={8} onPress={() => router.back()}>
               <Text className="text-sm font-semibold text-primary">{t('keepSong')}</Text>
-            </Pressable>
+            </Tappable>
           </View>
         ) : null}
         {mode === 'friend' && friendName ? (

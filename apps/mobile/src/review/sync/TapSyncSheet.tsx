@@ -10,10 +10,10 @@ import {
   type ReviewDoc,
   type TapSyncState,
 } from '@nomad/review-core';
-import { Button, colors, Sheet, StartText } from '@nomad/ui';
+import { Button, colors, Sheet, StartText, Tappable } from '@nomad/ui';
 import * as Haptics from 'expo-haptics';
 import { useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { I18nManager, Platform, Pressable, Switch, View, type AccessibilityActionEvent } from 'react-native';
+import { I18nManager, Platform, Switch, View, type AccessibilityActionEvent } from 'react-native';
 
 import type { ReviewPlayer } from '../audio/useReviewPlayer';
 import { REPLAY_PAD_S } from '../sheets/TimingControls';
@@ -310,7 +310,7 @@ export function TapSyncSheet({ segment, keepGoing = false, player, onClose }: Ta
           />
         </View>
         <View className="flex-row items-center gap-2">
-          <Pressable
+          <Tappable
             testID="review-sync-rate"
             accessibilityRole="button"
             accessibilityLabel={t('sync.rateA11y', { rate })}
@@ -318,7 +318,7 @@ export function TapSyncSheet({ segment, keepGoing = false, player, onClose }: Ta
             className="min-h-12 min-w-16 items-center justify-center rounded-lg border border-border bg-bg px-3"
           >
             <StartText className="text-base font-semibold text-text">{isolateLtr(t('player.rate', { rate }))}</StartText>
-          </Pressable>
+          </Tappable>
           <View className="flex-1">
             <Button testID="review-sync-restart" label={t('sync.restart')} variant="secondary" onPress={restart} />
           </View>

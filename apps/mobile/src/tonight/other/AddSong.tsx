@@ -1,10 +1,10 @@
 import type { SongGroup } from '@nomad/api-decide';
 import type { LibraryFilter } from '@nomad/core';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Button, colors, Text, TextField } from '@nomad/ui';
+import { Button, colors, Tappable, Text, TextField } from '@nomad/ui';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, View } from 'react-native';
+import { ActivityIndicator, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useLibraryFilter } from '../../find/library';
@@ -102,9 +102,9 @@ export function AddSong({ prefill, library }: AddSongProps) {
             <Button testID="other-add-as-planned" variant="secondary" label={t('maybeLater')} onPress={() => add('planned')} disabled={!ready} />
             <Button testID="other-add-as-sung" variant="secondary" label={t('sangIt')} onPress={() => add('sung')} disabled={!ready} />
             {prefill ? null : (
-              <Pressable testID="other-add-back-to-search" accessibilityRole="button" hitSlop={8} onPress={() => setPicked(null)} className="min-h-11 justify-center">
+              <Tappable testID="other-add-back-to-search" accessibilityRole="button" hitSlop={8} onPress={() => setPicked(null)} className="min-h-11 justify-center">
                 <Text className="text-sm font-semibold text-primary">{t('searchAgain')}</Text>
-              </Pressable>
+              </Tappable>
             )}
           </View>
         ) : (
@@ -132,7 +132,7 @@ export function AddSong({ prefill, library }: AddSongProps) {
             ) : null}
             <View testID="other-add-results" className="gap-3">
               {groups.map((g, i) => (
-                <Pressable
+                <Tappable
                   key={g.song_key}
                   testID={`other-add-result-${i}`}
                   accessibilityRole="button"
@@ -141,11 +141,11 @@ export function AddSong({ prefill, library }: AddSongProps) {
                 >
                   <Text className="font-semibold">{g.title}</Text>
                   <Text variant="muted">{isolate(g.artist)}</Text>
-                </Pressable>
+                </Tappable>
               ))}
               {/* Uncatalogued songs are first-class (spec §7.1, ruling E9-R7): always offered, last, once settled. */}
               {settled ? (
-                <Pressable
+                <Tappable
                   testID="other-add-log-anyway"
                   accessibilityRole="button"
                   onPress={logAnyway}
@@ -153,7 +153,7 @@ export function AddSong({ prefill, library }: AddSongProps) {
                 >
                   <Text className="font-semibold text-primary">{t('logAnyway', { query: isolate(query) })}</Text>
                   <Text variant="muted">{t('logAnywayHint')}</Text>
-                </Pressable>
+                </Tappable>
               ) : null}
             </View>
           </>

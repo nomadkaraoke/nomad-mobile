@@ -1,8 +1,8 @@
 import type { RecSong } from '@nomad/api-decide';
 import { KARAFUN_LIBRARY_CODE, reasonKey, type LibraryTagged } from '@nomad/core';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
-import { Pressable, View } from 'react-native';
+import { Tappable, Text } from '@nomad/ui';
+import { View } from 'react-native';
 
 import { LibraryBadge } from '../../find/library';
 import { FitBadge } from '../../voice/FitBadge';
@@ -33,7 +33,7 @@ export function RecSongRow({ song, idPart, loved, onOpen, onMenu }: RecSongRowPr
   const reason = tAll(reasonKey(song.reason_type), { artist: isolate(song.reason_artist ?? song.artist) });
   return (
     <View className="flex-row items-center border-b border-border">
-      <Pressable
+      <Tappable
         testID={`rec-row-${idPart}`}
         accessibilityRole="button"
         onPress={onOpen}
@@ -53,8 +53,8 @@ export function RecSongRow({ song, idPart, loved, onOpen, onMenu }: RecSongRowPr
             </Text>
           ) : null}
         </View>
-      </Pressable>
-      <Pressable
+      </Tappable>
+      <Tappable
         testID={`rec-menu-${idPart}`}
         accessibilityRole="button"
         accessibilityLabel={t('menuOpen', { title: isolate(song.title) })}
@@ -65,7 +65,7 @@ export function RecSongRow({ song, idPart, loved, onOpen, onMenu }: RecSongRowPr
         <Text className="text-lg text-muted" importantForAccessibility="no" accessibilityElementsHidden>
           {MENU_GLYPH}
         </Text>
-      </Pressable>
+      </Tappable>
     </View>
   );
 }

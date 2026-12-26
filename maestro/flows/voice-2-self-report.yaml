@@ -75,6 +75,9 @@ onFlowComplete:
     id: "voice-section-type"
     text: ".*Tenor.*"
 - takeScreenshot: ${VOICE_SHOTS}/voice-2-me
-- tapOn: "Back|Navigate up"
+- runFlow:
+    file: ../common/header-back.yaml
+    env:
+      LOCALE: en
 - tapOn:
     id: "tab-discover"

@@ -35,8 +35,14 @@ tags:
 - assertVisible:
     id: "notif-night"
     checked: true
-- tapOn: "Back|Navigate up"
-- tapOn: "Back|Navigate up"
+- runFlow:
+    file: ../common/header-back.yaml
+    env:
+      LOCALE: en
+- runFlow:
+    file: ../common/header-back.yaml
+    env:
+      LOCALE: en
 - tapOn:
     id: "tab-tonight"
 - extendedWaitUntil:

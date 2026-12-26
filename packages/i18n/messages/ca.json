@@ -154,7 +154,10 @@
     "discover": "Descobreix",
     "make": "Crea",
     "me": "Jo",
-    "tonight": "Aquesta nit"
+    "tonight": "Aquesta nit",
+    "makeBadge": "{count, plural, one {# cançó et necessita} other {# cançons et necessiten}}",
+    "tonightOnStage": "Ets a l'escenari",
+    "tonightUpNext": "Ets el següent"
   },
   "make": {
     "category": {
@@ -245,7 +248,8 @@
     "emptyBody": "Les cançons que creïs apareixeran aquí.",
     "loadFailed": "No s'han pogut carregar les teves cançons.",
     "findSong": "Cerca una cançó",
-    "refreshFailed": "No s'ha pogut actualitzar. Llisca cap avall per tornar-ho a intentar."
+    "refreshFailed": "No s'ha pogut actualitzar. Llisca cap avall per tornar-ho a intentar.",
+    "loading": "Carregant les teves cançons…"
   },
   "tonight": {
     "title": "Aquesta nit",

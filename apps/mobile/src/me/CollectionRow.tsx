@@ -1,8 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { KARAFUN_LIBRARY_CODE, type LibraryTagged, type MeSong } from '@nomad/core';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { colors, Text } from '@nomad/ui';
-import { Pressable, View } from 'react-native';
+import { colors, Tappable, Text } from '@nomad/ui';
+import { View } from 'react-native';
 
 import { useVoiceStore } from '../voice/voiceStore';
 
@@ -37,7 +37,7 @@ export function CollectionRow({ song: s, index: i }: { song: MeSong; index: numb
   const hasVoice = useVoiceStore((v) => v.profile !== null);
   const showFit = hasVoice && s.song_key && s.facets?.vr_tier != null;
   return (
-    <Pressable
+    <Tappable
       testID={`me-song-${i}`}
       accessibilityRole="button"
       onPress={() => openSongHref(s)}
@@ -71,6 +71,6 @@ export function CollectionRow({ song: s, index: i }: { song: MeSong; index: numb
           {showFit && s.song_key ? <Fit songKey={s.song_key} index={i} /> : null}
         </View>
       ) : null}
-    </Pressable>
+    </Tappable>
   );
 }

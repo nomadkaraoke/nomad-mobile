@@ -1,8 +1,8 @@
 import type { SessionPatch, SessionSetup } from '@nomad/api-decide';
 import { useTranslations } from '@nomad/i18n';
-import { Button, Sheet, Text as UiText } from '@nomad/ui';
+import { Button, Sheet, Tappable, Text as UiText } from '@nomad/ui';
 import { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
 import { ChoiceGroup } from './screens/ChoiceGroup';
 import { POSTURES, WARMTHS } from './setupOptions';
@@ -20,7 +20,7 @@ export function ContextChip({ setup, onPatch }: { setup: SessionSetup; onPatch: 
   const warmth = ts(setup.warmth);
   return (
     <>
-      <Pressable
+      <Tappable
         testID="vs-context-chip"
         accessibilityRole="button"
         accessibilityLabel={t('context.chipLabel', { posture, warmth })}
@@ -28,7 +28,7 @@ export function ContextChip({ setup, onPatch }: { setup: SessionSetup; onPatch: 
         className="min-h-11 justify-center rounded-full border border-border bg-card px-3"
       >
         <Text className="text-sm font-semibold text-text">{t('context.chip', { posture, warmth })}</Text>
-      </Pressable>
+      </Tappable>
       <Sheet visible={open} onClose={() => setOpen(false)} title={t('context.title')} testID="vs-context-sheet" closeLabel={t('close')}>
         <View className="gap-4 pb-2">
           <ChoiceGroup

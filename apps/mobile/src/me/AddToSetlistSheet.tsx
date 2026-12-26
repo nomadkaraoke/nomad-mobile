@@ -1,7 +1,7 @@
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Button, Sheet, Text, TextField } from '@nomad/ui';
+import { Button, Sheet, Tappable, Text, TextField } from '@nomad/ui';
 import { useState } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 
 import { artistLabel } from '../tonight/log/logStore';
 import { MAX_NAME } from './SetlistNameSheet';
@@ -70,7 +70,7 @@ export function AddToSetlistSheet({ song, onClose }: { song: AddSong | null; onC
             {setlists.map((s) => {
               const on = checked(s.id);
               return (
-                <Pressable
+                <Tappable
                   key={s.id}
                   testID={`add-setlist-${s.id}`}
                   accessibilityRole="checkbox"
@@ -82,7 +82,7 @@ export function AddToSetlistSheet({ song, onClose }: { song: AddSong | null; onC
                   <Text className="flex-1" numberOfLines={1}>
                     {isolate(s.name)}
                   </Text>
-                </Pressable>
+                </Tappable>
               );
             })}
           </View>

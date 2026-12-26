@@ -1,10 +1,10 @@
 import { useTranslations } from '@nomad/i18n';
 import { countUntimedWords, planSteps, type CorrectionData, type ReviewStep } from '@nomad/review-core';
-import { colors, StartText } from '@nomad/ui';
+import { colors, StartText, Tappable } from '@nomad/ui';
 import { Stack, useNavigation } from 'expo-router';
 import { useQueryClient } from '@tanstack/react-query';
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, AppState, Pressable, View } from 'react-native';
+import { Alert, AppState, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useReviewPlayer } from './audio/useReviewPlayer';
@@ -164,7 +164,7 @@ function ReviewBody({ jobId, data }: ReviewScreenProps) {
       {restored && !locked ? (
         <View className="mx-3 mb-1 flex-row items-center rounded-xl border border-border bg-card ps-3">
           <StartText className="flex-1 text-sm text-text">{t('restored')}</StartText>
-          <Pressable
+          <Tappable
             testID="review-restored-discard"
             accessibilityRole="button"
             accessibilityLabel={t('discard')}
@@ -172,7 +172,7 @@ function ReviewBody({ jobId, data }: ReviewScreenProps) {
             className="min-h-11 justify-center px-3"
           >
             <StartText className="text-sm font-semibold text-primary">{t('restoredDiscard')}</StartText>
-          </Pressable>
+          </Tappable>
         </View>
       ) : null}
 
@@ -302,7 +302,7 @@ function StepsHeader({ step, onStep, disabled }: { step: ReviewStep; onStep: (s:
       {STEPS.map((s, i) => {
         const on = s === step;
         return (
-          <Pressable
+          <Tappable
             key={s}
             testID={`review-steps-${s}`}
             accessibilityRole="tab"
@@ -314,7 +314,7 @@ function StepsHeader({ step, onStep, disabled }: { step: ReviewStep; onStep: (s:
           >
             <StartText className={`text-center text-sm font-semibold ${on ? 'text-primary' : 'text-muted'}`}>{t(s)}</StartText>
             <View className={`mt-1 h-1 rounded-full ${on ? 'bg-primary' : 'bg-border'}`} />
-          </Pressable>
+          </Tappable>
         );
       })}
     </View>

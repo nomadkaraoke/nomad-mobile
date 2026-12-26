@@ -1,8 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslations } from '@nomad/i18n';
-import { colors, Sheet, StartText } from '@nomad/ui';
+import { colors, Sheet, StartText, Tappable } from '@nomad/ui';
 import { useCallback, useEffect, useRef } from 'react';
-import { Alert, Platform, Pressable, View } from 'react-native';
+import { Alert, Platform, View } from 'react-native';
 
 import type { IconName } from './IconButton';
 
@@ -33,7 +33,7 @@ type ItemProps = { testID: string; icon: IconName; label: string; danger?: boole
 
 function Item({ testID, icon, label, danger, disabled, onPress }: ItemProps) {
   return (
-    <Pressable
+    <Tappable
       testID={testID}
       accessibilityRole="button"
       accessibilityLabel={label}
@@ -44,7 +44,7 @@ function Item({ testID, icon, label, danger, disabled, onPress }: ItemProps) {
     >
       <Ionicons name={icon} size={20} color={danger ? colors.danger : colors.text} />
       <StartText className={`text-base ${danger ? 'text-danger' : 'text-text'}`}>{label}</StartText>
-    </Pressable>
+    </Tappable>
   );
 }
 

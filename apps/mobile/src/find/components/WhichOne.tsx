@@ -1,8 +1,8 @@
 import type { SongRef } from '@nomad/api-decide';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
+import { Tappable, Text } from '@nomad/ui';
 import { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 /** Chips shown before "More…" (kjbox: max 4). */
 export const CHIPS_SHOWN = 4;
@@ -24,7 +24,7 @@ export function WhichOne({ heading, candidates, onPick }: WhichOneProps) {
       <Text className="text-xs font-bold uppercase text-primary">{t(heading)}</Text>
       <View className="flex-row flex-wrap gap-2">
         {shown.map((c, i) => (
-          <Pressable
+          <Tappable
             key={`${c.song_key}-${i}`}
             testID={`which-one-chip-${i}`}
             accessibilityRole="button"
@@ -32,17 +32,17 @@ export function WhichOne({ heading, candidates, onPick }: WhichOneProps) {
             className="rounded-full border border-border bg-card px-3 py-1.5"
           >
             <Text className="text-sm">{isolate(t('songValue', { title: c.title, artist: c.artist }))}</Text>
-          </Pressable>
+          </Tappable>
         ))}
         {!all && candidates.length > CHIPS_SHOWN ? (
-          <Pressable
+          <Tappable
             testID="which-one-more"
             accessibilityRole="button"
             onPress={() => setAll(true)}
             className="rounded-full border border-border px-3 py-1.5"
           >
             <Text className="text-sm text-muted">{t('more')}</Text>
-          </Pressable>
+          </Tappable>
         ) : null}
       </View>
     </View>

@@ -1,11 +1,11 @@
 import { claimTip, getTips, KjboxError, type SongRequest, type TipMethod } from '@nomad/api-kjbox';
 import { useTranslations } from '@nomad/i18n';
-import { Button, colors, Text, TextField } from '@nomad/ui';
+import { Button, colors, Tappable, Text, TextField } from '@nomad/ui';
 import { useQuery } from '@tanstack/react-query';
 import * as Clipboard from 'expo-clipboard';
 import { router } from 'expo-router';
 import { useRef, useState } from 'react';
-import { Linking, Pressable, ScrollView, View } from 'react-native';
+import { Linking, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { appStorage } from '../../storage';
@@ -177,7 +177,7 @@ export function TipsScreen({ night, userKey }: { night: NomadNight; userKey: str
               {TIP_PRESETS.map((a) => {
                 const on = !custom.trim() && amount === a;
                 return (
-                  <Pressable
+                  <Tappable
                     key={a}
                     testID={`tonight-tips-amount-${a}`}
                     accessibilityRole="radio"
@@ -189,7 +189,7 @@ export function TipsScreen({ night, userKey }: { night: NomadNight; userKey: str
                     className={`min-h-11 min-w-16 items-center justify-center rounded-lg border px-3 ${on ? 'border-primary bg-primary/10' : 'border-border'}`}
                   >
                     <Text className="font-semibold">{t('amount', { amount: fmtAmount(a) })}</Text>
-                  </Pressable>
+                  </Tappable>
                 );
               })}
             </View>
@@ -198,7 +198,7 @@ export function TipsScreen({ night, userKey }: { night: NomadNight; userKey: str
             <View className="gap-2">
               {methods.map((m) =>
                 m.amount_style === 'copy' ? (
-                  <Pressable
+                  <Tappable
                     key={m.key}
                     testID={`tonight-tips-method-${m.key}`}
                     accessibilityRole="button"
@@ -207,9 +207,9 @@ export function TipsScreen({ night, userKey }: { night: NomadNight; userKey: str
                   >
                     <Text className="font-semibold">{label(m)}</Text>
                     <Text variant="muted">{copied === m.key ? t('copied', { value: m.value ?? '' }) : t('copy', { value: m.value ?? '' })}</Text>
-                  </Pressable>
+                  </Tappable>
                 ) : (
-                  <Pressable
+                  <Tappable
                     key={m.key}
                     testID={`tonight-tips-method-${m.key}`}
                     accessibilityRole="link"
@@ -218,7 +218,7 @@ export function TipsScreen({ night, userKey }: { night: NomadNight; userKey: str
                   >
                     <Text className="font-semibold">{label(m)}</Text>
                     {m.amount_style !== 'none' ? <Text variant="muted">{t('amount', { amount: fmtAmount(amount) })}</Text> : null}
-                  </Pressable>
+                  </Tappable>
                 ),
               )}
             </View>
@@ -230,7 +230,7 @@ export function TipsScreen({ night, userKey }: { night: NomadNight; userKey: str
                 {claimMethods.map((label, i) => {
                   const on = method === label;
                   return (
-                    <Pressable
+                    <Tappable
                       key={`${i}-${label}`}
                       testID={`tonight-tips-claim-method-${i}`}
                       accessibilityRole="radio"
@@ -239,7 +239,7 @@ export function TipsScreen({ night, userKey }: { night: NomadNight; userKey: str
                       className={`min-h-11 justify-center rounded-lg border px-3 ${on ? 'border-primary bg-primary/10' : 'border-border'}`}
                     >
                       <Text>{label}</Text>
-                    </Pressable>
+                    </Tappable>
                   );
                 })}
               </View>

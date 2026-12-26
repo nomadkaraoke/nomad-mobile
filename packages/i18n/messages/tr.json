@@ -154,7 +154,10 @@
     "discover": "Keşfet",
     "make": "Oluştur",
     "me": "Ben",
-    "tonight": "Bu Gece"
+    "tonight": "Bu Gece",
+    "makeBadge": "{count, plural, one {# şarkının sana ihtiyacı var} other {# şarkının sana ihtiyacı var}}",
+    "tonightOnStage": "Sahnedesin",
+    "tonightUpNext": "Sırada sen varsın"
   },
   "make": {
     "cost": "Ücret: 1 kredi · {credits} kredin var",
@@ -245,7 +248,8 @@
     "emptyBody": "Yaptığın şarkılar burada görünecek.",
     "loadFailed": "Şarkıların yüklenemedi.",
     "findSong": "Bir şarkı bul",
-    "refreshFailed": "Yenilenemedi. Tekrar denemek için aşağı çek."
+    "refreshFailed": "Yenilenemedi. Tekrar denemek için aşağı çek.",
+    "loading": "Şarkıların yükleniyor…"
   },
   "tonight": {
     "title": "Bu Gece",

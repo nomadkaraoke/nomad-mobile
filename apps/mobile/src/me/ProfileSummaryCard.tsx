@@ -1,9 +1,9 @@
 import type { MeSong } from '@nomad/core';
 import { useTranslations } from '@nomad/i18n';
-import { BrandIcon, colors, PianoStrip, StartText, Text, type BrandId } from '@nomad/ui';
+import { BrandIcon, colors, PianoStrip, StartText, Text, type BrandId, Tappable } from '@nomad/ui';
 import { router, type Href } from 'expo-router';
 import { useMemo } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { brandFor, useSourceName } from '../discover/connect/ConnectedSources';
 import { useServicesSummary } from '../discover/connect/queries';
@@ -15,7 +15,7 @@ const go = (href: string) => () => router.push(href as Href);
 
 function Cta({ testID, title, hint, onPress }: { testID: string; title: string; hint: string; onPress: () => void }) {
   return (
-    <Pressable
+    <Tappable
       testID={testID}
       accessibilityRole="button"
       accessibilityLabel={title}
@@ -30,7 +30,7 @@ function Cta({ testID, title, hint, onPress }: { testID: string; title: string; 
       <Text importantForAccessibility="no" className="text-lg text-primary">
         {'›'}
       </Text>
-    </Pressable>
+    </Tappable>
   );
 }
 
@@ -77,7 +77,7 @@ export function ProfileSummaryCard({ items }: { items: MeSong[] }) {
         <Text accessibilityRole="header" className="flex-1 text-lg font-bold">
           {t('profileTitle')}
         </Text>
-        <Pressable
+        <Tappable
           testID="me-profile-manage"
           accessibilityRole="button"
           accessibilityLabel={t('manage')}
@@ -86,7 +86,7 @@ export function ProfileSummaryCard({ items }: { items: MeSong[] }) {
           className="min-h-11 justify-center rounded-full border border-primary px-4"
         >
           <Text className="font-semibold text-primary">{t('manage')}</Text>
-        </Pressable>
+        </Tappable>
       </View>
       {strip ?? <Cta testID="me-profile-voice-cta" title={t('voiceCta')} hint={t('voiceHint')} onPress={go('/discover/voice')} />}
       {connected.length > 0 ? (

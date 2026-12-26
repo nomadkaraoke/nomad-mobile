@@ -2,9 +2,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { formatClock } from '@nomad/core';
 import { isolateLtr, useTranslations } from '@nomad/i18n';
 import { recommendInstrumental, type InstrumentalChoice, type InstrumentalOption } from '@nomad/review-core';
-import { colors, NomadLoader, StartText } from '@nomad/ui';
+import { colors, NomadLoader, StartText, Tappable } from '@nomad/ui';
 import { useState } from 'react';
-import { ActivityIndicator, Pressable, View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 
 import { useAbPlayers, type AbPlayers } from '../audio/useAbPlayers';
 import { useReviewStore } from '../store';
@@ -69,9 +69,8 @@ export function InstrumentalChooser({ jobId, stems, locked = false }: Props) {
 
   if (!stems.ready) {
     return (
-      <View testID="review-stems-pending" className="gap-3 rounded-xl border border-border bg-card p-4">
-        <NomadLoader testID="review-stems-pending-loader" height={28} accessibilityLabel={t('separating')} />
-        <StartText className="text-sm text-text">{t('separating')}</StartText>
+      <View testID="review-stems-pending" className="rounded-xl border border-border bg-card p-4">
+        <NomadLoader testID="review-stems-pending-loader" label={t('separating')} />
       </View>
     );
   }
@@ -83,7 +82,7 @@ export function InstrumentalChooser({ jobId, stems, locked = false }: Props) {
         <StartText testID="review-choice-summary" className="flex-1 text-base text-text">
           {t('summaryConfident', { choice: t(LABEL[choice.chosen]) })}
         </StartText>
-        <Pressable
+        <Tappable
           testID="review-choice-change"
           accessibilityRole="button"
           accessibilityLabel={t('changeA11y')}
@@ -93,7 +92,7 @@ export function InstrumentalChooser({ jobId, stems, locked = false }: Props) {
           className={`min-h-12 justify-center px-4 ${locked ? 'opacity-50' : ''}`}
         >
           <StartText className="text-base font-semibold text-primary">{t('change')}</StartText>
-        </Pressable>
+        </Tappable>
       </View>
     );
   }
@@ -158,7 +157,7 @@ function ChoiceCard({ choice, selected, recommended, playing, loading, locked, o
   const name = t(LABEL[choice]);
   return (
     <View className={`flex-row items-center rounded-xl border-2 bg-card ${selected ? 'border-primary' : 'border-border'}`}>
-      <Pressable
+      <Tappable
         testID={`review-choice-${choice}`}
         accessibilityRole="radio"
         accessibilityLabel={name}
@@ -176,8 +175,8 @@ function ChoiceCard({ choice, selected, recommended, playing, loading, locked, o
           ) : null}
         </View>
         <StartText className="text-sm text-muted">{t(`${LABEL[choice]}Body`)}</StartText>
-      </Pressable>
-      <Pressable
+      </Tappable>
+      <Tappable
         testID={`review-choice-play-${choice}`}
         accessibilityRole="button"
         accessibilityLabel={playing ? t('pauseA11y', { choice: name }) : t('playA11y', { choice: name })}
@@ -187,7 +186,7 @@ function ChoiceCard({ choice, selected, recommended, playing, loading, locked, o
         className="min-h-16 min-w-16 items-center justify-center"
       >
         {loading ? <ActivityIndicator color={colors.muted} /> : <Ionicons name={playing ? 'pause-circle' : 'play-circle'} size={40} color={colors.primary} />}
-      </Pressable>
+      </Tappable>
     </View>
   );
 }
@@ -207,7 +206,7 @@ function AbScrub({ ab, label }: { ab: AbPlayers; label: string }) {
   // locationX is measured from the left (under RTL the fill grew from the right and taps seeked mirrored).
   return (
     <View testID="review-ab-timeline" className="gap-1" style={{ direction: 'ltr' }}>
-      <Pressable
+      <Tappable
         testID="review-ab-scrub"
         accessibilityRole="adjustable"
         accessibilityLabel={label}
@@ -223,7 +222,7 @@ function AbScrub({ ab, label }: { ab: AbPlayers; label: string }) {
         <View className="h-1.5 overflow-hidden rounded-full bg-border" pointerEvents="none">
           <View className="h-full bg-primary" style={{ width: `${progress * 100}%` }} />
         </View>
-      </Pressable>
+      </Tappable>
       <StartText testID="review-ab-time" className="text-xs text-muted" style={{ fontVariant: ['tabular-nums'] }}>
         {isolateLtr(tp('time', { position: formatClock(ab.position), duration: formatClock(ab.duration) }))}
       </StartText>

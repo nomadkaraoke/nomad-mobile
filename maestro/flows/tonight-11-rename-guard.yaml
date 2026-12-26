@@ -56,7 +56,10 @@ tags:
       visible:
         id: "tonight-search-input"
     commands:
-      - tapOn: "Back|Navigate up"
+      - runFlow:
+          file: ../common/header-back.yaml
+          env:
+            LOCALE: en
 - extendedWaitUntil:
     visible: ".*Singing as .*Wren B.*"
     timeout: 15000

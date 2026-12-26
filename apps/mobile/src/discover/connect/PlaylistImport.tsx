@@ -1,10 +1,10 @@
 import { importSpotifyPlaylist, importYouTubeMusicPlaylist } from '@nomad/api-decide';
 import { classifyPlaylistUrl } from '@nomad/core';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Button, Screen, Text, TextField } from '@nomad/ui';
+import { Button, Screen, Tappable, Text, TextField } from '@nomad/ui';
 import * as Clipboard from 'expo-clipboard';
 import { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { useOffline } from '../../net/useOffline';
 import { importErrorKey, type ImportErrorKey } from './importErrors';
@@ -123,7 +123,7 @@ export function PlaylistImport() {
               {t('playlist.importing')}
             </Text>
           ) : null}
-          <Pressable
+          <Tappable
             testID="connect-playlist-howto"
             accessibilityRole="button"
             accessibilityState={{ expanded: howToOpen }}
@@ -131,7 +131,7 @@ export function PlaylistImport() {
             className="min-h-11 justify-center"
           >
             <Text className="font-semibold text-primary">{t('playlist.howTo.title')}</Text>
-          </Pressable>
+          </Tappable>
           {howToOpen ? (
             <View testID="connect-playlist-howto-body" className="gap-2">
               {HOW_TO_STEPS.map((s) => (

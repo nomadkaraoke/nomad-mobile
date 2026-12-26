@@ -1,7 +1,7 @@
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Button, Text, TextField } from '@nomad/ui';
+import { Button, Tappable, Text, TextField } from '@nomad/ui';
 import { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { TonightSheet } from '../TonightSheet';
 
@@ -14,9 +14,9 @@ export function FriendBanner({ name, onCancel }: { name: string; onCancel: () =>
   return (
     <View testID="tonight-friend-banner" className="gap-1 rounded-xl border border-primary/40 bg-primary/10 p-3">
       <Text className="font-semibold">{t('banner', { name: isolate(name) })}</Text>
-      <Pressable testID="tonight-friend-cancel" accessibilityRole="button" hitSlop={8} onPress={onCancel} className="min-h-11 justify-center">
+      <Tappable testID="tonight-friend-cancel" accessibilityRole="button" hitSlop={8} onPress={onCancel} className="min-h-11 justify-center">
         <Text className="text-sm font-semibold text-primary">{t('cancel')}</Text>
-      </Pressable>
+      </Tappable>
     </View>
   );
 }

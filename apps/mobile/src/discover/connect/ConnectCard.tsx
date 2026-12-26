@@ -1,6 +1,6 @@
-import { BrandIcon, Text, type BrandId } from '@nomad/ui';
+import { BrandIcon, Text, type BrandId, Tappable } from '@nomad/ui';
 import type { ReactNode } from 'react';
-import { ActivityIndicator, Pressable, View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 
 /**
  * One way to feed decide your music on the Connect hub: a title, a one-line "what you get · how long", and a
@@ -32,7 +32,7 @@ export function ConnectCard({
   const inactive = Boolean(disabled || busy);
   return (
     <View className="gap-2 rounded-xl border border-border bg-card p-3">
-      <Pressable
+      <Tappable
         testID={testID}
         accessibilityRole="button"
         accessibilityLabel={connectedLabel ? `${title}, ${detail}, ${connectedLabel}` : `${title}, ${detail}`}
@@ -52,7 +52,7 @@ export function ConnectCard({
             <Text className="text-xs text-primary">{connectedLabel}</Text>
           </View>
         ) : null}
-      </Pressable>
+      </Tappable>
       {children}
     </View>
   );

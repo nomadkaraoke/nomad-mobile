@@ -1,9 +1,9 @@
 import { getSingers } from '@nomad/api-kjbox';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Button, Text, TextField } from '@nomad/ui';
+import { Button, Tappable, Text, TextField } from '@nomad/ui';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 
 import type { NomadNight } from '../nightStore';
 import { nightKey } from '../nomad/queries';
@@ -81,7 +81,7 @@ export function DuetPicker({ visible, night, userKey, selected, onChange, onClos
         {selected.length ? (
           <View className="flex-row flex-wrap gap-2">
             {selected.map((n) => (
-              <Pressable
+              <Tappable
                 key={n}
                 testID={`tonight-duet-chip-${n}`}
                 accessibilityRole="button"
@@ -90,7 +90,7 @@ export function DuetPicker({ visible, night, userKey, selected, onChange, onClos
                 className="min-h-11 justify-center rounded-full border border-primary px-3"
               >
                 <Text className="font-semibold">{`${n} ✕`}</Text>
-              </Pressable>
+              </Tappable>
             ))}
           </View>
         ) : null}
@@ -101,7 +101,7 @@ export function DuetPicker({ visible, night, userKey, selected, onChange, onClos
           </Text>
         ) : null}
         {typed && !known && !full ? (
-          <Pressable
+          <Tappable
             testID="tonight-duet-add-new"
             accessibilityRole="button"
             onPress={() => {
@@ -111,7 +111,7 @@ export function DuetPicker({ visible, night, userKey, selected, onChange, onClos
             className="min-h-12 justify-center rounded-lg border border-dashed border-primary px-3"
           >
             <Text className="font-semibold text-primary">{t('addNew', { name: isolate(typed) })}</Text>
-          </Pressable>
+          </Tappable>
         ) : null}
         <ScrollView className="flex-1" keyboardShouldPersistTaps="handled">
           {singers.isError ? (
@@ -132,7 +132,7 @@ export function DuetPicker({ visible, night, userKey, selected, onChange, onClos
             return (
               <View key={n}>
                 {header ? <Text className="mt-2 text-xs font-bold text-muted">{header}</Text> : null}
-                <Pressable
+                <Tappable
                   testID={`tonight-duet-singer-${n}`}
                   accessibilityRole="checkbox"
                   accessibilityState={{ checked: on, disabled }}
@@ -142,7 +142,7 @@ export function DuetPicker({ visible, night, userKey, selected, onChange, onClos
                 >
                   <Text className={on ? 'font-bold text-primary' : ''}>{n}</Text>
                   {on ? <Text className="font-bold text-primary">{'✓'}</Text> : null}
-                </Pressable>
+                </Tappable>
               </View>
             );
           })}

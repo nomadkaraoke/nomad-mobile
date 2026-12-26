@@ -154,7 +154,10 @@
     "discover": "Mag-discover",
     "make": "Gawin",
     "me": "Ako",
-    "tonight": "Ngayong Gabi"
+    "tonight": "Ngayong Gabi",
+    "makeBadge": "{count, plural, one {# kanta ang nangangailangan sa iyo} other {# kanta ang nangangailangan sa iyo}}",
+    "tonightOnStage": "Nasa stage ka na",
+    "tonightUpNext": "Ikaw na ang susunod"
   },
   "make": {
     "cost": "Halaga: 1 credit · Mayroon kang {credits}",
@@ -245,7 +248,8 @@
     "emptyBody": "Lalabas dito ang mga kantang gagawin mo.",
     "loadFailed": "Hindi ma-load ang iyong mga kanta.",
     "findSong": "Maghanap ng kanta",
-    "refreshFailed": "Hindi ma-refresh. Hilahin pababa para subukang muli."
+    "refreshFailed": "Hindi ma-refresh. Hilahin pababa para subukang muli.",
+    "loading": "Nilo-load ang mga kanta mo…"
   },
   "tonight": {
     "title": "Ngayong Gabi",

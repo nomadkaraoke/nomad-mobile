@@ -154,7 +154,10 @@
     "discover": "見つける",
     "make": "作成",
     "me": "マイページ",
-    "tonight": "今夜"
+    "tonight": "今夜",
+    "makeBadge": "{count, plural, other {#曲があなたを待っています}}",
+    "tonightOnStage": "ステージで歌唱中",
+    "tonightUpNext": "次はあなたの番です"
   },
   "make": {
     "cost": "消費：1クレジット · 所持：{credits}",
@@ -245,7 +248,8 @@
     "emptyBody": "作成した曲がここに表示されます。",
     "loadFailed": "曲を読み込めませんでした。",
     "findSong": "曲を探す",
-    "refreshFailed": "更新できませんでした。下に引っ張って再度お試しください。"
+    "refreshFailed": "更新できませんでした。下に引っ張って再度お試しください。",
+    "loading": "あなたの曲を読み込み中…"
   },
   "tonight": {
     "title": "今夜",

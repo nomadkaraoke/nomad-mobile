@@ -1,8 +1,8 @@
 import type { SongGroup } from '@nomad/api-decide';
 import { useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
+import { Tappable, Text } from '@nomad/ui';
 import { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 export type SimilarListProps = {
   groups: SongGroup[];
@@ -26,7 +26,7 @@ export function SimilarList({ groups, heading, cap, onOpen }: SimilarListProps) 
         {heading === 'similar' ? t('discover.similarHeading', { count: groups.length }) : t('discover.resultsHeading')}
       </Text>
       {shown.map((g, i) => (
-        <Pressable
+        <Tappable
           key={g.song_key}
           testID={`similar-row-${i}`}
           accessibilityRole="button"
@@ -38,12 +38,12 @@ export function SimilarList({ groups, heading, cap, onOpen }: SimilarListProps) 
           <Text variant="muted" className={g.version_count > 0 ? 'text-gold' : ''}>
             {t('find.karaokeVersions', { count: g.version_count })}
           </Text>
-        </Pressable>
+        </Tappable>
       ))}
       {hidden > 0 ? (
-        <Pressable testID="similar-show-more" accessibilityRole="button" hitSlop={8} onPress={() => setAll(true)} className="py-2">
+        <Tappable testID="similar-show-more" accessibilityRole="button" hitSlop={8} onPress={() => setAll(true)} className="py-2">
           <Text className="text-sm font-semibold text-primary">{t('discover.showMore', { count: hidden })}</Text>
-        </Pressable>
+        </Tappable>
       ) : null}
     </View>
   );

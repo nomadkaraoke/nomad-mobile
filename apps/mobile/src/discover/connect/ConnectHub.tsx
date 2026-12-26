@@ -1,8 +1,7 @@
 import type { SourceSummary } from '@nomad/api-decide';
 import { useTranslations } from '@nomad/i18n';
-import { Screen, Text, type BrandId } from '@nomad/ui';
+import { Screen, Text, type BrandId, Tappable } from '@nomad/ui';
 import { router, type Href } from 'expo-router';
-import { Pressable } from 'react-native';
 
 import { useOffline } from '../../net/useOffline';
 import { useAppleMusic } from '../profile/useAppleMusic';
@@ -91,14 +90,14 @@ export function ConnectHub() {
             )}
           </Text>
         ) : null}
-        <Pressable
+        <Tappable
           testID="connect-apple-export"
           accessibilityRole="link"
           onPress={() => router.push('/discover/connect/apple' as Href)}
           className="min-h-11 justify-center"
         >
           <Text className="text-primary">{t('appleExport')}</Text>
-        </Pressable>
+        </Tappable>
       </ConnectCard>
     </Screen>
   );

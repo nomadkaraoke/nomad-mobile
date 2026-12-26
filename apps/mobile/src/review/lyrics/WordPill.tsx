@@ -1,7 +1,6 @@
 import { useTranslations } from '@nomad/i18n';
 import type { Word } from '@nomad/review-core';
-import { colors, StartText } from '@nomad/ui';
-import { Pressable } from 'react-native';
+import { colors, StartText, Tappable } from '@nomad/ui';
 
 /** Why a word deserves a look; the first one present drives the pill's look and testID suffix. */
 export type WordMark = 'untimed' | 'ai' | 'est' | 'gap';
@@ -57,7 +56,7 @@ export function WordPill({ testID, word, marks, fill, rtl, onPress }: Props) {
   const estimated = marks.includes('est');
   const hint = [...marks.map((m) => t(MARK_HINT[m])), t('hint')].join('. ');
   return (
-    <Pressable
+    <Tappable
       testID={testID}
       accessibilityRole="button"
       accessibilityLabel={word.text}
@@ -77,6 +76,6 @@ export function WordPill({ testID, word, marks, fill, rtl, onPress }: Props) {
       >
         {word.text}
       </StartText>
-    </Pressable>
+    </Tappable>
   );
 }

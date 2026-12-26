@@ -1,8 +1,8 @@
 import type { Song } from '@nomad/api-kjbox';
 import { useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
+import { Tappable, Text } from '@nomad/ui';
 import { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { SongRow } from './SongRow';
 import { songKey } from './model';
@@ -19,7 +19,7 @@ export function SungTonight({ songs, onSurvey }: { songs: Song[]; onSurvey?: (so
   const label = t('sung.title', { count: songs.length });
   return (
     <View testID="tonight-sung" className="gap-2">
-      <Pressable
+      <Tappable
         testID="tonight-sung-toggle"
         accessibilityRole="button"
         accessibilityLabel={label}
@@ -28,13 +28,13 @@ export function SungTonight({ songs, onSurvey }: { songs: Song[]; onSurvey?: (so
         className="min-h-11 justify-center"
       >
         <Text className="font-semibold text-success">{label}</Text>
-      </Pressable>
+      </Tappable>
       {open
         ? songs.map((s) => (
             <View key={songKey(s)} className="gap-1">
               <SongRow song={s} readOnly />
               {s.history_id && onSurvey ? (
-                <Pressable
+                <Tappable
                   testID={`sung-${s.history_id}-survey`}
                   accessibilityRole="button"
                   hitSlop={8}
@@ -42,7 +42,7 @@ export function SungTonight({ songs, onSurvey }: { songs: Song[]; onSurvey?: (so
                   className="min-h-11 justify-center"
                 >
                   <Text className="text-sm font-semibold text-primary">{tSurvey('title')}</Text>
-                </Pressable>
+                </Tappable>
               ) : null}
             </View>
           ))

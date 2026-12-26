@@ -1,6 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
 
 import { Button } from '../Button';
+import { Tappable } from '../Tappable';
 
 it('fires onPress, but not when disabled or loading', () => {
   const onPress = jest.fn();
@@ -35,4 +37,21 @@ it('pads its label vertically, so a label that wraps (long German copy) is not j
   render(<Button testID="b" label="Warten auf den Abschluss der Musik-Trennung…" onPress={jest.fn()} />);
   expect(screen.getByTestId('b').props.className).toEqual(expect.stringContaining('py-2.5'));
   expect(screen.getByTestId('b').props.className).toEqual(expect.stringContaining('min-h-12'));
+});
+
+it('danger is a red button with the dark label', () => {
+  render(<Button testID="b" label="Delete account" variant="danger" onPress={jest.fn()} />);
+  expect(screen.getByTestId('b').props.className).toEqual(expect.stringContaining('bg-danger'));
+  expect(screen.getByText('Delete account').props.className).toEqual(expect.stringContaining('text-primary-fg'));
+});
+
+it('shows a pressed state on iOS and not while disabled', () => {
+  const { rerender } = render(<Button testID="b" label="Go" onPress={jest.fn()} />);
+  const styleOf = (pressed: boolean) => StyleSheet.flatten(
+      screen.UNSAFE_getAllByProps({ testID: 'b' }).filter((n) => n.type !== Tappable && n.type !== Button)[0]!.props.style({ pressed }),
+    );
+  expect(styleOf(true)).toMatchObject({ opacity: 0.6 });
+  expect(styleOf(false)?.opacity).toBeUndefined();
+  rerender(<Button testID="b" label="Go" onPress={jest.fn()} disabled />);
+  expect(styleOf(true)?.opacity).toBeUndefined();
 });

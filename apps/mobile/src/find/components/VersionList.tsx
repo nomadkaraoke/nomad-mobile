@@ -1,8 +1,8 @@
 import type { Version } from '@nomad/api-decide';
 import { useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
+import { Tappable, Text } from '@nomad/ui';
 import { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { openYouTubeUrl } from '../../media/youtube';
 
@@ -41,14 +41,14 @@ function VersionRow({ v, index, openUrl }: { v: Version; index: number; openUrl:
         </Text>
       </View>
       {v.youtube_url ? (
-        <Pressable
+        <Tappable
           testID={`version-row-${index}-youtube`}
           accessibilityRole="link"
           hitSlop={8}
           onPress={() => openUrl(v.youtube_url!)}
         >
           <Text className="text-sm font-semibold text-primary">{t('youtube')}</Text>
-        </Pressable>
+        </Tappable>
       ) : (
         <Text variant="muted" className="text-xs">
           {t('libraryOrDisc')}
@@ -72,14 +72,14 @@ export function VersionList({ versions, total, onShowAll, openUrl = openExternal
         <VersionRow key={`${v.brand_code}-${i}`} v={v} index={i} openUrl={openUrl} />
       ))}
       {canShowAll ? (
-        <Pressable
+        <Tappable
           testID="versions-show-all"
           accessibilityRole="button"
           hitSlop={8}
           onPress={() => (versions.length >= count || !onShowAll ? setExpanded(true) : onShowAll())}
         >
           <Text className="text-sm font-semibold text-primary">{t('showAll', { count })}</Text>
-        </Pressable>
+        </Tappable>
       ) : null}
     </View>
   );

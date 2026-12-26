@@ -23,6 +23,8 @@ export default function ConnectLayout() {
         title: '',
         headerBackButtonDisplayMode: 'minimal',
         headerTintColor: colors.primary,
+        // As in the root stack: the tint is for the back control, the title is text colour.
+        headerTitleStyle: { color: colors.text },
         headerShadowVisible: false,
         headerStyle: { backgroundColor: colors.bg },
         contentStyle: { backgroundColor: colors.bg },

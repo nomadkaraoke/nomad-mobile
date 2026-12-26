@@ -154,7 +154,10 @@
     "discover": "Odkrywaj",
     "make": "Twórz",
     "me": "Moje konto",
-    "tonight": "Dziś wieczorem"
+    "tonight": "Dziś wieczorem",
+    "makeBadge": "{count, plural, one {# piosenka Cię potrzebuje} few {# piosenki Cię potrzebują} many {# piosenek Cię potrzebuje} other {# piosenki Cię potrzebuje}}",
+    "tonightOnStage": "Jesteś na scenie",
+    "tonightUpNext": "Zaraz Twoja kolej"
   },
   "make": {
     "cost": "Koszt: 1 kredyt · Masz {credits}",
@@ -245,7 +248,8 @@
     "emptyBody": "Utworzone przez Ciebie piosenki pojawią się tutaj.",
     "loadFailed": "Nie udało się wczytać Twoich utworów.",
     "findSong": "Znajdź piosenkę",
-    "refreshFailed": "Nie udało się odświeżyć. Przeciągnij w dół, aby spróbować ponownie."
+    "refreshFailed": "Nie udało się odświeżyć. Przeciągnij w dół, aby spróbować ponownie.",
+    "loading": "Ładowanie twoich piosenek…"
   },
   "tonight": {
     "title": "Dziś wieczorem",

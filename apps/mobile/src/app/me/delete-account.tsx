@@ -122,7 +122,7 @@ export default function DeleteAccountScreen() {
 
   return (
     <Screen testID="delete-account-screen" underHeader scroll>
-      <Text variant="title">{t('title')}</Text>
+      {/* The native header shows the title (_layout: deleteAccount.title). */}
       {preview.isPending ? (
         <ActivityIndicator testID="delete-account-loading" />
       ) : previewOff ? (

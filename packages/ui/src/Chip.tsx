@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
-import { Pressable, ScrollView, Text } from 'react-native';
+import { ScrollView, Text } from 'react-native';
+
+import { Tappable } from './Tappable';
 
 export type ChipProps = {
   label: string;
@@ -18,7 +20,7 @@ export type ChipProps = {
 /** A selectable pill (filters, segmented choices). Selected = the primary pink, as gen web's active filter. */
 export function Chip({ label, selected, onPress, testID, accessibilityHint, accessibilityLabel, leading, role = 'button' }: ChipProps) {
   return (
-    <Pressable
+    <Tappable
       testID={testID}
       accessibilityRole={role}
       accessibilityLabel={accessibilityLabel ?? label}
@@ -40,7 +42,7 @@ export function Chip({ label, selected, onPress, testID, accessibilityHint, acce
         </Text>
       ) : null}
       <Text className={`text-sm ${selected ? 'font-bold text-primary-fg' : 'font-semibold text-text'}`}>{label}</Text>
-    </Pressable>
+    </Tappable>
   );
 }
 

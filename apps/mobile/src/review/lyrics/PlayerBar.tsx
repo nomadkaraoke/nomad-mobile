@@ -1,7 +1,7 @@
 import { formatClock } from '@nomad/core';
 import { isolateLtr, useTranslations } from '@nomad/i18n';
-import { colors, StartText, WaveformCanvas, type WaveformMarker } from '@nomad/ui';
-import { ActivityIndicator, Pressable, View } from 'react-native';
+import { colors, StartText, Tappable, WaveformCanvas, type WaveformMarker } from '@nomad/ui';
+import { ActivityIndicator, View } from 'react-native';
 
 import type { ReviewPlayer } from '../audio/useReviewPlayer';
 import { IconButton } from '../IconButton';
@@ -71,7 +71,7 @@ export function PlayerBar({ player, peaks, vocalsReady, markers }: Props) {
         <StartText testID="review-player-time" className="flex-1 text-xs text-muted" style={{ fontVariant: ['tabular-nums'] }}>
           {isolateLtr(t('time', { position: formatClock(player.position), duration: formatClock(duration) }))}
         </StartText>
-        <Pressable
+        <Tappable
           testID="review-player-source"
           accessibilityRole="button"
           accessibilityLabel={t('sourceA11y', { source: sourceLabel })}
@@ -81,8 +81,8 @@ export function PlayerBar({ player, peaks, vocalsReady, markers }: Props) {
           className={`min-h-11 justify-center rounded-full border px-3 ${vocals ? 'border-primary' : 'border-border'} ${vocalsReady ? '' : 'opacity-50'}`}
         >
           <StartText className={`text-sm font-semibold ${vocals ? 'text-primary' : 'text-text'}`}>{sourceLabel}</StartText>
-        </Pressable>
-        <Pressable
+        </Tappable>
+        <Tappable
           testID="review-player-rate"
           accessibilityRole="button"
           accessibilityLabel={t('rateA11y', { rate: player.rate })}
@@ -92,7 +92,7 @@ export function PlayerBar({ player, peaks, vocalsReady, markers }: Props) {
           <StartText testID="review-player-rate-label" className={`text-sm font-semibold ${player.rate === 1 ? 'text-text' : 'text-primary'}`}>
             {isolateLtr(t('rate', { rate: player.rate }))}
           </StartText>
-        </Pressable>
+        </Tappable>
       </View>
 
       {player.error ? (

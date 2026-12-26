@@ -1,13 +1,13 @@
 import { getJob, type JobDetail } from '@nomad/api-gen';
 import { useTranslations } from '@nomad/i18n';
-import { Button, NomadLoader, Screen, Text } from '@nomad/ui';
+import { Button, NomadLoader, Screen, Tappable, Text, useToast } from '@nomad/ui';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import * as Clipboard from 'expo-clipboard';
 import type { File } from 'expo-file-system';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Image, Linking, Platform, Pressable, Share, View } from 'react-native';
+import { ActivityIndicator, Image, Linking, Platform, Share, View } from 'react-native';
 
 import { cachedJobSummary } from '../../jobs/cachedJob';
 import { discardMp4, downloadMp4, fetchMp4, Mp4ArchivedError, signedMp4Url } from '../../jobs/downloadMp4';
@@ -85,7 +85,7 @@ export default function ReadyScreen() {
             <Button testID="ready-reload" variant="secondary" label={tc('retry')} onPress={() => void job.refetch()} />
           </>
         ) : (
-          <NomadLoader testID="ready-loading" accessibilityLabel={tc('loading')} />
+          <NomadLoader testID="ready-loading" label={tc('loading')} />
         )}
       </Screen>
     );
@@ -123,11 +123,11 @@ export default function ReadyScreen() {
       {ytId ? (
         <YouTubeBlock id={ytId} title={youtubeTitle(data)} />
       ) : job.isPlaceholderData ? (
-        <NomadLoader testID="ready-loading" accessibilityLabel={tc('loading')} />
+        <NomadLoader testID="ready-loading" label={tc('loading')} />
       ) : playUri ? (
         <Player uri={playUri} />
       ) : (
-        <Pressable
+        <Tappable
           testID="ready-play"
           accessibilityRole="button"
           accessibilityLabel={t('play')}
@@ -136,7 +136,7 @@ export default function ReadyScreen() {
           className="aspect-video items-center justify-center rounded-lg border border-border bg-card"
         >
           {busy ? <ActivityIndicator /> : <Text className="font-semibold">{t('play')}</Text>}
-        </Pressable>
+        </Tappable>
       )}
 
       {!ytId ? (
@@ -154,18 +154,12 @@ export default function ReadyScreen() {
 function YouTubeBlock({ id, title }: { id: string; title: string }) {
   const t = useTranslations('ready');
   const url = youtubeShortUrl(id);
-  // Counts taps, so copying again restarts the toast's timer.
-  const [copied, setCopied] = useState(0);
-
-  useEffect(() => {
-    if (!copied) return;
-    const timer = setTimeout(() => setCopied(0), copiedToast.ms);
-    return () => clearTimeout(timer);
-  }, [copied]);
+  const toast = useToast();
 
   const onCopy = async () => {
     await Clipboard.setStringAsync(url);
-    setCopied((n) => n + 1);
+    // Showing it again restarts its timer.
+    toast.show({ message: t('copied'), duration: copiedToast.ms, testID: 'ready-copied' });
   };
 
   // Android shares only `message`; iOS shares `url` alongside it, so the link goes in once.
@@ -174,7 +168,7 @@ function YouTubeBlock({ id, title }: { id: string; title: string }) {
 
   return (
     <View testID="ready-youtube" className="gap-3">
-      <Pressable
+      <Tappable
         testID="ready-youtube-open"
         accessibilityRole="link"
         accessibilityLabel={t('openInYouTube')}
@@ -191,7 +185,7 @@ function YouTubeBlock({ id, title }: { id: string; title: string }) {
         <Text testID="ready-youtube-title" numberOfLines={2} className="text-lg font-bold">
           {title}
         </Text>
-      </Pressable>
+      </Tappable>
       <View className="flex-row">
         <Text testID="ready-youtube-link" selectable style={{ flexShrink: 1 }} className="text-2xl font-semibold text-primary">
           {`youtu.be/${id}`}
@@ -205,11 +199,6 @@ function YouTubeBlock({ id, title }: { id: string; title: string }) {
           <Button testID="ready-share" variant="secondary" label={t('share')} onPress={onShare} />
         </View>
       </View>
-      {copied > 0 ? (
-        <Text testID="ready-copied" accessibilityLiveRegion="polite" className="self-center rounded-full bg-card px-4 py-1">
-          {t('copied')}
-        </Text>
-      ) : null}
     </View>
   );
 }

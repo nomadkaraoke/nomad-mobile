@@ -1,7 +1,7 @@
 import { useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
+import { Tappable, Text } from '@nomad/ui';
 import { useEffect, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 /** The age label re-renders this often, so it never claims "just now" for a stale screen (A.48). */
 export const FRESHNESS_TICK_MS = 5_000;
@@ -42,7 +42,7 @@ export function Freshness({
       ) : (
         <View />
       )}
-      <Pressable
+      <Tappable
         testID="tonight-refresh"
         accessibilityRole="button"
         accessibilityLabel={t('freshness.refresh')}
@@ -52,7 +52,7 @@ export function Freshness({
         className="min-h-11 justify-center rounded-md border border-border px-3"
       >
         <Text>{t('freshness.refresh')}</Text>
-      </Pressable>
+      </Tappable>
     </View>
   );
 }

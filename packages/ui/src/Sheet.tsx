@@ -1,8 +1,9 @@
 import { useContext, type ReactNode } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, Pressable, View } from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 
+import { Tappable } from './Tappable';
 import { Text } from './Text';
 
 export type SheetProps = {
@@ -46,8 +47,10 @@ export function Sheet({ visible, onClose, title, testID, closeLabel, children, f
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         className="flex-1 justify-end"
       >
-        <Pressable
+        <Tappable
           testID={`${testID}-backdrop`}
+          feedback="none"
+          hitSlop={0}
           accessibilityRole="button"
           accessibilityLabel={closeLabel}
           onPress={onClose}
@@ -62,7 +65,7 @@ export function Sheet({ visible, onClose, title, testID, closeLabel, children, f
             <Text className="flex-1 font-bold" accessibilityRole="header">
               {title}
             </Text>
-            <Pressable
+            <Tappable
               testID={`${testID}-close`}
               accessibilityRole="button"
               accessibilityLabel={closeLabel}
@@ -73,7 +76,7 @@ export function Sheet({ visible, onClose, title, testID, closeLabel, children, f
               <Text className="text-lg text-muted" importantForAccessibility="no" accessibilityElementsHidden>
                 {CLOSE_GLYPH}
               </Text>
-            </Pressable>
+            </Tappable>
           </View>
           {children}
         </View>

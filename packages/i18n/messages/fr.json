@@ -154,7 +154,10 @@
     "discover": "Découvrir",
     "make": "Créer",
     "me": "Moi",
-    "tonight": "Ce soir"
+    "tonight": "Ce soir",
+    "makeBadge": "{count, plural, one {# chanson a besoin de toi} other {# chansons ont besoin de toi}}",
+    "tonightOnStage": "Tu es sur scène",
+    "tonightUpNext": "C'est bientôt ton tour"
   },
   "make": {
     "cost": "Coûte 1 crédit · Tu as {credits}",
@@ -245,7 +248,8 @@
     "emptyBody": "Les morceaux que tu crées apparaîtront ici.",
     "loadFailed": "Impossible de charger tes morceaux.",
     "findSong": "Trouver un morceau",
-    "refreshFailed": "Impossible d'actualiser. Glisse vers le bas pour réessayer."
+    "refreshFailed": "Impossible d'actualiser. Glisse vers le bas pour réessayer.",
+    "loading": "Chargement de tes chansons…"
   },
   "tonight": {
     "title": "Ce soir",

@@ -1,8 +1,8 @@
 import type { VocalTier } from '@nomad/core';
 import { useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
+import { Tappable, Text } from '@nomad/ui';
 import { router, type Href } from 'expo-router';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { FitBadge, fitCopy } from './FitBadge';
 import { useSongFit } from './useSongFit';
@@ -25,14 +25,14 @@ export function SongFitCard({ songKey }: { songKey: string }) {
   if (!range) return null;
   if (!fit) {
     return (
-      <Pressable
+      <Tappable
         testID="fit-song-cta"
         accessibilityRole="button"
         onPress={() => router.push('/discover/voice' as Href)}
         className="min-h-11 justify-center"
       >
         <Text className="text-primary">{t('songCta')}</Text>
-      </Pressable>
+      </Tappable>
     );
   }
   if (!fitCopy(fit)) return null;

@@ -1,7 +1,7 @@
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Button, Text, TextField } from '@nomad/ui';
+import { Button, Tappable, Text, TextField } from '@nomad/ui';
 import { useState } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 
 import { TonightSheet } from '../TonightSheet';
 import { artistLabel, useLogStore, type LogSurvey } from './logStore';
@@ -39,7 +39,7 @@ const SCROLL_STYLE = { flexGrow: 0, flexShrink: 1 } as const;
 
 function Chip({ testID, label, selected, onPress }: { testID: string; label: string; selected: boolean; onPress: () => void }) {
   return (
-    <Pressable
+    <Tappable
       testID={testID}
       accessibilityRole="button"
       accessibilityLabel={label}
@@ -48,7 +48,7 @@ function Chip({ testID, label, selected, onPress }: { testID: string; label: str
       className={`min-h-11 justify-center rounded-full border px-4 ${selected ? 'border-primary bg-primary/15' : 'border-border bg-card'}`}
     >
       <Text className={selected ? 'font-semibold text-primary' : ''}>{label}</Text>
-    </Pressable>
+    </Tappable>
   );
 }
 

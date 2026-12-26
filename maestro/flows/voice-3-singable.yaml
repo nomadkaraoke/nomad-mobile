@@ -94,6 +94,9 @@ onFlowComplete:
 - assertVisible:
     id: "fit-tier"
 - takeScreenshot: ${VOICE_SHOTS}/voice-3-song
-- tapOn: "Back|Navigate up"
+- runFlow:
+    file: ../common/header-back.yaml
+    env:
+      LOCALE: en
 - tapOn:
     id: "filter-chip-singable"

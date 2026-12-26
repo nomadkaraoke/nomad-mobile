@@ -154,7 +154,10 @@
     "discover": "Teroka",
     "make": "Buat",
     "me": "Saya",
-    "tonight": "Malam Ini"
+    "tonight": "Malam Ini",
+    "makeBadge": "{count, plural, other {# lagu memerlukan anda}}",
+    "tonightOnStage": "Anda di atas pentas",
+    "tonightUpNext": "Giliran anda seterusnya"
   },
   "make": {
     "cost": "Kos 1 kredit · Anda ada {credits}",
@@ -245,7 +248,8 @@
     "emptyBody": "Lagu yang anda cipta akan dipaparkan di sini.",
     "loadFailed": "Tidak dapat memuatkan lagu anda.",
     "findSong": "Cari lagu",
-    "refreshFailed": "Gagal menyegar semula. Tarik ke bawah untuk mencuba lagi."
+    "refreshFailed": "Gagal menyegar semula. Tarik ke bawah untuk mencuba lagi.",
+    "loading": "Memuatkan lagu anda…"
   },
   "tonight": {
     "title": "Malam Ini",

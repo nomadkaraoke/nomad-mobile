@@ -1,8 +1,8 @@
 import type { SearchSong, SearchVersion } from '@nomad/api-kjbox';
 import { useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
+import { Tappable, Text } from '@nomad/ui';
 import { useEffect, useMemo, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import type { ListArm } from './useListArm';
 import { VersionRow } from './VersionRow';
@@ -69,14 +69,14 @@ export function ResultsList({ songs, arm, simpleMode, onRequest, onPickVersion, 
             </Text>
             <Text variant="muted">{song.artist}</Text>
             {single || !simpleMode ? (
-              <Pressable
+              <Tappable
                 testID={`tonight-result-request-${i}`}
                 accessibilityRole="button"
                 onPress={arm.guard(() => onRequest(song))}
                 className="min-h-11 items-center justify-center rounded-lg bg-primary px-3 py-2"
               >
                 <Text className="font-bold text-primary-fg">{t('requestCta')}</Text>
-              </Pressable>
+              </Tappable>
             ) : null}
             {single && song.versions[0] ? (
               <VersionRow
@@ -100,11 +100,11 @@ export function ResultsList({ songs, arm, simpleMode, onRequest, onPickVersion, 
                     onPreview={preview(song.versions[0])}
                   />
                 ) : null}
-                <Pressable testID={`tonight-result-versions-${i}`} accessibilityRole="button" hitSlop={8} onPress={arm.guard(() => toggle(k))}>
+                <Tappable testID={`tonight-result-versions-${i}`} accessibilityRole="button" hitSlop={8} onPress={arm.guard(() => toggle(k))}>
                   <Text className="text-sm font-semibold text-primary">
                     {open ? t('hideVersions') : t('versionsToggle', { count })}
                   </Text>
-                </Pressable>
+                </Tappable>
               </>
             ) : null}
             {!single && open
@@ -124,9 +124,9 @@ export function ResultsList({ songs, arm, simpleMode, onRequest, onPickVersion, 
         );
       })}
       {hidden > 0 ? (
-        <Pressable testID="tonight-results-more" accessibilityRole="button" hitSlop={8} onPress={() => setAll(true)} className="py-2">
+        <Tappable testID="tonight-results-more" accessibilityRole="button" hitSlop={8} onPress={() => setAll(true)} className="py-2">
           <Text className="text-sm font-semibold text-primary">{t('showMore', { count: hidden })}</Text>
-        </Pressable>
+        </Tappable>
       ) : null}
     </View>
   );

@@ -1,10 +1,10 @@
 import { isolate, useTranslations } from '@nomad/i18n';
 import { Ionicons } from '@expo/vector-icons';
-import { GoogleLogo, Screen, SocialButton, Text, TextField } from '@nomad/ui';
+import { GoogleLogo, Screen, SocialButton, Tappable, Text, TextField } from '@nomad/ui';
 import { router, useLocalSearchParams } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { finishSignIn, useSignInErrorText, type SignInParams } from '../../auth/signInUi';
 import { appleAvailable, signInWithApple, signInWithGoogle, type SocialResult } from '../../auth/social';
@@ -111,7 +111,7 @@ export default function SignInSheet() {
           {error}
         </Text>
       ) : null}
-      <Pressable
+      <Tappable
         testID="signin-privacy"
         accessibilityRole="link"
         onPress={() => void WebBrowser.openBrowserAsync(PRIVACY_URL)}
@@ -120,7 +120,7 @@ export default function SignInSheet() {
         <Text variant="muted" className="underline">
           {t('privacy')}
         </Text>
-      </Pressable>
+      </Tappable>
     </Screen>
   );
 }

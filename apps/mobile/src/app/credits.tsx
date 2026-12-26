@@ -1,12 +1,12 @@
 import { getCreditCatalog, getMe, type CreditCatalog, type CreditPackage, type WebLink } from '@nomad/api-gen';
 import { formatPrice } from '@nomad/core';
 import { useTranslations } from '@nomad/i18n';
-import { Button, colors, Screen, Text } from '@nomad/ui';
+import { Button, colors, Screen, Tappable, Text } from '@nomad/ui';
 import { useQuery } from '@tanstack/react-query';
-import { router, useLocalSearchParams, type Href } from 'expo-router';
+import { router, Stack, useLocalSearchParams, type Href } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
-import { ActivityIndicator, Platform, Pressable, View } from 'react-native';
+import { ActivityIndicator, Platform, View } from 'react-native';
 
 import { isInAppPath, openSignIn } from '../auth/signInUi';
 import { useAuth } from '../auth/store';
@@ -66,7 +66,7 @@ export default function CreditsScreen() {
   if (!email) {
     return (
       <Screen testID="credits-screen" underHeader>
-        <Text variant="title">{t('title')}</Text>
+        <Stack.Screen options={{ title: t('title') }} />
         <Text variant="muted">{t('signInPrompt')}</Text>
         <Button testID="credits-signin" label={ta('signIn')} onPress={() => openSignIn(signInReturn)} />
       </Screen>
@@ -273,7 +273,8 @@ function Header({ email }: { email: string }) {
   const me = useQuery({ queryKey: ['me', email], queryFn: getMe });
   return (
     <>
-      <Text variant="title">{t('title')}</Text>
+      {/* "Buy credits" is the native header's title. */}
+      <Stack.Screen options={{ title: t('title') }} />
       <Text variant="muted">{t('explainer')}</Text>
       {me.data ? (
         <Text testID="credits-balance">{t('balance', { credits: displayCredits(me.data.credits) })}</Text>
@@ -350,7 +351,7 @@ function PackageList({
               ? { label: t('each', { price: each }), cls: 'bg-gold/15 text-gold' }
               : null;
         return (
-          <Pressable
+          <Tappable
             key={p.id}
             testID={`credits-pkg-${p.id}`}
             accessibilityRole="radio"
@@ -368,7 +369,7 @@ function PackageList({
               ) : null}
             </View>
             <Text className="font-bold">{price}</Text>
-          </Pressable>
+          </Tappable>
         );
       })}
     </>

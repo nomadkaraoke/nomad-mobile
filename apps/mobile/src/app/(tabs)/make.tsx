@@ -1,5 +1,5 @@
 import { useTranslations } from '@nomad/i18n';
-import { Button, List, NomadLoader, Screen, Text } from '@nomad/ui';
+import { Button, EmptyState, ErrorState, List, Screen, SkeletonRows, Text } from '@nomad/ui';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
@@ -42,7 +42,8 @@ export default function MakeTabScreen() {
     return (
       <Screen testID="make-tab-screen">
         {title}
-        <NomadLoader testID="make-loading" accessibilityLabel={tc('loading')} />
+        {/* The list's shape is known (cards), so placeholders stand where the cards will be. */}
+        <SkeletonRows testID="make-loading" label={t('loading')} card count={3} />
       </Screen>
     );
   }
@@ -52,8 +53,11 @@ export default function MakeTabScreen() {
     return (
       <Screen testID="make-tab-screen">
         {title}
-        <Text variant="error">{t('loadFailed')}</Text>
-        <Button testID="make-retry" variant="secondary" label={tc('retry')} onPress={() => void jobs.refetch()} />
+        <ErrorState
+          testID="make-load-failed"
+          title={t('loadFailed')}
+          action={{ testID: 'make-retry', label: tc('retry'), onPress: () => void jobs.refetch() }}
+        />
       </Screen>
     );
   }
@@ -62,11 +66,13 @@ export default function MakeTabScreen() {
     return (
       <Screen testID="make-tab-screen">
         {title}
-        <View testID="make-empty" className="gap-2">
-          <Text>{t('emptyTitle')}</Text>
-          <Text variant="muted">{t('emptyBody')}</Text>
-        </View>
-        <Button testID="make-find" label={t('findSong')} onPress={() => router.navigate('/discover')} />
+        <EmptyState
+          testID="make-empty"
+          icon="musical-notes-outline"
+          title={t('emptyTitle')}
+          body={t('emptyBody')}
+          action={{ testID: 'make-find', label: t('findSong'), onPress: () => router.navigate('/discover') }}
+        />
       </Screen>
     );
   }

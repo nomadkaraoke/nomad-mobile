@@ -1,8 +1,8 @@
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Button, Text } from '@nomad/ui';
+import { Button, Tappable, Text } from '@nomad/ui';
 import { router, type Href } from 'expo-router';
 import { useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, View } from 'react-native';
+import { ActivityIndicator, ScrollView, View } from 'react-native';
 
 import { SetlistNameSheet } from '../../../me/SetlistNameSheet';
 import { useSetlists } from '../../../me/useSetlists';
@@ -23,7 +23,7 @@ export default function SetlistsScreen() {
           </Text>
         ) : null}
         {setlists.map((s) => (
-          <Pressable
+          <Tappable
             key={s.id}
             testID={`setlists-row-${s.id}`}
             accessibilityRole="button"
@@ -34,7 +34,7 @@ export default function SetlistsScreen() {
               {isolate(s.name)}
             </Text>
             <Text variant="muted">{t('count', { count: s.items?.length ?? s.song_count })}</Text>
-          </Pressable>
+          </Tappable>
         ))}
       </ScrollView>
       <SetlistNameSheet visible={naming} title={t('newTitle')} onSave={(name) => createSetlist(name)} onClose={() => setNaming(false)} />

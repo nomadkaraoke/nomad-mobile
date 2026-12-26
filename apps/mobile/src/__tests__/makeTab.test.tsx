@@ -129,3 +129,33 @@ it('signed out: the sign-in prompt and no job request', async () => {
   expect(await screen.findByTestId('make-tab-signin')).toBeTruthy();
   expect(gen.listMyJobs).not.toHaveBeenCalled();
 });
+
+describe('states (Phase 7 P1)', () => {
+  it('loading shows placeholder cards under the loading testID, named "Loading your songs…" for screen readers', async () => {
+    gen.listMyJobs.mockReturnValue(new Promise(() => {}));
+    openTab();
+    const loading = await screen.findByTestId('make-loading');
+    expect(loading.props).toMatchObject({ accessibilityRole: 'progressbar', accessibilityLabel: 'Loading your songs…' });
+    expect(screen.getAllByTestId(/^make-loading-row-/)).toHaveLength(3);
+    // The tab's title stays while the list loads.
+    expect(screen.getAllByText('Make').length).toBeGreaterThan(1);
+  });
+
+  it('a failed first load is a neutral error state (not red text) with Try again', async () => {
+    gen.listMyJobs.mockRejectedValue(new Error('down'));
+    openTab();
+    const failed = await screen.findByTestId('make-load-failed', {}, { timeout: 4000 });
+    expect(failed).toHaveTextContent(/Couldn't load your songs\./);
+    expect(screen.getByText("Couldn't load your songs.").props.className).not.toContain('text-danger');
+    expect(screen.getByTestId('make-retry')).toHaveTextContent('Try again');
+  });
+
+  it('empty keeps its testIDs: the words in make-empty and Find a song as its one primary action', async () => {
+    gen.listMyJobs.mockResolvedValue([]);
+    openTab();
+    const empty = await screen.findByTestId('make-empty');
+    expect(empty).toHaveTextContent(/Nothing made yet/);
+    expect(empty).toHaveTextContent(/Songs you make will appear here\./);
+    expect(screen.getByTestId('make-find').props.className).toContain('bg-primary');
+  });
+});

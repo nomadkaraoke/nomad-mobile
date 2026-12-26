@@ -1,10 +1,10 @@
 import { connectListenBrainz } from '@nomad/api-decide';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Button, Screen, Text } from '@nomad/ui';
+import { Button, Screen, Tappable, Text } from '@nomad/ui';
 import { useQueryClient } from '@tanstack/react-query';
 import * as WebBrowser from 'expo-web-browser';
 import { useCallback, useEffect, useRef } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { useOffline } from '../../net/useOffline';
 import { SERVICES_SUMMARY_KEY, useCapabilities, useServicesSummary } from './queries';
@@ -89,14 +89,14 @@ export function ListenBrainzConnect({ oauthReturn }: { oauthReturn?: LbReturn | 
         onConnected={onUsernameConnected}
         disabled={offline || working}
       />
-      <Pressable
+      <Tappable
         testID="connect-lb-signup"
         accessibilityRole="link"
         onPress={() => void WebBrowser.openBrowserAsync(LB_SIGNUP)}
         className="min-h-11 justify-center"
       >
         <Text className="font-semibold text-primary">{t('lb.signup')}</Text>
-      </Pressable>
+      </Tappable>
       <View className="gap-1">
         {/* The step numbers are in the strings, so each locale writes its own digits. */}
         {CHECKLIST.map((s) => (
@@ -105,7 +105,7 @@ export function ListenBrainzConnect({ oauthReturn }: { oauthReturn?: LbReturn | 
           </Text>
         ))}
       </View>
-      <Pressable
+      <Tappable
         testID="connect-lb-spotify-guide"
         accessibilityRole="link"
         onPress={() => void WebBrowser.openBrowserAsync(LB_SPOTIFY)}
@@ -113,7 +113,7 @@ export function ListenBrainzConnect({ oauthReturn }: { oauthReturn?: LbReturn | 
       >
         <Text className="font-semibold text-primary">{t('lb.spotifyGuide')}</Text>
         <Text variant="muted">{t('lb.spotifyGuideBody')}</Text>
-      </Pressable>
+      </Tappable>
     </Screen>
   );
 }

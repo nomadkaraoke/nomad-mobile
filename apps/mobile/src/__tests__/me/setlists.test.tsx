@@ -244,3 +244,12 @@ describe('AddToSetlistSheet', () => {
     expect(within(screen.getByTestId('add-to-setlist')).getByText(/Fresh/)).toBeTruthy();
   });
 });
+
+describe('setlist header (Phase 7 P1)', () => {
+  it("the setlist's name is the native header title, not a line in the page", async () => {
+    const app = renderRouter(appRoutes(), { initialUrl: `/me/setlists/${SEED}` });
+    await screen.findByTestId('setlist-item-0');
+    expect(screen.queryByTestId('setlist-name')).toBeNull();
+    await waitFor(() => expect(JSON.stringify(app.toJSON())).toContain('Friday'));
+  });
+});

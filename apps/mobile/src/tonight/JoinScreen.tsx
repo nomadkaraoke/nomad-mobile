@@ -181,7 +181,7 @@ export function JoinScreen() {
   const asking = (phase.kind === 'switch' || phase.kind === 'name') && sheetOpen;
   return (
     <Screen underHeader testID="tonight-join" scroll>
-      <Text variant="title">{t('title')}</Text>
+      {/* The native header shows the title (app/tonight/join.tsx). */}
       {body}
       <TonightSheet
         visible={asking}

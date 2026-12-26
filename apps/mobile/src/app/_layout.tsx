@@ -50,6 +50,8 @@ function RootStack() {
   // Android Share -> Nomad Karaoke: a shared export zip/CSV opens the import screen (Phase 3b).
   useSharedFileIntake();
   const tMe = useTranslations('me');
+  const tSettings = useTranslations('settings');
+  const tDeleteAccount = useTranslations('deleteAccount');
   const tSong = useTranslations('song');
   const tVoice = useTranslations('voice');
   const tVoiceDebug = useTranslations('voiceSession.debug');
@@ -58,11 +60,13 @@ function RootStack() {
     <ThemeProvider value={theme}>
       <Stack
         screenOptions={{
-          // Pushed screens get a minimal native header (back chevron only, no title text).
+          // Pushed screens get a native header: back chevron (no label) and the screen's title. The tint colours the
+          // back control only; the title is plain text colour (pink is for actions, not headings).
           headerShown: true,
           title: '',
           headerBackButtonDisplayMode: 'minimal',
           headerTintColor: colors.primary,
+          headerTitleStyle: { color: colors.text },
           headerShadowVisible: false,
           headerStyle: { backgroundColor: colors.bg },
         }}
@@ -96,6 +100,11 @@ function RootStack() {
         {/* Connect your music (Phase 3b): its own stack with its own headers. */}
         <Stack.Screen name="discover/connect" options={{ headerShown: false }} />
         <Stack.Screen name="me/voice-debug" options={{ title: tVoiceDebug('title') }} />
+        {/* Titles that used to be drawn in the page under an empty header (credits and the Tonight screens set theirs). */}
+        <Stack.Screen name="me/account" options={{ title: tSettings('account.title') }} />
+        <Stack.Screen name="me/notifications" options={{ title: tSettings('notifications.title') }} />
+        <Stack.Screen name="me/delete-account" options={{ title: tDeleteAccount('title') }} />
+
       </Stack>
     </ThemeProvider>
   );

@@ -1,7 +1,7 @@
 import type { CommunityCheck } from '@nomad/api-gen';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
-import { Pressable, View } from 'react-native';
+import { Tappable, Text } from '@nomad/ui';
+import { View } from 'react-native';
 
 import { logEvent } from '../find/searchSession';
 import { openYouTubeUrl } from '../media/youtube';
@@ -34,14 +34,14 @@ export function MatchNotice({ correction, onUndo, onRedo }: { correction: Correc
       <Text variant="muted" className="shrink">
         {label}
       </Text>
-      <Pressable
+      <Tappable
         testID={correction.active ? 'match-undo' : 'match-redo'}
         accessibilityRole="button"
         onPress={correction.active ? onUndo : onRedo}
         hitSlop={8}
       >
         <Text className="text-sm font-semibold text-primary">{action}</Text>
-      </Pressable>
+      </Tappable>
     </View>
   );
 }
@@ -54,7 +54,7 @@ export function DidYouMean({ options, onPick }: { options: Song[]; onPick: (i: n
       <Text className="text-xs font-bold uppercase text-primary">{t('didYouMean')}</Text>
       <View className="flex-row flex-wrap gap-2">
         {options.map((o, i) => (
-          <Pressable
+          <Tappable
             key={`${o.artist}|${o.title}|${i}`}
             testID={`did-you-mean-${i}`}
             accessibilityRole="button"
@@ -62,7 +62,7 @@ export function DidYouMean({ options, onPick }: { options: Song[]; onPick: (i: n
             className="rounded-full border border-border bg-card px-3 py-1.5"
           >
             <Text className="text-sm">{isolate(t('songValue', { title: o.title, artist: o.artist }))}</Text>
-          </Pressable>
+          </Tappable>
         ))}
       </View>
     </View>
@@ -81,7 +81,7 @@ export function CommunityExists({ check }: { check: CommunityCheck }) {
   return (
     <View testID="community-exists" className="flex-row flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-success/40 bg-success/10 px-3 py-2">
       <Text className="shrink">{t('communityExists')}</Text>
-      <Pressable
+      <Tappable
         testID="community-watch"
         accessibilityRole="link"
         hitSlop={8}
@@ -91,7 +91,7 @@ export function CommunityExists({ check }: { check: CommunityCheck }) {
         }}
       >
         <Text className="text-sm font-semibold text-primary">{t('communityWatch')}</Text>
-      </Pressable>
+      </Tappable>
     </View>
   );
 }

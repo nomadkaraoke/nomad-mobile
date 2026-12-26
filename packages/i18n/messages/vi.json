@@ -154,7 +154,10 @@
     "discover": "Khám phá",
     "make": "Tạo bài",
     "me": "Tôi",
-    "tonight": "Tối nay"
+    "tonight": "Tối nay",
+    "makeBadge": "{count, plural, other {# bài hát cần bạn}}",
+    "tonightOnStage": "Bạn đang trên sân khấu",
+    "tonightUpNext": "Sắp đến lượt bạn"
   },
   "make": {
     "cost": "Tốn 1 credit · Bạn có {credits}",
@@ -245,7 +248,8 @@
     "emptyBody": "Các bài hát bạn tạo sẽ xuất hiện tại đây.",
     "loadFailed": "Không thể tải các bài hát của bạn.",
     "findSong": "Tìm bài hát",
-    "refreshFailed": "Không thể làm mới. Kéo xuống để thử lại."
+    "refreshFailed": "Không thể làm mới. Kéo xuống để thử lại.",
+    "loading": "Đang tải các bài hát của bạn…"
   },
   "tonight": {
     "title": "Tối nay",

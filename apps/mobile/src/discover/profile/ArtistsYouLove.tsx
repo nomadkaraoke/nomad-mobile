@@ -1,8 +1,8 @@
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Text, TextField } from '@nomad/ui';
+import { Tappable, Text, TextField } from '@nomad/ui';
 import { router, type Href } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { foldName, sortByAffinity } from './artistGroups';
 
@@ -38,7 +38,7 @@ export function ArtistsYouLove({ artists, onRemove }: { artists: readonly Artist
             className="min-h-11 flex-row items-center gap-1 rounded-full border border-border bg-card ps-4"
           >
             <Text className="text-sm font-semibold">{isolate(a.artist_name)}</Text>
-            <Pressable
+            <Tappable
               testID={`profile-artist-remove-${i}`}
               accessibilityRole="button"
               accessibilityLabel={t('artistsRemoveA11y', { artist: isolate(a.artist_name) })}
@@ -46,18 +46,18 @@ export function ArtistsYouLove({ artists, onRemove }: { artists: readonly Artist
               className="min-h-11 min-w-11 items-center justify-center"
             >
               <Text className="text-base font-bold">{t('artistsRemoveGlyph')}</Text>
-            </Pressable>
+            </Tappable>
           </View>
         ))}
       </View>
-      <Pressable
+      <Tappable
         testID="profile-artists-all"
         accessibilityRole="button"
         onPress={() => router.push('/me/artists' as Href)}
         className="min-h-11 justify-center"
       >
         <Text className="text-primary">{t('artistsSeeAll', { count: artists.length })}</Text>
-      </Pressable>
+      </Tappable>
     </View>
   );
 }

@@ -1,7 +1,7 @@
 import { isolate, useFormatter, useTranslations } from '@nomad/i18n';
-import { Button, Sheet, Text } from '@nomad/ui';
+import { Button, Sheet, Tappable, Text } from '@nomad/ui';
 import { useRef, useState } from 'react';
-import { Platform, Pressable, View } from 'react-native';
+import { Platform, View } from 'react-native';
 
 import { artistLabel, useLogStore, type LogSong } from '../tonight/log/logStore';
 import { SurveySheet } from '../tonight/log/SurveySheet';
@@ -31,7 +31,7 @@ function Chip({
   onPress: () => void;
 }) {
   return (
-    <Pressable
+    <Tappable
       testID={testID}
       accessibilityRole="button"
       accessibilityLabel={label}
@@ -41,7 +41,7 @@ function Chip({
       className={`min-h-11 justify-center rounded-full border px-4 ${disabled ? 'opacity-40' : ''} ${selected ? 'border-primary bg-primary/15' : 'border-border bg-card'}`}
     >
       <Text className={selected ? 'font-semibold text-primary' : ''}>{label}</Text>
-    </Pressable>
+    </Tappable>
   );
 }
 
@@ -67,7 +67,7 @@ function Stepper({
     <View className="flex-row items-center justify-between gap-3">
       <Text className="font-semibold">{label}</Text>
       <View className="flex-row items-center gap-3">
-        <Pressable
+        <Tappable
           testID={`${idPrefix}-minus`}
           accessibilityRole="button"
           accessibilityLabel={t('less')}
@@ -76,11 +76,11 @@ function Stepper({
           className="h-11 w-11 items-center justify-center rounded-full border border-border bg-card"
         >
           <Text>{MINUS}</Text>
-        </Pressable>
+        </Tappable>
         <Text testID={`${idPrefix}-value`} className="min-w-10 text-center text-lg font-semibold">
           {display}
         </Text>
-        <Pressable
+        <Tappable
           testID={`${idPrefix}-plus`}
           accessibilityRole="button"
           accessibilityLabel={t('more')}
@@ -89,7 +89,7 @@ function Stepper({
           className="h-11 w-11 items-center justify-center rounded-full border border-border bg-card"
         >
           <Text>{PLUS}</Text>
-        </Pressable>
+        </Tappable>
       </View>
     </View>
   );

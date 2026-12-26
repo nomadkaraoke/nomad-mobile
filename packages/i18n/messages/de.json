@@ -154,7 +154,10 @@
     "discover": "Entdecken",
     "make": "Erstellen",
     "me": "Ich",
-    "tonight": "Heute Abend"
+    "tonight": "Heute Abend",
+    "makeBadge": "{count, plural, one {# Song braucht dich} other {# Songs brauchen dich}}",
+    "tonightOnStage": "Du bist auf der Bühne",
+    "tonightUpNext": "Du bist als Nächstes dran"
   },
   "make": {
     "cost": "Kostet 1 Guthaben · Du hast {credits}",
@@ -245,7 +248,8 @@
     "emptyBody": "Songs, die du erstellst, erscheinen hier.",
     "loadFailed": "Deine Songs konnten nicht geladen werden.",
     "findSong": "Song suchen",
-    "refreshFailed": "Konnte nicht aktualisiert werden. Zum erneuten Versuchen nach unten ziehen."
+    "refreshFailed": "Konnte nicht aktualisiert werden. Zum erneuten Versuchen nach unten ziehen.",
+    "loading": "Lade deine Songs…"
   },
   "tonight": {
     "title": "Heute Abend",

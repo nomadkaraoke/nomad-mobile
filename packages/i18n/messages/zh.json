@@ -154,7 +154,10 @@
     "discover": "发现",
     "make": "制作",
     "me": "我的",
-    "tonight": "今晚"
+    "tonight": "今晚",
+    "makeBadge": "{count, plural, other {# 首歌需要你处理}}",
+    "tonightOnStage": "轮到你上台了",
+    "tonightUpNext": "下一位就是你"
   },
   "make": {
     "cost": "消耗 1 点积分 · 现有 {credits}",
@@ -245,7 +248,8 @@
     "emptyBody": "你制作的歌曲会显示在这里。",
     "loadFailed": "无法加载您的歌曲。",
     "findSong": "查找歌曲",
-    "refreshFailed": "刷新失败。下拉即可重试。"
+    "refreshFailed": "刷新失败。下拉即可重试。",
+    "loading": "正在加载您的歌…"
   },
   "tonight": {
     "title": "今晚",

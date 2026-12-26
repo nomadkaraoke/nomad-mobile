@@ -10,11 +10,11 @@ import {
 } from '@nomad/api-gen';
 import { getSearchConfidence } from '@nomad/core';
 import { useTranslations } from '@nomad/i18n';
-import { Button, NomadLoader, Screen, Text, TextField } from '@nomad/ui';
+import { Button, NomadLoader, Screen, Tappable, Text, TextField } from '@nomad/ui';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Pressable, View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 
 import { openSignIn } from '../../auth/signInUi';
 import { useAuth } from '../../auth/store';
@@ -308,8 +308,7 @@ export default function MakeScreen() {
         />
       ) : search.isPending || search.isIdle ? (
         <View testID="make-searching" className="items-center gap-2 py-8">
-          <NomadLoader testID="make-searching-loader" accessibilityLabel={t('searching')} style={{ width: 240, alignSelf: 'center' }} />
-          <Text>{t('searching')}</Text>
+          <NomadLoader testID="make-searching-loader" label={t('searching')} />
           <Text variant="muted">{t('searchingHint')}</Text>
         </View>
       ) : isApiError(search.error, 402) ? (
@@ -346,7 +345,7 @@ export default function MakeScreen() {
                 }}
               />
               {others.length > 0 ? (
-                <Pressable
+                <Tappable
                   testID="make-other-sources"
                   accessibilityRole="button"
                   onPress={() => setShowOthers((v) => !v)}
@@ -355,7 +354,7 @@ export default function MakeScreen() {
                   <Text className="text-primary">
                     {showOthers ? t('hideOtherSources') : t('seeOtherSources', { count: others.length })}
                   </Text>
-                </Pressable>
+                </Tappable>
               ) : null}
             </>
           ) : results.length > 0 ? (
@@ -379,14 +378,14 @@ export default function MakeScreen() {
           {linkFirst ? null : (
             <>
               {/* Tiers 1–2: a good pick is on screen, so YouTube is a last resort behind a small toggle. */}
-              <Pressable
+              <Tappable
                 testID="youtube-toggle"
                 accessibilityRole="button"
                 onPress={() => setYoutubeOpen((v) => !v)}
                 className="min-h-11 justify-center self-start"
               >
                 <Text className="text-primary">{t('youtubeFallbackToggle')}</Text>
-              </Pressable>
+              </Tappable>
               {youtubeOpen ? linkBox : null}
             </>
           )}

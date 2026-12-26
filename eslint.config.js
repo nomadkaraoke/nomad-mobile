@@ -26,6 +26,22 @@ module.exports = defineConfig([
     files: ['apps/**/*.{ts,tsx}', 'packages/core/**', 'packages/i18n/**', 'packages/api-*/**'],
     rules: { 'no-restricted-imports': ['error', shopifyBan] },
   },
+  // Every touch shows feedback: app code uses Tappable (ripple / pressed state, 44 pt / 48 dp targets), not Pressable.
+  {
+    files: ['apps/mobile/src/**/*.{ts,tsx}'],
+    ignores: ['**/__tests__/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            ...shopifyBan.paths,
+            { name: 'react-native', importNames: ['Pressable'], message: 'Use <Tappable> from @nomad/ui (pressed feedback and touch target built in).' },
+          ],
+        },
+      ],
+    },
+  },
   // No hardcoded user-facing strings: any non-whitespace JSX text literal is an error (use t('...')).
   {
     files: ['apps/mobile/src/**/*.tsx', 'packages/ui/src/**/*.tsx'],

@@ -1,6 +1,6 @@
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
-import { Pressable, View } from 'react-native';
+import { Tappable, Text } from '@nomad/ui';
+import { View } from 'react-native';
 
 import type { TurnAlert } from './useTurnAlerts';
 
@@ -30,7 +30,7 @@ export function TurnBanner({ alert, onDismiss }: { alert: TurnAlert; onDismiss: 
       <Text testID="tonight-turn-banner-text" className="flex-1 font-bold text-success">
         {message}
       </Text>
-      <Pressable
+      <Tappable
         testID="tonight-turn-banner-dismiss"
         accessibilityRole="button"
         accessibilityLabel={t('dismiss')}
@@ -39,7 +39,7 @@ export function TurnBanner({ alert, onDismiss }: { alert: TurnAlert; onDismiss: 
         className="min-h-11 justify-center px-2"
       >
         <Text className="font-semibold">{t('ok')}</Text>
-      </Pressable>
+      </Tappable>
     </View>
   );
 }

@@ -1,6 +1,6 @@
 import { useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
-import { Pressable, View } from 'react-native';
+import { Tappable, Text } from '@nomad/ui';
+import { View } from 'react-native';
 
 export type MakeBarProps = {
   /** No connection: "Making a song needs a connection" instead of the offer. */
@@ -21,7 +21,7 @@ export function MakeBar({ offline, onMake }: MakeBarProps) {
     );
   }
   return (
-    <Pressable
+    <Tappable
       testID="make-bar"
       accessibilityRole="button"
       onPress={onMake}
@@ -31,6 +31,6 @@ export function MakeBar({ offline, onMake }: MakeBarProps) {
       <Text testID="make-bar-make" className="font-bold text-primary">
         {t('makeBarAction')}
       </Text>
-    </Pressable>
+    </Tappable>
   );
 }

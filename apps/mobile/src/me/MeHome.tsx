@@ -1,7 +1,6 @@
 import { useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
+import { Tappable, Text } from '@nomad/ui';
 import { router, type Href } from 'expo-router';
-import { Pressable } from 'react-native';
 
 import { ClaimNightsSection } from './ClaimNightsSection';
 import { GetMadeShelf } from './GetMadeShelf';
@@ -27,7 +26,7 @@ export function MeHome() {
       <GoTosShelf items={items} pending={pendingKeys} />
       <SetlistsShelf />
       <GetMadeShelf />
-      <Pressable
+      <Tappable
         testID="me-all-songs"
         accessibilityRole="button"
         onPress={() => router.push('/me/songs' as Href)}
@@ -37,7 +36,7 @@ export function MeHome() {
         <Text importantForAccessibility="no" className="text-lg text-muted">
           {'›'}
         </Text>
-      </Pressable>
+      </Tappable>
       <StatsCard items={items} log={log} />
     </>
   );

@@ -76,6 +76,54 @@ else
   if [[ "${RUNNER_ENVIRONMENT:-}" == self-hosted ]]; then export E2E_EMULATOR_RESTART=1; fi
 fi
 
+# Screen tours (dispatch input `screens`, scripts/ci/tour-plan.mjs): FLOWS is "screen:<tour>:<locale>,...". A tour that
+# fails keeps the shots it took and the next one still runs. Shots are collected into $out/tours/<platform>/<tour>/<locale>/,
+# shrunk to JPEG where sips exists; Maestro's debug output stays only for tours that failed.
+if [[ "$flows" == screen:* ]]; then
+  status=0
+  cd "$ROOT"
+  marker="$(mktemp)"
+  for item in ${flows//,/ }; do
+    IFS=: read -r _ tour locale <<<"$item"
+    dest="$out/tours/$platform/$tour/$locale"
+    mkdir -p "$dest"
+    touch "$marker"
+    echo "::group::$tour ($locale)"
+    tour_status=0
+    "$ROOT/scripts/e2e-local.sh" --platform "$platform" --locale "$locale" --screen "$tour" || tour_status=$?
+    # A dead lane emulator isn't the tour's fault: boot it again and run the tour once more.
+    if [[ "$tour_status" != 0 && "$platform" == android && "${RUNNER_ENVIRONMENT:-}" == self-hosted ]] &&
+      ! adb -s "$ANDROID_SERIAL" shell true >/dev/null 2>&1; then
+      echo "Lane emulator gone during $tour: booting it again"
+      "$ROOT/scripts/ci/android-emulator.sh" stop
+      if "$ROOT/scripts/ci/android-emulator.sh" start; then
+        adb -s "$ANDROID_SERIAL" install -r -g "$app" >/dev/null
+        rm -rf "$out"/debug-*
+        tour_status=0
+        "$ROOT/scripts/e2e-local.sh" --platform "$platform" --locale "$locale" --screen "$tour" || tour_status=$?
+      fi
+    fi
+    echo "::endgroup::"
+    # With --debug-output Maestro writes takeScreenshot's files under the debug dir, not the path the flow names.
+    while IFS= read -r shot; do
+      name="$(basename "$shot" .png)"
+      if command -v sips >/dev/null; then
+        sips -Z 1400 -s format jpeg -s formatOptions 70 "$shot" --out "$dest/$name.jpg" >/dev/null || cp "$shot" "$dest/"
+      else cp "$shot" "$dest/"; fi
+    done < <(find "$out" docs/screenshots docs/store/screenshots -type f -name '*.png' -newer "$marker" \
+      \( -path '*/takeScreenshot/*' -o -path 'docs/*' \))
+    echo "$platform $tour $locale exit=$tour_status shots=$(find "$dest" -type f | wc -l | tr -d ' ')" | tee -a "$out/tours/summary.txt"
+    if [[ "$tour_status" == 0 ]]; then rm -rf "$out"/debug-*
+    else
+      status=1
+      mkdir -p "$out/failed/$tour-$locale"
+      mv "$out"/debug-* "$out/failed/$tour-$locale/" 2>/dev/null || true
+    fi
+  done
+  rm -f "$marker"
+  exit "$status"
+fi
+
 status=0
 "$ROOT/scripts/e2e-local.sh" --platform "$platform" --flows "$flows" || status=$?
 # Before a retry on a self-hosted lane: the emulator may have died with the run (android-emulator.sh ensure).

@@ -1,6 +1,8 @@
 import { Canvas, Group, Path } from '@shopify/react-native-skia';
 import type { ReactNode } from 'react';
-import { ActivityIndicator, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, Text, View } from 'react-native';
+
+import { Tappable } from './Tappable';
 
 export type SocialButtonProps = {
   label: string;
@@ -26,7 +28,7 @@ export function SocialButton({ label, onPress, testID, variant, icon, disabled, 
   const inactive = Boolean(disabled || loading);
   const v = VARIANTS[variant];
   return (
-    <Pressable
+    <Tappable
       testID={testID}
       accessibilityRole="button"
       accessibilityLabel={label}
@@ -44,7 +46,7 @@ export function SocialButton({ label, onPress, testID, variant, icon, disabled, 
           {label}
         </Text>
       )}
-    </Pressable>
+    </Tappable>
   );
 }
 

@@ -1,8 +1,8 @@
 import type { RecSong } from '@nomad/api-decide';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Sheet, Text } from '@nomad/ui';
+import { Sheet, Tappable, Text } from '@nomad/ui';
 import { useState } from 'react';
-import { Platform, Pressable, View } from 'react-native';
+import { Platform, View } from 'react-native';
 
 export type SongMenuSheetProps = {
   /** The song the menu is open for; null = closed. */
@@ -52,7 +52,7 @@ export function SongMenuSheet({ song, onClose, onHide, onLove, saved = false, on
       title={song ? t('menuTitle', { title: isolate(song.title), artist: isolate(song.artist) }) : ''}
     >
       <View className="gap-1 py-2">
-        <Pressable
+        <Tappable
           testID="song-menu-hide"
           accessibilityRole="button"
           accessibilityState={{ disabled }}
@@ -60,8 +60,8 @@ export function SongMenuSheet({ song, onClose, onHide, onLove, saved = false, on
           className={`min-h-11 justify-center py-2 ${disabled ? 'opacity-50' : ''}`}
         >
           <Text>{t('menuNotForMe')}</Text>
-        </Pressable>
-        <Pressable
+        </Tappable>
+        <Tappable
           testID="song-menu-love"
           accessibilityRole="button"
           accessibilityState={{ disabled }}
@@ -69,16 +69,16 @@ export function SongMenuSheet({ song, onClose, onHide, onLove, saved = false, on
           className={`min-h-11 justify-center py-2 ${disabled ? 'opacity-50' : ''}`}
         >
           <Text>{saved ? t('menuSaved') : t('menuLoveIt')}</Text>
-        </Pressable>
+        </Tappable>
         {onAddToSetlist ? (
-          <Pressable testID="song-menu-setlist" accessibilityRole="button" onPress={open(onAddToSetlist)} className="min-h-11 justify-center py-2">
+          <Tappable testID="song-menu-setlist" accessibilityRole="button" onPress={open(onAddToSetlist)} className="min-h-11 justify-center py-2">
             <Text>{t('menuAddToSetlist')}</Text>
-          </Pressable>
+          </Tappable>
         ) : null}
         {onMarkSung ? (
-          <Pressable testID="song-menu-sung" accessibilityRole="button" onPress={open(onMarkSung)} className="min-h-11 justify-center py-2">
+          <Tappable testID="song-menu-sung" accessibilityRole="button" onPress={open(onMarkSung)} className="min-h-11 justify-center py-2">
             <Text>{t('menuMarkSung')}</Text>
-          </Pressable>
+          </Tappable>
         ) : null}
       </View>
     </Sheet>

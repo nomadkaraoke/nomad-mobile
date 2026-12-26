@@ -10,7 +10,10 @@
     "discover": "Discover",
     "tonight": "Tonight",
     "make": "Make",
-    "me": "Me"
+    "me": "Me",
+    "makeBadge": "{count, plural, one {# song needs you} other {# songs need you}}",
+    "tonightUpNext": "You're up next",
+    "tonightOnStage": "You're on stage"
   },
   "find": {
     "searchPlaceholder": "Search songs or artists",
@@ -870,6 +873,7 @@
     "emptyBody": "Songs you make will appear here.",
     "signInPrompt": "Sign in to see the songs you've made",
     "findSong": "Find a song",
+    "loading": "Loading your songs…",
     "loadFailed": "Couldn't load your songs.",
     "refreshFailed": "Couldn't refresh. Pull down to try again."
   },

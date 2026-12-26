@@ -1,7 +1,6 @@
 import type { RecSort } from '@nomad/core';
 import { useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
-import { Pressable } from 'react-native';
+import { Tappable, Text } from '@nomad/ui';
 
 import { SORTS } from '../../filtersStore';
 import { FilterSheet, useDraft, type SheetProps } from './FilterSheet';
@@ -34,9 +33,9 @@ export function SortSheet({
         onSelect={setDraft}
       />
       {onTestVoice ? (
-        <Pressable testID="filter-sort-fit-cta" accessibilityRole="button" onPress={onTestVoice} className="min-h-11 justify-center">
+        <Tappable testID="filter-sort-fit-cta" accessibilityRole="button" onPress={onTestVoice} className="min-h-11 justify-center">
           <Text className="text-primary">{tf('sortFitCta')}</Text>
-        </Pressable>
+        </Tappable>
       ) : null}
     </FilterSheet>
   );

@@ -1,9 +1,9 @@
 import { searchArtists, type ArtistSearchResult } from '@nomad/api-decide';
 import { cycleAffinity, type Affinity, type ArtistIds } from '@nomad/core';
 import { useTranslations } from '@nomad/i18n';
-import { colors, Text, TextField } from '@nomad/ui';
+import { colors, Tappable, Text, TextField } from '@nomad/ui';
 import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Pressable, View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 
 import { useQuizDraft } from '../quizStore';
 import { StepHeading } from './StepHeading';
@@ -36,7 +36,7 @@ type ArtistButtonProps = {
 /** A tappable artist (search result, pick or suggestion): tap = like, again = love, again = off. */
 function ArtistButton({ testID, name, detail, affinity, onPress, tile }: ArtistButtonProps) {
   return (
-    <Pressable
+    <Tappable
       testID={testID}
       accessibilityRole="button"
       accessibilityState={{ selected: Boolean(affinity) }}
@@ -56,7 +56,7 @@ function ArtistButton({ testID, name, detail, affinity, onPress, tile }: ArtistB
           {detail}
         </Text>
       ) : null}
-    </Pressable>
+    </Tappable>
   );
 }
 

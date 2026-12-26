@@ -154,7 +154,10 @@
     "discover": "Ontdekken",
     "make": "Maken",
     "me": "Account",
-    "tonight": "Vanavond"
+    "tonight": "Vanavond",
+    "makeBadge": "{count, plural, one {# nummer heeft je nodig} other {# nummers hebben je nodig}}",
+    "tonightOnStage": "Je staat op het podium",
+    "tonightUpNext": "Je bent zo aan de beurt"
   },
   "make": {
     "cost": "Kost 1 credit · Je hebt {credits}",
@@ -245,7 +248,8 @@
     "emptyBody": "Nummers die je maakt verschijnen hier.",
     "loadFailed": "Kon je nummers niet laden.",
     "findSong": "Zoek een nummer",
-    "refreshFailed": "Vernieuwen mislukt. Trek omlaag om het opnieuw te proberen."
+    "refreshFailed": "Vernieuwen mislukt. Trek omlaag om het opnieuw te proberen.",
+    "loading": "Je nummers laden…"
   },
   "tonight": {
     "title": "Vanavond",

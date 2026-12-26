@@ -6,12 +6,12 @@ import {
   type UploadFile,
 } from '@nomad/api-decide';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Button, Screen, Text } from '@nomad/ui';
+import { Button, Screen, Tappable, Text } from '@nomad/ui';
 import { File } from 'expo-file-system';
 import * as ImageManipulator from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
 import { useRef, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { useAuth } from '../../auth/store';
 import { userKeyFor } from '../../auth/userKey';
@@ -208,7 +208,7 @@ export function ScreenshotImport() {
             <Text className="text-lg font-semibold">{t('screenshot.confirmTitle')}</Text>
             <Text variant="muted">{t('screenshot.confirmBody')}</Text>
             {candidates.map((c, i) => (
-              <Pressable
+              <Tappable
                 key={`${c.kind}-${c.artist}-${c.title ?? ''}-${i}`}
                 testID={`connect-shot-item-${i}`}
                 accessibilityRole="checkbox"
@@ -228,7 +228,7 @@ export function ScreenshotImport() {
                   </Text>
                   {!c.matched ? <Text variant="muted">{t('screenshot.unmatched')}</Text> : null}
                 </View>
-              </Pressable>
+              </Tappable>
             ))}
             {errorMessage ? (
               <Text testID="connect-shot-error" variant="error" accessibilityLiveRegion="polite">

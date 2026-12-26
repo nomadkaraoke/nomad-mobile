@@ -1,7 +1,7 @@
 import { isolate, useTranslations } from '@nomad/i18n';
-import { List, Text, type ListHandle } from '@nomad/ui';
+import { List, Text, type ListHandle, Tappable } from '@nomad/ui';
 import { useMemo, useRef } from 'react';
-import { ActivityIndicator, Pressable, View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 
 import { useAuth } from '../../auth/store';
 import { groupArtists, type ArtistRow } from '../../discover/profile/artistGroups';
@@ -56,7 +56,7 @@ export default function ArtistsAllScreen() {
         <Text testID={`artists-row-${r.index}`} className="flex-1">
           {isolate(r.name)}
         </Text>
-        <Pressable
+        <Tappable
           testID={`artists-remove-${r.index}`}
           accessibilityRole="button"
           accessibilityLabel={t('artistsRemoveA11y', { artist: isolate(r.name) })}
@@ -64,7 +64,7 @@ export default function ArtistsAllScreen() {
           className="min-h-11 min-w-11 items-center justify-center"
         >
           <Text className="font-bold">{t('artistsRemoveGlyph')}</Text>
-        </Pressable>
+        </Tappable>
       </View>
     );
 
@@ -82,16 +82,18 @@ export default function ArtistsAllScreen() {
       </View>
       <View className="justify-center py-2">
         {[...headerIndex.keys()].map((letter) => (
-          <Pressable
+          <Tappable
             key={letter}
             testID={`artists-jump-${letter}`}
             accessibilityRole="button"
             accessibilityLabel={letter}
             onPress={() => listRef.current?.scrollToIndex(headerIndex.get(letter) ?? 0, { animated: false })}
+            // The letters are stacked edge to edge: growing each to 44 pt would make them overlap.
+            hitSlop={0}
             className="min-h-6 min-w-8 items-center justify-center"
           >
             <Text className="text-xs font-semibold text-primary">{letter}</Text>
-          </Pressable>
+          </Tappable>
         ))}
       </View>
     </View>
