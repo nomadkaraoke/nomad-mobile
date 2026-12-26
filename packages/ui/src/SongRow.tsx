@@ -77,15 +77,16 @@ export function SongRow({ testID, title, artist, meta = [], accessibilityLabel, 
           {shown.length > 0 ? (
             <View className="flex-row flex-wrap items-center gap-x-1.5">
               {shown.map((m, i) => (
+                // The dot trails its item, so a second item that wraps starts its line clean.
                 <View key={i} className="flex-row items-center gap-x-1.5">
-                  {i > 0 ? (
+                  <Text testID={m.testID} variant="caption" className={TONE[m.tone ?? 'neutral']}>
+                    {m.label}
+                  </Text>
+                  {i < shown.length - 1 ? (
                     <Text variant="caption" accessibilityElementsHidden importantForAccessibility="no">
                       {'\u00B7'}
                     </Text>
                   ) : null}
-                  <Text testID={m.testID} variant="caption" className={TONE[m.tone ?? 'neutral']}>
-                    {m.label}
-                  </Text>
                 </View>
               ))}
             </View>
