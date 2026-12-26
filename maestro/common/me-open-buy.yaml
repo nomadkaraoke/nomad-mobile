@@ -1,0 +1,13 @@
+# Me → Buy credits. The credits row is the last thing on Me. A flow that arrives part-way down finds it "visible"
+# while it is drawn under the tab bar, and the tap lands on the tab bar instead (purchase-1 and purchase-2 on iOS).
+# The row can't be centred (it is the end of the list), so go to the end of the list first.
+appId: com.nomadkaraoke.mobile
+---
+- repeat:
+    times: 3
+    commands:
+      - scroll
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    id: "me-buy"

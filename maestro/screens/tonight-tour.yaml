@@ -255,7 +255,13 @@ onFlowComplete:
     visible:
       id: "tonight-status-tile"
     timeout: 30000
-# The night home with the "Sent" toast and its Undo above the pinned Request a song.
+# The night home with the "Sent" toast and its Undo above the pinned Request a song. From its top: the tour left the
+# list a little way down before it opened search (the title was missing from this shot on iOS).
+- scrollUntilVisible:
+    element:
+      id: "tonight-night-title"
+    direction: UP
+    timeout: 10000
 - takeScreenshot: ${TOUR_SHOTS}/tonight-21-your-song
 # The once-per-night photo question is asked in Your songs (when the host asks it), once a song is in.
 # The 15 s Sent toast lies over the lower part of the list, where the card is: let it go first.
@@ -282,16 +288,14 @@ onFlowComplete:
       - waitForAnimationToEnd
       - tapOn:
           id: "tonight-night-consent-yes"
-      - extendedWaitUntil:
-          visible:
-            id: "tonight-night-consent-done"
-          timeout: 10000
+      # No "wait until visible" first: on Android Done arrives below the pinned button, off screen, and a visible
+      # check failed there. The scroll waits for it and brings it up.
       - scrollUntilVisible:
           element:
             id: "tonight-night-consent-done"
           direction: DOWN
           centerElement: true
-          timeout: 15000
+          timeout: 20000
       - waitForAnimationToEnd
       - takeScreenshot: ${TOUR_SHOTS}/tonight-06-consent
       - tapOn:
@@ -300,6 +304,13 @@ onFlowComplete:
           notVisible:
             id: "tonight-night-consent"
           timeout: 10000
+# Back to the top: the next request waits for the status hero, which the scroll to the card left above the screen
+# (iOS stopped here).
+- scrollUntilVisible:
+    element:
+      id: "tonight-night-title"
+    direction: UP
+    timeout: 15000
 # A second song, so reorder mode has two rows to move.
 - runFlow:
     file: ../common/tonight-request.yaml

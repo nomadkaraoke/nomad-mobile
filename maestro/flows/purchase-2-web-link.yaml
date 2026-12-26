@@ -19,8 +19,7 @@ tags:
     file: ../common/me-signin.yaml
     env:
       EMAIL: ${output.email}
-- tapOn:
-    id: "me-buy"
+- runFlow: ../common/me-open-buy.yaml
 - extendedWaitUntil:
     visible:
       id: "credits-buy"

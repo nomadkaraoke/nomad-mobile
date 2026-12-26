@@ -21,6 +21,22 @@ appId: com.nomadkaraoke.mobile
 # sideways (More is at its end), so it goes back to its start first. Two swipes did not always get there: on iOS the
 # chip was left half off the left edge (x -7…36), the tap at x 14 did nothing, and KaraFun plus a decade leaked into
 # the next flow (discover-5 saw two rows and no change). So: swipe back, tap, and repeat while the chip is still there.
+# First bring the row back to its start: scrolled sideways, the clear chip is off screen and the loop below would
+# be skipped as "not visible" (that is how the first version of this loop left the filters on).
+- runFlow:
+    when:
+      visible:
+        id: "filter-bar"
+    commands:
+      - repeat:
+          times: 4
+          commands:
+            - swipe:
+                from:
+                  id: "filter-bar"
+                direction: RIGHT
+      - waitForAnimationToEnd:
+          timeout: 3000
 - repeat:
     times: 3
     while:
