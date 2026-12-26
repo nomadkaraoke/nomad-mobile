@@ -423,7 +423,6 @@
         "hint": "Sangen tilføjes under din vens navn. Du kan stadig annullere eller flytte den fra din telefon.",
         "nameLabel": "Din vens navn",
         "next": "Vælg vedkommendes sang",
-        "open": "🎤 Sang for en ven",
         "title": "Sang for en ven"
       },
       "name": {
@@ -447,10 +446,10 @@
         "question": "Må værten gerne dele billeder og videoklip af, at du synger i aften?",
         "instagramPlaceholder": "@ditnavn",
         "no": "📷 Må ikke deles",
-        "yes": "📷 Må gerne deles"
+        "yes": "📷 Må gerne deles",
+        "done": "Færdig"
       },
       "phone": {
-        "add": "📱 Send mig en sms, når det er min tur",
         "change": "Skift nummer",
         "example": "For eksempel: {example}",
         "hint": "Valgfrit. Vi sender en sms, når det snart er din tur.",
@@ -495,7 +494,6 @@
         "loadFailed": "Kunne ikke hente drikkepengemulighederne. Prøv igen.",
         "methodsHint": "Tryk derefter på, hvordan du vil betale. Din app åbner med beløbet udfyldt.",
         "off": "Drikkepenge er ikke slået til i aften.",
-        "open": "💜 Giv værten drikkepenge",
         "pending": "Sendt til værten",
         "perk": "Giv {amount} eller mere i drikkepenge, så rykker værten din næste sang lidt frem.",
         "plain": "${amount}",
@@ -511,7 +509,10 @@
         "methodCard": "Kort",
         "methodPage": "Giv drikkepenge med kort, Venmo, Cash App og mere"
       },
-      "close": "Luk"
+      "close": "Luk",
+      "options": {
+        "title": "Din aften"
+      }
     },
     "night": {
       "alert": {
@@ -521,13 +522,13 @@
         "song": "{title} af {artist}",
         "upNext": "Du er den næste: {song}. Gør dig klar!",
         "upNextNoSong": "Du er den næste. Gør dig klar!",
-        "ok": "OK"
+        "ok": "OK",
+        "takeoverHint": "Gå op til scenen.",
+        "takeoverTitle": "Det er din tur!"
       },
       "closed": "Værten har sat sangønsker på pause for nu.",
       "freshness": {
         "minutes": "{count, plural, one {Opdateret for 1 min. siden} other {Opdateret for # min. siden}}",
-        "now": "Opdateret lige nu",
-        "seconds": "Opdateret for {count}s siden",
         "refresh": "Opdater"
       },
       "loadFailed": "Kunne ikke hente aftenens arrangement. Prøv venligst igen.",
@@ -595,7 +596,9 @@
         "label": "Din næste sang",
         "labelOf": "Din næste sang (ud af {count})",
         "pending": "Venter på værten…",
-        "queued": "I køen"
+        "queued": "I køen",
+        "place": "Nr. {position}",
+        "waitAbout": "ca. {wait}"
       },
       "unlinked": {
         "message": "Har du også ønsket sange på websiden? Åbn websiden for at gemme dem på din konto.",
@@ -695,25 +698,9 @@
     },
     "request": {
       "askHost": "Spørg værten: de kan måske skaffe den til dig.",
-      "autoBest": "Vælg automatisk den bedste version",
       "confirm": {
-        "back": "Vælg en anden sang",
         "backToTonight": "Tilbage til I aften",
-        "missing": "Vælg en sang først.",
-        "nightEnded": "Denne aften er slut, så der kan ikke sendes mere til den. Gå tilbage til I aften for at deltage i den aften, der er i gang nu.",
-        "searched": "Du søgte efter: ”{query}”",
-        "send": "Ja, send",
-        "sendChange": "Ja, skift min sang",
-        "sourceAuto": "Vi vælger den bedste version til dig.",
-        "sourceCloud": "Fra vores sky-bibliotek. Meget pålideligt.",
-        "sourceLocal": "På værtens maskine. Helt sikkert tilgængelig.",
-        "sourceMake": "Vi laver en karaokevideo af denne sang. Din plads bibeholdes bagerst i rækken, indtil den er klar, som regel om cirka 30 minutter.",
-        "sourceOnline": "Fra YouTube. Virker næsten altid.",
-        "changeHint": "Dette erstatter {song}. Du beholder din plads i køen.",
-        "changeTitle": "Skift til denne sang?",
-        "forFriend": "For {name}",
-        "retry": "Prøv igen",
-        "title": "Er dette den rigtige sang?"
+        "nightEnded": "Denne aften er slut, så der kan ikke sendes mere til den. Gå tilbage til I aften for at deltage i den aften, der er i gang nu."
       },
       "correctedTo": "✓ Rettet til {song}. Du skrev ”{typed}”.",
       "emptyMake": "Lav en karaokeversion af den",
@@ -732,24 +719,17 @@
         "communityHow": "Det lyder som den ægte sang: samme instrumenter, samme korstemmer, samme energi.",
         "fileSize": "Filstørrelse: {size}",
         "format": "Format: {format}",
-        "sourceCloud": "Meget pålidelig, fra vores sky-bibliotek · {size}",
-        "sourceCloudNoSize": "Meget pålidelig, fra vores sky-bibliotek",
-        "sourceLocal": "Helt sikkert tilgængelig. Virker selv offline.",
-        "sourceYouTube": "Virker næsten altid. YouTube-downloads mislykkes af og til.",
         "starNote": "Denne producent er kendt for pålideligt høj kvalitet.",
         "best": "Bedste",
         "close": "Luk",
-        "commercial": "Kommerciel",
-        "commercialTitle": "Kommercielt spor",
         "commercialWhat": "En professionel karaokeproduktion: et coverband genindspiller baggrundssporet, og et firma tilføjer teksten.",
-        "community": "Fællesskab",
-        "communityTitle": "Fællesskabsspor",
         "communityWhat": "Den originale indspilning af sangen, hvor hovedvokalen er fjernet af AI, og karaoketekster er tilføjet af en hobbyproducent.",
         "libraryFile": "Biblioteksfil {id}",
-        "pick": "Vælg denne version →",
-        "preview": "▶ Smagsprøve",
         "techTitle": "Tekniske detaljer",
-        "unknownBrand": "Ukendt producent"
+        "unknownBrand": "Ukendt producent",
+        "coverBand": "Coverband",
+        "original": "Original",
+        "previewSong": "Smagsprøve på {song}"
       },
       "versionsToggle": "{count, plural, one {Vælg mellem # version →} other {Vælg mellem # versioner →}}",
       "checkingSpelling": "Tjekker stavningen…",
@@ -761,14 +741,22 @@
       "makeBarPrompt": "Kan du ikke finde din sang?",
       "noKaraokeYet": "🎵 Ingen karaokeversion endnu",
       "placeholder": "Indtast en kunstner eller sangtitel…",
-      "requestCta": "Anmod om denne sang →",
       "retry": "Prøv igen",
       "searching": "Søger…",
       "showMore": "Vis {count} mere",
       "similarHeading": "Andre sange med lignende titler",
       "title": "Anmod om en sang",
       "undo": "Fortryd",
-      "useCorrection": "Brug rettelsen"
+      "useCorrection": "Brug rettelsen",
+      "artistVersions": "{artist} · {count, plural, one {# version} other {# versioner}}",
+      "duetPrompt": "Synger du med nogen?",
+      "requestSong": "Ønsk {song}",
+      "sent": "Sendt: {title}",
+      "sentFriend": "Sendt for {name}: {title}",
+      "swap": "Byt",
+      "swapSong": "Byt til {song}",
+      "swapped": "Byttet til: {title}",
+      "request": "Anmod"
     },
     "scan": {
       "allow": "Giv adgang til kamera",
@@ -804,7 +792,6 @@
       "skip": "Ikke nu",
       "song": "{title} af {artist}",
       "title": "Hvordan gik det?",
-      "save": "Gem",
       "reason": {
         "awkward_music": "Akavet musik",
         "crowd_quiet": "Stille publikum",
@@ -823,7 +810,8 @@
         "singalong": "Fællessang",
         "warm_up": "Opvarmning"
       },
-      "vibesLabel": "Hvordan var stemningen?"
+      "vibesLabel": "Hvordan var stemningen?",
+      "done": "Færdig"
     }
   },
   "credits": {

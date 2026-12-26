@@ -11,8 +11,11 @@ export type TurnState = 'up_next' | 'now_singing';
 
 export type TurnAlert = { state: TurnState; title: string | null; artist: string | null };
 
-/** How long the in-app banner stays up (ruling E10-R3). Mutable for tests. */
-export const turnAlertTiming = { bannerMs: 10_000 };
+/**
+ * `bannerMs`: how long the "up next" line stays up (ruling E10-R3). `buzzes` / `buzzGapMs`: "You're on" buzzes this
+ * many times, this far apart, because one buzz in a pocket in a loud bar is easy to miss. Mutable for tests.
+ */
+export const turnAlertTiming = { bannerMs: 10_000, buzzes: 3, buzzGapMs: 450 };
 
 /**
  * The singer's turn right now, from `/me`: on stage (their own live song is now singing; a friend's never counts,
@@ -42,11 +45,42 @@ export function turnOf(
   return null;
 }
 
-/** The banner on screen (an external store, so the alert effect updates it like any other system it talks to). */
-const useTurnBanner = create<{ alert: TurnAlert | null }>(() => ({ alert: null }));
-const setBanner = (alert: TurnAlert | null) => useTurnBanner.setState({ alert });
+/**
+ * What is on screen (an external store, so the alert effect updates it like any other system it talks to, and the
+ * takeover's host at the app root can read it): `banner` is the one-line "You're up next"; `takeover` is the
+ * full-screen "You're on", which stays until OK or until the singer is no longer on stage. `held` keeps the takeover
+ * out of the way while the post-song survey is open.
+ */
+export const useTurnStore = create<{ banner: TurnAlert | null; takeover: TurnAlert | null; held: boolean; name: string | null }>(() => ({
+  banner: null,
+  takeover: null,
+  held: false,
+  name: null,
+}));
+const setBanner = (banner: TurnAlert | null) => useTurnStore.setState({ banner });
 
 export const dismissTurnBanner = () => setBanner(null);
+export const dismissTurnTakeover = () => useTurnStore.setState({ takeover: null });
+
+let buzzTimers: ReturnType<typeof setTimeout>[] = [];
+const stopBuzzing = () => {
+  buzzTimers.forEach(clearTimeout);
+  buzzTimers = [];
+};
+const buzzOnce = () => {
+  try {
+    void Promise.resolve(Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)).catch(() => undefined);
+  } catch {
+    /* no haptics engine: the alert still shows */
+  }
+};
+/** One buzz for "up next"; a short pattern for "you're on". */
+function buzz(state: TurnState): void {
+  stopBuzzing();
+  buzzOnce();
+  if (state !== 'now_singing') return;
+  for (let i = 1; i < turnAlertTiming.buzzes; i += 1) buzzTimers.push(setTimeout(buzzOnce, i * turnAlertTiming.buzzGapMs));
+}
 
 const firedKey = (userKey: string | null, nightId: string) => `tonight.turnAlerts.v1.${userKey ?? 'anon'}.${nightId}`;
 
@@ -80,11 +114,13 @@ function useForegroundSince(): { foreground: boolean; since: number } {
 }
 
 /**
- * Turn awareness without remote push (spec §4.4, ruling E10-R3): one haptic and an in-app banner when the singer
- * becomes up next and when they're on, once per entry per state. Only while the app is in the foreground, and only on
- * `/me` data received in the foreground (`dataUpdatedAt` at or after the last return), so a stale cache never buzzes on
- * return; the refetch on return alerts if the turn still holds. The fired set is kept per user and night in MMKV, so a
- * restart never alerts twice. The banner hides after 10 s or when dismissed.
+ * Turn awareness in the app (spec §4.4, ruling E10-R3): when the singer becomes up next, one haptic and a one-line
+ * banner; when they're on, a buzz pattern and the full-screen takeover. Once per entry per state. Only while the app
+ * is in the foreground, and only on `/me` data received in the foreground (`dataUpdatedAt` at or after the last
+ * return), so a stale cache never buzzes on return; the refetch on return alerts if the turn still holds. The fired
+ * set is kept per user and night in MMKV, so a restart never alerts twice. The banner hides after 10 s or when
+ * dismissed; the takeover stays until OK or until the singer is no longer on stage. `hold` (the survey is open)
+ * keeps the takeover off screen meanwhile.
  */
 export function useTurnAlerts(
   me: MeResult | undefined,
@@ -92,12 +128,15 @@ export function useTurnAlerts(
   userKey: string | null,
   nightId: string,
   someoneOnStage = false,
+  hold = false,
 ) {
   const { foreground, since } = useForegroundSince();
   const fresh = dataUpdatedAt >= since;
-  const alert = useTurnBanner((s) => s.alert);
+  const alert = useTurnStore((s) => s.banner);
+  const takeover = useTurnStore((s) => s.takeover);
   const turn = turnOf(me, someoneOnStage);
   const turnId = turn ? `${turn.key}:${turn.state}` : null;
+  const name = me?.me.name ?? null;
 
   useEffect(() => {
     if (!foreground || !fresh || !turn || !turnId) return;
@@ -106,22 +145,35 @@ export function useTurnAlerts(
     if (fired.has(turnId)) return;
     fired.add(turnId);
     appStorage.set(key, JSON.stringify([...fired]));
-    setBanner(turn.alert);
-    try {
-      void Promise.resolve(Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)).catch(() => undefined);
-    } catch {
-      /* no haptics engine: the banner still shows */
-    }
+    if (turn.state === 'now_singing') useTurnStore.setState({ banner: null, takeover: turn.alert });
+    else setBanner(turn.alert);
+    buzz(turn.state);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- turnId captures the turn; the alert text rides along
   }, [turnId, foreground, fresh, userKey, nightId]);
+
+  // The state ended (the song finished, or the host moved things): the takeover goes with it.
+  const onStage = turn?.state === 'now_singing';
+  useEffect(() => {
+    if (!onStage) dismissTurnTakeover();
+  }, [onStage]);
+
+  useEffect(() => {
+    useTurnStore.setState({ held: hold, name });
+  }, [hold, name]);
 
   useEffect(() => {
     if (!alert) return;
     const timer = setTimeout(() => setBanner(null), turnAlertTiming.bannerMs);
     return () => clearTimeout(timer);
   }, [alert]);
-  // A banner never outlives its night screen.
-  useEffect(() => () => setBanner(null), []);
+  // Neither outlives its night screen.
+  useEffect(
+    () => () => {
+      stopBuzzing();
+      useTurnStore.setState({ banner: null, takeover: null, held: false, name: null });
+    },
+    [],
+  );
 
-  return { alert, dismiss: dismissTurnBanner };
+  return { alert, dismiss: dismissTurnBanner, takeover, dismissTakeover: dismissTurnTakeover };
 }

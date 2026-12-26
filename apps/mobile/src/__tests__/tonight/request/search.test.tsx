@@ -1,11 +1,13 @@
 import * as kjbox from '@nomad/api-kjbox';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { toast } from '@nomad/ui';
 import { renderRouter } from 'expo-router/testing-library';
 
 import { useAuth } from '../../../auth/store';
 import { useNightStore } from '../../../tonight/nightStore';
 import { nightPoll } from '../../../tonight/nomad/queries';
 import { useRequestStore } from '../../../tonight/request/requestStore';
+import { resetSendInFlight, SENT_TOAST_MS } from '../../../tonight/request/sendRequest';
 import { gen, session } from '../../../test-utils/genAuthMock';
 import { me, nightOpen, nowResult, rotationResult, song } from '../../../test-utils/tonightFixtures';
 import { confident, deferred, group, kn, local, noIdent, requestRoutes, results } from './helpers';
@@ -30,6 +32,7 @@ jest.mock('@nomad/api-kjbox', () => ({
   logSearchEvent: jest.fn(async () => {}),
   submitRequest: jest.fn(),
   changeRequest: jest.fn(),
+  cancelRequest: jest.fn(),
   previewResolve: jest.fn(),
   previewClose: jest.fn(async () => ({ api_version: '1.0', ok: true })),
 }));
@@ -40,7 +43,10 @@ const NIGHT = 'aaaaaaaaaaaaaaaa';
 beforeEach(async () => {
   jest.useRealTimers();
   jest.clearAllMocks();
+  resetSendInFlight();
+  toast.hide();
   useRequestStore.getState().clear();
+  useRequestStore.setState({ ambiguous: null });
   Object.assign(nightPoll, { meMs: 60_000, nowMs: 60_000, rotationMs: 60_000, nightMs: 60_000 });
   await useAuth.getState().signInWithSession(session());
   gen.getMe.mockResolvedValue({ email: 'me@example.com', credits: 1 });
@@ -205,39 +211,171 @@ it('make offers say "Ask the host" when make-it is off (A.78)', async () => {
   expect(screen.queryByTestId('tonight-empty-make')).toBeNull();
 });
 
-it('"Request this song" auto-selects the best version by default (E5-R2) and opens confirm', async () => {
-  api.searchSongs.mockResolvedValue(results([group('Starlight', 'Muse', [kn(1), kn(2), kn(3)])]));
-  renderRouter(requestRoutes(), { initialUrl: '/tonight/search' });
-  await type('starlight');
-  const cta = await screen.findByTestId('tonight-result-request-0');
-  expect(screen.getByTestId('tonight-version-0-0-best')).toBeTruthy();
-  fireEvent.press(cta);
-  expect(await screen.findByTestId('tonight-confirm')).toBeTruthy();
-  expect(useRequestStore.getState().pending?.version).toBe('auto');
-  expect(screen.getByTestId('tonight-confirm-source').props.children).toBe("We'll pick the best version for you.");
+const sent = (id = 9): kjbox.RequestResult => ({
+  api_version: '1.0',
+  auto_approved: true,
+  request: {
+    id,
+    singer_name: 'Sam',
+    song_artist: 'Muse',
+    song_title: 'Starlight',
+    source_type: 'kj_pick',
+    status: 'approved',
+    created_at: null,
+    linked_entry_id: 3,
+    additional_singers: null,
+    supersedes_request_id: null,
+    media_consent: null,
+    for_friend: false,
+  },
 });
+/** Leaves the tap-arming window (renderRouter runs on fake timers). */
+const armed = () => act(async () => jest.advanceTimersByTimeAsync(400));
 
-it('a double tap on "Request this song" pushes confirm once', async () => {
-  api.searchSongs.mockResolvedValue(results([group('Starlight', 'Muse', [kn(1), kn(2)])]));
-  const { getPathname } = renderRouter(requestRoutes(), { initialUrl: '/tonight/search' });
-  await type('starlight');
-  const cta = await screen.findByTestId('tonight-result-request-0');
-  await act(async () => jest.advanceTimersByTimeAsync(400)); // renderRouter runs on fake timers: leave the arm window
-  fireEvent.press(cta);
-  fireEvent.press(cta);
-  expect(await screen.findByTestId('tonight-confirm')).toBeTruthy();
-  fireEvent.press(screen.getByTestId('tonight-confirm-back'));
-  await waitFor(() => expect(getPathname()).toBe('/tonight/search'));
-  expect(screen.queryByTestId('tonight-confirm') === null).toBe(true);
-});
+describe('compact rows (web v0.143) with a one-tap Request (web v0.145, no confirm step)', () => {
+  it('a row is the title; artist · N versions; Original / Cover band · producer; ▶ and Request. Nothing about reliability', async () => {
+    api.searchSongs.mockResolvedValue(
+      results([group('Starlight', 'Muse', [{ ...kn(1), priority_class: 'community' }, kn(2), kn(3)]), group('Hello', 'Adele', [kn(4)])]),
+    );
+    renderRouter(requestRoutes(), { initialUrl: '/tonight/search' });
+    await type('starlight');
+    expect(await screen.findByTestId('tonight-result-request-0')).toHaveTextContent('Request');
+    expect(screen.getByTestId('tonight-result-title-0')).toHaveTextContent('Starlight');
+    expect(screen.getByTestId('tonight-result-artist-0')).toHaveTextContent('⁨Muse⁩ · 3 versions');
+    expect(screen.getByTestId('tonight-result-artist-1')).toHaveTextContent('Adele');
+    expect(screen.getByTestId('tonight-version-0-0-class')).toHaveTextContent('Original');
+    expect(screen.getByTestId('tonight-version-1-0-class')).toHaveTextContent('Cover band');
+    expect(screen.getByTestId('tonight-version-0-0-brand')).toHaveTextContent('Brand 1');
+    expect(screen.getByTestId('tonight-version-0-0-preview')).toBeTruthy();
+    expect(screen.getByTestId('tonight-result-versions-0')).toHaveTextContent('Choose from 3 versions →');
+    expect(screen.queryByTestId('tonight-result-versions-1')).toBeNull();
+    expect(screen.queryByText(/reliable|Almost always|Definitely|YouTube downloads/i)).toBeNull();
+    expect(screen.queryByText(/Community|Commercial/)).toBeNull();
+  });
 
-it('a tap right after the list changed is queued, then lands (E5-R1)', async () => {
-  api.searchSongs.mockResolvedValue(results([group('Starlight', 'Muse', [kn(1), kn(2)])]));
-  renderRouter(requestRoutes(), { initialUrl: '/tonight/search' });
-  await type('starlight');
-  fireEvent.press(await screen.findByTestId('tonight-result-request-0')); // inside the arm window
-  expect(screen.queryByTestId('tonight-confirm')).toBeNull();
-  expect(await screen.findByTestId('tonight-confirm')).toBeTruthy();
+  it('"Choose from N versions" lists each version with its own Request, which sends that version', async () => {
+    api.searchSongs.mockResolvedValue(results([group('Starlight', 'Muse', [kn(1), kn(2), kn(3)])]));
+    api.submitRequest.mockResolvedValue(sent());
+    renderRouter(requestRoutes(), { initialUrl: '/tonight/search' });
+    await type('starlight');
+    const toggle = await screen.findByTestId('tonight-result-versions-0');
+    await armed();
+    fireEvent.press(toggle);
+    expect(await screen.findByTestId('tonight-version-0-0-best')).toBeTruthy();
+    expect(screen.getByTestId('tonight-version-0-2-brand')).toHaveTextContent('Brand 3 · YouTube');
+    await armed();
+    fireEvent.press(screen.getByTestId('tonight-version-0-1-pick'));
+    await waitFor(() => expect(api.submitRequest).toHaveBeenCalledWith('2121', expect.objectContaining({ source_type: 'kn', source_ref: 'https://youtu.be/2' })));
+  });
+
+  it('Request sends from the row (the best version by default, E5-R2), goes back to Tonight and shows "Sent" with Undo for 15 s', async () => {
+    api.searchSongs.mockResolvedValue(results([group('Starlight', 'Muse', [kn(1), kn(2), kn(3)])]));
+    api.submitRequest.mockResolvedValue(sent(77));
+    api.cancelRequest.mockResolvedValue({ api_version: '1.0', ok: true } as never);
+    const show = jest.spyOn(toast, 'show');
+    const { getPathname } = renderRouter(requestRoutes(), { initialUrl: '/tonight/search' });
+    await type('starlight');
+    const cta = await screen.findByTestId('tonight-result-request-0');
+    await armed();
+    fireEvent.press(cta);
+    await waitFor(() => expect(api.submitRequest).toHaveBeenCalledTimes(1));
+    expect(api.submitRequest.mock.calls[0]![1]).toMatchObject({ source_type: 'kj_pick', night_id: NIGHT, client_request_id: expect.any(String) });
+    await waitFor(() => expect(getPathname()).toBe('/tonight'));
+    expect(show).toHaveBeenCalledWith(
+      expect.objectContaining({ testID: 'tonight-sent-toast', message: 'Sent: ⁨Starlight⁩', duration: SENT_TOAST_MS, action: expect.objectContaining({ testID: 'tonight-sent-undo', label: 'Undo' }) }),
+    );
+    expect(SENT_TOAST_MS).toBe(15_000);
+    // Undo cancels that request, then says so.
+    await act(async () => show.mock.calls[0]![0].action!.onPress());
+    expect(api.cancelRequest).toHaveBeenCalledWith('2121', 77, NIGHT);
+    await waitFor(() => expect(show).toHaveBeenLastCalledWith(expect.objectContaining({ message: 'Cancelled: ⁨Starlight⁩' })));
+    show.mockRestore();
+  });
+
+  it('a double tap on Request sends once', async () => {
+    api.searchSongs.mockResolvedValue(results([group('Starlight', 'Muse', [kn(1), kn(2)]), group('Hello', 'Adele', [kn(4)])]));
+    const d = deferred<kjbox.RequestResult>();
+    api.submitRequest.mockReturnValue(d.promise);
+    const { getPathname } = renderRouter(requestRoutes(), { initialUrl: '/tonight/search' });
+    await type('starlight');
+    const cta = await screen.findByTestId('tonight-result-request-0');
+    await armed();
+    fireEvent.press(cta);
+    fireEvent.press(cta);
+    // Another row's Request waits too while this one is on its way.
+    await waitFor(() => expect(screen.getByTestId('tonight-result-request-1')).toBeDisabled());
+    fireEvent.press(screen.getByTestId('tonight-result-request-1'));
+    expect(screen.getByTestId('tonight-result-request-0-spinner')).toBeTruthy();
+    await act(async () => d.resolve(sent()));
+    await waitFor(() => expect(getPathname()).toBe('/tonight'));
+    expect(api.submitRequest).toHaveBeenCalledTimes(1);
+  });
+
+  it('a send whose outcome is unknown shows the error on its row, and the same tap again reuses the client_request_id', async () => {
+    const { KjboxError } = jest.requireActual<typeof kjbox>('@nomad/api-kjbox');
+    api.searchSongs.mockResolvedValue(results([group('Starlight', 'Muse', [kn(1), kn(2)])]));
+    api.submitRequest.mockRejectedValueOnce(new KjboxError('internal', 0, undefined, {}, true)).mockResolvedValue(sent());
+    const { getPathname } = renderRouter(requestRoutes(), { initialUrl: '/tonight/search' });
+    await type('starlight');
+    const cta = await screen.findByTestId('tonight-result-request-0');
+    await armed();
+    fireEvent.press(cta);
+    expect(await screen.findByTestId('tonight-send-error')).toBeTruthy();
+    expect(getPathname()).toBe('/tonight/search');
+    fireEvent.press(screen.getByTestId('tonight-result-request-0'));
+    await waitFor(() => expect(api.submitRequest).toHaveBeenCalledTimes(2));
+    const ids = api.submitRequest.mock.calls.map((c) => c[1].client_request_id);
+    expect(ids[1]).toBe(ids[0]);
+    await waitFor(() => expect(getPathname()).toBe('/tonight'));
+  });
+
+  it('a clear refusal gets a fresh id on the next tap', async () => {
+    const { KjboxError } = jest.requireActual<typeof kjbox>('@nomad/api-kjbox');
+    api.searchSongs.mockResolvedValue(results([group('Starlight', 'Muse', [kn(1), kn(2)])]));
+    api.submitRequest.mockRejectedValueOnce(new KjboxError('rate_limited', 429)).mockResolvedValue(sent());
+    renderRouter(requestRoutes(), { initialUrl: '/tonight/search' });
+    await type('starlight');
+    const cta = await screen.findByTestId('tonight-result-request-0');
+    await armed();
+    fireEvent.press(cta);
+    expect(await screen.findByTestId('tonight-send-error')).toBeTruthy();
+    fireEvent.press(screen.getByTestId('tonight-result-request-0'));
+    await waitFor(() => expect(api.submitRequest).toHaveBeenCalledTimes(2));
+    const ids = api.submitRequest.mock.calls.map((c) => c[1].client_request_id);
+    expect(ids[1]).not.toBe(ids[0]);
+  });
+
+  it('night_changed ends the night and goes back to Tonight (A.89)', async () => {
+    const { KjboxError } = jest.requireActual<typeof kjbox>('@nomad/api-kjbox');
+    api.searchSongs.mockResolvedValue(results([group('Starlight', 'Muse', [kn(1), kn(2)])]));
+    api.submitRequest.mockRejectedValue(new KjboxError('night_changed', 409));
+    const { getPathname } = renderRouter(requestRoutes(), { initialUrl: '/tonight/search' });
+    await type('starlight');
+    const cta = await screen.findByTestId('tonight-result-request-0');
+    await armed();
+    fireEvent.press(cta);
+    await waitFor(() => expect(getPathname()).toBe('/tonight'));
+    expect(useNightStore.getState().active).toBeNull();
+  });
+
+  it('a tap right after the list changed is queued, then lands (E5-R1)', async () => {
+    api.searchSongs.mockResolvedValue(results([group('Starlight', 'Muse', [kn(1), kn(2)])]));
+    api.submitRequest.mockResolvedValue(sent());
+    renderRouter(requestRoutes(), { initialUrl: '/tonight/search' });
+    await type('starlight');
+    fireEvent.press(await screen.findByTestId('tonight-result-request-0')); // inside the arm window
+    expect(api.submitRequest).not.toHaveBeenCalled();
+    await waitFor(() => expect(api.submitRequest).toHaveBeenCalledTimes(1));
+  });
+
+  it('near-misses under a no-karaoke card keep a neutral Request (Make it now is that view\'s one pink action)', async () => {
+    api.searchSongs.mockResolvedValue(results([group('Machu A', 'Other')]));
+    api.identify.mockResolvedValue(confident('Machu Picchu', 'The Strokes'));
+    renderRouter(requestRoutes(), { initialUrl: '/tonight/search' });
+    await type('machu picchu strokes');
+    expect(await screen.findByTestId('tonight-no-karaoke')).toBeTruthy();
+    expect(screen.getByTestId('tonight-result-request-0').props.className).not.toContain('bg-primary');
+  });
 });
 
 describe('change mode (A.39, E5-R4)', () => {

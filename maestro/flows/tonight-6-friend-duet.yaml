@@ -17,17 +17,12 @@ tags:
       EMAIL: ${output.email}
       SINGER_NAME: "Noor"
 # Song for a friend.
-- scrollUntilVisible:
-    element:
-      id: "tonight-friend-open"
-    direction: DOWN
-    centerElement: true
-- tapOn:
-    id: "tonight-friend-open"
-- extendedWaitUntil:
-    visible:
-      id: "tonight-friend-name"
-    timeout: 10000
+# "Song for a friend" is a row in the Your night options, under the rotation.
+- runFlow:
+    file: ../common/tonight-open-sheet.yaml
+    env:
+      OPENER: "tonight-friend-open"
+      EXPECT: "tonight-friend-name"
 - tapOn:
     id: "tonight-friend-name"
 - inputText: "Mira"
@@ -47,15 +42,15 @@ tags:
       id: "tonight-result-title-0"
       text: "Hello"
     timeout: 30000
+# One tap sends it for the friend; the toast says who it was for.
 - tapOn:
     id: "tonight-result-request-0"
 - extendedWaitUntil:
     visible:
-      id: "tonight-confirm-friend"
-    timeout: 15000
-- takeScreenshot: ${TONIGHT_SHOTS}/tonight-6-friend-confirm
-- tapOn:
-    id: "tonight-confirm-send"
+      id: "tonight-sent-toast"
+    timeout: 20000
+- assertVisible: ".*Sent for .*Mira.*: .*Hello.*"
+- takeScreenshot: ${TONIGHT_SHOTS}/tonight-6-friend-sent
 - extendedWaitUntil:
     visible:
       id: "tonight-song-owner-r.*"
@@ -73,7 +68,12 @@ tags:
       EXPECT_ENTRY_TITLE: "Hello"
       EXPECT_ENTRY_SINGER: "Mira"
 - takeScreenshot: ${TONIGHT_SHOTS}/tonight-6-friend-row
-# A duet with one of tonight's singers and a new one.
+# A duet with one of tonight's singers and a new one: the partners are picked on the search screen, before the
+# one-tap Request sends the song.
+- extendedWaitUntil:
+    visible:
+      id: "tonight-request"
+    timeout: 15000
 - tapOn:
     id: "tonight-request"
 - tapOn:
@@ -84,14 +84,12 @@ tags:
       id: "tonight-result-title-0"
       text: "Starlight"
     timeout: 30000
-- tapOn:
-    id: "tonight-result-request-0"
 - extendedWaitUntil:
     visible:
-      id: "tonight-confirm-duet"
+      id: "tonight-duet-open"
     timeout: 15000
 - tapOn:
-    id: "tonight-confirm-duet"
+    id: "tonight-duet-open"
 - extendedWaitUntil:
     visible:
       id: "tonight-duet-filter"
@@ -119,9 +117,17 @@ tags:
 - extendedWaitUntil:
     visible: ".*With .*Casey.* and .*Zed.*"
     timeout: 10000
-- takeScreenshot: ${TONIGHT_SHOTS}/tonight-6-duet-confirm
+- takeScreenshot: ${TONIGHT_SHOTS}/tonight-6-duet-search
 - tapOn:
-    id: "tonight-confirm-send"
+    id: "tonight-result-request-0"
+- extendedWaitUntil:
+    visible:
+      id: "tonight-sent-toast"
+    timeout: 20000
+- extendedWaitUntil:
+    visible:
+      id: "tonight-your-songs"
+    timeout: 30000
 - extendedWaitUntil:
     visible: ".*With .*Casey.* and .*Zed.*"
     timeout: 30000

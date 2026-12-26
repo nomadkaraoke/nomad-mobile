@@ -1,13 +1,15 @@
 import { searchSongs } from '@nomad/api-kjbox';
 import { sameSong } from '@nomad/core';
 import { useTranslations } from '@nomad/i18n';
-import { Button } from '@nomad/ui';
+import { Button, Text, useToast } from '@nomad/ui';
 import { router } from 'expo-router';
 import { useState } from 'react';
+import { AccessibilityInfo, View } from 'react-native';
 
 import type { LogSong } from '../log/logStore';
 import { useNightStore } from '../nightStore';
-import { defaultChoice, useRequestStore } from '../request/requestStore';
+import { defaultChoice, useRequestStore, type PendingRequest } from '../request/requestStore';
+import { useSendRequest, type SendOutcome } from '../request/sendRequest';
 import { ADD_ROUTE } from './OtherNightScreen';
 
 const norm = (s: string) => s.normalize('NFKC').toLocaleLowerCase().replace(/\s+/g, ' ').trim();
@@ -25,10 +27,13 @@ export function unambiguousMatch<T extends { artist: string; title: string }>(gr
 }
 
 /**
- * "Request tonight" at a Nomad night: the box's search for "<artist> <title>"; an unambiguous match opens the
- * confirm with its default version, anything else (none, several, an error) opens the results for that query.
+ * "Request tonight" at a Nomad night: the box's search for "<artist> <title>"; an unambiguous match is requested at
+ * once with its default version (one tap, like a search row: the Sent toast carries Undo). A send the box refused or
+ * that didn't get through resolves with its message, to show under the button (the same tap retries, with the same
+ * id while the outcome is unknown). Anything else (no match, several, a failed search) opens the results for that
+ * query and resolves null.
  */
-async function requestTonight(code: string, nightId: string, song: LogSong): Promise<void> {
+async function requestTonight(code: string, nightId: string, song: LogSong, send: (p: PendingRequest) => Promise<SendOutcome>): Promise<string | null> {
   const q = `${song.artist} ${song.title}`;
   try {
     const r = await searchSongs(code, q, undefined, nightId);
@@ -36,32 +41,46 @@ async function requestTonight(code: string, nightId: string, song: LogSong): Pro
     if (best) {
       const store = useRequestStore.getState();
       store.clear();
-      store.pick(best, defaultChoice(best), q);
-      router.push('/tonight/confirm');
-      return;
+      const out = await send(store.pick(best, defaultChoice(best), q));
+      // Sent (or the night ended under it): the send already went back to Tonight. Else: say why it didn't go.
+      return out.ok ? null : out.error;
     }
   } catch {
     // The results screen shows the error and a retry.
   }
   router.push({ pathname: '/tonight/search' as never, params: { q } });
+  return null;
 }
 
-export type TonightAction = { kind: 'nomad' | 'other'; label: string; onPress: () => void; busy: boolean };
+export type TonightAction = {
+  kind: 'nomad' | 'other';
+  label: string;
+  onPress: () => void;
+  busy: boolean;
+  /** Why the last "Request tonight" didn't go through (the box refused it, or it didn't get there). */
+  error: string | null;
+};
 
 /**
  * A song's one Tonight action (spec §6.2, ruling E9-R5), or null outside a night: "Request tonight" during a Nomad
- * night (the box's search, then the confirm or the results), "Add to tonight" during an Other night.
+ * night (one tap sends an unambiguous match; anything else opens the results), "Add to tonight" during an Other night.
+ * A failed send is kept in `error` and announced. `toastErrors` also shows it as a toast, for callers with nowhere to
+ * put it (a row menu that has already closed).
  */
-export function useSongTonightAction(song: LogSong | null): TonightAction | null {
+export function useSongTonightAction(song: LogSong | null, { toastErrors = false }: { toastErrors?: boolean } = {}): TonightAction | null {
   const t = useTranslations('tonight.other');
   const night = useNightStore((s) => s.active);
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const send = useSendRequest();
+  const toast = useToast();
   if (!night || !song) return null;
   if (night.kind === 'other') {
     return {
       kind: 'other',
       label: t('addToTonight'),
       busy: false,
+      error: null,
       onPress: () =>
         router.push({
           pathname: ADD_ROUTE as never,
@@ -73,10 +92,20 @@ export function useSongTonightAction(song: LogSong | null): TonightAction | null
     kind: 'nomad',
     label: t('requestTonight'),
     busy,
+    error,
     onPress: () => {
       if (busy) return;
       setBusy(true);
-      void requestTonight(night.code, night.nightId, song).finally(() => setBusy(false));
+      setError(null);
+      void requestTonight(night.code, night.nightId, song, send)
+        .then((failed) => {
+          if (!failed) return;
+          setError(failed);
+          if (toastErrors) toast.show({ message: failed, testID: 'song-tonight-action-error-toast' });
+          // The toast announces itself; the inline text is a live region on Android, and iOS needs telling.
+          else AccessibilityInfo.announceForAccessibility(failed);
+        })
+        .finally(() => setBusy(false));
     },
   };
 }
@@ -93,5 +122,14 @@ export function SongTonightAction({
 }) {
   const action = useSongTonightAction(song);
   if (!action) return null;
-  return <Button testID={testID} variant={variant} label={action.label} onPress={action.onPress} loading={action.busy} />;
+  return (
+    <View className="gap-2">
+      <Button testID={testID} variant={variant} label={action.label} onPress={action.onPress} loading={action.busy} />
+      {action.error ? (
+        <Text testID={`${testID}-error`} variant="error" accessibilityLiveRegion="polite">
+          {action.error}
+        </Text>
+      ) : null}
+    </View>
+  );
 }

@@ -423,7 +423,6 @@
         "hint": "Lagu dimasukkan atas nama teman Anda. Anda tetap bisa membatalkannya atau memindahkannya dari ponsel Anda.",
         "nameLabel": "Nama teman Anda",
         "next": "Pilihkan lagu mereka",
-        "open": "🎤 Lagu untuk teman",
         "title": "Lagu untuk teman"
       },
       "name": {
@@ -447,10 +446,10 @@
         "question": "Apakah host boleh mengunggah foto dan video saat Anda bernyanyi malam ini?",
         "instagramPlaceholder": "@namakamu",
         "no": "📷 Jangan unggah",
-        "yes": "📷 Boleh diunggah"
+        "yes": "📷 Boleh diunggah",
+        "done": "Selesai"
       },
       "phone": {
-        "add": "📱 Kirimi saya SMS saat giliran saya tiba",
         "change": "Ubah nomor",
         "example": "Contoh: {example}",
         "hint": "Opsional. Kami akan mengirimkan SMS saat giliran Anda sudah dekat.",
@@ -495,7 +494,6 @@
         "loadFailed": "Tidak dapat memuat opsi tip. Coba lagi.",
         "methodsHint": "Kemudian ketuk metode pembayaran yang Anda inginkan. Aplikasi pembayaran Anda akan terbuka dengan nominal yang sudah terisi.",
         "off": "Tip tidak diaktifkan malam ini.",
-        "open": "💜 Beri tip ke host",
         "pending": "Terkirim ke host",
         "perk": "Beri tip {amount} atau lebih dan host akan memajukan lagu Anda berikutnya sedikit lebih awal.",
         "plain": "${amount}",
@@ -511,7 +509,10 @@
         "methodCard": "Kartu",
         "methodPage": "Beri tip via kartu, Venmo, Cash App, dan lainnya"
       },
-      "close": "Tutup"
+      "close": "Tutup",
+      "options": {
+        "title": "Malam Anda"
+      }
     },
     "night": {
       "alert": {
@@ -521,13 +522,13 @@
         "song": "{title} oleh {artist}",
         "upNext": "Anda berikutnya: {song}. Bersiaplah!",
         "upNextNoSong": "Anda berikutnya. Bersiaplah!",
-        "ok": "OK"
+        "ok": "OK",
+        "takeoverHint": "Silakan menuju ke panggung.",
+        "takeoverTitle": "Giliran Anda!"
       },
       "closed": "Host telah menjeda permintaan untuk saat ini.",
       "freshness": {
         "minutes": "{count, plural, other {Diperbarui # mnt lalu}}",
-        "now": "Baru saja diperbarui",
-        "seconds": "Diperbarui {count} dtk lalu",
         "refresh": "Segarkan"
       },
       "loadFailed": "Tidak dapat memuat sesi malam ini. Silakan coba lagi.",
@@ -595,7 +596,9 @@
         "label": "Lagu selanjutnya",
         "labelOf": "Lagu selanjutnya (dari {count})",
         "pending": "Menunggu host…",
-        "queued": "Dalam antrean"
+        "queued": "Dalam antrean",
+        "place": "#{position}",
+        "waitAbout": "sekitar {wait}"
       },
       "unlinked": {
         "message": "Meminta lagu di halaman web juga? Buka halaman web untuk menyimpannya ke akun Anda.",
@@ -695,25 +698,9 @@
     },
     "request": {
       "askHost": "Tanyakan kepada host: mereka mungkin bisa mendapatkannya untuk Anda.",
-      "autoBest": "Pilihkan versi terbaik secara otomatis",
       "confirm": {
-        "back": "Pilih lagu lain",
         "backToTonight": "Kembali ke Malam Ini",
-        "missing": "Pilih lagu terlebih dahulu.",
-        "nightEnded": "Sesi malam ini sudah berakhir, jadi permintaan tidak dapat dikirimkan lagi. Silakan kembali ke Malam Ini untuk bergabung dengan sesi yang sedang berlangsung.",
-        "searched": "Pencarian Anda: “{query}”",
-        "send": "Ya, kirim",
-        "sendChange": "Ya, ganti lagu saya",
-        "sourceAuto": "Kami akan memilihkan versi terbaik untuk Anda.",
-        "sourceCloud": "Dari pustaka cloud kami. Sangat andal.",
-        "sourceLocal": "Di perangkat host. Pasti tersedia.",
-        "sourceMake": "Kami akan membuat video karaoke untuk lagu ini. Posisi Anda tetap dipertahankan di urutan terbawah antrean hingga siap, biasanya sekitar 30 menit.",
-        "sourceOnline": "Dari YouTube. Hampir selalu berfungsi.",
-        "changeHint": "Ini menggantikan {song}. Posisi antreanmu tetap sama.",
-        "changeTitle": "Ganti ke lagu ini?",
-        "forFriend": "Untuk {name}",
-        "retry": "Coba lagi",
-        "title": "Apa ini lagu yang benar?"
+        "nightEnded": "Sesi malam ini sudah berakhir, jadi permintaan tidak dapat dikirimkan lagi. Silakan kembali ke Malam Ini untuk bergabung dengan sesi yang sedang berlangsung."
       },
       "correctedTo": "✓ Dikoreksi ke {song}. Anda mengetik “{typed}”.",
       "emptyMake": "Buat versi karaokenya",
@@ -732,24 +719,17 @@
         "communityHow": "Terdengar seperti lagu aslinya: instrumen yang sama, vokal latar yang sama, energi yang sama.",
         "fileSize": "Ukuran file: {size}",
         "format": "Format: {format}",
-        "sourceCloud": "Sangat andal, dari pustaka cloud kami · {size}",
-        "sourceCloudNoSize": "Sangat andal, dari pustaka cloud kami",
-        "sourceLocal": "Pasti tersedia. Berfungsi bahkan saat offline.",
-        "sourceYouTube": "Hampir selalu berfungsi. Unduhan YouTube sesekali bisa gagal.",
         "starNote": "Produser ini dikenal dengan trek berkualitas tinggi yang andal.",
         "best": "Terbaik",
         "close": "Tutup",
-        "commercial": "Komersial",
-        "commercialTitle": "Trek komersial",
         "commercialWhat": "Produksi karaoke profesional: band cover merekam ulang musik latarnya dan sebuah perusahaan menambahkan liriknya.",
-        "community": "Komunitas",
-        "communityTitle": "Trek komunitas",
         "communityWhat": "Rekaman asli lagu, dengan vokal utama yang dihapus oleh AI dan lirik karaoke ditambahkan oleh produser hobi.",
         "libraryFile": "File pustaka {id}",
-        "pick": "Pilih versi ini →",
-        "preview": "▶ Pratinjau",
         "techTitle": "Detail teknis",
-        "unknownBrand": "Produser tidak dikenal"
+        "unknownBrand": "Produser tidak dikenal",
+        "coverBand": "Band cover",
+        "original": "Original",
+        "previewSong": "Pratinjau {song}"
       },
       "versionsToggle": "{count, plural, other {Pilih dari # versi →}}",
       "checkingSpelling": "Memeriksa ejaan…",
@@ -761,14 +741,22 @@
       "makeBarPrompt": "Lagu kamu belum ada?",
       "noKaraokeYet": "🎵 Belum ada versi karaoke",
       "placeholder": "Ketik nama artis atau judul lagu…",
-      "requestCta": "Minta lagu ini →",
       "retry": "Coba lagi",
       "searching": "Mencari…",
       "showMore": "Tampilkan {count} lainnya",
       "similarHeading": "Lagu lain dengan judul serupa",
       "title": "Minta lagu",
       "undo": "Urungkan",
-      "useCorrection": "Gunakan koreksi"
+      "useCorrection": "Gunakan koreksi",
+      "artistVersions": "{artist} · {count, plural, other {# versi}}",
+      "duetPrompt": "Bernyanyi bersama teman?",
+      "requestSong": "Request {song}",
+      "sent": "Terkirim: {title}",
+      "sentFriend": "Terkirim untuk {name}: {title}",
+      "swap": "Tukar",
+      "swapSong": "Ganti ke {song}",
+      "swapped": "Diganti ke: {title}",
+      "request": "Minta Lagu"
     },
     "scan": {
       "allow": "Izinkan kamera",
@@ -804,7 +792,6 @@
       "skip": "Jangan sekarang",
       "song": "{title} oleh {artist}",
       "title": "Bagaimana tadi penampilannya?",
-      "save": "Simpan",
       "reason": {
         "awkward_music": "Musiknya canggung",
         "crowd_quiet": "Penonton kurang heboh",
@@ -823,7 +810,8 @@
         "singalong": "Sing-along",
         "warm_up": "Pemanasan"
       },
-      "vibesLabel": "Bagaimana suasananya?"
+      "vibesLabel": "Bagaimana suasananya?",
+      "done": "Selesai"
     }
   },
   "credits": {

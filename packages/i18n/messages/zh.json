@@ -423,7 +423,6 @@
         "hint": "这首歌将登记在您朋友的名下。您仍然可以在手机上取消或调整该歌曲。",
         "nameLabel": "您朋友的名字",
         "next": "为他们选歌",
-        "open": "🎤 帮朋友点歌",
         "title": "帮朋友点歌"
       },
       "name": {
@@ -447,10 +446,10 @@
         "question": "主持人是否可以公开发布您今晚演唱的照片和视频？",
         "instagramPlaceholder": "@yourname",
         "no": "📷 请勿发布",
-        "yes": "📷 可以发布"
+        "yes": "📷 可以发布",
+        "done": "完成"
       },
       "phone": {
-        "add": "📱 快轮到我时短信通知",
         "change": "更改号码",
         "example": "例如：{example}",
         "hint": "选填。快轮到您演唱时，我们会发送短信提醒。",
@@ -495,7 +494,6 @@
         "loadFailed": "无法加载打赏选项。请重试。",
         "methodsHint": "然后点击您想使用的支付方式。对应的应用将会打开并自动填入金额。",
         "off": "今晚未开启打赏功能。",
-        "open": "💜 打赏主持人",
         "pending": "已提交给主持人确认",
         "perk": "打赏 {amount} 或更多，主持人会将您的下一首歌适当前移。",
         "plain": "${amount}",
@@ -511,7 +509,10 @@
         "methodCard": "银行卡",
         "methodPage": "通过银行卡、Venmo、Cash App 等方式支付小费"
       },
-      "close": "关闭"
+      "close": "关闭",
+      "options": {
+        "title": "你的今晚安排"
+      }
     },
     "night": {
       "alert": {
@@ -521,13 +522,13 @@
         "song": "{artist}《{title}》",
         "upNext": "下一位就是您：《{song}》。请做好准备！",
         "upNextNoSong": "下一位就是您。请做好准备！",
-        "ok": "好"
+        "ok": "好",
+        "takeoverHint": "请前往舞台。",
+        "takeoverTitle": "轮到你啦！"
       },
       "closed": "主持人暂时关闭了点歌功能。",
       "freshness": {
         "minutes": "{count, plural, one {1 分钟前更新} other {# 分钟前更新}}",
-        "now": "刚刚更新",
-        "seconds": "{count} 秒前更新",
         "refresh": "刷新"
       },
       "loadFailed": "无法加载今晚的活动。请重试。",
@@ -595,7 +596,9 @@
         "label": "您的下一首歌",
         "labelOf": "您的下一首歌（共 {count} 首）",
         "pending": "等主持人确认…",
-        "queued": "排队中"
+        "queued": "排队中",
+        "place": "第 {position} 位",
+        "waitAbout": "约 {wait}"
       },
       "unlinked": {
         "message": "之前在网页上也点了歌？打开网页即可将它们保存到您的账户。",
@@ -695,25 +698,9 @@
     },
     "request": {
       "askHost": "咨询主持人：他们也许能帮您找到这首歌。",
-      "autoBest": "自动选择最佳版本",
       "confirm": {
-        "back": "选择其他歌曲",
         "backToTonight": "返回“今晚”",
-        "missing": "请先选择歌曲。",
-        "nightEnded": "今晚的活动已结束，无法再提交点歌了。返回“今晚”即可加入当前正在进行的活动。",
-        "searched": "您搜索了：“{query}”",
-        "send": "确认发送",
-        "sendChange": "确认换歌",
-        "sourceAuto": "我们将为您挑选最佳版本。",
-        "sourceCloud": "来自云端曲库。非常稳定可靠。",
-        "sourceLocal": "存储在主持人设备上。随时可用。",
-        "sourceMake": "我们将为这首歌制作卡拉OK伴奏视频。在制作完成前（通常约 30 分钟），您的排位将保留在轮候名单末尾。",
-        "sourceOnline": "来自 YouTube。通常都能正常播放。",
-        "changeHint": "这会替换掉 {song}。您的排队位置不会变。",
-        "changeTitle": "换成这首歌？",
-        "forFriend": "给 {name}",
-        "retry": "重试",
-        "title": "是这首歌吗？"
+        "nightEnded": "今晚的活动已结束，无法再提交点歌了。返回“今晚”即可加入当前正在进行的活动。"
       },
       "correctedTo": "✓ 已修正为《{song}》。您输入的内容为“{typed}”。",
       "emptyMake": "制作这首歌的卡拉OK伴奏",
@@ -732,24 +719,17 @@
         "communityHow": "听起来与原版歌曲无异：相同的编曲乐器、原版和声与原汁原味的音乐律动。",
         "fileSize": "文件大小：{size}",
         "format": "格式：{format}",
-        "sourceCloud": "非常可靠，来自我们的云端曲库 · {size}",
-        "sourceCloudNoSize": "非常可靠，来自我们的云端曲库",
-        "sourceLocal": "随点随播，离线也能流畅播放。",
-        "sourceYouTube": "通常都能正常播放。YouTube 下载偶有失败的情况。",
         "starNote": "该制作方以出品高品质、稳定的伴奏音轨而著称。",
         "best": "最佳",
         "close": "关闭",
-        "commercial": "商业版",
-        "commercialTitle": "商业版伴奏",
         "commercialWhat": "专业的卡拉OK制作：翻唱乐队重新录制背景音乐，再配上歌词。",
-        "community": "社区版",
-        "communityTitle": "社区版伴奏",
         "communityWhat": "歌曲的原版录音，用AI去掉了主唱人声，再由爱好者配上歌词。",
         "libraryFile": "曲库文件 {id}",
-        "pick": "选这个版本 →",
-        "preview": "▶ 预览",
         "techTitle": "技术细节",
-        "unknownBrand": "未知制作方"
+        "unknownBrand": "未知制作方",
+        "coverBand": "翻唱乐队版",
+        "original": "原版",
+        "previewSong": "预览 {song}"
       },
       "versionsToggle": "{count, plural, one {从 # 个版本中选择 →} other {从 # 个版本中选择 →}}",
       "checkingSpelling": "正在检查拼写…",
@@ -761,14 +741,22 @@
       "makeBarPrompt": "没找到你想唱的歌？",
       "noKaraokeYet": "🎵 暂无伴唱版本",
       "placeholder": "输入歌手或歌名…",
-      "requestCta": "点这首歌 →",
       "retry": "重试",
       "searching": "搜索中…",
       "showMore": "展开另外 {count} 首",
       "similarHeading": "歌名相近的其他歌曲",
       "title": "点歌",
       "undo": "撤销",
-      "useCorrection": "使用更正结果"
+      "useCorrection": "使用更正结果",
+      "artistVersions": "{artist} · {count, plural, one {# 个版本} other {# 个版本}}",
+      "duetPrompt": "要和搭档一起合唱吗？",
+      "requestSong": "点唱《{song}》",
+      "sent": "已点：《{title}》",
+      "sentFriend": "已为 {name} 点播：《{title}》",
+      "swap": "换歌",
+      "swapSong": "换为《{song}》",
+      "swapped": "已换为：《{title}》",
+      "request": "点歌"
     },
     "scan": {
       "allow": "允许使用相机",
@@ -804,7 +792,6 @@
       "skip": "暂不填写",
       "song": "{artist}《{title}》",
       "title": "唱得怎么样？",
-      "save": "保存",
       "reason": {
         "awkward_music": "伴奏不对劲",
         "crowd_quiet": "观众太安静",
@@ -823,7 +810,8 @@
         "singalong": "全场大合唱",
         "warm_up": "热身开嗓"
       },
-      "vibesLabel": "现场氛围如何？"
+      "vibesLabel": "现场氛围如何？",
+      "done": "完成"
     }
   },
   "credits": {

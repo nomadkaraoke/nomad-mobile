@@ -15,6 +15,7 @@ import { currentLocale, syncLayoutDirection } from '../locale';
 import { usePushRegistration } from '../notifications/usePushRegistration';
 import { initObservability, track } from '../observability';
 import { useKaraokeLogFreshness } from '../tonight/log/IdeasPanel';
+import { TurnTakeoverHost } from '../tonight/nomad/TurnTakeover';
 import { useLogSync } from '../tonight/log/useLogSync';
 import { useVoiceSync } from '../voice/useVoiceProfile';
 import { useFlushRecordingQueue } from '../voiceSession/recording/recordingQueue';
@@ -106,6 +107,8 @@ export function AppProviders({ children }: { children: ReactNode }) {
           <VoiceSync />
           <PushRegistration />
           {children}
+          {/* "You're on" at a Nomad night: over everything, the tab bar included. */}
+          <TurnTakeoverHost />
           {/* The app's one toast, drawn over the navigator (above the tab bar while the tabs show). */}
           <ToastHost />
         </QueryClientProvider>

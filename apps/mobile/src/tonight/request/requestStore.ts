@@ -1,7 +1,6 @@
 import type { SearchSong, SearchVersion, SubmitRequest } from '@nomad/api-kjbox';
 import { randomUUID } from 'expo-crypto';
-import { useFocusEffect } from 'expo-router';
-import { useCallback } from 'react';
+import { useEffect } from 'react';
 import { create } from 'zustand';
 
 import { useNightStore } from '../nightStore';
@@ -23,9 +22,9 @@ export type PendingRequest = {
   nightId?: string;
   /** Duet partners (up to 3); part of the signature, so other partners never reuse an ambiguous send's id. */
   partners?: string[];
-  /** Idempotency key: minted once when the singer reaches confirm, reused for every retry (Review Focus 3). */
+  /** Idempotency key: minted when the singer taps Request; the same pick after an unknown outcome reuses it (Review Focus 3). */
   clientRequestId: string;
-  /** What the singer typed (the confirm's "you searched" breadcrumb, A.19). */
+  /** What the singer typed. */
   searched?: string;
 };
 
@@ -34,7 +33,12 @@ type RequestStore = {
   mode: RequestMode;
   replaces?: Replaces;
   friendName?: string;
-  /** The picked song waiting on the confirm screen. */
+  /**
+   * Duet partners chosen on the search screen before a song is picked (up to 3): every pick of this flow carries
+   * them. Never on a change (the change body has no singers; the song keeps its own).
+   */
+  partners: string[];
+  /** The last picked song: what the one-tap Request sent, or is sending. */
   pending: PendingRequest | null;
   /**
    * The last send whose outcome is unknown (unreachable, busy_retry, internal): it may have landed. Re-picking the
@@ -44,11 +48,11 @@ type RequestStore = {
   ambiguous: { signature: string; clientRequestId: string } | null;
   startChange(replaces: Replaces): void;
   startFriend(name: string): void;
-  /** Picks a song: a fresh client_request_id for this confirm, or the ambiguous send's when it is the same pick. */
+  /** Picks a song: a fresh client_request_id for this send, or the ambiguous send's when it is the same pick. */
   pick(song: SearchSong, version: SearchVersion | 'auto', searched?: string): PendingRequest;
-  /** Forgets the pending pick and any change/friend mode (leaving search and confirm, A.39). */
+  /** Forgets the pending pick and any change/friend mode (leaving search, A.39). */
   clear(): void;
-  /** Sets the pending pick's duet partners; its id follows the signature (the ambiguous send's id only for the same request). */
+  /** Sets the flow's duet partners. They are part of a pick's signature, so other partners never reuse an ambiguous send's id. */
   setPartners(names: string[]): void;
   /** Records how the pending pick's send ended: 'ambiguous' (may have landed) or 'settled' (it did, or clearly didn't). */
   noteSend(p: PendingRequest, outcome: 'ambiguous' | 'settled'): void;
@@ -77,16 +81,17 @@ export function newRequestId(): string {
 
 export const useRequestStore = create<RequestStore>((set, get) => ({
   mode: 'new',
+  partners: [],
   pending: null,
   ambiguous: null,
   startChange(replaces) {
-    set({ mode: 'change', replaces, friendName: undefined, pending: null });
+    set({ mode: 'change', replaces, friendName: undefined, partners: [], pending: null });
   },
   startFriend(name) {
     set({ mode: 'friend', friendName: name.trim(), replaces: undefined, pending: null });
   },
   pick(song, version, searched) {
-    const { mode, replaces, friendName, ambiguous } = get();
+    const { mode, replaces, friendName, partners, ambiguous } = get();
     const active = useNightStore.getState().active;
     const target = {
       ...(active?.kind === 'nomad' ? { nightId: active.nightId } : {}),
@@ -95,6 +100,7 @@ export const useRequestStore = create<RequestStore>((set, get) => ({
       mode,
       ...(mode === 'change' && replaces ? { replaces } : {}),
       ...(mode === 'friend' && friendName ? { friendName } : {}),
+      ...(mode !== 'change' && partners.length ? { partners } : {}),
     };
     const reuse = ambiguous && ambiguous.signature === requestSignature(target) ? ambiguous.clientRequestId : null;
     const pending: PendingRequest = { ...target, clientRequestId: reuse ?? newRequestId(), ...(searched ? { searched } : {}) };
@@ -102,17 +108,10 @@ export const useRequestStore = create<RequestStore>((set, get) => ({
     return pending;
   },
   setPartners(names) {
-    const { pending, ambiguous } = get();
-    if (!pending) return;
-    const next = { ...pending, partners: names };
-    const sig = requestSignature(next);
-    let id = pending.clientRequestId;
-    if (ambiguous && ambiguous.signature === sig) id = ambiguous.clientRequestId;
-    else if (sig !== requestSignature(pending)) id = newRequestId();
-    set({ pending: { ...next, clientRequestId: id } });
+    set({ partners: names });
   },
   clear() {
-    set({ mode: 'new', replaces: undefined, friendName: undefined, pending: null });
+    set({ mode: 'new', replaces: undefined, friendName: undefined, partners: [], pending: null });
   },
   noteSend(p, outcome) {
     set({ ambiguous: outcome === 'ambiguous' ? { signature: requestSignature(p), clientRequestId: p.clientRequestId } : null });
@@ -159,29 +158,28 @@ export function sourceFor(song: SearchSong, version: SearchVersion | 'auto'): So
   return { ...base, source_type: 'kn', source_ref: str(kn.youtube_url) || str(kn.url), source_meta: { brand_code: kn.brand_code } };
 }
 
-/** What a tap on "Request this song" picks: the one version of a single-version song, else the auto-pick. */
+/** What Request on a song's row picks: the one version of a single-version song, else the auto-pick. */
 export const defaultChoice = (song: SearchSong): SearchVersion | 'auto' =>
   song.versions.length === 1 && song.versions[0] ? song.versions[0] : 'auto';
 
-/** After the last search/confirm screen loses focus, the flow is cleared this much later (unless one regained it). */
+/** After the search screen is removed, the flow is cleared this much later (unless another search screen took over). */
 export const FLOW_LEAVE_GRACE_MS = 300;
-let flowFocused = 0;
+let flowMounted = 0;
 
 /**
- * Call in the search and confirm screens. Moving between them keeps the flow; leaving both (back to the night,
- * another tab) clears the pending pick and any change mode, so an abandoned change can't misroute a later request
- * (A.39, ruling E5-R4).
+ * Call in the search screen. Leaving it (back to the night, a sent request) clears the pick, the duet partners and
+ * any change or friend mode, so an abandoned change can't misroute a later request (A.39, ruling E5-R4). "Leaving"
+ * is the screen being removed, not losing focus: a screen pushed over search (Make it, the sign-in sheet) is part of
+ * the same flow, and on Back the singer must still be picking for the friend, or replacing the same song.
  */
 export function useRequestFlowScope(): void {
-  useFocusEffect(
-    useCallback(() => {
-      flowFocused += 1;
-      return () => {
-        flowFocused -= 1;
-        setTimeout(() => {
-          if (flowFocused === 0) useRequestStore.getState().clear();
-        }, FLOW_LEAVE_GRACE_MS);
-      };
-    }, []),
-  );
+  useEffect(() => {
+    flowMounted += 1;
+    return () => {
+      flowMounted -= 1;
+      setTimeout(() => {
+        if (flowMounted === 0) useRequestStore.getState().clear();
+      }, FLOW_LEAVE_GRACE_MS);
+    };
+  }, []);
 }

@@ -66,7 +66,7 @@ const sleep = (ms: number) => act(() => new Promise<void>((r) => setTimeout(r, m
 
 it('survey opens once per newly sung song', async () => {
   const view = renderTonight(<NightScreen night={night} focused />);
-  await screen.findByTestId('tonight-freshness');
+  await screen.findByTestId('tonight-your-songs');
   expect(screen.queryByTestId('survey')).toBeNull();
 
   // The host marks Starlight Done: /me now lists it with a history_id.
@@ -98,7 +98,7 @@ it('survey opens once per newly sung song', async () => {
   // Next open of the app (a fresh screen): handled songs stay handled.
   view.unmount();
   renderTonight(<NightScreen night={night} focused />);
-  await screen.findByTestId('tonight-freshness');
+  await screen.findByTestId('tonight-your-songs');
   await sleep(100);
   expect(screen.queryByTestId('survey')).toBeNull();
 });
@@ -106,7 +106,7 @@ it('survey opens once per newly sung song', async () => {
 it('a song sung while the screen was away opens the survey on the next open', async () => {
   api.getMe.mockResolvedValue(me({ sung_tonight: [sung('Starlight', KJ1)] }));
   const view = renderTonight(<NightScreen night={night} focused={false} />);
-  await screen.findByTestId('tonight-freshness');
+  await screen.findByTestId('tonight-your-songs');
   await sleep(60);
   expect(screen.queryByTestId('survey')).toBeNull();
   view.rerender(<NightScreen night={night} focused />);
@@ -123,7 +123,7 @@ it('the survey sheet saves every answer', async () => {
   fireEvent.press(screen.getByTestId('survey-save'));
   expect(onDone).toHaveBeenCalled();
   await outboxIdle();
-  const call = dapi.putKaraokeLog.mock.calls[0]!;
+  const call = dapi.putKaraokeLog.mock.calls.at(-1)!;
   expect(call[0]).toBe('app_1');
   expect(call[1]).toEqual({
     survey: { feel: 'ok', key: 'too_high', crowd_pleaser: false, notes: expect.any(String), answered_at: expect.any(String) },
@@ -131,11 +131,39 @@ it('the survey sheet saves every answer', async () => {
   expect(call[1].survey!.notes!.length).toBeLessThanOrEqual(2000);
 });
 
+it('opens on the three "how was it" buttons alone: the tap saves at once, then the other questions appear with Done', async () => {
+  const onDone = jest.fn();
+  renderTonight(<SurveySheet entryId="app_first" artist="Adele" title="Hello" onDone={onDone} />);
+  for (const feel of ['great', 'ok', 'bad']) expect(screen.getByTestId(`survey-feel-${feel}`)).toBeTruthy();
+  expect(screen.queryByTestId('survey-key-right')).toBeNull();
+  expect(screen.queryByTestId('survey-vibe-party')).toBeNull();
+  expect(screen.queryByTestId('survey-notes')).toBeNull();
+  expect(screen.queryByTestId('survey-save')).toBeNull();
+  expect(screen.getByTestId('survey-skip')).toBeTruthy();
+
+  fireEvent.press(screen.getByTestId('survey-feel-great'));
+  // Saved by the tap itself: nothing else was pressed.
+  expect(useLogStore.getState().surveyed.app_first).toEqual(expect.any(Number));
+  await outboxIdle();
+  expect(dapi.putKaraokeLog).toHaveBeenCalledWith('app_first', { survey: { feel: 'great', answered_at: expect.any(String) } });
+  expect(onDone).not.toHaveBeenCalled();
+  expect(screen.getByTestId('survey-key-right')).toBeTruthy();
+  expect(screen.getByTestId('survey-vibe-party')).toBeTruthy();
+  expect(screen.getByTestId('survey-notes')).toBeTruthy();
+  expect(screen.getByTestId('survey-save')).toHaveTextContent('Done');
+  expect(screen.queryByTestId('survey-skip')).toBeNull();
+
+  // Closing now keeps the answer: no second write, nothing cleared.
+  fireEvent.press(screen.getByTestId('survey-close'));
+  expect(onDone).toHaveBeenCalled();
+  await outboxIdle();
+  expect(dapi.putKaraokeLog).toHaveBeenCalledTimes(1);
+});
+
 it('SurveySheet vibe and why chips: reasons are hidden for great and shown for ok', () => {
   renderTonight(<SurveySheet entryId="app_v1" artist="Adele" title="Hello" />);
-  expect(screen.getByTestId('survey-vibe-party')).toBeTruthy();
-  expect(screen.queryByTestId('survey-reason-too_long')).toBeNull();
   fireEvent.press(screen.getByTestId('survey-feel-great'));
+  expect(screen.getByTestId('survey-vibe-party')).toBeTruthy();
   expect(screen.queryByTestId('survey-reason-too_long')).toBeNull();
   fireEvent.press(screen.getByTestId('survey-feel-ok'));
   expect(screen.getByTestId('survey-reason-too_long')).toBeTruthy();
@@ -150,7 +178,7 @@ it('SurveySheet saves vibes and reasons through saveSurvey', async () => {
   fireEvent.press(screen.getByTestId('survey-reason-too_long'));
   fireEvent.press(screen.getByTestId('survey-save'));
   await outboxIdle();
-  expect(dapi.putKaraokeLog).toHaveBeenCalledWith('app_v2', {
+  expect(dapi.putKaraokeLog).toHaveBeenLastCalledWith('app_v2', {
     survey: { feel: 'ok', vibes: ['ballad'], reasons: ['too_long'], answered_at: expect.any(String) },
   });
 
@@ -166,12 +194,12 @@ it('SurveySheet vibes multi-select toggles, and reasons picked under ok are not 
   fireEvent.press(screen.getByTestId('survey-vibe-party'));
   fireEvent.press(screen.getByTestId('survey-save'));
   await outboxIdle();
-  expect(dapi.putKaraokeLog).toHaveBeenCalledWith('app_v3', {
+  expect(dapi.putKaraokeLog).toHaveBeenLastCalledWith('app_v3', {
     survey: { feel: 'great', vibes: ['duet'], answered_at: expect.any(String) },
   });
 });
 
-it('SurveySheet scrolls its questions and keeps Save and Not now pinned under them (the form outgrew the sheet)', () => {
+it('SurveySheet scrolls its questions and keeps Done pinned under them (the form outgrew the sheet)', () => {
   renderTonight(<SurveySheet entryId="app_scroll" artist="A" title="T" initial={{ feel: 'ok' }} />);
   const scroll = within(screen.getByTestId('survey-scroll'));
   expect(scroll.getByTestId('survey-feel-ok')).toBeTruthy();
@@ -182,7 +210,6 @@ it('SurveySheet scrolls its questions and keeps Save and Not now pinned under th
   expect(scroll.queryByTestId('survey-skip')).toBeNull();
   const actions = within(screen.getByTestId('survey-actions'));
   expect(actions.getByTestId('survey-save')).toBeTruthy();
-  expect(actions.getByTestId('survey-skip')).toBeTruthy();
 });
 
 it('SurveySheet initial pre-selects vibes and reasons', () => {
@@ -199,19 +226,18 @@ it('SurveySheet initial pre-selects vibes and reasons', () => {
 
 it('SurveySheet an emptied vibe row is not stored or sent', async () => {
   renderTonight(<SurveySheet entryId="app_v5" artist="A" title="T" />);
-  fireEvent.press(screen.getByTestId('survey-vibe-party'));
-  fireEvent.press(screen.getByTestId('survey-vibe-party'));
   fireEvent.press(screen.getByTestId('survey-feel-great'));
+  fireEvent.press(screen.getByTestId('survey-vibe-party'));
+  fireEvent.press(screen.getByTestId('survey-vibe-party'));
   fireEvent.press(screen.getByTestId('survey-save'));
   await outboxIdle();
-  expect(dapi.putKaraokeLog).toHaveBeenCalledWith('app_v5', { survey: { feel: 'great', answered_at: expect.any(String) } });
+  expect(dapi.putKaraokeLog).toHaveBeenLastCalledWith('app_v5', { survey: { feel: 'great', answered_at: expect.any(String) } });
+  for (const [, patch] of dapi.putKaraokeLog.mock.calls) expect(patch.survey).not.toHaveProperty('vibes');
 });
 
-it('a second tap on a chosen answer clears it; closing the sheet skips', async () => {
+it('closing the sheet without a tap skips: nothing is sent and the song is not asked about again', async () => {
   const onDone = jest.fn();
   renderTonight(<SurveySheet entryId="kj_q" artist="A" title="T" onDone={onDone} />);
-  fireEvent.press(screen.getByTestId('survey-feel-great'));
-  fireEvent.press(screen.getByTestId('survey-feel-great'));
   fireEvent.press(screen.getByTestId('survey-close'));
   expect(onDone).toHaveBeenCalled();
   expect(useLogStore.getState().surveyed.kj_q).toEqual(expect.any(Number));
@@ -231,22 +257,24 @@ it('"How did it go?" on a sung row reopens the survey after a skip, and saves fr
   expect(screen.queryByTestId('sung-null-survey')).toBeNull(); // no history_id: no button
   fireEvent.press(screen.getByTestId(`sung-${KJ1}-survey`));
   expect(await screen.findByTestId('survey')).toBeTruthy();
+  fireEvent.press(screen.getByTestId('survey-feel-ok'));
   fireEvent.press(screen.getByTestId('survey-key-too_low'));
   fireEvent.press(screen.getByTestId('survey-save'));
   await waitFor(() => expect(screen.queryByTestId('survey') === null).toBe(true));
   await outboxIdle();
-  expect(dapi.putKaraokeLog).toHaveBeenCalledWith(KJ1, { survey: { key: 'too_low', answered_at: expect.any(String) } });
+  expect(dapi.putKaraokeLog).toHaveBeenLastCalledWith(KJ1, { survey: { feel: 'ok', key: 'too_low', answered_at: expect.any(String) } });
 
   // Reopened again: starts from the saved answers.
   fireEvent.press(screen.getByTestId(`sung-${KJ1}-survey`));
   expect(await screen.findByTestId('survey')).toBeTruthy();
   expect(screen.getByTestId('survey-key-too_low').props.accessibilityState).toMatchObject({ selected: true });
+  expect(screen.getByTestId('survey-feel-ok').props.accessibilityState).toMatchObject({ selected: true });
   expect(screen.getByTestId('survey-feel-great').props.accessibilityState).toMatchObject({ selected: false });
   fireEvent.press(screen.getByTestId('survey-crowd-yes'));
   fireEvent.press(screen.getByTestId('survey-save'));
   await outboxIdle();
   expect(dapi.putKaraokeLog).toHaveBeenLastCalledWith(KJ1, {
-    survey: { key: 'too_low', crowd_pleaser: true, answered_at: expect.any(String) },
+    survey: { feel: 'ok', key: 'too_low', crowd_pleaser: true, answered_at: expect.any(String) },
   });
 });
 
@@ -263,7 +291,7 @@ it('the automatic survey waits while another Tonight sheet is open (the real ver
   api.getMe.mockResolvedValue(me({ sung_tonight: [sung('Starlight', KJ1)] }));
   const view = renderTonight(<Screen info />);
   expect(await screen.findByTestId('tonight-version-info')).toBeTruthy();
-  await screen.findByTestId('tonight-freshness');
+  await screen.findByTestId('tonight-your-songs');
   await sleep(100);
   expect(screen.queryByTestId('survey')).toBeNull();
   view.rerender(<Screen info={false} />);
@@ -304,4 +332,22 @@ it('SurveySheet saveSurvey strips empty arrays', async () => {
   useLogStore.getState().saveSurvey('app_v6', { vibes: [], reasons: [] });
   await outboxIdle();
   expect(dapi.putKaraokeLog).toHaveBeenCalledWith('app_v6', { survey: { answered_at: expect.any(String) } });
+});
+
+it('the automatic survey stays on its song after the first tap saved it (it does not jump to the next sung song)', async () => {
+  const KJ2 = `kj_${'b'.repeat(24)}`;
+  api.getMe.mockResolvedValue(me({ sung_tonight: [sung('Starlight', KJ1, { request: { song_artist: 'Muse' } }), sung('Uprising', KJ2, { request: { song_artist: 'Muse' } })] }));
+  renderTonight(<NightScreen night={night} focused />);
+  expect(await screen.findByTestId('survey')).toBeTruthy();
+  expect(screen.getByText(/Starlight/)).toBeTruthy();
+  fireEvent.press(screen.getByTestId('survey-feel-great'));
+  expect(useLogStore.getState().surveyed[KJ1]).toEqual(expect.any(Number));
+  // Still Starlight's survey, now with the rest of its questions.
+  expect(screen.getByTestId('survey-key-right')).toBeTruthy();
+  expect(screen.getByText(/Starlight/)).toBeTruthy();
+  expect(screen.queryByText(/Uprising/)).toBeNull();
+  fireEvent.press(screen.getByTestId('survey-save'));
+  // Then the next sung song gets its own.
+  expect(await screen.findByText(/Uprising/)).toBeTruthy();
+  expect(screen.queryByTestId('survey-key-right')).toBeNull();
 });

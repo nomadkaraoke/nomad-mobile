@@ -423,7 +423,6 @@
         "hint": "La cançó s'afegirà a nom del teu amic. Pots cancel·lar-la o moure-la des del teu telèfon.",
         "nameLabel": "Nom de la teva amistat",
         "next": "Tria la seva cançó",
-        "open": "🎤 Cançó per a algú altre",
         "title": "Cançó per a un amic o amiga"
       },
       "name": {
@@ -447,10 +446,10 @@
         "question": "Dones permís a l'amfitrió per publicar fotos i vídeos teus cantant aquesta nit?",
         "instagramPlaceholder": "@elteunom",
         "no": "📷 No publicar",
-        "yes": "📷 Es pot publicar"
+        "yes": "📷 Es pot publicar",
+        "done": "Fet"
       },
       "phone": {
-        "add": "📱 Envia'm un SMS quan em toqui",
         "change": "Canvia el número",
         "example": "Per exemple: {example}",
         "hint": "Opcional. T'enviarem un SMS quan estigui a punt de tocar-te.",
@@ -495,7 +494,6 @@
         "loadFailed": "No s'han pogut carregar les opcions de propina. Torna-ho a provar.",
         "methodsHint": "Després toca com vols pagar. La teva aplicació s'obrirà amb l'import ja emplenat.",
         "off": "Les propines no estan activades aquesta nit.",
-        "open": "💜 Dona una propina a l'amfitrió",
         "pending": "Enviat a l'amfitrió",
         "perk": "Fes una propina de {amount} o més i l'amfitrió farà pujar una mica la teva propera cançó.",
         "plain": "${amount}",
@@ -511,7 +509,10 @@
         "methodCard": "Targeta",
         "methodPage": "Dona propina amb targeta, Venmo, Cash App i més"
       },
-      "close": "Tanca"
+      "close": "Tanca",
+      "options": {
+        "title": "La teva nit"
+      }
     },
     "night": {
       "alert": {
@@ -521,13 +522,13 @@
         "song": "{title} de {artist}",
         "upNext": "Ets el següent: {song}. Prepara't!",
         "upNextNoSong": "Ets el següent. Prepara't!",
-        "ok": "OK"
+        "ok": "OK",
+        "takeoverHint": "Ves cap a l'escenari.",
+        "takeoverTitle": "És el teu torn!"
       },
       "closed": "L'amfitrió ha pausat les sol·licituds de moment.",
       "freshness": {
         "minutes": "{count, plural, one {Actualitzat fa 1 min} other {Actualitzat fa # min}}",
-        "now": "Actualitzat ara mateix",
-        "seconds": "Actualitzat fa {count} s",
         "refresh": "Actualitza"
       },
       "loadFailed": "No s'ha pogut carregar la sessió d'aquesta nit. Si us plau, torna-ho a provar.",
@@ -595,7 +596,9 @@
         "label": "La teva propera cançó",
         "labelOf": "La teva propera cançó (de {count})",
         "pending": "Esperant l'amfitrió…",
-        "queued": "A la cua"
+        "queued": "A la cua",
+        "place": "#{position}",
+        "waitAbout": "aproximadament {wait}"
       },
       "unlinked": {
         "message": "També has demanat cançons des de la pàgina web? Obre la pàgina web per desar-les al teu compte.",
@@ -695,25 +698,9 @@
     },
     "request": {
       "askHost": "Demana-ho a l'amfitrió: potser te la pot aconseguir.",
-      "autoBest": "Tria automàticament la millor versió",
       "confirm": {
-        "back": "Tria una altra cançó",
         "backToTonight": "Torna a Aquesta nit",
-        "missing": "Tria una cançó primer.",
-        "nightEnded": "Aquesta nit s'ha acabat, així que ja no s'hi pot enviar res més. Torna a «Aquesta nit» per unir-te a la nit que està en marxa ara.",
-        "searched": "Has cercat: «{query}»",
-        "send": "Sí, envia",
-        "sendChange": "Sí, canvia la meva cançó",
-        "sourceAuto": "Triarem la millor versió per a tu.",
-        "sourceCloud": "De la nostra biblioteca al núvol. Molt fiable.",
-        "sourceLocal": "A l'ordinador de l'amfitrió. Totalment disponible.",
-        "sourceMake": "Crearem un vídeo de karaoke d'aquesta cançó. El teu lloc es mantindrà al final de la tanda fins que estigui a punt, normalment en uns 30 minuts.",
-        "sourceOnline": "De YouTube. Gairebé sempre funciona.",
-        "changeHint": "Això substitueix {song}. Mantens el teu lloc a la cua.",
-        "changeTitle": "Vols canviar a aquesta cançó?",
-        "forFriend": "Per a {name}",
-        "retry": "Torna-ho a provar",
-        "title": "És aquesta la cançó correcta?"
+        "nightEnded": "Aquesta nit s'ha acabat, així que ja no s'hi pot enviar res més. Torna a «Aquesta nit» per unir-te a la nit que està en marxa ara."
       },
       "correctedTo": "✓ S'ha corregit a {song}. Havies escrit «{typed}».",
       "emptyMake": "Crea'n una versió de karaoke",
@@ -732,24 +719,17 @@
         "communityHow": "Sona com la cançó real: mateixos instruments, mateixes veus secundàries, mateixa energia.",
         "fileSize": "Mida del fitxer: {size}",
         "format": "Format: {format}",
-        "sourceCloud": "Molt fiable, de la nostra biblioteca al núvol · {size}",
-        "sourceCloudNoSize": "Molt fiable, de la nostra biblioteca al núvol",
-        "sourceLocal": "Totalment disponible. Funciona fins i tot sense connexió.",
-        "sourceYouTube": "Gairebé sempre funciona. Les descàrregues de YouTube fallen ocasionalment.",
         "starNote": "Aquest productor és conegut per crear pistes d'alta qualitat constantment.",
         "best": "Millor",
         "close": "Tanca",
-        "commercial": "Comercial",
-        "commercialTitle": "Pista comercial",
         "commercialWhat": "Una producció de karaoke professional: una banda de versions torna a gravar la pista base i una empresa hi afegeix la lletra.",
-        "community": "Comunitat",
-        "communityTitle": "Pista de la comunitat",
         "communityWhat": "La gravació original de la cançó, amb la veu principal eliminada per IA i lletres de karaoke afegides per un productor aficionat.",
         "libraryFile": "Fitxer de la biblioteca {id}",
-        "pick": "Tria aquesta versió →",
-        "preview": "▶ Previsualitza",
         "techTitle": "Detalls tècnics",
-        "unknownBrand": "Productor desconegut"
+        "unknownBrand": "Productor desconegut",
+        "coverBand": "Grup de versions",
+        "original": "Original",
+        "previewSong": "Previsualitza {song}"
       },
       "versionsToggle": "{count, plural, one {Tria entre # versió →} other {Tria entre # versions →}}",
       "checkingSpelling": "Comprovant l'ortografia…",
@@ -761,14 +741,22 @@
       "makeBarPrompt": "No trobes la teva cançó?",
       "noKaraokeYet": "🎵 Encara no hi ha cap versió de karaoke",
       "placeholder": "Escriu un artista o el títol d'una cançó…",
-      "requestCta": "Demana aquesta cançó →",
       "retry": "Torna-ho a provar",
       "searching": "Cercant…",
       "showMore": "Mostra'n {count} més",
       "similarHeading": "Altres cançons amb títols similars",
       "title": "Demana una cançó",
       "undo": "Desfer",
-      "useCorrection": "Utilitza la correcció"
+      "useCorrection": "Utilitza la correcció",
+      "artistVersions": "{artist} · {count, plural, one {# versió} other {# versions}}",
+      "duetPrompt": "Cantes amb algú?",
+      "requestSong": "Demana {song}",
+      "sent": "Enviat: {title}",
+      "sentFriend": "Enviat per a {name}: {title}",
+      "swap": "Canvia",
+      "swapSong": "Canvia a {song}",
+      "swapped": "Canviat a: {title}",
+      "request": "Demana"
     },
     "scan": {
       "allow": "Permet la càmera",
@@ -804,7 +792,6 @@
       "skip": "Ara no",
       "song": "{title} de {artist}",
       "title": "Com ha anat?",
-      "save": "Desa",
       "reason": {
         "awkward_music": "Música incòmoda",
         "crowd_quiet": "Públic apàtic",
@@ -823,7 +810,8 @@
         "singalong": "Per cantar tots junts",
         "warm_up": "Escalfament"
       },
-      "vibesLabel": "Quin era l'ambient?"
+      "vibesLabel": "Quin era l'ambient?",
+      "done": "Fet"
     }
   },
   "credits": {

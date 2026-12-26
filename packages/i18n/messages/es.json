@@ -423,7 +423,6 @@
         "hint": "La canción se registra a nombre de tu amigo. Aún puedes cancelarla o moverla desde tu teléfono.",
         "nameLabel": "Nombre de tu amigo",
         "next": "Elegir su canción",
-        "open": "🎤 Canción para un amigo",
         "title": "Canción para un amigo o amiga"
       },
       "name": {
@@ -447,10 +446,10 @@
         "question": "¿Está bien que el anfitrión publique fotos y videos tuyos cantando esta noche?",
         "instagramPlaceholder": "@tunombre",
         "no": "📷 No publicar",
-        "yes": "📷 Se puede publicar"
+        "yes": "📷 Se puede publicar",
+        "done": "Listo"
       },
       "phone": {
-        "add": "📱 Enviarme un SMS cuando me toque",
         "change": "Cambiar número",
         "example": "Por ejemplo: {example}",
         "hint": "Opcional. Te enviaremos un mensaje de texto cuando casi te toque cantar.",
@@ -495,7 +494,6 @@
         "loadFailed": "No se pudieron cargar las opciones de propina. Inténtalo de nuevo.",
         "methodsHint": "Luego toca cómo te gustaría pagar. Tu aplicación se abrirá con el importe completado.",
         "off": "Las propinas no están activadas esta noche.",
-        "open": "💜 Dar propina al anfitrión",
         "pending": "Enviado al anfitrión",
         "perk": "Da una propina de {amount} o más y el anfitrión adelantará un poco tu próxima canción.",
         "plain": "${amount}",
@@ -511,7 +509,10 @@
         "methodCard": "Tarjeta",
         "methodPage": "Da propina con tarjeta, Venmo, Cash App y más"
       },
-      "close": "Cerrar"
+      "close": "Cerrar",
+      "options": {
+        "title": "Tu noche"
+      }
     },
     "night": {
       "alert": {
@@ -521,13 +522,13 @@
         "song": "{title} de {artist}",
         "upNext": "Eres el siguiente: {song}. ¡Prepárate!",
         "upNextNoSong": "Eres el siguiente. ¡Prepárate!",
-        "ok": "OK"
+        "ok": "OK",
+        "takeoverHint": "Ve al escenario.",
+        "takeoverTitle": "¡Te toca!"
       },
       "closed": "El anfitrión ha pausado las peticiones por ahora.",
       "freshness": {
         "minutes": "{count, plural, one {Actualizado hace 1 min} other {Actualizado hace # min}}",
-        "now": "Actualizado justo ahora",
-        "seconds": "Actualizado hace {count}s",
         "refresh": "Actualizar"
       },
       "loadFailed": "No se pudo cargar la noche de hoy. Por favor, inténtalo de nuevo.",
@@ -595,7 +596,9 @@
         "label": "Tu próxima canción",
         "labelOf": "Tu próxima canción (de {count})",
         "pending": "Esperando al anfitrión…",
-        "queued": "En la fila"
+        "queued": "En la fila",
+        "place": "#{position}",
+        "waitAbout": "aproximadamente {wait}"
       },
       "unlinked": {
         "message": "¿También pediste canciones en la página web? Abre la página web para guardarlas en tu cuenta.",
@@ -695,25 +698,9 @@
     },
     "request": {
       "askHost": "Pregúntale al anfitrión: tal vez pueda conseguírtela.",
-      "autoBest": "Seleccionar automáticamente la mejor versión",
       "confirm": {
-        "back": "Elegir una canción diferente",
         "backToTonight": "Volver a Esta noche",
-        "missing": "Elige una canción primero.",
-        "nightEnded": "Esta noche ha terminado, así que ya no se puede enviar nada más. Vuelve a Esta noche para unirte a la noche que está en curso ahora.",
-        "searched": "Buscaste: “{query}”",
-        "send": "Sí, enviar",
-        "sendChange": "Sí, cambiar mi canción",
-        "sourceAuto": "Elegiremos la mejor versión para ti.",
-        "sourceCloud": "De nuestra biblioteca en la nube. Muy fiable.",
-        "sourceLocal": "En la máquina del anfitrión. Disponible con total seguridad.",
-        "sourceMake": "Haremos un video de karaoke de esta canción. Tu lugar se mantendrá al final de la rotación hasta que esté lista, generalmente en unos 30 minutos.",
-        "sourceOnline": "De YouTube. Funciona casi siempre.",
-        "changeHint": "Esto reemplaza a {song}. Mantienes tu lugar en la fila.",
-        "changeTitle": "¿Cambiar a esta canción?",
-        "forFriend": "Para {name}",
-        "retry": "Intentar de nuevo",
-        "title": "¿Es esta la canción correcta?"
+        "nightEnded": "Esta noche ha terminado, así que ya no se puede enviar nada más. Vuelve a Esta noche para unirte a la noche que está en curso ahora."
       },
       "correctedTo": "✓ Corregido a {song}. Escribiste “{typed}”.",
       "emptyMake": "Crear una versión de karaoke de esta canción",
@@ -732,24 +719,17 @@
         "communityHow": "Suena a la canción real: los mismos instrumentos, los mismos coros, la misma energía.",
         "fileSize": "Tamaño del archivo: {size}",
         "format": "Formato: {format}",
-        "sourceCloud": "Muy fiable, de nuestra biblioteca en la nube · {size}",
-        "sourceCloudNoSize": "Muy fiable, de nuestra biblioteca en la nube",
-        "sourceLocal": "Disponible con total seguridad. Funciona incluso sin conexión.",
-        "sourceYouTube": "Casi siempre funciona. Las descargas de YouTube fallan ocasionalmente.",
         "starNote": "Este productor es conocido por ofrecer pistas de alta calidad de forma constante.",
         "best": "Mejor",
         "close": "Cerrar",
-        "commercial": "Comercial",
-        "commercialTitle": "Pista comercial",
         "commercialWhat": "Una producción de karaoke profesional: una banda de covers regraba la pista de fondo y una empresa añade la letra.",
-        "community": "Comunidad",
-        "communityTitle": "Pista de la comunidad",
         "communityWhat": "La grabación original de la canción, con la voz principal eliminada por IA y letras de karaoke añadidas por un productor aficionado.",
         "libraryFile": "Archivo de biblioteca {id}",
-        "pick": "Elegir esta versión →",
-        "preview": "▶ Vista previa",
         "techTitle": "Detalles técnicos",
-        "unknownBrand": "Productor desconocido"
+        "unknownBrand": "Productor desconocido",
+        "coverBand": "Banda de covers",
+        "original": "Original",
+        "previewSong": "Vista previa de {song}"
       },
       "versionsToggle": "{count, plural, one {Elegir entre # versión →} other {Elegir entre # versiones →}}",
       "checkingSpelling": "Revisando la ortografía…",
@@ -761,14 +741,22 @@
       "makeBarPrompt": "¿No encuentras tu canción?",
       "noKaraokeYet": "🎵 Aún no hay versión de karaoke",
       "placeholder": "Escribe un artista o título de canción…",
-      "requestCta": "Pedir esta canción →",
       "retry": "Intentar de nuevo",
       "searching": "Buscando…",
       "showMore": "Mostrar {count} más",
       "similarHeading": "Otras canciones con nombres similares",
       "title": "Solicitar una canción",
       "undo": "Deshacer",
-      "useCorrection": "Usar la corrección"
+      "useCorrection": "Usar la corrección",
+      "artistVersions": "{artist} · {count, plural, one {# versión} other {# versiones}}",
+      "duetPrompt": "¿Cantas con alguien?",
+      "requestSong": "Pedir {song}",
+      "sent": "Enviada: {title}",
+      "sentFriend": "Enviada para {name}: {title}",
+      "swap": "Cambiar",
+      "swapSong": "Cambiar por {song}",
+      "swapped": "Cambiada por: {title}",
+      "request": "Pedir"
     },
     "scan": {
       "allow": "Permitir cámara",
@@ -804,7 +792,6 @@
       "skip": "Ahora no",
       "song": "{title} de {artist}",
       "title": "¿Cómo fue?",
-      "save": "Guardar",
       "reason": {
         "awkward_music": "Música incómoda",
         "crowd_quiet": "Público apagado",
@@ -823,7 +810,8 @@
         "singalong": "Para cantar juntos",
         "warm_up": "Calentamiento"
       },
-      "vibesLabel": "¿Cuál era la vibra?"
+      "vibesLabel": "¿Cuál era la vibra?",
+      "done": "Listo"
     }
   },
   "credits": {

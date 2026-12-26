@@ -43,14 +43,17 @@ tags:
       id: "tonight-result-title-0"
       text: "Starlight"
     timeout: 30000
+# The row's button swaps at once (no confirm step); the banner above already says what it replaces.
 - tapOn:
     id: "tonight-result-request-0"
 - extendedWaitUntil:
     visible:
-      id: "tonight-confirm-replacing"
-    timeout: 15000
-- tapOn:
-    id: "tonight-confirm-send"
+      id: "tonight-sent-toast"
+    timeout: 20000
+- assertVisible: ".*Swapped to: .*Starlight.*"
+# A swap has no Undo: cancelling it would give up the place in line.
+- assertNotVisible:
+    id: "tonight-sent-undo"
 - extendedWaitUntil:
     visible:
       id: "tonight-song-title-r.*"

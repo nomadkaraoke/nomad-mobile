@@ -23,9 +23,9 @@ export type ToastOptions = {
 export const TOAST_MS = 4_000;
 
 type Shown = ToastOptions & { id: number };
-type State = { toast: Shown | null; bottomOffset: number };
+type State = { toast: Shown | null; bottomOffset: number; lift: number };
 
-let state: State = { toast: null, bottomOffset: 0 };
+let state: State = { toast: null, bottomOffset: 0, lift: 0 };
 let nextId = 1;
 let timer: ReturnType<typeof setTimeout> | null = null;
 const listeners = new Set<() => void>();
@@ -74,6 +74,10 @@ export const toast = {
   setBottomOffset(px: number): void {
     if (state.bottomOffset !== px) set({ ...state, bottomOffset: px });
   },
+  /** Extra space under the toast, on top of the bottom offset: a screen's own pinned footer. */
+  setLift(px: number): void {
+    if (state.lift !== px) set({ ...state, lift: px });
+  },
 };
 
 /** `useToast().show({ message, action?, duration?, testID? })`; `hide(id)` closes it early. */
@@ -90,6 +94,15 @@ export function useToastBottomOffset(px: number, active = true): void {
   }, [px, active]);
 }
 
+/** While mounted (and `active`), toasts sit `px` higher still: a screen passes the height of its pinned footer. */
+export function useToastLift(px: number, active = true): void {
+  useEffect(() => {
+    if (!active) return;
+    toast.setLift(px);
+    return () => toast.setLift(0);
+  }, [px, active]);
+}
+
 /** Gap between the toast and whatever is under it (the tab bar, or the bottom safe area). */
 const GAP = 8;
 
@@ -99,7 +112,7 @@ const GAP = 8;
  * through the live region; VoiceOver has none, so iOS gets an announcement.
  */
 export function ToastHost() {
-  const { toast: current, bottomOffset } = useSyncExternalStore(subscribe, () => state, () => state);
+  const { toast: current, bottomOffset, lift } = useSyncExternalStore(subscribe, () => state, () => state);
   const bottomInset = useContext(SafeAreaInsetsContext)?.bottom ?? 0;
   const id = current?.id;
   const message = current?.message;
@@ -117,7 +130,7 @@ export function ToastHost() {
     <View
       pointerEvents="box-none"
       className="absolute start-0 end-0 px-4"
-      style={{ bottom: bottomInset + bottomOffset + GAP }}
+      style={{ bottom: bottomInset + bottomOffset + lift + GAP }}
     >
       <View
         testID={current.testID ?? 'toast'}

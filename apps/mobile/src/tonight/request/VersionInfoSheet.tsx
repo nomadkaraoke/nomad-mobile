@@ -13,7 +13,7 @@ export type VersionInfoSheetProps = {
 };
 
 /**
- * About a version (A.21): Community vs Commercial in plain words, who made it, the format and where it plays from.
+ * About a version (A.21): Original vs Cover band in plain words, who made it and the format.
  * The box's file path is never shown.
  */
 export function VersionInfoSheet({ version, onClose }: VersionInfoSheetProps) {
@@ -32,7 +32,7 @@ export function VersionInfoSheet({ version, onClose }: VersionInfoSheetProps) {
         <View className="gap-3">
           {cls !== 'unknown' ? (
             <View testID="tonight-version-info-class" className="gap-1">
-              <Text className="font-bold">{cls === 'community' ? t('communityTitle') : t('commercialTitle')}</Text>
+              <Text className="font-bold">{cls === 'community' ? t('original') : t('coverBand')}</Text>
               <Text>{cls === 'community' ? t('communityWhat') : t('commercialWhat')}</Text>
               <Text variant="muted">{cls === 'community' ? t('communityHow') : t('commercialHow')}</Text>
             </View>
@@ -42,9 +42,6 @@ export function VersionInfoSheet({ version, onClose }: VersionInfoSheetProps) {
             <Text className="font-bold">{t('techTitle')}</Text>
             <Text>{t('format', { format: versionFormat(version) })}</Text>
             {avail?.bytes ? <Text>{t('fileSize', { size: humanSize(avail.bytes) })}</Text> : null}
-            <Text variant="muted">
-              {avail?.tier === 'sure' ? t('sourceLocal') : avail?.tier === 'high' ? t('sourceCloudNoSize') : t('sourceYouTube')}
-            </Text>
           </View>
         </View>
       ) : null}

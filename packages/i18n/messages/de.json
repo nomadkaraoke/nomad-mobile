@@ -423,7 +423,6 @@
         "hint": "Der Song wird unter dem Namen deiner Begleitperson eingetragen. Du kannst ihn weiterhin über dein Smartphone abbrechen oder verschieben.",
         "nameLabel": "Name deiner Begleitperson",
         "next": "Song für sie/ihn auswählen",
-        "open": "🎤 Song für Freunde",
         "title": "Song für eine(n) Freund/in"
       },
       "name": {
@@ -447,10 +446,10 @@
         "question": "Ist es in Ordnung, wenn der Host heute Abend Fotos und Videos von deinen Auftritten postet?",
         "instagramPlaceholder": "@deinname",
         "no": "📷 Nicht posten",
-        "yes": "📷 Darf gepostet werden"
+        "yes": "📷 Darf gepostet werden",
+        "done": "Fertig"
       },
       "phone": {
-        "add": "📱 Benachrichtige mich per SMS, wenn ich dran bin",
         "change": "Nummer ändern",
         "example": "Zum Beispiel: {example}",
         "hint": "Optional. Wir senden eine SMS, kurz bevor du dran bist.",
@@ -495,7 +494,6 @@
         "loadFailed": "Die Trinkgeld-Optionen konnten nicht geladen werden. Versuche es erneut.",
         "methodsHint": "Tippe anschließend auf die gewünschte Zahlungsart. Deine App öffnet sich mit dem vorausgefüllten Betrag.",
         "off": "Trinkgelder sind heute Abend nicht aktiviert.",
-        "open": "💜 Dem Host Trinkgeld geben",
         "pending": "An den Host gesendet",
         "perk": "Gib {amount} oder mehr Trinkgeld und der Host zieht deinen nächsten Song etwas vor.",
         "plain": "${amount}",
@@ -511,7 +509,10 @@
         "methodCard": "Karte",
         "methodPage": "Trinkgeld per Karte, Venmo, Cash App und mehr"
       },
-      "close": "Schließen"
+      "close": "Schließen",
+      "options": {
+        "title": "Dein Abend"
+      }
     },
     "night": {
       "alert": {
@@ -521,13 +522,13 @@
         "song": "{title} von {artist}",
         "upNext": "Du bist als Nächstes dran: {song}. Mach dich bereit!",
         "upNextNoSong": "Du bist als Nächstes dran. Mach dich bereit!",
-        "ok": "OK"
+        "ok": "OK",
+        "takeoverHint": "Geh auf die Bühne.",
+        "takeoverTitle": "Du bist dran!"
       },
       "closed": "Der Host hat Songwünsche vorerst pausiert.",
       "freshness": {
         "minutes": "{count, plural, one {Vor 1 Min. aktualisiert} other {Vor # Min. aktualisiert}}",
-        "now": "Gerade eben aktualisiert",
-        "seconds": "Vor {count} s aktualisiert",
         "refresh": "Aktualisieren"
       },
       "loadFailed": "Der heutige Abend konnte nicht geladen werden. Bitte versuche es erneut.",
@@ -595,7 +596,9 @@
         "label": "Dein nächster Song",
         "labelOf": "Dein nächster Song (von {count})",
         "pending": "Warte auf den KJ…",
-        "queued": "In der Warteschlange"
+        "queued": "In der Warteschlange",
+        "place": "Nr. {position}",
+        "waitAbout": "ungefähr {wait}"
       },
       "unlinked": {
         "message": "Hast du Songs auch über die Website gewünscht? Öffne die Website, um sie in deinem Konto zu speichern.",
@@ -695,25 +698,9 @@
     },
     "request": {
       "askHost": "Frage den Host: Vielleicht kann er ihn für dich besorgen.",
-      "autoBest": "Beste Version automatisch wählen",
       "confirm": {
-        "back": "Anderen Song wählen",
         "backToTonight": "Zurück zu Heute",
-        "missing": "Wähle zuerst einen Song aus.",
-        "nightEnded": "Dieser Abend ist vorbei, daher kann nichts mehr eingereicht werden. Gehe zurück zu „Heute Abend“, um dem aktuellen Abend beizutreten.",
-        "searched": "Deine Suche: „{query}“",
-        "send": "Ja, absenden",
-        "sendChange": "Ja, meinen Song austauschen",
-        "sourceAuto": "Wir wählen die beste Version für dich aus.",
-        "sourceCloud": "Aus unserer Cloud-Bibliothek. Sehr zuverlässig.",
-        "sourceLocal": "Auf dem Gerät des Hosts. Garantiert verfügbar.",
-        "sourceMake": "Wir erstellen ein Karaoke-Video von diesem Song. Dein Platz am Ende der Rotation bleibt reserviert, bis er fertig ist – meist in etwa 30 Minuten.",
-        "sourceOnline": "Von YouTube. Funktioniert fast immer.",
-        "changeHint": "Das ersetzt {song}. Du behältst deinen Platz in der Warteschlange.",
-        "changeTitle": "Zu diesem Song wechseln?",
-        "forFriend": "Für {name}",
-        "retry": "Erneut versuchen",
-        "title": "Ist das der richtige Song?"
+        "nightEnded": "Dieser Abend ist vorbei, daher kann nichts mehr eingereicht werden. Gehe zurück zu „Heute Abend“, um dem aktuellen Abend beizutreten."
       },
       "correctedTo": "✓ Korrigiert zu {song}. Du hattest „{typed}“ eingegeben.",
       "emptyMake": "Eine Karaoke-Version davon erstellen",
@@ -732,24 +719,17 @@
         "communityHow": "Klingt wie das Original: dieselben Instrumente, derselbe Hintergrundgesang, dieselbe Energie.",
         "fileSize": "Dateigröße: {size}",
         "format": "Format: {format}",
-        "sourceCloud": "Sehr zuverlässig, aus unserer Cloud-Bibliothek · {size}",
-        "sourceCloudNoSize": "Sehr zuverlässig, aus unserer Cloud-Bibliothek",
-        "sourceLocal": "Garantiert verfügbar. Funktioniert sogar offline.",
-        "sourceYouTube": "Funktioniert fast immer. YouTube-Downloads schlagen gelegentlich fehl.",
         "starNote": "Dieser Produzent ist für konstant hochwertige Tracks bekannt.",
         "best": "Beste",
         "close": "Schließen",
-        "commercial": "Kommerziell",
-        "commercialTitle": "Kommerzieller Track",
         "commercialWhat": "Eine professionelle Karaoke-Produktion: Eine Coverband nimmt den Backing-Track neu auf und eine Firma fügt den Text hinzu.",
-        "community": "Community",
-        "communityTitle": "Community-Track",
         "communityWhat": "Die Originalaufnahme des Songs, bei der die Hauptstimme durch KI entfernt und Karaoke-Text von einem Hobby-Produzenten hinzugefügt wurde.",
         "libraryFile": "Bibliotheksdatei {id}",
-        "pick": "Diese Version wählen →",
-        "preview": "▶ Vorschau",
         "techTitle": "Technische Details",
-        "unknownBrand": "Unbekannter Produzent"
+        "unknownBrand": "Unbekannter Produzent",
+        "coverBand": "Coverband",
+        "original": "Original",
+        "previewSong": "Vorschau {song}"
       },
       "versionsToggle": "{count, plural, one {Aus # Version wählen →} other {Aus # Versionen wählen →}}",
       "checkingSpelling": "Schreibweise wird geprüft…",
@@ -761,14 +741,22 @@
       "makeBarPrompt": "Dein Song ist nicht dabei?",
       "noKaraokeYet": "🎵 Noch keine Karaoke-Version",
       "placeholder": "Gib einen Künstler oder Songtitel ein…",
-      "requestCta": "Diesen Song wünschen →",
       "retry": "Erneut versuchen",
       "searching": "Suche…",
       "showMore": "{count} weitere anzeigen",
       "similarHeading": "Andere Songs mit ähnlichen Titeln",
       "title": "Song anfragen",
       "undo": "Rückgängig",
-      "useCorrection": "Korrektur verwenden"
+      "useCorrection": "Korrektur verwenden",
+      "artistVersions": "{artist} · {count, plural, one {# Version} other {# Versionen}}",
+      "duetPrompt": "Singst du mit jemandem?",
+      "requestSong": "{song} anfragen",
+      "sent": "Gesendet: {title}",
+      "sentFriend": "Gesendet für {name}: {title}",
+      "swap": "Wechseln",
+      "swapSong": "Zu {song} wechseln",
+      "swapped": "Gewechselt zu: {title}",
+      "request": "Wünschen"
     },
     "scan": {
       "allow": "Kamera erlauben",
@@ -804,7 +792,6 @@
       "skip": "Nicht jetzt",
       "song": "{title} von {artist}",
       "title": "Wie lief es?",
-      "save": "Speichern",
       "reason": {
         "awkward_music": "Unpassende Musik",
         "crowd_quiet": "Ruhiges Publikum",
@@ -823,7 +810,8 @@
         "singalong": "Mitsingen",
         "warm_up": "Aufwärmen"
       },
-      "vibesLabel": "Wie war die Stimmung?"
+      "vibesLabel": "Wie war die Stimmung?",
+      "done": "Fertig"
     }
   },
   "credits": {

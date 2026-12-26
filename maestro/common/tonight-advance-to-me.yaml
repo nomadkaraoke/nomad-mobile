@@ -1,12 +1,13 @@
-# The host moves the rotation on (test API) until the singer is on stage (the status tile's onStage state, any
-# language), refreshing instead of waiting for the 15 s poll.
+# The host moves the rotation on (test API) until the singer is on stage, refreshing instead of waiting for the 15 s
+# poll. "You're on" then takes the whole screen (tonight-takeover, any language) and is left up, so a flow can
+# screenshot or assert it: run tonight-takeover-ok.yaml next to get the night screen back.
 appId: com.nomadkaraoke.mobile
 ---
 - repeat:
     times: 15
     while:
       notVisible:
-        id: "tonight-status-onStage"
+        id: "tonight-takeover"
     commands:
       - runScript:
           file: ../scripts/stack.js
@@ -18,8 +19,10 @@ appId: com.nomadkaraoke.mobile
       # Wait for the refreshed answer, so the loop never moves past the singer's turn (that marks them Done).
       - extendedWaitUntil:
           visible:
-            id: "tonight-status-onStage"
+            id: "tonight-takeover"
           timeout: 4000
           optional: true
 - assertVisible:
-    id: "tonight-status-onStage"
+    id: "tonight-takeover"
+- assertVisible:
+    id: "tonight-takeover-ok"

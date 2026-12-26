@@ -111,6 +111,8 @@ it('no sing it now on a song that is not mine (host-added) or already on stage',
   const onStage = song({ quick: 'ready', make: 'making', estimate: at(1, 0, true) });
   api.getMe.mockResolvedValue(me({ songs: [onStage, host] }));
   renderRouter(routes(), { initialUrl: '/tonight' });
+  // On stage: "You're on" takes the screen until OK.
+  fireEvent.press(await screen.findByTestId('tonight-takeover-ok'));
   await screen.findByTestId(`tonight-song-r${onStage.request.id}`);
   expect(screen.queryByTestId(/^tonight-song-quick-sing-/)).toBeNull();
 });

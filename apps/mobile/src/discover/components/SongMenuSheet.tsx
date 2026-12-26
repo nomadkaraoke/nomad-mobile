@@ -40,7 +40,10 @@ export function SongMenuSheet<S extends MenuSong>({ song, onClose, onLove, saved
   const t = useTranslations('discover');
   const ts = useTranslations('song');
   const tc = useTranslations('common');
-  const tonight = useSongTonightAction(song ? { artist: song.artist, title: song.title, ...(song.song_key ? { song_key: song.song_key } : {}) } : null);
+  const tonight = useSongTonightAction(song ? { artist: song.artist, title: song.title, ...(song.song_key ? { song_key: song.song_key } : {}) } : null, {
+    // The menu has closed by the time a send fails, so the reason goes in a toast.
+    toastErrors: true,
+  });
   // What follows the menu (another sheet, the share sheet, a screen) starts once this one has finished closing:
   // iOS drops a Modal presented while another dismisses.
   const [after, setAfter] = useState<(() => void) | null>(null);

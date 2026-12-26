@@ -142,11 +142,12 @@ it('sang it opens survey; saving sends {survey} only; "How did it go?" reopens i
   fireEvent.press(screen.getByTestId(`other-row-${id}-sung`));
   expect(titlesIn('sung')).toEqual(['Starlight']);
   expect(await screen.findByTestId('survey')).toBeTruthy();
+  fireEvent.press(screen.getByTestId('survey-feel-ok'));
   fireEvent.press(screen.getByTestId('survey-key-too_high'));
   fireEvent.press(screen.getByTestId('survey-save'));
   await waitFor(() => expect(screen.queryByTestId('survey')).toBeNull());
   await outboxIdle();
-  expect(dapi.putKaraokeLog).toHaveBeenCalledWith(id, expect.objectContaining({ survey: expect.objectContaining({ key: 'too_high' }) }));
+  expect(dapi.putKaraokeLog).toHaveBeenLastCalledWith(id, expect.objectContaining({ survey: expect.objectContaining({ feel: 'ok', key: 'too_high' }) }));
   expect(useLogStore.getState().entries[id]?.state).toBe('sung');
   // Reopen from the sung row.
   fireEvent.press(screen.getByTestId(`other-row-${id}-survey`));

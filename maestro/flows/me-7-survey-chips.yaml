@@ -61,6 +61,11 @@ tags:
     timeout: 10000
 - tapOn:
     id: "survey-feel-ok"
+# The vibe and why chips appear once "how was it" is answered.
+- extendedWaitUntil:
+    visible:
+      id: "survey-vibe-party"
+    timeout: 10000
 - tapOn:
     id: "survey-vibe-party"
 - scrollUntilVisible:

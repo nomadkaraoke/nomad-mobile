@@ -4,7 +4,11 @@ import { View } from 'react-native';
 
 import type { TurnAlert } from './useTurnAlerts';
 
-/** The in-app "You're up next" / "You're on" banner (spec §4.4). */
+/**
+ * "You're up next", one line (spec §4.4). The night screen lays it over the top of the list instead of above it, so
+ * nothing moves under a thumb when it appears: its surface is opaque for that. "You're on" is the full-screen
+ * `TurnTakeover`, not this.
+ */
 export function TurnBanner({ alert, onDismiss }: { alert: TurnAlert; onDismiss: () => void }) {
   const t = useTranslations('tonight.night.alert');
   const song = alert.title
@@ -12,31 +16,23 @@ export function TurnBanner({ alert, onDismiss }: { alert: TurnAlert; onDismiss: 
       ? t('song', { title: isolate(alert.title), artist: isolate(alert.artist) })
       : isolate(alert.title)
     : null;
-  const message =
-    alert.state === 'now_singing'
-      ? song
-        ? t('onStage', { song })
-        : t('onStageNoSong')
-      : song
-        ? t('upNext', { song })
-        : t('upNextNoSong');
+  const message = song ? t('upNext', { song }) : t('upNextNoSong');
   return (
     <View
       testID="tonight-turn-banner"
       accessibilityRole="alert"
       accessibilityLiveRegion="assertive"
-      className="flex-row items-center gap-3 rounded-xl border border-success bg-success/20 p-4"
+      className="flex-row items-center gap-3 rounded-xl border border-success bg-surface-raised py-1 pe-2 ps-4"
     >
-      <Text testID="tonight-turn-banner-text" className="flex-1 font-bold text-success">
+      <Text testID="tonight-turn-banner-text" numberOfLines={2} className="flex-1 font-bold text-success">
         {message}
       </Text>
       <Tappable
         testID="tonight-turn-banner-dismiss"
         accessibilityRole="button"
         accessibilityLabel={t('dismiss')}
-        hitSlop={8}
         onPress={onDismiss}
-        className="min-h-11 justify-center px-2"
+        className="min-h-11 min-w-11 items-center justify-center px-2"
       >
         <Text className="font-semibold">{t('ok')}</Text>
       </Tappable>

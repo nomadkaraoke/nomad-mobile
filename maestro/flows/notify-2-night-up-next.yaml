@@ -49,12 +49,14 @@ tags:
     visible:
       id: "tonight-your-songs"
     timeout: 15000
-# The host moves the rotation on until the singer is next (up_next goes to the first two waiting places).
+# The host moves the rotation on until the singer is next (up_next goes to the first two waiting places). The
+# one-line "up next" banner lies over the status hero for 10 s, so either counts (and the takeover, if the box
+# moved straight to the singer's turn).
 - repeat:
     times: 12
     while:
       notVisible:
-        id: "tonight-status-next|tonight-status-onStage"
+        id: "tonight-status-next|tonight-status-onStage|tonight-turn-banner|tonight-takeover"
     commands:
       - runScript:
           file: ../scripts/stack.js
@@ -65,7 +67,7 @@ tags:
       - runFlow: ../common/tonight-refresh.yaml
       - extendedWaitUntil:
           visible:
-            id: "tonight-status-next|tonight-status-onStage"
+            id: "tonight-status-next|tonight-status-onStage|tonight-turn-banner|tonight-takeover"
           timeout: 4000
           optional: true
 - takeScreenshot: ${PHASE6_SHOTS}/notify-2-up-next

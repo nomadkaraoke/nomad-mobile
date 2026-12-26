@@ -423,7 +423,6 @@
         "hint": "Melodia este adăugată pe numele prietenului tău. Poți oricând să o anulezi sau să o muți de pe telefonul tău.",
         "nameLabel": "Numele prietenului tău",
         "next": "Alege melodia pentru el",
-        "open": "🎤 Melodie pentru un prieten",
         "title": "Piesă pentru un prieten"
       },
       "name": {
@@ -447,10 +446,10 @@
         "question": "Ești de acord ca gazda să posteze fotografii și clipuri video cu tine cântând în această seară?",
         "instagramPlaceholder": "@numeletau",
         "no": "📷 Nu posta",
-        "yes": "📷 Permite postarea"
+        "yes": "📷 Permite postarea",
+        "done": "Gata"
       },
       "phone": {
-        "add": "📱 Trimite-mi SMS când îmi vine rândul",
         "change": "Schimbă numărul",
         "example": "De exemplu: {example}",
         "hint": "Opțional. Îți vom trimite un SMS când ești aproape să intri pe scenă.",
@@ -495,7 +494,6 @@
         "loadFailed": "Nu s-au putut încărca opțiunile de bacșiș. Încearcă din nou.",
         "methodsHint": "Apoi alege cum dorești să plătești. Aplicația ta se va deschide cu suma deja completată.",
         "off": "Bacșișurile nu sunt activate în această seară.",
-        "open": "💜 Lasă un bacșiș gazdei",
         "pending": "Trimis către gazdă",
         "perk": "Trimite un bacșiș de cel puțin {amount} și gazda îți va muta următoarea melodie puțin mai sus.",
         "plain": "{amount} $",
@@ -511,7 +509,10 @@
         "methodCard": "Card",
         "methodPage": "Lasă bacșiș prin card, Venmo, Cash App și altele"
       },
-      "close": "Închide"
+      "close": "Închide",
+      "options": {
+        "title": "Seara ta"
+      }
     },
     "night": {
       "alert": {
@@ -521,13 +522,13 @@
         "song": "{title} de {artist}",
         "upNext": "Urmezi la rând: {song}. Pregătește-te!",
         "upNextNoSong": "Urmezi la rând. Pregătește-te!",
-        "ok": "OK"
+        "ok": "OK",
+        "takeoverHint": "Mergi spre scenă.",
+        "takeoverTitle": "E rândul tău!"
       },
       "closed": "Gazda a pus pe pauză solicitările momentan.",
       "freshness": {
         "minutes": "{count, plural, one {Actualizat acum 1 min} few {Actualizat acum # min} other {Actualizat acum # de min}}",
-        "now": "Actualizat chiar acum",
-        "seconds": "Actualizat acum {count}s",
         "refresh": "Reîmprospătează"
       },
       "loadFailed": "Nu s-a putut încărca sesiunea din această seară. Te rugăm să încerci din nou.",
@@ -595,7 +596,9 @@
         "label": "Următoarea ta piesă",
         "labelOf": "Următoarea ta piesă (din {count})",
         "pending": "Așteptăm gazda…",
-        "queued": "La rând"
+        "queued": "La rând",
+        "place": "#{position}",
+        "waitAbout": "în jur de {wait}"
       },
       "unlinked": {
         "message": "Ai cerut melodii și de pe pagina web? Deschide pagina web pentru a le salva în contul tău.",
@@ -695,25 +698,9 @@
     },
     "request": {
       "askHost": "Întreabă gazda: s-ar putea să o poată face rost de ea pentru tine.",
-      "autoBest": "Selectează automat cea mai bună versiune",
       "confirm": {
-        "back": "Alege o altă melodie",
         "backToTonight": "Înapoi la În această seară",
-        "missing": "Alege mai întâi o melodie.",
-        "nightEnded": "Această seară s-a încheiat, așa că nu se mai poate trimite nimic către ea. Întoarce-te la În această seară pentru a te alătura serii în desfășurare.",
-        "searched": "Ai căutat: „{query}”",
-        "send": "Da, trimite",
-        "sendChange": "Da, înlocuiește melodia mea",
-        "sourceAuto": "Vom alege cea mai bună versiune pentru tine.",
-        "sourceCloud": "Din biblioteca noastră cloud. Foarte sigură.",
-        "sourceLocal": "De pe dispozitivul gazdei. Cu siguranță disponibilă.",
-        "sourceMake": "Vom crea un videoclip de karaoke pentru această melodie. Locul tău este păstrat la sfârșitul rotației până când este gata, de obicei în aproximativ 30 de minute.",
-        "sourceOnline": "De pe YouTube. Funcționează aproape întotdeauna.",
-        "changeHint": "Asta înlocuiește {song}. Îți păstrezi locul la rând.",
-        "changeTitle": "Schimbi cu această piesă?",
-        "forFriend": "Pentru {name}",
-        "retry": "Încearcă din nou",
-        "title": "Asta e piesa corectă?"
+        "nightEnded": "Această seară s-a încheiat, așa că nu se mai poate trimite nimic către ea. Întoarce-te la În această seară pentru a te alătura serii în desfășurare."
       },
       "correctedTo": "✓ Corectat la {song}. Tu ai scris „{typed}”.",
       "emptyMake": "Creează o versiune karaoke a acesteia",
@@ -732,24 +719,17 @@
         "communityHow": "Sună exact ca piesa originală: aceleași instrumente, aceleași voci de fundal, aceeași energie.",
         "fileSize": "Dimensiune fișier: {size}",
         "format": "Format: {format}",
-        "sourceCloud": "Foarte sigură, din biblioteca noastră cloud · {size}",
-        "sourceCloudNoSize": "Foarte sigură, din biblioteca noastră cloud",
-        "sourceLocal": "Disponibilă garantat. Funcționează chiar și offline.",
-        "sourceYouTube": "Funcționează aproape întotdeauna. Descărcările de pe YouTube eșuează uneori.",
         "starNote": "Acest producător este recunoscut pentru piese de o calitate constant excelentă.",
         "best": "Cea mai bună",
         "close": "Închide",
-        "commercial": "Comercial",
-        "commercialTitle": "Piesă comercială",
         "commercialWhat": "O producție profesională de karaoke: o trupă cover reînregistrează instrumentalul și o companie adaugă versurile.",
-        "community": "Comunitate",
-        "communityTitle": "Piesă din comunitate",
         "communityWhat": "Înregistrarea originală a piesei, cu vocea principală eliminată de AI și versuri de karaoke adăugate de un producător amator.",
         "libraryFile": "Fișier din bibliotecă {id}",
-        "pick": "Alege această versiune →",
-        "preview": "▶ Ascultă",
         "techTitle": "Detalii tehnice",
-        "unknownBrand": "Producător necunoscut"
+        "unknownBrand": "Producător necunoscut",
+        "coverBand": "Cover band",
+        "original": "Original",
+        "previewSong": "Ascultă {song}"
       },
       "versionsToggle": "{count, plural, one {Alege din # versiune →} few {Alege din # versiuni →} other {Alege din # de versiuni →}}",
       "checkingSpelling": "Verificăm ortografia…",
@@ -761,14 +741,22 @@
       "makeBarPrompt": "Nu-ți găsești piesa?",
       "noKaraokeYet": "🎵 Nicio versiune karaoke încă",
       "placeholder": "Scrie un artist sau titlul unei piese…",
-      "requestCta": "Cere această piesă →",
       "retry": "Încearcă din nou",
       "searching": "Se caută…",
       "showMore": "Arată încă {count}",
       "similarHeading": "Alte piese cu titluri similare",
       "title": "Cere o melodie",
       "undo": "Anulează",
-      "useCorrection": "Folosește corecția"
+      "useCorrection": "Folosește corecția",
+      "artistVersions": "{artist} · {count, plural, one {# versiune} few {# versiuni} other {# de versiuni}}",
+      "duetPrompt": "Cânți cu cineva?",
+      "requestSong": "Cere {song}",
+      "sent": "Trimis: {title}",
+      "sentFriend": "Trimis pentru {name}: {title}",
+      "swap": "Schimbă",
+      "swapSong": "Schimbă cu {song}",
+      "swapped": "Schimbat cu: {title}",
+      "request": "Cere"
     },
     "scan": {
       "allow": "Permite accesul la cameră",
@@ -804,7 +792,6 @@
       "skip": "Nu acum",
       "song": "{title} de {artist}",
       "title": "Cum a mers?",
-      "save": "Salvează",
       "reason": {
         "awkward_music": "Muzică nepotrivită",
         "crowd_quiet": "Public prea liniștit",
@@ -823,7 +810,8 @@
         "singalong": "De cântat în cor",
         "warm_up": "Încălzire"
       },
-      "vibesLabel": "Care a fost atmosfera?"
+      "vibesLabel": "Care a fost atmosfera?",
+      "done": "Gata"
     }
   },
   "credits": {

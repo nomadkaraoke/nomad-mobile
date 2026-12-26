@@ -21,6 +21,8 @@ tags:
       QUERY: "hello"
       TITLE: "Hello"
 - runFlow: ../common/tonight-advance-to-me.yaml
+# "You're on" covers the screen (Refresh too) until OK.
+- runFlow: ../common/tonight-takeover-ok.yaml
 # Done: the next singer goes up; the box's outbox sends the record to decide (every 5 s).
 - runScript:
     file: ../scripts/stack.js
@@ -29,13 +31,24 @@ tags:
       KJBOX_STACK: ${KJBOX_STACK}
       OP: advance
 - runFlow: ../common/tonight-refresh.yaml
+# The survey opens on the three "how was it" buttons alone; the takeover is gone with the turn.
 - extendedWaitUntil:
     visible:
-      id: "survey-save"
+      id: "survey-feel-great"
     timeout: 30000
+- assertNotVisible:
+    id: "tonight-takeover"
+- assertNotVisible:
+    id: "survey-save"
 - takeScreenshot: ${TONIGHT_SHOTS}/tonight-8-survey
+# That tap saves at once and brings up the other questions with Done.
 - tapOn:
     id: "survey-feel-great"
+- extendedWaitUntil:
+    visible:
+      id: "survey-key-right"
+    timeout: 10000
+- takeScreenshot: ${TONIGHT_SHOTS}/tonight-8-survey-more
 - tapOn:
     id: "survey-key-right"
 - tapOn:

@@ -2,7 +2,6 @@
 import type { IdentifyResult, SearchResult, SearchSong, SearchVersion } from '@nomad/api-kjbox';
 import { View } from 'react-native';
 
-import * as confirm from '../../../app/tonight/confirm';
 import * as search from '../../../app/tonight/search';
 import { makeRoutes } from '../../../test-utils/makeFixtures';
 
@@ -43,7 +42,6 @@ export function requestRoutes() {
   return {
     ...makeRoutes(),
     'tonight/search': search,
-    'tonight/confirm': confirm,
     'tonight/make': () => <View testID="tonight-make-stub" />,
   };
 }

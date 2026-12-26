@@ -423,7 +423,6 @@
         "hint": "Mapupunta ang kanta sa ilalim ng pangalan ng kaibigan mo. Puwede mo pa rin itong kanselahin o ilipat mula sa iyong phone.",
         "nameLabel": "Pangalan ng kaibigan mo",
         "next": "Piliin ang kanta nila",
-        "open": "🎤 Kanta para sa isang kaibigan",
         "title": "Kanta para sa isang kaibigan"
       },
       "name": {
@@ -447,10 +446,10 @@
         "question": "Puwede bang mag-post ang host ng mga litrato at video clip ng iyong pagkanta ngayong gabi?",
         "instagramPlaceholder": "@iyongpangalan",
         "no": "📷 Huwag i-post",
-        "yes": "📷 Pwedeng i-post"
+        "yes": "📷 Pwedeng i-post",
+        "done": "Tapos na"
       },
       "phone": {
-        "add": "📱 I-text ako 'pag ako na",
         "change": "Baguhin ang numero",
         "example": "Halimbawa: {example}",
         "hint": "Opsyonal. Magpapadala kami ng text 'pag malapit ka nang sumalang.",
@@ -495,7 +494,6 @@
         "loadFailed": "Hindi ma-load ang mga opsyon para sa tip. Subukan ulit.",
         "methodsHint": "Pagkatapos ay i-tap kung paano mo gustong magbayad. Bubukas ang iyong app na may nakalagay nang halaga.",
         "off": "Hindi naka-on ang mga tip ngayong gabi.",
-        "open": "💜 Mag-tip sa host",
         "pending": "Ipinadala sa host",
         "perk": "Mag-tip ng {amount} o higit pa at iaabante nang kaunti ng host ang susunod mong kanta.",
         "plain": "${amount}",
@@ -511,7 +509,10 @@
         "methodCard": "Card",
         "methodPage": "Mag-tip gamit ang card, Venmo, Cash App, at iba pa"
       },
-      "close": "Isara"
+      "close": "Isara",
+      "options": {
+        "title": "Iyong gabi"
+      }
     },
     "night": {
       "alert": {
@@ -521,13 +522,13 @@
         "song": "{title} ni {artist}",
         "upNext": "Ikaw na ang susunod: {song}. Maghanda na!",
         "upNextNoSong": "Ikaw na ang susunod. Maghanda na!",
-        "ok": "OK"
+        "ok": "OK",
+        "takeoverHint": "Pumunta na sa entablado.",
+        "takeoverTitle": "Ikaw na!"
       },
       "closed": "Pansamantalang itinigil ng host ang mga request sa ngayon.",
       "freshness": {
         "minutes": "{count, plural, one {Na-update 1 min ang nakalipas} other {Na-update # min ang nakalipas}}",
-        "now": "Kaka-update lang",
-        "seconds": "Na-update {count}s ang nakalipas",
         "refresh": "I-refresh"
       },
       "loadFailed": "Hindi ma-load ang night ngayong gabi. Pakisubukan ulit.",
@@ -595,7 +596,9 @@
         "label": "Ang susunod mong kanta",
         "labelOf": "Ang susunod mong kanta (sa {count})",
         "pending": "Naghihintay sa host…",
-        "queued": "Nasa pila"
+        "queued": "Nasa pila",
+        "place": "#{position}",
+        "waitAbout": "mga {wait}"
       },
       "unlinked": {
         "message": "Nag-request din ba ng mga kanta sa web page? Buksan ang web page para mai-save ang mga ito sa iyong account.",
@@ -695,25 +698,9 @@
     },
     "request": {
       "askHost": "Magtanong sa host: baka mahanap o makuha nila ito para sa 'yo.",
-      "autoBest": "Awtomatikong piliin ang pinakamagandang bersyon",
       "confirm": {
-        "back": "Pumili ng ibang kanta",
         "backToTonight": "Bumalik sa Ngayong Gabi",
-        "missing": "Pumili muna ng kanta.",
-        "nightEnded": "Tapos na ang gabing ito, kaya wala nang maipapadala rito. Bumalik sa Ngayong Gabi para sumali sa gabing kasalukuyang nagaganap.",
-        "searched": "Hinanap mo: “{query}”",
-        "send": "Oo, ipadala",
-        "sendChange": "Oo, palitan ang kanta ko",
-        "sourceAuto": "Pipiliin namin ang pinakamagandang bersyon para sa 'yo.",
-        "sourceCloud": "Mula sa aming cloud library. Lubos na maaasahan.",
-        "sourceLocal": "Nasa machine ng host. Siguradong available.",
-        "sourceMake": "Gagawa kami ng karaoke video para sa kantang ito. Mananatili ang puwesto mo sa dulo ng rotation hanggang sa maging handa ito, karaniwan sa loob ng mga 30 minuto.",
-        "sourceOnline": "Mula sa YouTube. Halos laging gumagana.",
-        "changeHint": "Papalitan nito ang {song}. Mananatili ka sa pwesto mo sa pila.",
-        "changeTitle": "Palitan ng kantang ito?",
-        "forFriend": "Para kay {name}",
-        "retry": "Subukan muli",
-        "title": "Ito ba ang tamang kanta?"
+        "nightEnded": "Tapos na ang gabing ito, kaya wala nang maipapadala rito. Bumalik sa Ngayong Gabi para sumali sa gabing kasalukuyang nagaganap."
       },
       "correctedTo": "✓ Iniwasto sa {song}. Ang na-type mo ay “{typed}”.",
       "emptyMake": "Gawan ito ng karaoke version",
@@ -732,24 +719,17 @@
         "communityHow": "Tunog totoong kanta ito: parehong mga instrumento, parehong backing vocals, parehong bagsik.",
         "fileSize": "Laki ng file: {size}",
         "format": "Format: {format}",
-        "sourceCloud": "Lubos na maaasahan, mula sa aming cloud library · {size}",
-        "sourceCloudNoSize": "Lubos na maaasahan, mula sa aming cloud library",
-        "sourceLocal": "Siguradong available. Gumagana kahit offline.",
-        "sourceYouTube": "Halos laging gumagana. May mga pagkakataong nagfe-fail ang mga pag-download sa YouTube.",
         "starNote": "Kilala ang producer na ito sa paggawa ng mga track na maaasahan at may mataas na kalidad.",
         "best": "Pinakamaganda",
         "close": "Isara",
-        "commercial": "Commercial",
-        "commercialTitle": "Commercial track",
         "commercialWhat": "Isang professional karaoke production: isang cover band ang nag-re-record ng backing track at isang kumpanya ang nagdadagdag ng lyrics.",
-        "community": "Community",
-        "communityTitle": "Community track",
         "communityWhat": "Ang orihinal na recording ng kanta, na inalis ang lead vocal gamit ang AI at dinagdagan ng karaoke lyrics ng isang hobbyist producer.",
         "libraryFile": "Library file {id}",
-        "pick": "Piliin ang version na ito →",
-        "preview": "▶ I-preview",
         "techTitle": "Technical details",
-        "unknownBrand": "Hindi kilalang producer"
+        "unknownBrand": "Hindi kilalang producer",
+        "coverBand": "Cover band",
+        "original": "Orihinal",
+        "previewSong": "I-preview ang {song}"
       },
       "versionsToggle": "{count, plural, one {Pumili mula sa # bersyon →} other {Pumili mula sa # bersyon →}}",
       "checkingSpelling": "Sinusuri ang spelling…",
@@ -761,14 +741,22 @@
       "makeBarPrompt": "Hindi makita ang kanta mo?",
       "noKaraokeYet": "🎵 Wala pang karaoke version",
       "placeholder": "I-type ang artist o pamagat ng kanta…",
-      "requestCta": "I-request ang kantang ito →",
       "retry": "Subukan muli",
       "searching": "Naghahanap…",
       "showMore": "Ipakita ang {count} pa",
       "similarHeading": "Iba pang kantang may katulad na pamagat",
       "title": "Mag-request ng kanta",
       "undo": "I-undo",
-      "useCorrection": "Gamitin ang itinama"
+      "useCorrection": "Gamitin ang itinama",
+      "artistVersions": "{artist} · {count, plural, one {# bersyon} other {# na bersyon}}",
+      "duetPrompt": "May kasama ka bang kakanta?",
+      "requestSong": "I-request ang {song}",
+      "sent": "Naipadala: {title}",
+      "sentFriend": "Naipadala para kay {name}: {title}",
+      "swap": "Palitan",
+      "swapSong": "Palitan ng {song}",
+      "swapped": "Pinalitan ng: {title}",
+      "request": "Mag-request"
     },
     "scan": {
       "allow": "Payagan ang camera",
@@ -804,7 +792,6 @@
       "skip": "Huwag muna",
       "song": "{title} ni {artist}",
       "title": "Kumusta ang naging takbo?",
-      "save": "I-save",
       "reason": {
         "awkward_music": "Alanganing tugtog",
         "crowd_quiet": "Tahimik ang crowd",
@@ -823,7 +810,8 @@
         "singalong": "Sing-along",
         "warm_up": "Warm-up"
       },
-      "vibesLabel": "Ano ang naging vibe?"
+      "vibesLabel": "Ano ang naging vibe?",
+      "done": "Tapos na"
     }
   },
   "credits": {

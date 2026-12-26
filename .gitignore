@@ -79,3 +79,14 @@ maestro/fixtures/generated/
 
 # scripts/e2e-ci.sh downloads
 .e2e-ci/
+
+# Impeccable: local and runtime files. PRODUCT.md, DESIGN.md, .impeccable/config.json and
+# .impeccable/design.json are committed.
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.impeccable/hook.pending.json
+.impeccable/live/*
+!.impeccable/live/config.json
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/build/

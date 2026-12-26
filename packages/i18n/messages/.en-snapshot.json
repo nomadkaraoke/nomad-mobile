@@ -442,7 +442,9 @@
         "position": "#{position} in line · about {wait}",
         "making": "Being made for you",
         "pending": "Waiting for the host…",
-        "queued": "In the queue"
+        "queued": "In the queue",
+        "place": "#{position}",
+        "waitAbout": "about {wait}"
       },
       "wait": "{hours, plural, =0 {{minutes} min} other {{hours}h {minutes}m}}",
       "songByArtist": "{title} by {artist}",
@@ -502,8 +504,6 @@
         "preview": "Preview {song}"
       },
       "freshness": {
-        "now": "Updated just now",
-        "seconds": "Updated {count}s ago",
         "minutes": "{count, plural, one {Updated 1 min ago} other {Updated # min ago}}",
         "refresh": "Refresh"
       },
@@ -553,7 +553,9 @@
         "onStageNoSong": "You're on! Head to the stage.",
         "song": "{title} by {artist}",
         "dismiss": "Dismiss this message",
-        "ok": "OK"
+        "ok": "OK",
+        "takeoverTitle": "You're on!",
+        "takeoverHint": "Head to the stage."
       }
     },
     "request": {
@@ -563,8 +565,15 @@
       "searching": "Searching…",
       "minChars": "Type at least 3 letters to search.",
       "retry": "Try again",
-      "requestCta": "Request this song →",
-      "autoBest": "Auto-select best version",
+      "request": "Request",
+      "requestSong": "Request {song}",
+      "swap": "Swap",
+      "swapSong": "Swap to {song}",
+      "artistVersions": "{artist} · {count, plural, one {# version} other {# versions}}",
+      "sent": "Sent: {title}",
+      "sentFriend": "Sent for {name}: {title}",
+      "swapped": "Swapped to: {title}",
+      "duetPrompt": "Singing with someone?",
       "versionsToggle": "{count, plural, one {Choose from # version →} other {Choose from # versions →}}",
       "hideVersions": "Hide versions ↑",
       "showMore": "Show {count} more",
@@ -590,21 +599,14 @@
       "keepSong": "Keep my song",
       "version": {
         "best": "Best",
-        "community": "Community",
-        "commercial": "Commercial",
+        "original": "Original",
+        "coverBand": "Cover band",
         "unknownBrand": "Unknown producer",
         "libraryFile": "Library file {id}",
-        "sourceLocal": "Definitely available. Works even offline.",
-        "sourceCloud": "Very reliable, from our cloud library · {size}",
-        "sourceCloudNoSize": "Very reliable, from our cloud library",
-        "sourceYouTube": "Almost always works. YouTube downloads occasionally fail.",
-        "preview": "▶ Preview",
-        "pick": "Pick this version →",
+        "previewSong": "Preview {song}",
         "close": "Close",
-        "communityTitle": "Community track",
         "communityWhat": "The original recording of the song, with the lead vocal removed by AI and karaoke lyrics added by a hobbyist producer.",
         "communityHow": "It sounds like the real song: same instruments, same backing vocals, same energy.",
-        "commercialTitle": "Commercial track",
         "commercialWhat": "A professional karaoke production: a cover band re-records the backing track and a company adds the lyrics.",
         "commercialHow": "It sounds like classic karaoke: a faithful cover, but not the original recording.",
         "starNote": "This producer is known for reliably high-quality tracks.",
@@ -613,21 +615,6 @@
         "fileSize": "File size: {size}"
       },
       "confirm": {
-        "title": "Is this the right song?",
-        "changeTitle": "Swap to this song?",
-        "changeHint": "This replaces {song}. You keep your place in line.",
-        "forFriend": "For {name}",
-        "sourceLocal": "On the host's machine. Definitely available.",
-        "sourceCloud": "From our cloud library. Very reliable.",
-        "sourceOnline": "From YouTube. Almost always works.",
-        "sourceAuto": "We'll pick the best version for you.",
-        "sourceMake": "We'll make a karaoke video of this song. Your place is kept at the bottom of the rotation until it's ready, usually in about 30 minutes.",
-        "searched": "You searched: “{query}”",
-        "send": "Yes, send",
-        "sendChange": "Yes, swap my song",
-        "retry": "Try again",
-        "back": "Pick a different song",
-        "missing": "Pick a song first.",
         "nightEnded": "This night is over, so nothing more can be sent to it. Go back to Tonight to join the night that's on now.",
         "backToTonight": "Back to Tonight"
       },
@@ -698,7 +685,7 @@
       },
       "notesLabel": "Notes (optional)",
       "notesPlaceholder": "Anything to remember next time?",
-      "save": "Save",
+      "done": "Done",
       "skip": "Not now"
     },
     "ideas": {
@@ -741,7 +728,6 @@
       "friend": {
         "banner": "Picking a song for {name}",
         "cancel": "Cancel: it's for me",
-        "open": "🎤 Song for a friend",
         "title": "Song for a friend",
         "nameLabel": "Your friend's name",
         "hint": "The song goes in under your friend's name. You can still cancel it or move it from your phone.",
@@ -775,7 +761,6 @@
         "required": "Type your name first."
       },
       "phone": {
-        "add": "📱 Text me when I'm up",
         "title": "Text me when I'm up",
         "label": "Mobile number",
         "example": "For example: {example}",
@@ -800,7 +785,6 @@
       "tips": {
         "methodPage": "Tip by card, Venmo, Cash App and more",
         "methodCard": "Card",
-        "open": "💜 Tip the host",
         "title": "Tip the host",
         "sub": "Tips go straight to your host and help keep the show going.",
         "perk": "Tip {amount} or more and the host moves your next song up a little.",
@@ -832,7 +816,8 @@
         "yes": "📷 OK to post",
         "no": "📷 Don't post",
         "instagram": "Your Instagram handle (optional), so the host can tag you",
-        "instagramPlaceholder": "@yourname"
+        "instagramPlaceholder": "@yourname",
+        "done": "Done"
       },
       "quick": {
         "confirmTitle": "Sing the quick version?",
@@ -841,6 +826,9 @@
         "no": "Not now",
         "chosen": "You'll sing the quick version of {title}.",
         "reviewNotReady": "{title} isn't ready to review yet. Try again in a minute."
+      },
+      "options": {
+        "title": "Your night"
       }
     },
     "make": {

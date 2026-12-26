@@ -1,0 +1,16 @@
+# Taps OK on the full-screen "You're on" takeover (it covers the tabs and Refresh until then) and checks the night
+# screen is back with the status hero in its on-stage state.
+appId: com.nomadkaraoke.mobile
+---
+- extendedWaitUntil:
+    visible:
+      id: "tonight-takeover-ok"
+    timeout: 10000
+- tapOn:
+    id: "tonight-takeover-ok"
+- extendedWaitUntil:
+    notVisible:
+      id: "tonight-takeover"
+    timeout: 10000
+- assertVisible:
+    id: "tonight-status-onStage"

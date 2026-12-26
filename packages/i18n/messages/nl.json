@@ -423,7 +423,6 @@
         "hint": "Het nummer wordt ingediend onder de naam van je vriend(in). Je kunt het nog steeds annuleren of verplaatsen vanaf je telefoon.",
         "nameLabel": "De naam van je vriend(in)",
         "next": "Kies hun nummer",
-        "open": "🎤 Nummer voor een vriend(in)",
         "title": "Nummer voor een vriend(in)"
       },
       "name": {
@@ -447,10 +446,10 @@
         "question": "Vind je het goed als de host vanavond foto's en filmpjes van je optreden plaatst?",
         "instagramPlaceholder": "@jenaam",
         "no": "📷 Niet plaatsen",
-        "yes": "📷 Mag geplaatst worden"
+        "yes": "📷 Mag geplaatst worden",
+        "done": "Gereed"
       },
       "phone": {
-        "add": "📱 Sms me wanneer ik aan de beurt ben",
         "change": "Nummer wijzigen",
         "example": "Bijvoorbeeld: {example}",
         "hint": "Optioneel. We sturen een sms wanneer je bijna aan de beurt bent.",
@@ -495,7 +494,6 @@
         "loadFailed": "Kon de fooi-opties niet laden. Probeer het opnieuw.",
         "methodsHint": "Tik vervolgens op hoe je wilt betalen. Je app wordt geopend met het bedrag al ingevuld.",
         "off": "Fooien zijn vanavond niet ingeschakeld.",
-        "open": "💜 Geef de host een fooi",
         "pending": "Verzonden naar de host",
         "perk": "Geef {amount} of meer fooi en de host schuift je volgende nummer een stukje naar voren.",
         "plain": "${amount}",
@@ -511,7 +509,10 @@
         "methodCard": "Kaart",
         "methodPage": "Geef een fooi via kaart, Venmo, Cash App en meer"
       },
-      "close": "Sluiten"
+      "close": "Sluiten",
+      "options": {
+        "title": "Je avond"
+      }
     },
     "night": {
       "alert": {
@@ -521,13 +522,13 @@
         "song": "{title} van {artist}",
         "upNext": "Je bent zo aan de beurt: {song}. Maak je klaar!",
         "upNextNoSong": "Je bent zo aan de beurt. Maak je klaar!",
-        "ok": "OK"
+        "ok": "OK",
+        "takeoverHint": "Ga naar het podium.",
+        "takeoverTitle": "Je bent aan de beurt!"
       },
       "closed": "De host heeft aanvragen voor nu gepauzeerd.",
       "freshness": {
         "minutes": "{count, plural, one {1 min geleden bijgewerkt} other {# min geleden bijgewerkt}}",
-        "now": "Zojuist bijgewerkt",
-        "seconds": "{count}s geleden bijgewerkt",
         "refresh": "Vernieuwen"
       },
       "loadFailed": "Kon de avond van vanavond niet laden. Probeer het opnieuw.",
@@ -595,7 +596,9 @@
         "label": "Je volgende nummer",
         "labelOf": "Je volgende nummer (van de {count})",
         "pending": "Wachten op de host…",
-        "queued": "In de wachtrij"
+        "queued": "In de wachtrij",
+        "place": "#{position}",
+        "waitAbout": "ongeveer {wait}"
       },
       "unlinked": {
         "message": "Ook nummers aangevraagd via de webpagina? Open de webpagina om ze op te slaan in je account.",
@@ -695,25 +698,9 @@
     },
     "request": {
       "askHost": "Vraag het aan de host: misschien kan die het voor je regelen.",
-      "autoBest": "Automatisch de beste versie kiezen",
       "confirm": {
-        "back": "Kies een ander nummer",
         "backToTonight": "Terug naar Vanavond",
-        "missing": "Kies eerst een nummer.",
-        "nightEnded": "Deze avond is afgelopen, dus er kan niets meer worden aangevraagd. Ga terug naar Vanavond om mee te doen met de avond die nu bezig is.",
-        "searched": "Je hebt gezocht op: “{query}”",
-        "send": "Ja, versturen",
-        "sendChange": "Ja, wissel mijn nummer",
-        "sourceAuto": "We kiezen de beste versie voor je.",
-        "sourceCloud": "Uit onze cloudbibliotheek. Zeer betrouwbaar.",
-        "sourceLocal": "Op het apparaat van de host. Zeker beschikbaar.",
-        "sourceMake": "We maken een karaokevideo van dit nummer. Je plek blijft onderaan de wachtrij bewaard totdat deze klaar is, meestal in ongeveer 30 minuten.",
-        "sourceOnline": "Van YouTube. Werkt bijna altijd.",
-        "changeHint": "Dit vervangt {song}. Je behoudt je plek in de rij.",
-        "changeTitle": "Wisselen naar dit nummer?",
-        "forFriend": "Voor {name}",
-        "retry": "Probeer opnieuw",
-        "title": "Is dit het juiste nummer?"
+        "nightEnded": "Deze avond is afgelopen, dus er kan niets meer worden aangevraagd. Ga terug naar Vanavond om mee te doen met de avond die nu bezig is."
       },
       "correctedTo": "✓ Gecorrigeerd naar {song}. Je typte “{typed}”.",
       "emptyMake": "Maak er een karaokeversie van",
@@ -732,24 +719,17 @@
         "communityHow": "Het klinkt als het echte nummer: dezelfde instrumenten, dezelfde achtergrondzang, dezelfde energie.",
         "fileSize": "Bestandsgrootte: {size}",
         "format": "Formaat: {format}",
-        "sourceCloud": "Zeer betrouwbaar, uit onze cloudbibliotheek · {size}",
-        "sourceCloudNoSize": "Zeer betrouwbaar, uit onze cloudbibliotheek",
-        "sourceLocal": "Zeker beschikbaar. Werkt zelfs offline.",
-        "sourceYouTube": "Werkt bijna altijd. YouTube-downloads mislukken af en toe.",
         "starNote": "Deze maker staat bekend om betrouwbare tracks van hoge kwaliteit.",
         "best": "Beste",
         "close": "Sluiten",
-        "commercial": "Commercieel",
-        "commercialTitle": "Commerciële track",
         "commercialWhat": "Een professionele karaokeproductie: een coverband neemt de muziek opnieuw op en een bedrijf voegt de songteksten toe.",
-        "community": "Community",
-        "communityTitle": "Community track",
         "communityWhat": "De originele opname van het nummer, waarbij de zang door AI is verwijderd en karaokesongteksten zijn toegevoegd door een hobby-producent.",
         "libraryFile": "Bibliotheekbestand {id}",
-        "pick": "Kies deze versie →",
-        "preview": "▶ Voorbeeld",
         "techTitle": "Technische details",
-        "unknownBrand": "Onbekende producent"
+        "unknownBrand": "Onbekende producent",
+        "coverBand": "Coverband",
+        "original": "Origineel",
+        "previewSong": "Voorbeeld {song}"
       },
       "versionsToggle": "{count, plural, one {Kies uit # versie →} other {Kies uit # versies →}}",
       "checkingSpelling": "Spelling controleren…",
@@ -761,14 +741,22 @@
       "makeBarPrompt": "Staat je nummer er niet tussen?",
       "noKaraokeYet": "🎵 Nog geen karaokeversie",
       "placeholder": "Typ een artiest of titel…",
-      "requestCta": "Vraag dit nummer aan →",
       "retry": "Probeer opnieuw",
       "searching": "Zoeken…",
       "showMore": "Toon er nog {count}",
       "similarHeading": "Andere nummers met vergelijkbare titels",
       "title": "Vraag een nummer aan",
       "undo": "Ongedaan maken",
-      "useCorrection": "Gebruik de correctie"
+      "useCorrection": "Gebruik de correctie",
+      "artistVersions": "{artist} · {count, plural, one {# versie} other {# versies}}",
+      "duetPrompt": "Zing je met iemand samen?",
+      "requestSong": "Vraag {song} aan",
+      "sent": "Verstuurd: {title}",
+      "sentFriend": "Verstuurd voor {name}: {title}",
+      "swap": "Wisselen",
+      "swapSong": "Wissel naar {song}",
+      "swapped": "Gewisseld naar: {title}",
+      "request": "Aanvragen"
     },
     "scan": {
       "allow": "Camera toestaan",
@@ -804,7 +792,6 @@
       "skip": "Niet nu",
       "song": "{title} van {artist}",
       "title": "Hoe ging het?",
-      "save": "Opslaan",
       "reason": {
         "awkward_music": "Ongemakkelijke muziek",
         "crowd_quiet": "Stil publiek",
@@ -823,7 +810,8 @@
         "singalong": "Meezinger",
         "warm_up": "Opwarmertje"
       },
-      "vibesLabel": "Wat was de sfeer?"
+      "vibesLabel": "Wat was de sfeer?",
+      "done": "Gereed"
     }
   },
   "credits": {

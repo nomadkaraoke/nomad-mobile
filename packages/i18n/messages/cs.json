@@ -423,7 +423,6 @@
         "hint": "Písnička se zapíše pod jménem tvého kamaráda. Pořád ji můžeš ze svého telefonu zrušit nebo přesunout.",
         "nameLabel": "Jméno tvého kamaráda",
         "next": "Vybrat jeho písničku",
-        "open": "🎤 Písnička pro kamaráda",
         "title": "Písnička pro kamaráda"
       },
       "name": {
@@ -447,10 +446,10 @@
         "question": "Může moderátor zveřejňovat fotky a videa, jak dnes večer zpíváš?",
         "instagramPlaceholder": "@tvojejmeno",
         "no": "📷 Nesdílet",
-        "yes": "📷 Lze sdílet"
+        "yes": "📷 Lze sdílet",
+        "done": "Hotovo"
       },
       "phone": {
-        "add": "📱 Poslat SMS, až přijdu na řadu",
         "change": "Změnit číslo",
         "example": "Například: {example}",
         "hint": "Volitelné. Až budeš skoro na řadě, pošleme ti SMS.",
@@ -495,7 +494,6 @@
         "loadFailed": "Možnosti spropitného se nepodařilo načíst. Zkus to znovu.",
         "methodsHint": "Pak klepni na způsob platby. Otevře se příslušná aplikace s předvyplněnou částkou.",
         "off": "Spropitné dnes večer není zapnuté.",
-        "open": "💜 Dát spropitné moderátorovi",
         "pending": "Odesláno moderátorovi",
         "perk": "Pošli spropitné {amount} nebo více a moderátor posune tvou další písničku o kousek dopředu.",
         "plain": "${amount}",
@@ -511,7 +509,10 @@
         "methodCard": "Karta",
         "methodPage": "Dej dýško kartou, přes Venmo, Cash App a další"
       },
-      "close": "Zavřít"
+      "close": "Zavřít",
+      "options": {
+        "title": "Tvůj večer"
+      }
     },
     "night": {
       "alert": {
@@ -521,13 +522,13 @@
         "song": "{title} od {artist}",
         "upNext": "Jdeš hned po tomhle: {song}. Připrav se!",
         "upNextNoSong": "Jdeš hned po tomhle. Připrav se!",
-        "ok": "OK"
+        "ok": "OK",
+        "takeoverHint": "Jdi na pódium.",
+        "takeoverTitle": "Jsi na řadě!"
       },
       "closed": "Moderátor prozatím pozastavil příjem požadavků.",
       "freshness": {
         "minutes": "{count, plural, one {Aktualizováno před 1 min} few {Aktualizováno před # min} other {Aktualizováno před # min}}",
-        "now": "Aktualizováno právě teď",
-        "seconds": "Aktualizováno před {count} s",
         "refresh": "Obnovit"
       },
       "loadFailed": "Dnešní večer se nepodařilo načíst. Zkus to prosím znovu.",
@@ -595,7 +596,9 @@
         "label": "Tvá další píseň",
         "labelOf": "Tvá další píseň (z {count})",
         "pending": "Čeká se na KJ…",
-        "queued": "Ve frontě"
+        "queued": "Ve frontě",
+        "place": "#{position}",
+        "waitAbout": "cca {wait}"
       },
       "unlinked": {
         "message": "Objednával jsi písničky i přes webovou stránku? Otevři ji a ulož si je ke svému účtu.",
@@ -695,25 +698,9 @@
     },
     "request": {
       "askHost": "Zeptej se moderátora: možná ti ji dokáže sehnat.",
-      "autoBest": "Automaticky vybrat nejlepší verzi",
       "confirm": {
-        "back": "Vybrat jinou písničku",
         "backToTonight": "Zpět na Dnešní večer",
-        "missing": "Nejprve vyber písničku.",
-        "nightEnded": "Tento večer už skončil, takže sem už nic dalšího poslat nejde. Vrať se na Dnes večer a připoj se k večeru, který právě probíhá.",
-        "searched": "Hledal jsi: „{query}“",
-        "send": "Ano, odeslat",
-        "sendChange": "Ano, vyměnit moji písničku",
-        "sourceAuto": "Vybereme pro tebe nejlepší verzi.",
-        "sourceCloud": "Z naší cloudové knihovny. Velmi spolehlivé.",
-        "sourceLocal": "V zařízení moderátora. Zaručeně k dispozici.",
-        "sourceMake": "Z této písničky vytvoříme karaoke video. Tvé místo zůstane na konci pořadí, dokud nebude hotová, obvykle zhruba za 30 minut.",
-        "sourceOnline": "Z YouTube. Téměř vždy funguje.",
-        "changeHint": "Tohle nahradí {song}. Tvé místo v řadě ti zůstane.",
-        "changeTitle": "Vyměnit za tuhle píseň?",
-        "forFriend": "Pro: {name}",
-        "retry": "Zkusit znovu",
-        "title": "Je to ta správná píseň?"
+        "nightEnded": "Tento večer už skončil, takže sem už nic dalšího poslat nejde. Vrať se na Dnes večer a připoj se k večeru, který právě probíhá."
       },
       "correctedTo": "✓ Opraveno na {song}. Zadal jsi „{typed}“.",
       "emptyMake": "Vytvořit z ní karaoke verzi",
@@ -732,24 +719,17 @@
         "communityHow": "Zní to jako skutečná písnička: stejné nástroje, stejné doprovodné vokály, stejná energie.",
         "fileSize": "Velikost souboru: {size}",
         "format": "Formát: {format}",
-        "sourceCloud": "Velmi spolehlivé, z naší cloudové knihovny · {size}",
-        "sourceCloudNoSize": "Velmi spolehlivé, z naší cloudové knihovny",
-        "sourceLocal": "Zaručeně k dispozici. Funguje i offline.",
-        "sourceYouTube": "Téměř vždy funguje. Stahování z YouTube občas selže.",
         "starNote": "Tento tvůrce je známý spolehlivě vysokou kvalitou skladeb.",
         "best": "Nejlepší",
         "close": "Zavřít",
-        "commercial": "Komerční",
-        "commercialTitle": "Komerční stopa",
         "commercialWhat": "Profesionální karaoke produkce: cover kapela znovu nahraje podkres a společnost přidá text.",
-        "community": "Komunitní",
-        "communityTitle": "Komunitní stopa",
         "communityWhat": "Originální nahrávka písně s hlavním vokálem odstraněným pomocí AI a karaoke textem přidaným amatérským producentem.",
         "libraryFile": "Soubor v knihovně {id}",
-        "pick": "Vybrat tuhle verzi →",
-        "preview": "▶ Ukázka",
         "techTitle": "Technické detaily",
-        "unknownBrand": "Neznámý producent"
+        "unknownBrand": "Neznámý producent",
+        "coverBand": "Cover band",
+        "original": "Originál",
+        "previewSong": "Ukázka {song}"
       },
       "versionsToggle": "{count, plural, one {Vybrat z # verze →} few {Vybrat ze # verzí →} other {Vybrat z # verzí →}}",
       "checkingSpelling": "Kontrola pravopisu…",
@@ -761,14 +741,22 @@
       "makeBarPrompt": "Nevidíš svoji písničku?",
       "noKaraokeYet": "🎵 Karaoke verze zatím není k dispozici",
       "placeholder": "Napiš interpreta nebo název písně…",
-      "requestCta": "Požádat o tuhle píseň →",
       "retry": "Zkusit znovu",
       "searching": "Hledám…",
       "showMore": "Zobrazit dalších {count}",
       "similarHeading": "Další písničky s podobným názvem",
       "title": "Požádat o píseň",
       "undo": "Zpět",
-      "useCorrection": "Použít opravu"
+      "useCorrection": "Použít opravu",
+      "artistVersions": "{artist} · {count, plural, one {# verze} few {# verze} many {# verze} other {# verzí}}",
+      "duetPrompt": "Zpíváš s někým?",
+      "requestSong": "Požádat o {song}",
+      "sent": "Odesláno: {title}",
+      "sentFriend": "Odesláno pro {name}: {title}",
+      "swap": "Vyměnit",
+      "swapSong": "Vyměnit za {song}",
+      "swapped": "Vyměněno za: {title}",
+      "request": "Žádost"
     },
     "scan": {
       "allow": "Povolit fotoaparát",
@@ -804,7 +792,6 @@
       "skip": "Teď ne",
       "song": "{title} od {artist}",
       "title": "Jak to šlo?",
-      "save": "Uložit",
       "reason": {
         "awkward_music": "Zvláštní hudba",
         "crowd_quiet": "Vlažné publikum",
@@ -823,7 +810,8 @@
         "singalong": "Sborový zpěv",
         "warm_up": "Na rozehřátí"
       },
-      "vibesLabel": "Jaká byla atmosféra?"
+      "vibesLabel": "Jaká byla atmosféra?",
+      "done": "Hotovo"
     }
   },
   "credits": {

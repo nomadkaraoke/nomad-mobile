@@ -423,7 +423,6 @@
         "hint": "친구의 이름으로 노래가 등록됩니다. 취소하거나 순서를 변경하는 것은 휴대폰에서 언제든 가능합니다.",
         "nameLabel": "친구 이름",
         "next": "친구의 곡 선택하기",
-        "open": "🎤 친구를 위한 곡 신청",
         "title": "친구를 위한 신청곡"
       },
       "name": {
@@ -447,10 +446,10 @@
         "question": "오늘 밤 호스트가 회원님의 노래 사진 및 영상을 게시해도 괜찮을까요?",
         "instagramPlaceholder": "@아이디",
         "no": "📷 게시 안 함",
-        "yes": "📷 게시 허용"
+        "yes": "📷 게시 허용",
+        "done": "완료"
       },
       "phone": {
-        "add": "📱 내 차례에 문자 받기",
         "change": "번호 변경",
         "example": "예: {example}",
         "hint": "선택 사항입니다. 회원님의 차례가 다가오면 문자를 보내드립니다.",
@@ -495,7 +494,6 @@
         "loadFailed": "팁 옵션을 불러오지 못했습니다. 다시 시도해 주세요.",
         "methodsHint": "원하는 결제 방식을 선택하세요. 금액이 입력된 상태로 앱이 열립니다.",
         "off": "오늘 밤은 팁 기능이 꺼져 있습니다.",
-        "open": "💜 호스트에게 팁 보내기",
         "pending": "호스트에게 전달됨",
         "perk": "{amount} 이상 팁을 보내시면 호스트가 다음 곡 순서를 조금 앞당겨 드립니다.",
         "plain": "${amount}",
@@ -511,7 +509,10 @@
         "methodCard": "카드",
         "methodPage": "카드, Venmo, Cash App 등으로 팁 보내기"
       },
-      "close": "닫기"
+      "close": "닫기",
+      "options": {
+        "title": "오늘 밤 일정"
+      }
     },
     "night": {
       "alert": {
@@ -521,13 +522,13 @@
         "song": "{artist}의 {title}",
         "upNext": "다음 차례입니다: {song}. 준비해 주세요!",
         "upNextNoSong": "다음 차례입니다. 준비해 주세요!",
-        "ok": "확인"
+        "ok": "확인",
+        "takeoverHint": "무대로 이동해 주세요.",
+        "takeoverTitle": "이번 차례예요!"
       },
       "closed": "호스트가 현재 신청을 일시 중지했습니다.",
       "freshness": {
         "minutes": "{count, plural, one {1분 전 업데이트됨} other {#분 전 업데이트됨}}",
-        "now": "방금 업데이트됨",
-        "seconds": "{count}초 전 업데이트됨",
         "refresh": "새로고침"
       },
       "loadFailed": "오늘 밤 나이트 정보를 불러오지 못했습니다. 다시 시도해 주세요.",
@@ -595,7 +596,9 @@
         "label": "다음 노래",
         "labelOf": "다음 노래 (총 {count}곡 중)",
         "pending": "호스트를 기다리는 중…",
-        "queued": "대기열에 추가됨"
+        "queued": "대기열에 추가됨",
+        "place": "#{position}",
+        "waitAbout": "약 {wait}"
       },
       "unlinked": {
         "message": "웹페이지에서도 노래를 신청하셨나요? 계정에 저장하려면 웹페이지를 열어보세요.",
@@ -695,25 +698,9 @@
     },
     "request": {
       "askHost": "호스트에게 문의해 보세요. 준비해 줄 수도 있습니다.",
-      "autoBest": "최적의 버전 자동 선택",
       "confirm": {
-        "back": "다른 곡 선택",
         "backToTonight": "오늘 밤으로 돌아가기",
-        "missing": "먼저 곡을 선택해 주세요.",
-        "nightEnded": "오늘 밤 세션이 종료되어 더 이상 신청곡을 보낼 수 없습니다. 현재 진행 중인 세션에 참여하려면 투나잇 탭으로 돌아가세요.",
-        "searched": "검색어: “{query}”",
-        "send": "네, 신청합니다",
-        "sendChange": "네, 곡을 변경합니다",
-        "sourceAuto": "가장 적합한 버전을 자동으로 선택해 드립니다.",
-        "sourceCloud": "클라우드 라이브러리 제공. 매우 안정적입니다.",
-        "sourceLocal": "호스트 기기에 저장됨. 바로 이용 가능합니다.",
-        "sourceMake": "이 노래의 노래방 비디오를 제작합니다. 제작이 완료될 때까지(보통 약 30분 소요) 대기 순서 맨 끝에 자리가 유지됩니다.",
-        "sourceOnline": "YouTube 제공. 대부분 정상 작동합니다.",
-        "changeHint": "이 노래가 {song}을(를) 대체합니다. 대기 순서는 그대로 유지됩니다.",
-        "changeTitle": "이 노래로 변경할까요?",
-        "forFriend": "{name} 님을 위한 곡",
-        "retry": "다시 시도",
-        "title": "이 노래가 맞나요?"
+        "nightEnded": "오늘 밤 세션이 종료되어 더 이상 신청곡을 보낼 수 없습니다. 현재 진행 중인 세션에 참여하려면 투나잇 탭으로 돌아가세요."
       },
       "correctedTo": "✓ {song}(으)로 수정되었습니다. 입력하신 내용: “{typed}”.",
       "emptyMake": "이 곡의 노래방 버전 만들기",
@@ -732,24 +719,17 @@
         "communityHow": "원곡 느낌 그대로: 악기, 코러스, 분위기까지 생생하게 살아있습니다.",
         "fileSize": "파일 크기: {size}",
         "format": "포맷: {format}",
-        "sourceCloud": "매우 안정적 (클라우드 라이브러리) · {size}",
-        "sourceCloudNoSize": "매우 안정적 (클라우드 라이브러리)",
-        "sourceLocal": "바로 이용 가능. 오프라인에서도 작동합니다.",
-        "sourceYouTube": "대부분 정상 작동합니다. 간혹 YouTube 다운로드에 실패할 수 있습니다.",
         "starNote": "품질 높은 트랙으로 검증된 제작자입니다.",
         "best": "최고",
         "close": "닫기",
-        "commercial": "상업용",
-        "commercialTitle": "상업용 트랙",
         "commercialWhat": "전문 가라오케 프로덕션: 커버 밴드가 반주 트랙을 재녹음하고 회사가 가사를 추가합니다.",
-        "community": "커뮤니티",
-        "communityTitle": "커뮤니티 트랙",
         "communityWhat": "AI로 리드 보컬을 제거하고 취미 제작자가 가라오케 가사를 추가한 노래의 원본 녹음입니다.",
         "libraryFile": "라이브러리 파일 {id}",
-        "pick": "이 버전 선택하기 →",
-        "preview": "▶ 미리보기",
         "techTitle": "기술 세부 정보",
-        "unknownBrand": "알 수 없는 제작자"
+        "unknownBrand": "알 수 없는 제작자",
+        "coverBand": "커버 밴드",
+        "original": "오리지널",
+        "previewSong": "{song} 미리보기"
       },
       "versionsToggle": "{count, plural, one {#개 버전 중에서 선택 →} other {#개 버전 중에서 선택 →}}",
       "checkingSpelling": "철자 확인 중…",
@@ -761,14 +741,22 @@
       "makeBarPrompt": "원하는 노래가 없나요?",
       "noKaraokeYet": "🎵 아직 노래방 버전이 없어요",
       "placeholder": "가수 또는 노래 제목 입력…",
-      "requestCta": "이 노래 신청하기 →",
       "retry": "다시 시도",
       "searching": "검색 중…",
       "showMore": "{count}개 더 보기",
       "similarHeading": "제목이 비슷한 다른 노래",
       "title": "노래 요청하기",
       "undo": "실행 취소",
-      "useCorrection": "수정된 내용 사용"
+      "useCorrection": "수정된 내용 사용",
+      "artistVersions": "{artist} · {count, plural, one {#개 버전} other {#개 버전}}",
+      "duetPrompt": "함께 부르시나요?",
+      "requestSong": "{song} 신청하기",
+      "sent": "신청 완료: {title}",
+      "sentFriend": "{name} 님을 위한 신청 완료: {title}",
+      "swap": "변경",
+      "swapSong": "{song}(으)로 변경",
+      "swapped": "변경 완료: {title}",
+      "request": "신청"
     },
     "scan": {
       "allow": "카메라 허용",
@@ -804,7 +792,6 @@
       "skip": "나중에 하기",
       "song": "{artist}의 {title}",
       "title": "어떠셨나요?",
-      "save": "저장",
       "reason": {
         "awkward_music": "어색한 반주/음악",
         "crowd_quiet": "조용한 관객 반응",
@@ -823,7 +810,8 @@
         "singalong": "떼창",
         "warm_up": "워밍업"
       },
-      "vibesLabel": "분위기는 어땠나요?"
+      "vibesLabel": "분위기는 어땠나요?",
+      "done": "완료"
     }
   },
   "credits": {

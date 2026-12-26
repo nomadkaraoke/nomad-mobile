@@ -251,7 +251,14 @@ function KnownSong({ songKey, also = [] }: { songKey: string; also?: string[] })
   }
 
   const footer = !detail ? undefined : primary === 'tonight' && tonight ? (
-    <Button testID="song-tonight-action" label={tonight.label} onPress={tonight.onPress} loading={tonight.busy} />
+    <View className="gap-2">
+      <Button testID="song-tonight-action" label={tonight.label} onPress={tonight.onPress} loading={tonight.busy} />
+      {tonight.error ? (
+        <Text testID="song-tonight-action-error" variant="error" accessibilityLiveRegion="polite">
+          {tonight.error}
+        </Text>
+      ) : null}
+    </View>
   ) : primary === 'play' && bestUrl ? (
     <Button testID="song-play-best" label={t('song.playBest')} onPress={() => openUrl(bestUrl)} />
   ) : primary === 'make' ? (

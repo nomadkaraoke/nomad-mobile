@@ -52,9 +52,29 @@ function Chip({ testID, label, selected, onPress }: { testID: string; label: str
   );
 }
 
+/** One of the three big "how was it" answers: a full-width target for a singer just off stage, drink in hand. */
+function FeelButton({ testID, label, selected, onPress }: { testID: string; label: string; selected: boolean; onPress: () => void }) {
+  return (
+    <Tappable
+      testID={testID}
+      accessibilityRole="radio"
+      accessibilityLabel={label}
+      accessibilityState={{ selected, checked: selected }}
+      onPress={onPress}
+      className={`min-h-14 items-center justify-center rounded-xl border px-4 py-2 ${selected ? 'border-primary bg-primary/15' : 'border-border-strong bg-card'}`}
+    >
+      <Text variant="subtitle" className={selected ? 'text-primary' : ''}>
+        {label}
+      </Text>
+    </Tappable>
+  );
+}
+
 /**
- * The post-song survey (spec §6.3): how it felt, the key, crowd-pleaser and notes. Every answer is optional; it never
- * blocks (closing it skips, ruling E8-R3). Saving goes through the log store and the outbox (`{survey}` only).
+ * The post-song survey (spec §6.3). It opens on one question, how it felt, as three large buttons: that tap saves at
+ * once, so closing the sheet afterwards keeps the answer. The other questions (key, crowd-pleaser, vibe, what got in
+ * the way, notes) then appear with Done. Every answer is optional; it never blocks (closing it without a tap skips,
+ * ruling E8-R3). Saving goes through the log store and the outbox (`{survey}` only; decide merges the sub-fields).
  */
 export function SurveySheet({ entryId, artist, title, onDone, initial }: SurveySheetProps) {
   const t = useTranslations('tonight.survey');
@@ -102,6 +122,15 @@ function SurveyForm({
   const [vibes, setVibes] = useState<Vibe[]>(initial?.vibes ?? []);
   const [reasons, setReasons] = useState<Reason[]>(initial?.reasons ?? []);
   const [notes, setNotes] = useState(initial?.notes ?? '');
+  // Editing earlier answers shows every question straight away; a new survey shows them after the first tap.
+  const [revealed, setRevealed] = useState(() => Boolean(initial && Object.values(initial).some((v) => v !== undefined && v !== null)));
+
+  const pickFeel = (v: Feel) => {
+    setFeel(v);
+    setRevealed(true);
+    // Saved now, not at Done: a singer who taps once and swipes the sheet away has still answered.
+    if (v !== feel) useLogStore.getState().saveSurvey(entryId, { feel: v });
+  };
 
   const save = () => {
     const trimmed = notes.trim();
@@ -134,14 +163,14 @@ function SurveyForm({
     <View style={BODY_STYLE}>
       <ScrollView testID="survey-scroll" style={SCROLL_STYLE} contentContainerClassName="gap-4 pb-2" keyboardShouldPersistTaps="handled">
         <Text variant="muted">{t('song', { title: isolate(title), artist: isolate(artistLabel(artist, tOther('unknownArtist'))) })}</Text>
-        <View className="gap-2">
-          <Text className="font-semibold">{t('feelQuestion')}</Text>
-          <View className="flex-row flex-wrap gap-2">
-            {FEELS.map((v) => (
-              <Chip key={v} testID={`survey-feel-${v}`} label={t(`feel.${v}`)} selected={feel === v} onPress={() => setFeel(feel === v ? null : v)} />
-            ))}
-          </View>
+        <View className="gap-2" accessibilityRole="radiogroup">
+          <Text variant="subtitle">{t('feelQuestion')}</Text>
+          {FEELS.map((v) => (
+            <FeelButton key={v} testID={`survey-feel-${v}`} label={t(`feel.${v}`)} selected={feel === v} onPress={() => pickFeel(v)} />
+          ))}
         </View>
+        {revealed ? (
+          <>
         <View className="gap-2">
           <Text className="font-semibold">{t('keyQuestion')}</Text>
           <View className="flex-row flex-wrap gap-2">
@@ -199,10 +228,15 @@ function SurveyForm({
           onChangeText={(s) => setNotes(s.slice(0, SURVEY_NOTES_MAX))}
           autoCapitalize="sentences"
         />
+          </>
+        ) : null}
       </ScrollView>
       <View testID="survey-actions" className="gap-2 pt-3">
-        <Button testID="survey-save" label={t('save')} onPress={save} />
-        <Button testID="survey-skip" variant="secondary" label={t('skip')} onPress={onSkip} />
+        {revealed ? (
+          <Button testID="survey-save" label={t('done')} onPress={save} />
+        ) : (
+          <Button testID="survey-skip" variant="secondary" label={t('skip')} onPress={onSkip} />
+        )}
       </View>
     </View>
   );

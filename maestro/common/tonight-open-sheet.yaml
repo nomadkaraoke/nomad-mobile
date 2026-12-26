@@ -13,11 +13,17 @@ appId: com.nomadkaraoke.mobile
               id: "tab-tonight"
           commands:
             - runFlow: relaunch-keep-data-tonight.yaml
+      # Not centred: the "Your night" options are the end of the list (under the rotation), and the last rows of a
+      # list can't be centred. Nothing overlaps them there: Request a song is pinned below the list, not over it.
       - scrollUntilVisible:
           element:
             id: ${OPENER}
           direction: DOWN
-          centerElement: true
+      # A "Sent" toast (15 s) lies over the bottom of the list, where the scroll just stopped: let it go first.
+      - extendedWaitUntil:
+          notVisible:
+            id: "tonight-sent-toast"
+          timeout: 20000
       - runScript:
           file: ../scripts/wait.js
           env:

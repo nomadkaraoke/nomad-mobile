@@ -153,12 +153,18 @@ describe('setlist detail', () => {
   });
 
   it('Mark as sung on a row offers the survey after Save (the sheet is not remounted when it closes)', async () => {
-    renderRouter(appRoutes(), { initialUrl: `/me/setlists/${SEED}` });
-    fireEvent.press(await screen.findByTestId('setlist-item-menu-0'));
-    fireEvent.press(await screen.findByTestId('song-menu-sung'));
-    fireEvent.press(await screen.findByTestId('mark-when-ago'));
-    fireEvent.press(screen.getByTestId('mark-save'));
-    expect(await screen.findByTestId('survey-save')).toBeTruthy();
+    const orig = Platform.OS;
+    Platform.OS = 'android'; // the survey opens straight from Save (iOS waits for the sheet's onDismiss)
+    try {
+      renderRouter(appRoutes(), { initialUrl: `/me/setlists/${SEED}` });
+      fireEvent.press(await screen.findByTestId('setlist-item-menu-0'));
+      fireEvent.press(await screen.findByTestId('song-menu-sung'));
+      fireEvent.press(await screen.findByTestId('mark-when-ago'));
+      fireEvent.press(screen.getByTestId('mark-save'));
+      expect(await screen.findByTestId('survey-feel-great')).toBeTruthy();
+    } finally {
+      Platform.OS = orig;
+    }
   });
 
   it('Mark as sung closed without saving starts the next song from Tonight', async () => {

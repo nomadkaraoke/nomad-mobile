@@ -108,7 +108,7 @@ export function DuetPicker({ visible, night, userKey, selected, onChange, onClos
               onChange([...selected, typed]);
               setFilter('');
             }}
-            className="min-h-12 justify-center rounded-lg border border-dashed border-primary px-3"
+            className="min-h-12 justify-center rounded-lg border border-border-strong px-3"
           >
             <Text className="font-semibold text-primary">{t('addNew', { name: isolate(typed) })}</Text>
           </Tappable>

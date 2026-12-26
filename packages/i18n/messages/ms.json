@@ -423,7 +423,6 @@
         "hint": "Lagu akan dimasukkan di bawah nama rakan anda. Anda masih boleh membatalkannya atau mengubahnya dari telefon anda.",
         "nameLabel": "Nama rakan anda",
         "next": "Pilih lagu mereka",
-        "open": "🎤 Lagu untuk rakan",
         "title": "Lagu untuk rakan"
       },
       "name": {
@@ -447,10 +446,10 @@
         "question": "Bolehkah hos menyiarkan foto dan klip video anda menyanyi malam ini?",
         "instagramPlaceholder": "@namaanda",
         "no": "📷 Jangan siarkan",
-        "yes": "📷 Boleh siarkan"
+        "yes": "📷 Boleh siarkan",
+        "done": "Selesai"
       },
       "phone": {
-        "add": "📱 Hantar SMS apabila tiba giliran saya",
         "change": "Tukar nombor",
         "example": "Sebagai contoh: {example}",
         "hint": "Pilihan. Kami akan menghantar SMS apabila giliran anda hampir tiba.",
@@ -495,7 +494,6 @@
         "loadFailed": "Gagal memuatkan pilihan tip. Cuba lagi.",
         "methodsHint": "Kemudian ketik kaedah pembayaran yang anda inginkan. Aplikasi anda akan dibuka dengan jumlah yang telah diisi.",
         "off": "Tip tidak diaktifkan malam ini.",
-        "open": "💜 Beri tip kepada hos",
         "pending": "Dihantar kepada hos",
         "perk": "Beri tip {amount} atau lebih dan hos akan menganjakkan lagu seterusnya ke atas sedikit.",
         "plain": "${amount}",
@@ -511,7 +509,10 @@
         "methodCard": "Kad",
         "methodPage": "Beri tip melalui kad, Venmo, Cash App dan banyak lagi"
       },
-      "close": "Tutup"
+      "close": "Tutup",
+      "options": {
+        "title": "Malam anda"
+      }
     },
     "night": {
       "alert": {
@@ -521,13 +522,13 @@
         "song": "{title} oleh {artist}",
         "upNext": "Anda giliran seterusnya: {song}. Bersedia!",
         "upNextNoSong": "Anda giliran seterusnya. Bersedia!",
-        "ok": "OK"
+        "ok": "OK",
+        "takeoverHint": "Sila ke pentas.",
+        "takeoverTitle": "Giliran anda!"
       },
       "closed": "Hos telah menjeda permintaan buat masa ini.",
       "freshness": {
         "minutes": "{count, plural, one {Dikemas kini 1 minit yang lalu} other {Dikemas kini # minit yang lalu}}",
-        "now": "Dikemas kini sebentar tadi",
-        "seconds": "Dikemas kini {count}s yang lalu",
         "refresh": "Segar semula"
       },
       "loadFailed": "Gagal memuatkan sesi malam ini. Sila cuba lagi.",
@@ -595,7 +596,9 @@
         "label": "Lagu anda seterusnya",
         "labelOf": "Lagu anda seterusnya (daripada {count})",
         "pending": "Menunggu hos…",
-        "queued": "Dalam giliran"
+        "queued": "Dalam giliran",
+        "place": "#{position}",
+        "waitAbout": "kira-kira {wait}"
       },
       "unlinked": {
         "message": "Turut meminta lagu di laman web? Buka laman web untuk menyimpannya ke akaun anda.",
@@ -695,25 +698,9 @@
     },
     "request": {
       "askHost": "Tanya hos: mereka mungkin boleh mendapatkannya untuk anda.",
-      "autoBest": "Pilih versi terbaik secara automatik",
       "confirm": {
-        "back": "Pilih lagu lain",
         "backToTonight": "Kembali ke Malam Ini",
-        "missing": "Pilih lagu terlebih dahulu.",
-        "nightEnded": "Sesi malam ini telah tamat, jadi tiada apa-apa lagi yang boleh dihantar. Kembali ke Malam Ini untuk menyertai sesi malam yang sedang berlangsung sekarang.",
-        "searched": "Anda mencari: “{query}”",
-        "send": "Ya, hantar",
-        "sendChange": "Ya, tukar lagu saya",
-        "sourceAuto": "Kami akan memilih versi terbaik untuk anda.",
-        "sourceCloud": "Daripada pustaka awan kami. Sangat boleh dipercayai.",
-        "sourceLocal": "Dalam peranti hos. Pasti tersedia.",
-        "sourceMake": "Kami akan membuat video karaoke untuk lagu ini. Tempat anda dikekalkan di bahagian bawah giliran sehingga ia siap, biasanya dalam masa kira-kira 30 minit.",
-        "sourceOnline": "Daripada YouTube. Hampir selalu berfungsi.",
-        "changeHint": "Ini menggantikan {song}. Anda kekal di tempat anda dalam giliran.",
-        "changeTitle": "Tukar ke lagu ini?",
-        "forFriend": "Untuk {name}",
-        "retry": "Cuba lagi",
-        "title": "Adakah ini lagu yang betul?"
+        "nightEnded": "Sesi malam ini telah tamat, jadi tiada apa-apa lagi yang boleh dihantar. Kembali ke Malam Ini untuk menyertai sesi malam yang sedang berlangsung sekarang."
       },
       "correctedTo": "✓ Dibetulkan kepada {song}. Anda menaip “{typed}”.",
       "emptyMake": "Buat versi karaoke untuk lagu ini",
@@ -732,24 +719,17 @@
         "communityHow": "Bunyinya seperti lagu sebenar: instrumen yang sama, vokal latar yang sama, tenaga yang sama.",
         "fileSize": "Saiz fail: {size}",
         "format": "Format: {format}",
-        "sourceCloud": "Sangat boleh dipercayai, daripada pustaka awan kami · {size}",
-        "sourceCloudNoSize": "Sangat boleh dipercayai, daripada pustaka awan kami",
-        "sourceLocal": "Pasti tersedia. Berfungsi walaupun di luar talian.",
-        "sourceYouTube": "Hampir selalu berfungsi. Muat turun YouTube kadangkala gagal.",
         "starNote": "Penerbit ini terkenal dengan kualiti trek yang konsisten tinggi.",
         "best": "Terbaik",
         "close": "Tutup",
-        "commercial": "Komersial",
-        "commercialTitle": "Trek komersial",
         "commercialWhat": "Produksi karaoke profesional: kugiran saduran merakam semula trek latar dan sebuah syarikat menambah lirik.",
-        "community": "Komuniti",
-        "communityTitle": "Trek komuniti",
         "communityWhat": "Rakaman asal lagu, dengan vokal utama dibuang oleh AI dan lirik karaoke ditambah oleh penerbit hobi.",
         "libraryFile": "Fail pustaka {id}",
-        "pick": "Pilih versi ini →",
-        "preview": "▶ Pratonton",
         "techTitle": "Butiran teknikal",
-        "unknownBrand": "Penerbit tidak diketahui"
+        "unknownBrand": "Penerbit tidak diketahui",
+        "coverBand": "Kumpulan 'cover'",
+        "original": "Asal",
+        "previewSong": "Pratonton {song}"
       },
       "versionsToggle": "{count, plural, one {Pilih daripada # versi →} other {Pilih daripada # versi →}}",
       "checkingSpelling": "Menyemak ejaan…",
@@ -761,14 +741,22 @@
       "makeBarPrompt": "Lagu anda tiada dalam senarai?",
       "noKaraokeYet": "🎵 Belum ada versi karaoke",
       "placeholder": "Taip artis atau tajuk lagu…",
-      "requestCta": "Minta lagu ini →",
       "retry": "Cuba lagi",
       "searching": "Mencari…",
       "showMore": "Tunjukkan {count} lagi",
       "similarHeading": "Lagu lain dengan tajuk yang serupa",
       "title": "Minta lagu",
       "undo": "Buat asal",
-      "useCorrection": "Gunakan pembetulan"
+      "useCorrection": "Gunakan pembetulan",
+      "artistVersions": "{artist} · {count, plural, other {# versi}}",
+      "duetPrompt": "Menyanyi bersama seseorang?",
+      "requestSong": "Minta {song}",
+      "sent": "Dihantar: {title}",
+      "sentFriend": "Dihantar untuk {name}: {title}",
+      "swap": "Tukar",
+      "swapSong": "Tukar kepada {song}",
+      "swapped": "Ditukar kepada: {title}",
+      "request": "Minta"
     },
     "scan": {
       "allow": "Benarkan kamera",
@@ -804,7 +792,6 @@
       "skip": "Bukan sekarang",
       "song": "{title} oleh {artist}",
       "title": "Bagaimana persembahan tadi?",
-      "save": "Simpan",
       "reason": {
         "awkward_music": "Muzik janggal",
         "crowd_quiet": "Penonton kaku",
@@ -823,7 +810,8 @@
         "singalong": "Nyanyi bersama",
         "warm_up": "Pemanas badan"
       },
-      "vibesLabel": "Macam mana suasana tadi?"
+      "vibesLabel": "Macam mana suasana tadi?",
+      "done": "Selesai"
     }
   },
   "credits": {

@@ -423,7 +423,6 @@
         "hint": "Bài hát được gửi dưới tên của bạn của bạn. Bạn vẫn có thể hủy hoặc đổi bài ngay từ điện thoại của mình.",
         "nameLabel": "Tên bạn của bạn",
         "next": "Chọn bài cho bạn ấy",
-        "open": "🎤 Chọn bài hộ bạn",
         "title": "Bài hát tặng bạn bè"
       },
       "name": {
@@ -447,10 +446,10 @@
         "question": "Host có thể đăng hình ảnh và clip bạn hát tối nay không?",
         "instagramPlaceholder": "@tenban",
         "no": "📷 Không đăng",
-        "yes": "📷 Được phép đăng"
+        "yes": "📷 Được phép đăng",
+        "done": "Xong"
       },
       "phone": {
-        "add": "📱 Nhắn tin cho tôi khi sắp đến lượt",
         "change": "Đổi số điện thoại",
         "example": "Ví dụ: {example}",
         "hint": "Không bắt buộc. Chúng tôi sẽ gửi tin nhắn khi sắp đến lượt bạn.",
@@ -495,7 +494,6 @@
         "loadFailed": "Không thể tải các tùy chọn tip. Hãy thử lại.",
         "methodsHint": "Sau đó nhấn vào phương thức bạn muốn thanh toán. Ứng dụng của bạn sẽ mở ra với số tiền đã được điền sẵn.",
         "off": "Tính năng gửi tip chưa được bật tối nay.",
-        "open": "💜 Gửi tip cho host",
         "pending": "Đã gửi thông tin tới host",
         "perk": "Gửi tip từ {amount} trở lên và host sẽ ưu tiên đẩy bài hát tiếp theo của bạn lên một chút.",
         "plain": "${amount}",
@@ -511,7 +509,10 @@
         "methodCard": "Thẻ",
         "methodPage": "Típ bằng thẻ, Venmo, Cash App và các phương thức khác"
       },
-      "close": "Đóng"
+      "close": "Đóng",
+      "options": {
+        "title": "Đêm của bạn"
+      }
     },
     "night": {
       "alert": {
@@ -521,13 +522,13 @@
         "song": "{title} - {artist}",
         "upNext": "Bạn là người tiếp theo: {song}. Hãy chuẩn bị nhé!",
         "upNextNoSong": "Bạn là người tiếp theo. Hãy chuẩn bị nhé!",
-        "ok": "OK"
+        "ok": "OK",
+        "takeoverHint": "Hãy tiến lên sân khấu.",
+        "takeoverTitle": "Đến lượt bạn rồi!"
       },
       "closed": "Host hiện đã tạm dừng nhận yêu cầu.",
       "freshness": {
         "minutes": "{count, plural, one {Đã cập nhật 1 phút trước} other {Đã cập nhật # phút trước}}",
-        "now": "Vừa cập nhật",
-        "seconds": "Đã cập nhật {count} giây trước",
         "refresh": "Làm mới"
       },
       "loadFailed": "Không thể tải buổi hát tối nay. Vui lòng thử lại.",
@@ -595,7 +596,9 @@
         "label": "Bài tiếp theo của bạn",
         "labelOf": "Bài tiếp theo của bạn (trong {count} bài)",
         "pending": "Đang chờ KJ…",
-        "queued": "Đang trong danh sách chờ"
+        "queued": "Đang trong danh sách chờ",
+        "place": "#{position}",
+        "waitAbout": "khoảng {wait}"
       },
       "unlinked": {
         "message": "Bạn cũng đã yêu cầu các bài hát trên trang web? Hãy mở trang web để lưu chúng vào tài khoản của bạn.",
@@ -695,25 +698,9 @@
     },
     "request": {
       "askHost": "Hãy hỏi host: họ có thể tìm bài hát đó cho bạn.",
-      "autoBest": "Tự động chọn phiên bản tốt nhất",
       "confirm": {
-        "back": "Chọn một bài hát khác",
         "backToTonight": "Quay lại Buổi tối nay",
-        "missing": "Vui lòng chọn một bài hát trước.",
-        "nightEnded": "Đêm tiệc này đã kết thúc, nên bạn không thể gửi thêm yêu cầu nào nữa. Hãy quay lại mục Tối nay để tham gia đêm tiệc đang diễn ra nhé.",
-        "searched": "Bạn đã tìm: “{query}”",
-        "send": "Đúng, gửi đi",
-        "sendChange": "Đúng, đổi bài hát của tôi",
-        "sourceAuto": "Chúng tôi sẽ chọn phiên bản tốt nhất cho bạn.",
-        "sourceCloud": "Từ thư viện đám mây của chúng tôi. Rất ổn định.",
-        "sourceLocal": "Trên máy của host. Chắc chắn có sẵn.",
-        "sourceMake": "Chúng tôi sẽ tạo video karaoke cho bài hát này. Vị trí của bạn được giữ ở cuối danh sách chờ cho đến khi bài hát sẵn sàng, thường mất khoảng 30 phút.",
-        "sourceOnline": "Từ YouTube. Hầu như luôn hoạt động tốt.",
-        "changeHint": "Bài này sẽ thay thế {song}. Bạn vẫn giữ nguyên vị trí trong danh sách chờ.",
-        "changeTitle": "Đổi sang bài này?",
-        "forFriend": "Dành cho {name}",
-        "retry": "Thử lại",
-        "title": "Đúng bài này chưa?"
+        "nightEnded": "Đêm tiệc này đã kết thúc, nên bạn không thể gửi thêm yêu cầu nào nữa. Hãy quay lại mục Tối nay để tham gia đêm tiệc đang diễn ra nhé."
       },
       "correctedTo": "✓ Đã sửa thành {song}. Bạn đã nhập “{typed}”.",
       "emptyMake": "Tạo phiên bản karaoke cho bài này",
@@ -732,24 +719,17 @@
         "communityHow": "Âm thanh giống bài hát thật: cùng nhạc cụ, cùng bè bè, cùng năng lượng.",
         "fileSize": "Dung lượng tệp: {size}",
         "format": "Định dạng: {format}",
-        "sourceCloud": "Rất ổn định, từ thư viện đám mây của chúng tôi · {size}",
-        "sourceCloudNoSize": "Rất ổn định, từ thư viện đám mây của chúng tôi",
-        "sourceLocal": "Chắc chắn có sẵn. Hoạt động ngay cả khi ngoại tuyến.",
-        "sourceYouTube": "Hầu như luôn hoạt động tốt. Thỉnh thoảng tải xuống từ YouTube có thể thất bại.",
         "starNote": "Nhà sản xuất này nổi tiếng với các bản nhạc chất lượng cao ổn định.",
         "best": "Tốt nhất",
         "close": "Đóng",
-        "commercial": "Thương mại",
-        "commercialTitle": "Bài hát thương mại",
         "commercialWhat": "Một sản phẩm karaoke chuyên nghiệp: một ban nhạc cover thu âm lại nhạc nền và một công ty thêm lời bài hát.",
-        "community": "Cộng đồng",
-        "communityTitle": "Bài hát cộng đồng",
         "communityWhat": "Bản thu gốc của bài hát, với giọng hát chính được AI tách bỏ và lời bài hát karaoke được thêm bởi một nhà sản xuất nghiệp dư.",
         "libraryFile": "File thư viện {id}",
-        "pick": "Chọn phiên bản này →",
-        "preview": "▶ Nghe thử",
         "techTitle": "Chi tiết kỹ thuật",
-        "unknownBrand": "Nhà sản xuất không xác định"
+        "unknownBrand": "Nhà sản xuất không xác định",
+        "coverBand": "Ban nhạc cover",
+        "original": "Bản gốc",
+        "previewSong": "Nghe thử {song}"
       },
       "versionsToggle": "{count, plural, one {Chọn từ # phiên bản →} other {Chọn từ # phiên bản →}}",
       "checkingSpelling": "Đang kiểm tra chính tả…",
@@ -761,14 +741,22 @@
       "makeBarPrompt": "Không thấy bài hát bạn cần?",
       "noKaraokeYet": "🎵 Chưa có phiên bản karaoke",
       "placeholder": "Nhập tên ca sĩ hoặc tên bài hát…",
-      "requestCta": "Chọn bài này →",
       "retry": "Thử lại",
       "searching": "Đang tìm…",
       "showMore": "Xem thêm {count} bài",
       "similarHeading": "Các bài hát khác có tên tương tự",
       "title": "Yêu cầu bài hát",
       "undo": "Hoàn tác",
-      "useCorrection": "Dùng từ đã sửa"
+      "useCorrection": "Dùng từ đã sửa",
+      "artistVersions": "{artist} · {count, plural, one {# phiên bản} other {# phiên bản}}",
+      "duetPrompt": "Hát cùng ai đó?",
+      "requestSong": "Yêu cầu bài {song}",
+      "sent": "Đã gửi: {title}",
+      "sentFriend": "Đã gửi cho {name}: {title}",
+      "swap": "Đổi bài",
+      "swapSong": "Đổi sang bài {song}",
+      "swapped": "Đã đổi sang: {title}",
+      "request": "Chọn bài"
     },
     "scan": {
       "allow": "Cho phép máy ảnh",
@@ -804,7 +792,6 @@
       "skip": "Để sau",
       "song": "{title} - {artist}",
       "title": "Mọi chuyện thế nào rồi?",
-      "save": "Lưu",
       "reason": {
         "awkward_music": "Nhạc kỳ lạ",
         "crowd_quiet": "Khán giả im ắng",
@@ -823,7 +810,8 @@
         "singalong": "Hòa giọng",
         "warm_up": "Khởi động"
       },
-      "vibesLabel": "Không khí lúc đó thế nào?"
+      "vibesLabel": "Không khí lúc đó thế nào?",
+      "done": "Xong"
     }
   },
   "credits": {

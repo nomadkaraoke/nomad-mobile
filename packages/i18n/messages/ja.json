@@ -423,7 +423,6 @@
         "hint": "曲はお友達の名前で予約されます。キャンセルや順番の変更はお手元のスマートフォンから行えます。",
         "nameLabel": "お友達の名前",
         "next": "お友達の曲を選ぶ",
-        "open": "🎤 お友達のためにリクエスト",
         "title": "お友達へのリクエスト"
       },
       "name": {
@@ -447,10 +446,10 @@
         "question": "今夜歌っている写真や動画をホストがSNS等に投稿してもよろしいですか？",
         "instagramPlaceholder": "@yourname",
         "no": "📷 投稿NG",
-        "yes": "📷 投稿OK"
+        "yes": "📷 投稿OK",
+        "done": "完了"
       },
       "phone": {
-        "add": "📱 出番が近づいたらSMSで通知",
         "change": "番号を変更",
         "example": "例: {example}",
         "hint": "任意です。出番が近づいたらSMSでお知らせします。",
@@ -495,7 +494,6 @@
         "loadFailed": "チップのオプションを読み込めませんでした。もう一度お試しください。",
         "methodsHint": "次にお支払い方法をタップしてください。金額が入力された状態でアプリが開きます。",
         "off": "今夜はチップの受付が無効になっています。",
-        "open": "💜 ホストにチップを送る",
         "pending": "ホストに送信済み",
         "perk": "{amount}以上のチップで、ホストが次の曲の順番を少し繰り上げます。",
         "plain": "${amount}",
@@ -511,7 +509,10 @@
         "methodCard": "カード",
         "methodPage": "カード、Venmo、Cash Appなどでチップを送る"
       },
-      "close": "閉じる"
+      "close": "閉じる",
+      "options": {
+        "title": "今夜の予定"
+      }
     },
     "night": {
       "alert": {
@@ -521,13 +522,13 @@
         "song": "{artist} - {title}",
         "upNext": "次はあなたの番です: {song}。準備してください！",
         "upNextNoSong": "次はあなたの番です。準備してください！",
-        "ok": "OK"
+        "ok": "OK",
+        "takeoverHint": "ステージへどうぞ！",
+        "takeoverTitle": "あなたの番です！"
       },
       "closed": "ホストは現在リクエストを一時停止しています。",
       "freshness": {
         "minutes": "{count, plural, one {1分前に更新} other {#分前に更新}}",
-        "now": "たった今更新",
-        "seconds": "{count}秒前に更新",
         "refresh": "更新"
       },
       "loadFailed": "今夜のイベントを読み込めませんでした。もう一度お試しください。",
@@ -595,7 +596,9 @@
         "label": "あなたの次の曲",
         "labelOf": "あなたの次の曲 (全 {count} 曲中)",
         "pending": "ホストの確認待ち…",
-        "queued": "順番待ち"
+        "queued": "順番待ち",
+        "place": "{position}番目",
+        "waitAbout": "約{wait}"
       },
       "unlinked": {
         "message": "Webページからもリクエストしましたか？Webページを開いてアカウントに保存してください。",
@@ -695,25 +698,9 @@
     },
     "request": {
       "askHost": "ホストにお尋ねください。用意できる場合があります。",
-      "autoBest": "最適なバージョンを自動選択",
       "confirm": {
-        "back": "別の曲を選ぶ",
         "backToTonight": "「今夜」に戻る",
-        "missing": "まず曲を選んでください。",
-        "nightEnded": "このイベントは終了したため、これ以上リクエストを送信することはできません。「今夜」に戻って、現在開催中のイベントに参加してください。",
-        "searched": "検索キーワード: 「{query}」",
-        "send": "送信する",
-        "sendChange": "曲を変更する",
-        "sourceAuto": "最適なバージョンを自動でお選びします。",
-        "sourceCloud": "クラウドライブラリより。非常に安定しています。",
-        "sourceLocal": "ホストの端末内。確実に利用可能です。",
-        "sourceMake": "この曲のカラオケ動画を作成します。準備ができるまで（通常約30分）、順番待ちの最後に保持されます。",
-        "sourceOnline": "YouTubeより。ほぼ確実に利用できます。",
-        "changeHint": "これは {song} と入れ替わります。順番はそのままです。",
-        "changeTitle": "この曲に変更しますか？",
-        "forFriend": "{name} さんへ",
-        "retry": "もう一度試す",
-        "title": "この曲でいいですか？"
+        "nightEnded": "このイベントは終了したため、これ以上リクエストを送信することはできません。「今夜」に戻って、現在開催中のイベントに参加してください。"
       },
       "correctedTo": "✓ 「{song}」に修正しました（入力内容: 「{typed}」）。",
       "emptyMake": "カラオケバージョンを作成する",
@@ -732,24 +719,17 @@
         "communityHow": "原曲に近い仕上がりです。同じ楽器、コーラス、熱量を再現しています。",
         "fileSize": "ファイルサイズ: {size}",
         "format": "フォーマット: {format}",
-        "sourceCloud": "非常に高信頼（クラウドライブラリより） · {size}",
-        "sourceCloudNoSize": "非常に高信頼（クラウドライブラリより）",
-        "sourceLocal": "確実に利用可能。オフラインでも動作します。",
-        "sourceYouTube": "ほぼ確実に利用可能（まれにYouTubeのダウンロードが失敗する場合があります）。",
         "starNote": "この制作者は安定したハイクオリティな楽曲で知られています。",
         "best": "最適",
         "close": "閉じる",
-        "commercial": "商用",
-        "commercialTitle": "商用音源",
         "commercialWhat": "プロのカラオケ制作: カバーバンドが伴奏を再録音し、制作会社が歌詞を追加したものです。",
-        "community": "コミュニティ",
-        "communityTitle": "コミュニティ音源",
         "communityWhat": "曲のオリジナル音源からAIでメインボーカルを取り除き、趣味のプロデューサーがカラオケの歌詞を追加したものです。",
         "libraryFile": "ライブラリファイル {id}",
-        "pick": "このバージョンを選ぶ →",
-        "preview": "▶ プレビュー",
         "techTitle": "技術的な詳細",
-        "unknownBrand": "不明なプロデューサー"
+        "unknownBrand": "不明なプロデューサー",
+        "coverBand": "カバーバンド",
+        "original": "オリジナル",
+        "previewSong": "{song} をプレビュー"
       },
       "versionsToggle": "{count, plural, one {#つのバージョンから選ぶ →} other {#つのバージョンから選ぶ →}}",
       "checkingSpelling": "スペルを確認しています…",
@@ -761,14 +741,22 @@
       "makeBarPrompt": "歌いたい曲が見つかりませんか？",
       "noKaraokeYet": "🎵 カラオケバージョンはまだありません",
       "placeholder": "アーティスト名や曲名を入力…",
-      "requestCta": "この曲をリクエスト →",
       "retry": "もう一度試す",
       "searching": "検索中…",
       "showMore": "他{count}件を表示",
       "similarHeading": "曲名が似ている他の曲",
       "title": "曲をリクエストする",
       "undo": "元に戻す",
-      "useCorrection": "修正案を使う"
+      "useCorrection": "修正案を使う",
+      "artistVersions": "{artist} · {count, plural, one {#バージョン} other {#バージョン}}",
+      "duetPrompt": "誰かと一緒に歌いますか？",
+      "requestSong": "{song}をリクエスト",
+      "sent": "送信完了: {title}",
+      "sentFriend": "{name}さんのリクエストを送信しました: {title}",
+      "swap": "変更",
+      "swapSong": "{song}に変更",
+      "swapped": "変更完了: {title}",
+      "request": "リクエスト"
     },
     "scan": {
       "allow": "カメラを許可",
@@ -804,7 +792,6 @@
       "skip": "今はしない",
       "song": "{artist} - {title}",
       "title": "いかがでしたか？",
-      "save": "保存",
       "reason": {
         "awkward_music": "曲のノリが合わなかった",
         "crowd_quiet": "周りの反応が薄かった",
@@ -823,7 +810,8 @@
         "singalong": "みんなで熱唱",
         "warm_up": "ウォーミングアップ"
       },
-      "vibesLabel": "どんな雰囲気でしたか？"
+      "vibesLabel": "どんな雰囲気でしたか？",
+      "done": "完了"
     }
   },
   "credits": {

@@ -126,15 +126,6 @@ onFlowComplete:
     timeout: 30000
 # Tonight's push question (once per install); NOT_NOW is "Not now" in the tour's language when it isn't English.
 - runFlow: ../common/dismiss-push-ask.yaml
-- runFlow:
-    when:
-      visible:
-        id: "tonight-confirm-consent-.*"
-    commands:
-      - takeScreenshot: ${TOUR_SHOTS}/tonight-06-consent
-      - tapOn:
-          id: "tonight-confirm-consent-yes"
-          optional: true
 
 # 2. The night screen with no songs, its rotation and venue info.
 - takeScreenshot: ${TOUR_SHOTS}/tonight-07-night-empty
@@ -170,7 +161,8 @@ onFlowComplete:
       id: "tonight-night-title"
     direction: UP
 
-# 3. Requesting: results with versions, the version sheet, a correction, no karaoke version, the confirm.
+# 3. Requesting: compact results with versions, the version sheet, a correction, no karaoke version, duet partners,
+# then the one-tap Request and its Sent toast.
 - tapOn:
     id: "tonight-request"
 - extendedWaitUntil:
@@ -191,7 +183,7 @@ onFlowComplete:
     optional: true
 - takeScreenshot: ${TOUR_SHOTS}/tonight-13-versions
 - tapOn:
-    id: "tonight-version-0-0-format"
+    id: "tonight-version-0-0-info"
 - extendedWaitUntil:
     visible:
       id: "tonight-version-info-tech"
@@ -237,15 +229,9 @@ onFlowComplete:
     visible:
       id: "tonight-result-request-0"
     timeout: 30000
+# Duet partners are picked here, before Request sends the song at once (there is no confirm screen).
 - tapOn:
-    id: "tonight-result-request-0"
-- extendedWaitUntil:
-    visible:
-      id: "tonight-confirm-send"
-    timeout: 15000
-- takeScreenshot: ${TOUR_SHOTS}/tonight-18-confirm
-- tapOn:
-    id: "tonight-confirm-duet"
+    id: "tonight-duet-open"
 - extendedWaitUntil:
     visible:
       id: "tonight-duet-filter"
@@ -258,13 +244,32 @@ onFlowComplete:
 - tapOn:
     id: "tonight-duet-done"
 - waitForAnimationToEnd
+- takeScreenshot: ${TOUR_SHOTS}/tonight-18-search-duet
 - tapOn:
-    id: "tonight-confirm-send"
+    id: "tonight-result-request-0"
+- extendedWaitUntil:
+    visible:
+      id: "tonight-sent-toast"
+    timeout: 20000
 - extendedWaitUntil:
     visible:
       id: "tonight-status-tile"
     timeout: 30000
+# The night home with the "Sent" toast and its Undo above the pinned Request a song.
 - takeScreenshot: ${TOUR_SHOTS}/tonight-21-your-song
+# The once-per-night photo question is asked in Your songs (when the host asks it), once a song is in.
+- runFlow:
+    when:
+      visible:
+        id: "tonight-night-consent"
+    commands:
+      - takeScreenshot: ${TOUR_SHOTS}/tonight-06-consent
+      - tapOn:
+          id: "tonight-night-consent-yes"
+          optional: true
+      - tapOn:
+          id: "tonight-night-consent-done"
+          optional: true
 # A second song, so reorder mode has two rows to move.
 - runFlow:
     file: ../common/tonight-request.yaml
@@ -289,11 +294,11 @@ onFlowComplete:
     id: "tonight-reorder-cancel"
 
 # 4. Make on the spot: the make screen, then Your songs with a song being made and its quick version.
-- scrollUntilVisible:
-    element:
+# (Request a song is pinned under the list: no scroll.)
+- extendedWaitUntil:
+    visible:
       id: "tonight-request"
-    direction: DOWN
-    centerElement: true
+    timeout: 15000
 - tapOn:
     id: "tonight-request"
 - tapOn:
@@ -428,24 +433,41 @@ onFlowComplete:
     visible:
       id: "tonight-your-songs"
     timeout: 15000
+# Tips: Android only. The iOS app has no "Tip the host" in its first release (App Review), so there is no row to open.
 - runFlow:
     when:
-      visible:
-        id: "tonight-tips-open"
+      platform: Android
     commands:
-      - tapOn:
-          id: "tonight-tips-open"
-      - extendedWaitUntil:
-          visible:
-            id: "tonight-tips"
-          timeout: 15000
-      - takeScreenshot: ${TOUR_SHOTS}/tonight-31-tips
+      - scrollUntilVisible:
+          element:
+            id: "tonight-tips-open"
+          direction: DOWN
+          optional: true
       - runFlow:
-          file: ../common/header-back.yaml
-          env:
-            LOCALE: ${LOCALE}
+          when:
+            visible:
+              id: "tonight-tips-open"
+          commands:
+            - tapOn:
+                id: "tonight-tips-open"
+            - extendedWaitUntil:
+                visible:
+                  id: "tonight-tips"
+                timeout: 15000
+            - takeScreenshot: ${TOUR_SHOTS}/tonight-31-tips
+            - runFlow:
+                file: ../common/header-back.yaml
+                env:
+                  LOCALE: ${LOCALE}
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertNotVisible:
+          id: "tonight-tips-open"
 
-# 6. Turn awareness: nearly up, the "up next" banner, on stage; then Done → the survey and "Already sung".
+# 6. Turn awareness: nearly up, the one-line "up next" banner, the full-screen "You're on" takeover; then Done → the
+# survey (how it felt first) and "Already sung".
 - repeat:
     times: 14
     while:
@@ -464,6 +486,8 @@ onFlowComplete:
 - takeScreenshot: ${TOUR_SHOTS}/tonight-32-up-next
 - runFlow: ../common/tonight-advance-to-me.yaml
 - takeScreenshot: ${TOUR_SHOTS}/tonight-33-on-stage
+- runFlow: ../common/tonight-takeover-ok.yaml
+- takeScreenshot: ${TOUR_SHOTS}/tonight-33b-on-stage-after-ok
 - runScript:
     file: ../scripts/stack.js
     env:
@@ -473,16 +497,23 @@ onFlowComplete:
 - runFlow: ../common/tonight-refresh.yaml
 - extendedWaitUntil:
     visible:
-      id: "survey-save"
+      id: "survey-feel-great"
     timeout: 30000
 - takeScreenshot: ${TOUR_SHOTS}/tonight-34-survey
 - tapOn:
-    id: "survey-skip"
+    id: "survey-feel-great"
+- extendedWaitUntil:
+    visible:
+      id: "survey-save"
+    timeout: 10000
+- takeScreenshot: ${TOUR_SHOTS}/tonight-34b-survey-more
+- tapOn:
+    id: "survey-save"
+# "Already sung" is under the rotation and the options now, near the end of the list (so it can't be centred).
 - scrollUntilVisible:
     element:
       id: "tonight-sung"
     direction: DOWN
-    centerElement: true
 - tapOn:
     id: "tonight-sung-toggle"
     optional: true
@@ -614,7 +645,7 @@ onFlowComplete:
     index: 0
 - extendedWaitUntil:
     visible:
-      id: "survey-save"
+      id: "survey-skip"
     timeout: 10000
 - tapOn:
     id: "survey-skip"
