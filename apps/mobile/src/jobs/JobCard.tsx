@@ -82,8 +82,10 @@ export function JobCard({ job, linked = true }: { job: JobSummary; linked?: bool
 
   const gold = kind === 'review' || kind === 'duration' || kind === 'web';
   return (
+    // collapsable={false}: a job that becomes cancelled dims this plain View; see PickCard for why that needs pinning.
     <View
       testID={`job-card-${id}`}
+      collapsable={false}
       className={`gap-2 rounded-lg border bg-card p-3 ${gold ? 'border-gold/40' : 'border-border'} ${kind === 'cancelled' ? 'opacity-60' : ''}`}
     >
       {heading}
