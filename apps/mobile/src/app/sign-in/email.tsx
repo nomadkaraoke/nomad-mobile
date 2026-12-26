@@ -30,7 +30,7 @@ export default function SignInEmailScreen() {
   };
 
   return (
-    <Screen testID="signin-email-screen" scroll>
+    <Screen testID="signin-email-screen" scroll bottomInset>
       <Text variant="title">{t('emailTitle')}</Text>
       <TextField
         testID="signin-email"

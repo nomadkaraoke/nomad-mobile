@@ -102,7 +102,7 @@ it('says the video is ready and what to do with the link, with a play mark on th
   open();
   await screen.findByTestId('ready-youtube');
   expect(screen.getByTestId('ready-heading')).toHaveTextContent('Your karaoke video is ready');
-  expect(screen.getByTestId('ready-next-step')).toHaveTextContent('Give this link to your KJ.');
+  expect(screen.getByTestId('ready-next-step')).toHaveTextContent('Give this link to the karaoke host.');
   // Decorative: hidden from screen readers (the link is labelled "Open in YouTube").
   expect(screen.getByTestId('ready-youtube-play-mark', { includeHiddenElements: true })).toBeTruthy();
   expect(screen.getByText('Open in YouTube')).toBeTruthy();

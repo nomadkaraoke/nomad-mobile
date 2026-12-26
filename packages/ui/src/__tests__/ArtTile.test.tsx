@@ -41,3 +41,9 @@ it('size makes a square tile with initials sized to it', () => {
   expect(style).toMatchObject({ width: 48, height: 48 });
   expect(screen.getByTestId('art', H)).toHaveTextContent('MB');
 });
+
+it('initials: ignores the invisible direction marks isolate() wraps titles in', () => {
+  expect(initials('\u2068Hello\u2069')).toBe('H');
+  expect(initials('\u2068Rocket Man (I Think)\u2069')).toBe('RM');
+  expect(initials('\u200FStarlight')).toBe('S');
+});

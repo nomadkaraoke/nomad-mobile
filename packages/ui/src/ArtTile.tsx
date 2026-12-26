@@ -16,12 +16,17 @@ export type ArtTileProps = {
 // Leading punctuation and symbols a title word can start with: "(I Can't…", "“Heroes”", "#1 Crush".
 const LEADING_MARKS = /^[\s"'“”‘’()[\]{}.,!?¿¡\-–—&/:;#*+]+/;
 
+// Direction marks and isolates: titles reach rows wrapped by isolate() (@nomad/i18n), and an isolate mark was being
+// taken as the first "letter" (a blank tile for one-word titles, the second word's letter for the rest).
+const INVISIBLE = /[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g;
+
 // Brand purple into half-transparent pink (80 = 50% alpha), over the dark background.
 const GRADIENT = `linear-gradient(135deg, ${colors.purple}, ${colors.primary}80)`;
 
 /** Up to two initials from the title's first words, ignoring a leading "The" and punctuation. */
 export function initials(title: string): string {
   const words = title
+    .replace(INVISIBLE, '')
     .split(/\s+/)
     .map((w) => w.replace(LEADING_MARKS, ''))
     .filter(Boolean);
