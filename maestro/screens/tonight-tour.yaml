@@ -461,10 +461,12 @@ onFlowComplete:
           when:
             platform: Android
           commands:
+            # "Back on the night home" is the pinned Request a song, not Your songs: the list is scrolled down to
+            # the options here, so Your songs is off screen, and the loop pressed back until it left the Tonight tab.
             - repeat:
                 while:
                   notVisible:
-                    id: "tonight-your-songs"
+                    id: "tonight-request"
                 times: 3
                 commands:
                   - back
@@ -472,7 +474,7 @@ onFlowComplete:
                       timeout: 2000
 - extendedWaitUntil:
     visible:
-      id: "tonight-your-songs"
+      id: "tonight-request"
     timeout: 15000
 # Tips: Android only. The iOS app has no "Tip the host" in its first release (App Review), so there is no row to open.
 - runFlow:
