@@ -61,12 +61,24 @@ it('Me (signed in): credits from gen, Buy credits, language, email and sign out'
   expect(app.getPathname()).toBe('/credits');
 });
 
+it('Me shows a balance below zero as it is (a refund after the credits were used)', async () => {
+  await useAuth.getState().signInWithSession(session());
+  gen.getMe.mockResolvedValue({ email: 'me@example.com', credits: -1 });
+  renderRouter(makeRoutes(), { initialUrl: '/me' });
+  expect(await screen.findByTestId('me-credits')).toHaveTextContent('-1 credit');
+});
+
 it('Me: sign out returns to the signed-out state', async () => {
   await useAuth.getState().signInWithSession(session());
   renderRouter(makeRoutes(), { initialUrl: '/me' });
   await act(async () => fireEvent.press(await screen.findByTestId('me-signout')));
   expect(await screen.findByTestId('me-signin')).toBeTruthy();
   expect(screen.queryByTestId('me-credits')).toBeNull();
+  // Signed out, Me says what it holds; the offline list and language stay below.
+  expect(screen.getByText('Keep every song you sing')).toBeTruthy();
+  expect(screen.getByTestId('me-signed-out-line-2')).toHaveTextContent('Song picks that fit your taste and your voice.');
+  expect(screen.getByTestId('me-offline')).toBeTruthy();
+  expect(screen.getByTestId('me-language')).toBeTruthy();
 });
 
 it('Make tab (signed out) offers sign-in that returns to the Make tab', async () => {

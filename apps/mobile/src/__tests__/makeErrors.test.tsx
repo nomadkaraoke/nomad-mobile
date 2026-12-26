@@ -2,6 +2,7 @@
 // Lives here, not in src/app/make/__tests__: expo-router would bundle any .tsx under src/app as a route.
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { renderRouter } from 'expo-router/testing-library';
+import { ScrollView } from 'react-native';
 
 import { useAuth } from '../auth/store';
 import { useMakeIntent } from '../make/intentStore';
@@ -83,6 +84,32 @@ describe('YouTube fallback placement', () => {
     expect(screen.queryByTestId('make-youtube-input')).toBeNull();
     fireEvent.press(screen.getByTestId('youtube-toggle'));
     expect(screen.getByTestId('make-youtube-input')).toBeTruthy();
+  });
+
+  it('the link field is scrolled clear of the keyboard and the pinned footer while it has the cursor', async () => {
+    const scrollTo = jest.spyOn(ScrollView.prototype, 'scrollTo').mockImplementation(() => {});
+    openMake();
+    await readySubmit();
+    const scroll = screen.getByTestId('make-screen-scroll');
+    const viewport = (height: number) => fireEvent(scroll, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 390, height } } });
+    fireEvent(scroll, 'contentSizeChange', 390, 900);
+    viewport(500);
+    fireEvent.press(screen.getByTestId('youtube-toggle'));
+    // The link box is the last thing on the page, below the fold.
+    fireEvent(screen.getByTestId('make-youtube'), 'layout', { nativeEvent: { layout: { x: 16, y: 800, width: 358, height: 84 } } });
+    expect(scrollTo).not.toHaveBeenCalled();
+    fireEvent(screen.getByTestId('make-youtube-input'), 'focus');
+    expect(scrollTo).toHaveBeenLastCalledWith({ y: 400, animated: true });
+    // The keyboard comes up under the footer: the scroll area loses its height, and the field is brought back.
+    scrollTo.mockClear();
+    viewport(180);
+    expect(scrollTo).toHaveBeenLastCalledWith({ y: 720, animated: true });
+    // Without the cursor nothing follows the keyboard.
+    fireEvent(screen.getByTestId('make-youtube-input'), 'blur');
+    scrollTo.mockClear();
+    viewport(500);
+    expect(scrollTo).not.toHaveBeenCalled();
+    scrollTo.mockRestore();
   });
 
   it('tier 3: open and first, above the results, with no toggle', async () => {

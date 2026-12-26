@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import { useContext, type ReactNode } from 'react';
 import { ScrollView, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaInsetsContext, SafeAreaView } from 'react-native-safe-area-context';
 
 import { colors } from './tokens';
 
@@ -13,9 +13,21 @@ export type ScreenProps = {
    * (otherwise the content starts a status bar's height below the header).
    */
   underHeader?: boolean;
+  /**
+   * A scrolling screen with nothing under it (a pushed screen or a sheet, not a tab): its last content clears the
+   * home indicator or Android's gesture bar. Defaults to `underHeader`. Tab roots leave it off: the tab bar is
+   * already there.
+   */
+  bottomInset?: boolean;
 };
 
-export function Screen({ children, testID, scroll, underHeader }: ScreenProps) {
+/** The scroll content's own padding (p-4), which the bottom inset is added to. */
+const CONTENT_PADDING = 16;
+
+export function Screen({ children, testID, scroll, underHeader, bottomInset = underHeader }: ScreenProps) {
+  // The context, not useSafeAreaInsets(): outside a SafeAreaProvider (tests) this is 0 instead of a throw.
+  const insets = useContext(SafeAreaInsetsContext);
+  const bottom = bottomInset ? (insets?.bottom ?? 0) : 0;
   return (
     <SafeAreaView
       testID={testID}
@@ -23,7 +35,11 @@ export function Screen({ children, testID, scroll, underHeader }: ScreenProps) {
       edges={underHeader ? ['left', 'right'] : ['top', 'left', 'right']}
     >
       {scroll ? (
-        <ScrollView contentContainerClassName="gap-4 p-4" keyboardShouldPersistTaps="handled">
+        <ScrollView
+          contentContainerClassName="gap-4 p-4"
+          contentContainerStyle={bottom > 0 ? { paddingBottom: CONTENT_PADDING + bottom } : undefined}
+          keyboardShouldPersistTaps="handled"
+        >
           {children}
         </ScrollView>
       ) : (

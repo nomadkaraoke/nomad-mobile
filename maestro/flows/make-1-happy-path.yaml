@@ -117,7 +117,8 @@ onFlowComplete:
     visible:
       id: "ready-youtube-link"
     timeout: 20000
-# The "Copied" toast lasts 2 s; Maestro's settle wait after a tap took ~2.4 s on Android CI and outlasted it.
+# The button itself reads "Copied" for 4 s (its id becomes ready-copied). It was a 2 s toast, which Maestro's
+# settle wait after a tap (~2.4 s on Android CI) outlasted, hence the short settle.
 - tapOn:
     id: "ready-copy"
     waitToSettleTimeoutMs: 150

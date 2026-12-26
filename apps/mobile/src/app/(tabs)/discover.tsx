@@ -20,11 +20,13 @@ import {
   View,
 } from "react-native";
 
+import { useShowRelayNote } from "../../auth/relayNote";
 import { openSignIn } from "../../auth/signInUi";
 import { useAuth } from "../../auth/store";
 import { ImproveCard } from "../../discover/components/ImproveCard";
 import { PicksState } from "../../discover/components/PicksState";
 import { QuizCard } from "../../discover/components/QuizCard";
+import { markQuizAutoOpened, shouldAutoOpenQuiz, takeHeldRelayNote } from "../../discover/quizAutoOpen";
 import { FilterBar } from "../../discover/components/FilterBar";
 import { RecSection, sectionTestId } from "../../discover/components/RecSection";
 import { RecSongRow } from "../../discover/components/RecSongRow";
@@ -140,6 +142,9 @@ type PicksItem =
   | { kind: "row"; section: RecSectionData; song: RecSong; index: number };
 
 /** What sits where the picks go: a card or state above the popular list, or the picks themselves. */
+/** Lets the sign-in sheet finish closing before the quiz modal opens over Discover. */
+const QUIZ_AUTO_OPEN_DELAY_MS = 600;
+
 type PicksMode = "signin" | "quiz" | "picks" | "loading" | "warming" | "error" | "offline";
 
 type Describe = {
@@ -240,6 +245,36 @@ export default function DiscoverScreen() {
       track("recs_viewed");
     }
   }, [tabFocused, picks]);
+  // Signed in from the card with no profile yet: the quiz opens once by itself (closing it leaves the quiz card).
+  const email = useAuth((s) => (s.state.status === "signedIn" ? s.state.session.email : null));
+  const hasProfile = recs.data?.hasProfile;
+  // Apple's hidden-email note from that sign-in waits for the quiz: its modal would cover the toast.
+  const relayNote = useRef(useShowRelayNote());
+  const showRelayNote = () => relayNote.current();
+  const quizAutoOpened = useRef(false);
+  const picksFailed = picks === "error" || picks === "offline";
+  useEffect(() => {
+    if (!email || !tabFocused) return;
+    if (hasProfile === undefined) {
+      // No answer is coming, so no quiz either.
+      if (picksFailed && takeHeldRelayNote()) showRelayNote();
+      return;
+    }
+    if (quizAutoOpened.current || !shouldAutoOpenQuiz(email, hasProfile)) {
+      // Back from the quiz, or it isn't opening.
+      quizAutoOpened.current = false;
+      if (takeHeldRelayNote()) showRelayNote();
+      return;
+    }
+    // After the sign-in sheet has finished closing: iOS drops a modal presented while another is dismissing.
+    const timer = setTimeout(() => {
+      // Remembered only now: a cancelled timer (the tab lost focus) must not use up the account's one auto-open.
+      markQuizAutoOpened(email);
+      quizAutoOpened.current = true;
+      router.push("/discover/quiz" as Href);
+    }, QUIZ_AUTO_OPEN_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [email, hasProfile, tabFocused, picksFailed]);
   // The bar stays up while a filtered load is pending or failed, so a filter that returns nothing can be undone.
   const showFilterBar =
     signedIn && (picks === "picks" || (activeFilterCount(filters) > 0 && picks !== "quiz" && picks !== "signin"));

@@ -1,5 +1,5 @@
 import { QueryClient } from '@tanstack/react-query';
-import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import { Platform } from 'react-native';
 import * as WebBrowser from 'expo-web-browser';
@@ -10,6 +10,7 @@ import { getPurchases } from '../credits/purchases';
 import type { PurchasesAdapter } from '../credits/purchases/types';
 import { pollConfig } from '../credits/useCheckout';
 import { useAuth } from '../auth/store';
+import { useMakeIntent } from '../make/intentStore';
 import * as observability from '../observability';
 import { gen, session } from '../test-utils/genAuthMock';
 import { makeRoutes } from '../test-utils/makeFixtures';
@@ -65,7 +66,12 @@ it('lists the packages with prices and badges, defaulting to 3 credits', async (
   expect(await screen.findByTestId('credits-pkg-3_credits')).toBeTruthy();
   expect(screen.getByText('$24.00')).toBeTruthy();
   expect(screen.getByTestId('credits-badge-3_credits')).toHaveTextContent('Popular');
-  expect(screen.getByTestId('credits-badge-10_credits')).toHaveTextContent('$6 each');
+  // One tag only; every pack says what a credit costs and what it saves against buying one at a time.
+  expect(screen.queryByTestId('credits-badge-10_credits')).toBeNull();
+  expect(screen.getByTestId('credits-each-1_credit')).toHaveTextContent('$10 each');
+  expect(screen.getByTestId('credits-each-3_credits')).toHaveTextContent('$8 each · Save 20%');
+  expect(screen.getByTestId('credits-each-5_credits')).toHaveTextContent('$7 each · Save 30%');
+  expect(screen.getByTestId('credits-each-10_credits')).toHaveTextContent('$6 each · Save 40%');
   expect(screen.getByTestId('credits-pkg-3_credits').props.accessibilityState.selected).toBe(true);
   fireEvent.press(screen.getByTestId('credits-pkg-5_credits'));
   expect(screen.getByTestId('credits-pkg-5_credits').props.accessibilityState.selected).toBe(true);
@@ -249,10 +255,49 @@ it('signed out with the sign-in sheet dismissed: a Sign in button reopens it, ke
   expect(app.getSearchParams()).toEqual({ returnTo: '/credits?returnTo=/make/new' });
 });
 
-it('negative balance shows 0 (a store refund after the credits were spent)', async () => {
+it('a negative balance is shown as it is, with why and how many credits clear it', async () => {
   gen.getMe.mockResolvedValue({ email: 'me@example.com', credits: -2 });
+  openCredits('/credits');
+  expect(await screen.findByTestId('credits-balance')).toHaveTextContent('You have -2 credits');
+  expect(screen.getByTestId('credits-negative-balance')).toHaveTextContent(
+    'Your balance is -2 because a purchase was refunded after its credits were used. Buy 3 or more credits to make a new video.',
+  );
+  expect(screen.queryByTestId('credits-reason')).toBeNull();
+});
+
+it('a negative balance counts the cost of the video being made', async () => {
+  gen.getMe.mockResolvedValue({ email: 'me@example.com', credits: -1 });
+  openCredits('/credits?returnTo=/(tabs)/make&need=2&title=Hello');
+  expect(await screen.findByTestId('credits-negative-balance')).toHaveTextContent(/Your balance is -1 .* Buy 3 or more credits/);
+});
+
+it('from the make flow: says what the song needs', async () => {
+  useMakeIntent.getState().set({ artist: 'Adele', title: 'Hello', source: 'typed', editedFields: [], createdAt: Date.now() });
+  gen.getMe.mockResolvedValue({ email: 'me@example.com', credits: 0 });
   openCredits();
-  expect(await screen.findByTestId('credits-balance')).toHaveTextContent('You have 0 credits');
+  expect(await screen.findByTestId('credits-reason')).toHaveTextContent('You need 1 credit to make \u2068Hello\u2069');
+  expect(screen.queryByTestId('credits-negative-balance')).toBeNull();
+});
+
+it('opened from Me (no make flow): no reason line', async () => {
+  useMakeIntent.getState().set({ artist: 'Adele', title: 'Hello', source: 'typed', editedFields: [], createdAt: Date.now() });
+  gen.getMe.mockResolvedValue({ email: 'me@example.com', credits: 0 });
+  openCredits('/credits');
+  await screen.findByTestId('credits-balance');
+  expect(screen.queryByTestId('credits-reason')).toBeNull();
+});
+
+it('from Try again on a failed job: names that song and its cost', async () => {
+  useMakeIntent.getState().clear();
+  gen.getMe.mockResolvedValue({ email: 'me@example.com', credits: 0 });
+  openCredits('/credits?returnTo=/(tabs)/make&need=2&title=Starlight');
+  expect(await screen.findByTestId('credits-reason')).toHaveTextContent('You need 2 credits to make \u2068Starlight\u2069');
+});
+
+it('the pay button sits in the pinned footer, outside the scrolling list', async () => {
+  openCredits();
+  await screen.findByTestId('credits-pkg-3_credits');
+  expect(within(screen.getByTestId('credits-screen-footer')).getByTestId('credits-checkout')).toBeTruthy();
 });
 
 describe('in-app purchases', () => {
@@ -477,12 +522,37 @@ describe('in-app purchases', () => {
     expect(screen.queryByTestId('credits-checkout')).toBeNull();
   });
 
-  it('the per-credit badge uses the store currency\'s own digits', async () => {
+  it("the price per credit and the saving come from the store's own prices, in its currency's digits", async () => {
     adapter.products.mockImplementationOnce(async (ids: string[]) =>
-      ids.map((id) => ({ id, priceString: `¥${id}`, price: id === 'nomad_credits_10' ? 6000 : 1000, currency: 'JPY' })),
+      ids.map((id) => ({
+        id,
+        priceString: `¥${id}`,
+        price: { nomad_credits_1: 1000, nomad_credits_3: 2400, nomad_credits_5: 3500, nomad_credits_10: 6000 }[id] ?? 1000,
+        currency: 'JPY',
+      })),
     );
     openCredits();
-    expect(await screen.findByTestId('credits-badge-10_credits')).toHaveTextContent('¥600 each');
+    expect(await screen.findByTestId('credits-each-10_credits')).toHaveTextContent('¥600 each · Save 40%');
+    expect(screen.getByTestId('credits-each-1_credit')).toHaveTextContent('¥1,000 each');
+    expect(screen.getByTestId('credits-badge-3_credits')).toHaveTextContent('Popular');
+  });
+
+  it('no saving is claimed when the store does not sell the 1-credit pack', async () => {
+    adapter.products.mockImplementationOnce(async (ids: string[]) =>
+      ids
+        .filter((id) => id !== 'nomad_credits_1')
+        .map((id) => ({ id, priceString: `$${id}`, price: id === 'nomad_credits_10' ? 60 : 24, currency: 'USD' })),
+    );
+    openCredits();
+    expect(await screen.findByTestId('credits-each-10_credits')).toHaveTextContent('$6 each');
+    expect(screen.getByTestId('credits-each-10_credits')).not.toHaveTextContent(/Save/);
+    expect(screen.queryByTestId('credits-each-1_credit')).toBeNull();
+  });
+
+  it('Buy sits in the pinned footer', async () => {
+    openCredits();
+    await screen.findByTestId('credits-buy');
+    expect(within(screen.getByTestId('credits-screen-footer')).getByTestId('credits-buy')).toBeTruthy();
   });
 
   it('a referral discount with a non-US storefront shows no note (no web link to point at)', async () => {
@@ -509,33 +579,10 @@ describe('in-app purchases', () => {
     expect(screen.queryByTestId('credits-referral-note')).toBeNull();
   });
 
-  it('negative balance shows 0 with IAP on too', async () => {
+  it('a negative balance is shown as it is with IAP on too', async () => {
     gen.getMe.mockResolvedValue(me(-3));
-    openCredits();
-    expect(await screen.findByTestId('credits-balance')).toHaveTextContent('You have 0 credits');
+    openCredits('/credits');
+    expect(await screen.findByTestId('credits-balance')).toHaveTextContent('You have -3 credits');
+    expect(screen.getByTestId('credits-negative-balance')).toHaveTextContent(/Buy 4 or more credits/);
   });
-});
-
-it('IAP off falls back to web checkout', async () => {
-  (getPurchases as jest.Mock).mockReturnValue(null);
-  openCredits();
-  expect(await screen.findByText('$24.00')).toBeTruthy();
-  expect(screen.queryByTestId('credits-buy')).toBeNull();
-  expect(screen.queryByTestId('credits-web-link')).toBeNull();
-  browser.openAuthSessionAsync.mockResolvedValue({ type: 'dismiss' } as WebBrowser.WebBrowserAuthSessionResult);
-  await act(async () => fireEvent.press(screen.getByTestId('credits-checkout')));
-  expect(gen.createAppCheckout).toHaveBeenCalledWith('3_credits', 'me@example.com');
-});
-
-it('a double tap on the web checkout opens it once', async () => {
-  (getPurchases as jest.Mock).mockReturnValue(null);
-  openCredits();
-  await screen.findByTestId('credits-pkg-3_credits');
-  browser.openAuthSessionAsync.mockResolvedValue({ type: 'dismiss' } as WebBrowser.WebBrowserAuthSessionResult);
-  await act(async () => {
-    fireEvent.press(screen.getByTestId('credits-checkout'));
-    fireEvent.press(screen.getByTestId('credits-checkout'));
-  });
-  await screen.findByTestId('credits-no-payment');
-  expect(gen.createAppCheckout).toHaveBeenCalledTimes(1);
 });

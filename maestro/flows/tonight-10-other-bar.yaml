@@ -28,6 +28,8 @@ onFlowComplete:
     file: ../common/google-signin.yaml
     env:
       EMAIL: ${output.email}
+# No music profile: the quiz opens by itself after this first sign-in from the card.
+- runFlow: ../common/close-quiz-if-open.yaml
 - extendedWaitUntil:
     visible:
       id: "discover-search-input"

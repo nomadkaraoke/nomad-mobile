@@ -1,5 +1,6 @@
-# Discover core 1 (Phase 3a spec §9.2): signed out, Discover offers "Sign in to get your picks" above the popular
-# list; signing in from it (fake Google) comes back to Discover, where a user with no profile gets the quiz card.
+# Discover core 1 (Phase 3a spec §9.2; Phase 7): signed out, Discover offers "Find songs you'll love singing" above
+# the popular list; signing in from it (fake Google) comes back to Discover, where a user with no profile gets the
+# quiz opened once by itself. Closing it leaves the quiz card.
 appId: com.nomadkaraoke.mobile
 name: discover-1-signin-card
 ---
@@ -37,6 +38,14 @@ name: discover-1-signin-card
     file: ../common/google-signin.yaml
     env:
       EMAIL: ${output.email}
+# The quiz opens by itself (no profile yet, first sign-in from the card).
+- extendedWaitUntil:
+    visible:
+      id: "quiz-genre-rock"
+    timeout: 30000
+- takeScreenshot: ${DISCOVER_SHOTS}/discover-1-quiz-auto-open
+- tapOn:
+    id: "quiz-close"
 - extendedWaitUntil:
     visible:
       id: "discover-quiz-card"

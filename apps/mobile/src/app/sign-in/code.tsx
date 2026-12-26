@@ -54,7 +54,7 @@ export default function SignInCodeScreen() {
   };
 
   return (
-    <Screen testID="signin-code-screen" scroll>
+    <Screen testID="signin-code-screen" scroll bottomInset>
       <Text variant="title">{t('codeTitle')}</Text>
       {email ? <Text variant="muted">{notice ?? t('codeHelp', { email: isolate(email) })}</Text> : null}
       <CodeField

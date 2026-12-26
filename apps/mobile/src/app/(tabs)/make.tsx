@@ -1,5 +1,5 @@
 import { useTranslations } from '@nomad/i18n';
-import { Button, EmptyState, ErrorState, List, Screen, SkeletonRows, Text } from '@nomad/ui';
+import { EmptyState, ErrorState, List, Screen, SignedOutPrompt, SkeletonRows, Tappable, Text } from '@nomad/ui';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
@@ -23,16 +23,34 @@ export default function MakeTabScreen() {
   usePendingPushAsk('make');
 
   const title = <Text variant="title">{t('title')}</Text>;
+  const findSong = () => router.navigate('/discover');
+  // Starting a new song is always one tap away, not only before the first one. Neutral: a card's own action
+  // (Review lyrics) is the pink one on this tab.
+  const titleRow = (
+    <View className="flex-row items-center justify-between gap-3">
+      <View className="shrink">{title}</View>
+      <Tappable
+        testID="make-find"
+        accessibilityRole="button"
+        accessibilityLabel={t('findSong')}
+        onPress={findSong}
+        className="min-h-11 justify-center rounded-lg border border-border bg-card px-3"
+      >
+        <Text variant="label">{t('findSong')}</Text>
+      </Tappable>
+    </View>
+  );
 
   if (!email) {
     return (
       <Screen testID="make-tab-screen">
         {title}
-        <Text variant="muted">{t('signInPrompt')}</Text>
-        <Button
-          testID="make-tab-signin"
-          label={ta('signIn')}
-          onPress={() => openSignIn('/(tabs)/make')}
+        <SignedOutPrompt
+          testID="make-signed-out"
+          title={t('signedOutTitle')}
+          body={[t('signedOutBody'), t('signedOutFree')]}
+          primary={{ testID: 'make-tab-signin', label: ta('signIn'), onPress: () => openSignIn('/(tabs)/make') }}
+          secondary={{ testID: 'make-signed-out-find', label: t('findSong'), onPress: findSong }}
         />
       </Screen>
     );
@@ -41,7 +59,7 @@ export default function MakeTabScreen() {
   if (jobs.isPending) {
     return (
       <Screen testID="make-tab-screen">
-        {title}
+        {titleRow}
         {/* The list's shape is known (cards), so placeholders stand where the cards will be. */}
         <SkeletonRows testID="make-loading" label={t('loading')} card count={3} />
       </Screen>
@@ -52,7 +70,7 @@ export default function MakeTabScreen() {
   if (jobs.isError && !jobs.data) {
     return (
       <Screen testID="make-tab-screen">
-        {title}
+        {titleRow}
         <ErrorState
           testID="make-load-failed"
           title={t('loadFailed')}
@@ -71,7 +89,7 @@ export default function MakeTabScreen() {
           icon="musical-notes-outline"
           title={t('emptyTitle')}
           body={t('emptyBody')}
-          action={{ testID: 'make-find', label: t('findSong'), onPress: () => router.navigate('/discover') }}
+          action={{ testID: 'make-find', label: t('findSong'), onPress: findSong }}
         />
       </Screen>
     );
@@ -87,7 +105,7 @@ export default function MakeTabScreen() {
         keyExtractor={(j) => j.job_id}
         ListHeaderComponent={
           <View className="w-full gap-1 pb-2">
-            {title}
+            {titleRow}
             {jobs.isRefetchError ? (
               <Text variant="muted" testID="make-refresh-failed">
                 {t('refreshFailed')}

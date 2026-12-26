@@ -1,6 +1,6 @@
 import { getCreditCatalog, getMe, type CreditCatalog, type CreditPackage, type WebLink } from '@nomad/api-gen';
 import { formatPrice } from '@nomad/core';
-import { useTranslations } from '@nomad/i18n';
+import { isolate, useTranslations } from '@nomad/i18n';
 import { Button, colors, Screen, Tappable, Text } from '@nomad/ui';
 import { useQuery } from '@tanstack/react-query';
 import { router, Stack, useLocalSearchParams, type Href } from 'expo-router';
@@ -10,31 +10,22 @@ import { ActivityIndicator, Platform, View } from 'react-native';
 
 import { isInAppPath, openSignIn } from '../auth/signInUi';
 import { useAuth } from '../auth/store';
-import { displayCredits } from '../credits/balance';
+import { creditsNeeded, DEFAULT_COST, displayCredits } from '../credits/balance';
+import { NegativeBalanceNote } from '../credits/NegativeBalanceNote';
+import { formatEach, packValues } from '../credits/packValues';
 import { createPurchaseLock } from '../credits/purchaseLock';
 import { getPurchases, type PurchasesAdapter, type StoreProduct } from '../credits/purchases';
 import { useCheckout, type CheckoutPhase } from '../credits/useCheckout';
 import { useStorePurchase, type StorePurchasePhase } from '../credits/useStorePurchase';
 import { currentLocale } from '../locale';
+import { isFreshIntent, useMakeIntent } from '../make/intentStore';
+import { FooterScreen } from '../ui/FooterScreen';
 
 const DEFAULT_PACKAGE = '3_credits';
 const POPULAR = '3_credits';
-const BEST_VALUE = '10_credits';
 const DEFAULT_WEB_LINK_COPY = 'credits.webLink.default';
 
 type Phase = CheckoutPhase | StorePurchasePhase;
-
-/** "$6" for whole-unit per-credit prices, "$8.33" otherwise (in the currency's own minor digits: "¥600"). */
-const perCredit = (amount: number, credits: number, currency: string, locale: string) => {
-  const each = amount / credits;
-  const digits = new Intl.NumberFormat(locale, { style: 'currency', currency }).resolvedOptions().maximumFractionDigits ?? 2;
-  return new Intl.NumberFormat(locale, {
-    style: 'currency',
-    currency,
-    minimumFractionDigits: Number.isInteger(each) ? 0 : digits,
-    maximumFractionDigits: digits,
-  }).format(each);
-};
 
 type CatalogQuery = { data?: CreditCatalog; isPending: boolean; isError: boolean; refetch: () => unknown };
 
@@ -115,28 +106,33 @@ function WebCreditsBody({ email, returnTo, catalog }: BodyProps) {
   const locked = phase === 'pending';
 
   return (
-    <Screen testID="credits-screen" underHeader scroll>
-      <Header email={email} />
+    <FooterScreen
+      testID="credits-screen"
+      footer={
+        <Button
+          testID="credits-checkout"
+          label={t('checkout')}
+          loading={checkout.busy}
+          disabled={!chosen || phase === 'added' || locked}
+          onPress={() => chosen && void checkout.start(chosen.id)}
+        />
+      }
+    >
+      <Header email={email} returnTo={returnTo} />
       <PhaseBanners phase={phase} failedText={t('checkoutFailed')} onRefresh={() => void checkout.refresh()} />
       <PackageList
         catalog={catalog}
         items={packages?.map((p) => ({
           pkg: p,
           price: formatPrice(p.priceCents, 'USD', locale),
-          each: perCredit(p.priceCents / 100, p.credits, 'USD', locale),
+          amount: p.priceCents / 100,
+          currency: 'USD',
         }))}
         chosenId={chosen?.id}
         onSelect={setSelected}
         disabled={locked}
       />
-      <Button
-        testID="credits-checkout"
-        label={t('checkout')}
-        loading={checkout.busy}
-        disabled={!chosen || phase === 'added' || locked}
-        onPress={() => chosen && void checkout.start(chosen.id)}
-      />
-    </Screen>
+    </FooterScreen>
   );
 }
 
@@ -158,7 +154,6 @@ let warnedNoStoreProducts = false;
 function StoreCreditsBody({ adapter, email, returnTo, catalog }: BodyProps & { adapter: PurchasesAdapter }) {
   const t = useTranslations('credits');
   const tAll = useTranslations();
-  const locale = currentLocale();
   // One guard for both channels: Buy and the web link can't start two payments at once.
   const [lock] = useState(createPurchaseLock);
   const store = useStorePurchase(adapter, email, lock);
@@ -214,8 +209,39 @@ function StoreCreditsBody({ adapter, email, returnTo, catalog }: BodyProps & { a
   if (storeSellsNone) return <WebCreditsBody email={email} returnTo={returnTo} catalog={catalog} />;
 
   return (
-    <Screen testID="credits-screen" underHeader scroll>
-      <Header email={email} />
+    <FooterScreen
+      testID="credits-screen"
+      footer={
+        <>
+          <Button
+            testID="credits-buy"
+            label={chosen ? t('buyFor', { price: chosen.product.priceString }) : t('buy')}
+            loading={store.busy}
+            disabled={!chosen || locked || checkout.busy}
+            onPress={() => {
+              if (!chosen) return;
+              setChannel('iap');
+              void store.start({ id: chosen.pkg.id, storeProductId: chosen.storeProductId });
+            }}
+          />
+          {showWebLink ? (
+            <Button
+              testID="credits-web-link"
+              variant="secondary"
+              label={tAll(copyKey)}
+              loading={checkout.busy}
+              disabled={!chosen || locked || store.busy}
+              onPress={() => {
+                if (!chosen) return;
+                setChannel('web');
+                void checkout.start(chosen.pkg.id);
+              }}
+            />
+          ) : null}
+        </>
+      }
+    >
+      <Header email={email} returnTo={returnTo} />
       {/* App Review 3.1.1: the note points at web buying, so only where the web link is offered. */}
       {discount && showWebLink ? (
         <Text variant="muted" testID="credits-referral-note">
@@ -232,53 +258,46 @@ function StoreCreditsBody({ adapter, email, returnTo, catalog }: BodyProps & { a
         items={items.map(({ pkg, product }) => ({
           pkg,
           price: product.priceString,
-          each: perCredit(product.price, pkg.credits, product.currency, locale),
+          amount: product.price,
+          currency: product.currency,
         }))}
         chosenId={chosen?.pkg.id}
         onSelect={setSelected}
         disabled={locked || busy}
       />
-      <Button
-        testID="credits-buy"
-        label={chosen ? t('buyFor', { price: chosen.product.priceString }) : t('buy')}
-        loading={store.busy}
-        disabled={!chosen || locked || checkout.busy}
-        onPress={() => {
-          if (!chosen) return;
-          setChannel('iap');
-          void store.start({ id: chosen.pkg.id, storeProductId: chosen.storeProductId });
-        }}
-      />
-      {showWebLink ? (
-        <Button
-          testID="credits-web-link"
-          variant="secondary"
-          label={tAll(copyKey)}
-          loading={checkout.busy}
-          disabled={!chosen || locked || store.busy}
-          onPress={() => {
-            if (!chosen) return;
-            setChannel('web');
-            void checkout.start(chosen.pkg.id);
-          }}
-        />
-      ) : null}
-    </Screen>
+    </FooterScreen>
   );
 }
 
-/** Title, explainer and the balance (a refund can take gen's balance below 0: shown as 0). */
-function Header({ email }: { email: string }) {
+/**
+ * Title, explainer, the balance (never clamped: a refund can take it below 0) and why the person is here: what
+ * the video they were making needs, or how many credits clear a balance below zero.
+ */
+function Header({ email, returnTo }: { email: string; returnTo: string | undefined }) {
   const t = useTranslations('credits');
   const me = useQuery({ queryKey: ['me', email], queryFn: getMe });
+  // A caller can name the song and the cost (Try again on a failed job); the make flow's song is on the phone.
+  const params = useLocalSearchParams<{ title?: string; need?: string }>();
+  const intent = useMakeIntent((s) => s.intent);
+  const title = params.title || (returnTo === '/make/new' && isFreshIntent(intent) ? intent.title : null);
+  const asked = Number(params.need);
+  const cost = Number.isFinite(asked) && asked >= 1 ? Math.floor(asked) : DEFAULT_COST;
+  const balance = me.data?.credits;
+  const fromMake = Boolean(title) || params.need !== undefined;
+  const needed = balance === undefined ? cost : creditsNeeded(balance, cost);
   return (
     <>
       {/* "Buy credits" is the native header's title. */}
       <Stack.Screen options={{ title: t('title') }} />
-      <Text variant="muted">{t('explainer')}</Text>
-      {me.data ? (
-        <Text testID="credits-balance">{t('balance', { credits: displayCredits(me.data.credits) })}</Text>
+      {balance !== undefined && balance < 0 ? (
+        <NegativeBalanceNote testID="credits-negative-balance" balance={balance} cost={cost} />
+      ) : fromMake && needed > 0 ? (
+        <Text testID="credits-reason" variant="subtitle">
+          {title ? t('needForSong', { needed, title: isolate(title) }) : t('needGeneric', { needed })}
+        </Text>
       ) : null}
+      <Text variant="muted">{t('explainer')}</Text>
+      {balance !== undefined ? <Text testID="credits-balance">{t('balance', { credits: displayCredits(balance) })}</Text> : null}
     </>
   );
 }
@@ -314,7 +333,7 @@ function PhaseBanners({ phase, failedText, onRefresh }: { phase: Phase; failedTe
   );
 }
 
-type PackageItem = { pkg: CreditPackage; price: string; each: string };
+type PackageItem = { pkg: CreditPackage; price: string; amount: number; currency: string };
 
 function PackageList({
   catalog,
@@ -340,16 +359,14 @@ function PackageList({
       </View>
     );
   }
+  const locale = currentLocale();
+  const values = packValues(items.map((i) => ({ id: i.pkg.id, credits: i.pkg.credits, amount: i.amount })));
   return (
     <>
-      {items.map(({ pkg: p, price, each }) => {
+      {items.map(({ pkg: p, price, currency }) => {
         const on = p.id === chosenId;
-        const badge =
-          p.id === POPULAR
-            ? { label: t('popular'), cls: 'bg-primary/15 text-primary' }
-            : p.id === BEST_VALUE
-              ? { label: t('each', { price: each }), cls: 'bg-gold/15 text-gold' }
-              : null;
+        const value = values.get(p.id);
+        const each = value ? formatEach(value.each, currency, locale) : null;
         return (
           <Tappable
             key={p.id}
@@ -358,13 +375,25 @@ function PackageList({
             accessibilityState={{ selected: on, disabled }}
             disabled={disabled}
             onPress={() => onSelect(p.id)}
-            className={`flex-row items-center justify-between rounded-lg border p-4 ${on ? 'border-primary bg-card' : 'border-border'}`}
+            className={`flex-row items-center justify-between gap-3 rounded-lg border p-4 ${on ? 'border-primary bg-card' : 'border-border'}`}
           >
-            <View className="shrink flex-row flex-wrap items-center gap-2">
-              <Text>{t('packageCredits', { credits: p.credits })}</Text>
-              {badge ? (
-                <Text testID={`credits-badge-${p.id}`} className={`overflow-hidden rounded-full px-2 py-0.5 text-xs font-bold ${badge.cls}`}>
-                  {badge.label}
+            <View className="shrink gap-0.5">
+              <View className="flex-row flex-wrap items-center gap-2">
+                <Text variant="bodyStrong">{t('packageCredits', { credits: p.credits })}</Text>
+                {/* The one tag. Neutral: pink marks the selected pack and the Buy button. */}
+                {p.id === POPULAR ? (
+                  <Text
+                    testID={`credits-badge-${p.id}`}
+                    className="overflow-hidden rounded-full bg-surface-raised px-2 py-0.5 text-xs font-bold text-text"
+                  >
+                    {t('popular')}
+                  </Text>
+                ) : null}
+              </View>
+              {/* The same two facts on every pack: what a credit costs here, and the saving against the single pack. */}
+              {each ? (
+                <Text testID={`credits-each-${p.id}`} variant="muted">
+                  {value?.savePercent ? t('eachSave', { price: each, percent: value.savePercent }) : t('each', { price: each })}
                 </Text>
               ) : null}
             </View>
