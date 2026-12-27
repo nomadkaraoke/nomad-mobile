@@ -61,6 +61,12 @@ it('the row toggle waits for the night question: no chip beside the unanswered c
   expect(await screen.findByTestId('tonight-song-consent-r1')).toBeTruthy();
 });
 
+it('the question stays when the singer\'s only song has been sung (the sung row has no toggle until it is answered)', async () => {
+  api.getMe.mockResolvedValue(me({ songs: [], sung_tonight: [song({ request: { id: 1 }, performed: true })] }));
+  showNight(night);
+  expect(await screen.findByTestId('tonight-night-consent')).toBeTruthy();
+});
+
 it('unknown consent reads as no (A.91)', async () => {
   api.getMe.mockResolvedValue(me({ me: ANSWERED, songs: [song({ request: { id: 1, media_consent: null }, estimate: at(3) })] }));
   showNight(night);

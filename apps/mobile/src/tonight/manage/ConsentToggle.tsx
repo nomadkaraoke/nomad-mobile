@@ -49,7 +49,9 @@ function ConsentButton({ song, m }: { song: Song; m: ManageContextValue }) {
   const tAll = useTranslations();
   const key = songKey(song);
   const id = song.request.id!;
-  const nightConsent = m.profile?.photo_consent ?? null;
+  // The box's answer, else the one this phone holds (it goes out with the next request): the chip must not say
+  // "Don't post" while a stored yes is waiting for /me to catch up.
+  const nightConsent = m.profile?.photo_consent ?? loadNightConsent(m.userKey, m.night.nightId).consent ?? null;
   const server = effectiveConsent(song.request.media_consent, nightConsent);
   const invalidate = useInvalidateNight(m.night, m.userKey);
   const queryClient = useQueryClient();
