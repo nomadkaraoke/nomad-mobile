@@ -17,7 +17,9 @@ import { useInvalidateNight, useManage, type ManageContextValue } from './SongAc
  */
 export function NightConsentCard({ songs }: { songs: Song[] }) {
   const m = useManage();
-  if (!m || !m.askConsent || m.readOnly || !songs.some(showsConsent)) return null;
+  // Sung songs count too (`allSongs`): the row toggle waits for this answer, so with only sung songs left and no
+  // card, a singer who skipped the question had no way to answer it.
+  if (!m || !m.askConsent || m.readOnly || ![...songs, ...m.allSongs].some(showsConsent)) return null;
   return <Card key={`${m.userKey ?? 'anon'}:${m.night.nightId}`} m={m} />;
 }
 
