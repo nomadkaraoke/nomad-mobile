@@ -49,12 +49,12 @@ describe('InstrumentalChooser', () => {
 
   it('confident: collapses to one line; Change shows the cards with the recommended one badged', async () => {
     await renderChooser(readyStems({ autoApproval: CONFIDENT }));
-    expect(screen.getByTestId('review-choice-summary')).toHaveTextContent('Instrumental: Clean ✓');
+    expect(screen.getByTestId('review-choice-summary')).toHaveTextContent('Instrumental: Clean');
     expect(screen.queryByTestId('review-choice-clean')).toBeNull();
     fireEvent.press(screen.getByTestId('review-choice-change'));
     await act(async () => {}); // the strip mounts with the cards
     expect(selected('clean')).toBe(true);
-    expect(screen.getByTestId('review-choice-clean-recommended')).toHaveTextContent('✓ Recommended');
+    expect(screen.getByTestId('review-choice-clean-recommended')).toHaveTextContent('Recommended');
     expect(screen.queryByTestId('review-choice-with_backing-recommended')).toBeNull();
   });
 

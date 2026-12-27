@@ -45,7 +45,7 @@ describe('name with the rename guard (A.6–A.11, ruling E6-R1)', () => {
     api.updateMe.mockResolvedValue(profile({ name: 'Sammy' }));
     await openRename('Sammy');
     await waitFor(() => expect(api.updateMe).toHaveBeenCalledWith('2121', { name: 'Sammy', night_id: night.nightId }));
-    expect(await screen.findByTestId('tonight-notice')).toHaveTextContent('✓ Name saved');
+    expect(await screen.findByTestId('tonight-notice')).toHaveTextContent('Name saved');
   });
 
   it('rename guard buttons order: friend, rename me, cancel', async () => {

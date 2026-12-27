@@ -73,14 +73,14 @@ name: discover-2-quiz
 - extendedWaitUntil:
     visible:
       id: "quiz-artist-suggestion-0"
-      text: ".*${output.lovedArtist}.*✓ Like.*"
+      text: ".*${output.lovedArtist}.*Like.*"
     timeout: 5000
 - tapOn:
     id: "quiz-artist-suggestion-0"
 - extendedWaitUntil:
     visible:
       id: "quiz-artist-suggestion-0"
-      text: ".*${output.lovedArtist}.*♥ Love.*"
+      text: ".*${output.lovedArtist}.*Love.*"
     timeout: 5000
 - takeScreenshot: ${DISCOVER_SHOTS}/discover-2-quiz-3-artists
 - tapOn:

@@ -26,3 +26,13 @@ it('calls onFilled once all digits are in', () => {
   fireEvent.changeText(screen.getByTestId('c'), '123456');
   expect(onFilled).toHaveBeenCalledWith('123456');
 });
+
+it('box edges: pink for the next digit, border-strong (3:1) for the rest, red when invalid', () => {
+  const { rerender } = render(<CodeField testID="c" label="Code" value="12" onChangeText={() => {}} />);
+  const edge = (i: number) => screen.getByTestId(`c-box-${i}`).props.className as string;
+  expect(edge(0)).toContain('border-border-strong');
+  expect(edge(2)).toContain('border-primary');
+  expect(edge(5)).toContain('border-border-strong');
+  rerender(<CodeField testID="c" label="Code" value="12" onChangeText={() => {}} invalid />);
+  expect(edge(0)).toContain('border-danger');
+});

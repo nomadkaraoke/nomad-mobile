@@ -76,6 +76,11 @@ onFlowComplete:
 - assertVisible:
     id: "tonight-song-dismiss-.*"
 - takeScreenshot: ${TONIGHT_SHOTS}/tonight-9-host-removed
+# The "Sent" toast (15 s) lies over the bottom of the list: never tap a row's button while it could be over it.
+- extendedWaitUntil:
+    notVisible:
+      id: "tonight-sent-toast"
+    timeout: 20000
 - tapOn:
     id: "tonight-song-dismiss-.*"
 - extendedWaitUntil:
@@ -126,10 +131,9 @@ onFlowComplete:
       BODY: '{"per_device": 8, "per_ip": 60}'
 - assertVisible:
     id: "tonight-search-input"
-- runFlow:
-    file: ../common/header-back.yaml
-    env:
-      LOCALE: en
+# The keyboard is still up (the search field keeps focus through the Request tap), so Android's system back would
+# only close it: the header's own back button.
+- runFlow: ../common/tonight-search-back.yaml
 - extendedWaitUntil:
     visible:
       id: "tonight-refresh"

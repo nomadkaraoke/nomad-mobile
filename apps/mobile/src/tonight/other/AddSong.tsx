@@ -4,7 +4,7 @@ import { isolate, useTranslations } from '@nomad/i18n';
 import { Button, colors, Tappable, Text, TextField } from '@nomad/ui';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { ActivityIndicator, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useLibraryFilter } from '../../find/library';
@@ -14,6 +14,7 @@ import { SurveySheet } from '../log/SurveySheet';
 import { artistLabel, UNKNOWN_ARTIST, useLogStore, type LogSong, type LogState } from '../log/logStore';
 import { useNightStore } from '../nightStore';
 import { LibraryFilterSlot } from './LibraryFilterSlot';
+import { Loading } from '../../ui/Loading';
 
 /** "Artist - Title" or "Title by Artist" → the fields; anything else is the title (spec §7.1 "Log … anyway"). */
 export function splitQuery(raw: string): { artist: string; title: string } {
@@ -128,7 +129,7 @@ export function AddSong({ prefill, library }: AddSongProps) {
                 {tAll('discover.figuringOut')}
               </Text>
             ) : searching && !settled && groups.length === 0 && !search.warmingUp ? (
-              <ActivityIndicator testID="other-add-loading" />
+              <Loading testID="other-add-loading" searching />
             ) : null}
             <View testID="other-add-results" className="gap-3">
               {groups.map((g, i) => (

@@ -33,7 +33,7 @@ export function CodeField({ label, value, onChangeText, testID, length = 6, inva
             key={i}
             testID={`${testID}-box-${i}`}
             className={`h-14 flex-1 items-center justify-center rounded-lg border bg-card ${
-              invalid ? 'border-danger' : i === value.length ? 'border-primary' : 'border-border'
+              invalid ? 'border-danger' : i === value.length ? 'border-primary' : 'border-border-strong'
             }`}
           >
             <Text className="text-2xl font-semibold">{value[i] ?? ''}</Text>

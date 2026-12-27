@@ -1,9 +1,9 @@
 import { useTranslations } from '@nomad/i18n';
 import { Button, Screen, Text } from '@nomad/ui';
-import { ActivityIndicator } from 'react-native';
 
 import { GetMadeLimitLine, GetMadeRow, GetMadeUndoToast } from '../../me/GetMadeRow';
 import { useGetMade } from '../../me/useGetMade';
+import { Loading } from '../../ui/Loading';
 
 /** Me → Get this made → See all: every song with no karaoke version yet (spec §6.9). */
 export default function GetMadeScreen() {
@@ -20,7 +20,7 @@ export default function GetMadeScreen() {
       ) : null}
       <GetMadeUndoToast prefix="getmade" onUndo={undismiss} />
       <GetMadeLimitLine prefix="getmade" limit={limit} />
-      {loading ? <ActivityIndicator testID="getmade-loading" /> : null}
+      {loading ? <Loading testID="getmade-loading" /> : null}
       {error ? (
         <>
           <Text testID="getmade-error" variant="muted">

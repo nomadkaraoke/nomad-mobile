@@ -1,5 +1,5 @@
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Tappable, Text, TextField } from '@nomad/ui';
+import { Icon, Tappable, Text, TextField } from '@nomad/ui';
 import { useMemo, useState } from 'react';
 import { View } from 'react-native';
 
@@ -26,7 +26,12 @@ function SongRow({ testID, song, selected, onPress }: { testID: string; song: Qu
       <Text className="flex-1" numberOfLines={2}>
         {isolate(t('songValue', { title: song.title, artist: song.artist }))}
       </Text>
-      {selected ? <Text className="text-xs font-bold text-primary">{t('badgeLove')}</Text> : null}
+      {selected ? (
+        <View className="flex-row items-center gap-1">
+          <Icon name="heart" size={16} tone="primary" />
+          <Text className="text-xs font-bold text-primary">{t('badgeLove')}</Text>
+        </View>
+      ) : null}
     </Tappable>
   );
 }

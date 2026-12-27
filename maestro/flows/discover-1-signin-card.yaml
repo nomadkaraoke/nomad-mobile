@@ -44,8 +44,21 @@ name: discover-1-signin-card
       id: "quiz-genre-rock"
     timeout: 30000
 - takeScreenshot: ${DISCOVER_SHOTS}/discover-1-quiz-auto-open
-- tapOn:
-    id: "quiz-close"
+# Android dev builds: the dev menu's floating Tools button sits over the header's close button and takes its tap
+# (the developer menu opened over the quiz). The system back closes the quiz on step 1 too.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          id: "quiz-close"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible:
+          id: "quiz-close"
+      - back
 - extendedWaitUntil:
     visible:
       id: "discover-quiz-card"

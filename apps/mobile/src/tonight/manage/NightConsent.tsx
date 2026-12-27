@@ -1,6 +1,6 @@
 import { getNight, type MeResult, type Night } from '@nomad/api-kjbox';
 import { useTranslations } from '@nomad/i18n';
-import { Tappable, Text, TextField } from '@nomad/ui';
+import { Icon, Tappable, Text, TextField } from '@nomad/ui';
 import { useQuery, type QueryClient } from '@tanstack/react-query';
 import { View } from 'react-native';
 
@@ -94,8 +94,9 @@ export function NightConsentQuestion({ value, onChange }: { value: NightConsent;
         accessibilityRole="radio"
         accessibilityState={{ selected: on }}
         onPress={() => onChange({ ...value, consent: v })}
-        className={`min-h-11 justify-center rounded-md border px-3 ${on ? 'border-primary bg-primary/10' : 'border-border'}`}
+        className={`min-h-11 flex-row items-center gap-1.5 rounded-md border px-3 ${on ? 'border-primary bg-primary/10' : 'border-border'}`}
       >
+        <Icon name="camera-outline" />
         <Text className="font-semibold">{label}</Text>
       </Tappable>
     );

@@ -19,7 +19,7 @@ export function EmptyState() {
   const [entering, setEntering] = useState(false);
   return (
     <Screen testID="tonight-screen" scroll>
-      <Text variant="title">{t('title')}</Text>
+      <Text variant="screenTitle">{t('title')}</Text>
       <Text variant="muted">{t('empty.intro')}</Text>
       <Button testID="tonight-scan" label={t('empty.scan')} onPress={() => router.push('/tonight/scan')} />
       <Button testID="tonight-enter-code" variant="secondary" label={t('empty.enterCode')} onPress={() => setEntering((v) => !v)} />

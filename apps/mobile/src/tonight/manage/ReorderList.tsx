@@ -129,10 +129,10 @@ export function ReorderList({ night, userKey, songs, onDone }: ReorderListProps)
                   {t('number', { number: i + 1 })}
                 </Text>
                 <Text className="flex-1">{name}</Text>
-                <ArrowButton testID={`tonight-reorder-up-${k}`} glyph="▲" label={t('up', { song: name })} disabled={i === 0 || saving} onPress={() => move(i, -1)} />
+                <ArrowButton testID={`tonight-reorder-up-${k}`} direction="up" label={t('up', { song: name })} disabled={i === 0 || saving} onPress={() => move(i, -1)} />
                 <ArrowButton
                   testID={`tonight-reorder-down-${k}`}
-                  glyph="▼"
+                  direction="down"
                   label={t('down', { song: name })}
                   disabled={i === order.length - 1 || saving}
                   onPress={() => move(i, 1)}

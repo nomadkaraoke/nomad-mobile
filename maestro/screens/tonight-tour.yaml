@@ -255,21 +255,58 @@ onFlowComplete:
     visible:
       id: "tonight-status-tile"
     timeout: 30000
-# The night home with the "Sent" toast and its Undo above the pinned Request a song.
+# The night home with the "Sent" toast and its Undo above the pinned Request a song. From its top: the tour left the
+# list a little way down before it opened search (the title was missing from this shot on iOS).
+- runFlow: ../common/tonight-top.yaml
 - takeScreenshot: ${TOUR_SHOTS}/tonight-21-your-song
 # The once-per-night photo question is asked in Your songs (when the host asks it), once a song is in.
+# The 15 s Sent toast lies over the lower part of the list, where the card is: let it go first.
+- extendedWaitUntil:
+    notVisible:
+      id: "tonight-sent-toast"
+    timeout: 25000
 - runFlow:
     when:
       visible:
         id: "tonight-night-consent"
     commands:
-      - takeScreenshot: ${TOUR_SHOTS}/tonight-06-consent
+      # The card is the question and its two answers; Done (and the optional Instagram handle) exist only after
+      # "OK to post" is tapped (NightConsentCard: a yes saves at once and keeps the card up for the handle; a no
+      # closes it). The tour used to scroll to Done first: it was not in the tree, so the scroll ran to the end of
+      # the list and failed. Answer yes, then bring Done to the middle: on iOS it was reported "visible" while drawn
+      # under the pinned Request a song and the tab bar, and the tap landed on the Make tab.
+      - scrollUntilVisible:
+          element:
+            id: "tonight-night-consent-yes"
+          direction: DOWN
+          centerElement: true
+          timeout: 15000
+      - waitForAnimationToEnd
       - tapOn:
           id: "tonight-night-consent-yes"
-          optional: true
+      # No "wait until visible" first: on Android Done arrives below the pinned button, off screen, and a visible
+      # check failed there. The scroll waits for it and brings it up.
+      - scrollUntilVisible:
+          element:
+            id: "tonight-night-consent-done"
+          direction: DOWN
+          centerElement: true
+          timeout: 20000
+      - waitForAnimationToEnd
+      - takeScreenshot: ${TOUR_SHOTS}/tonight-06-consent
       - tapOn:
           id: "tonight-night-consent-done"
-          optional: true
+      - extendedWaitUntil:
+          notVisible:
+            id: "tonight-night-consent"
+          timeout: 10000
+# Back to the top: the next request waits for the status hero, which the scroll to the card left above the screen
+# (iOS stopped here).
+- scrollUntilVisible:
+    element:
+      id: "tonight-night-title"
+    direction: UP
+    timeout: 15000
 # A second song, so reorder mode has two rows to move.
 - runFlow:
     file: ../common/tonight-request.yaml
@@ -328,6 +365,7 @@ onFlowComplete:
     visible:
       id: "tonight-your-songs"
     timeout: 60000
+- runFlow: ../common/tonight-top.yaml
 - takeScreenshot: ${TOUR_SHOTS}/tonight-24-being-made
 - repeat:
     times: 20
@@ -420,10 +458,12 @@ onFlowComplete:
           when:
             platform: Android
           commands:
+            # "Back on the night home" is the pinned Request a song, not Your songs: the list is scrolled down to
+            # the options here, so Your songs is off screen, and the loop pressed back until it left the Tonight tab.
             - repeat:
                 while:
                   notVisible:
-                    id: "tonight-your-songs"
+                    id: "tonight-request"
                 times: 3
                 commands:
                   - back
@@ -431,7 +471,7 @@ onFlowComplete:
                       timeout: 2000
 - extendedWaitUntil:
     visible:
-      id: "tonight-your-songs"
+      id: "tonight-request"
     timeout: 15000
 # Tips: Android only. The iOS app has no "Tip the host" in its first release (App Review), so there is no row to open.
 - runFlow:
@@ -509,6 +549,17 @@ onFlowComplete:
 - takeScreenshot: ${TOUR_SHOTS}/tonight-34b-survey-more
 - tapOn:
     id: "survey-save"
+# With the first song sung, the singer's next one can be on already: "You're on" covers the screen again until OK.
+- extendedWaitUntil:
+    visible:
+      id: "tonight-takeover"
+    timeout: 8000
+    optional: true
+- runFlow:
+    when:
+      visible:
+        id: "tonight-takeover"
+    file: ../common/tonight-takeover-ok.yaml
 # "Already sung" is under the rotation and the options now, near the end of the list (so it can't be centred).
 - scrollUntilVisible:
     element:

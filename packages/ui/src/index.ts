@@ -3,6 +3,7 @@ export { Screen, type ScreenProps } from './Screen';
 export { MAX_FONT_SCALE, StartText, Text, type StartTextProps, type TextProps, type TextVariant } from './Text';
 export { MIN_TOUCH_TARGET, Tappable, touchSlop, type TappableProps } from './Tappable';
 export { Button, type ButtonProps } from './Button';
+export { Icon, type IconName, type IconProps, type IconSize, type IconTone } from './Icon';
 export { GoogleLogo, SocialButton, type SocialButtonProps } from './SocialButton';
 export { BrandIcon, type BrandId } from './BrandIcon';
 export { ArtTile, initials, type ArtTileProps } from './ArtTile';

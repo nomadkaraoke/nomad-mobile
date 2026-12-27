@@ -1,6 +1,6 @@
 import { cancelRequest, KjboxError, type MeProfile, type Song } from '@nomad/api-kjbox';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Text } from '@nomad/ui';
+import { Icon, Text } from '@nomad/ui';
 import { useQueryClient } from '@tanstack/react-query';
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
@@ -39,9 +39,16 @@ export function NoticeLine({ notice }: { notice: ManageNotice | null }) {
   if (!notice) return null;
   return (
     <View testID="tonight-notice" accessibilityLiveRegion="polite" className="rounded-lg border border-border bg-card p-3">
-      <Text variant={notice.tone === 'error' ? 'error' : 'body'} className={notice.tone === 'ok' ? 'font-semibold text-success' : ''}>
-        {notice.text}
-      </Text>
+      <View className="flex-row items-start gap-2">
+        {notice.tone === 'ok' ? (
+          <View className="pt-0.5">
+            <Icon name="checkmark-circle" tone="success" />
+          </View>
+        ) : null}
+        <Text variant={notice.tone === 'error' ? 'error' : 'body'} className={`flex-1 ${notice.tone === 'ok' ? 'font-semibold text-success' : ''}`}>
+          {notice.text}
+        </Text>
+      </View>
     </View>
   );
 }

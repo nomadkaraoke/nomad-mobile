@@ -10,14 +10,14 @@ it('sung collapsed with count', () => {
     song({ performed: true, request: { song_title: 'Two' } }),
   ];
   renderTonight(<SungTonight songs={sung} />);
-  expect(screen.getByTestId('tonight-sung-toggle')).toHaveTextContent('✓ Already sung tonight (2)');
+  expect(screen.getByTestId('tonight-sung-toggle')).toHaveTextContent('Already sung tonight (2)');
   expect(screen.queryByText(by('One'))).toBeNull();
   fireEvent.press(screen.getByTestId('tonight-sung-toggle'));
   expect(screen.getByText(by('One'))).toBeTruthy();
   // Read-only: actions would 409 (A.50).
   expect(screen.queryByTestId(/^tonight-song-(cancel|change)-/)).toBeNull();
   // They read as sung, never as a live-queue status or a quick-version note.
-  for (const s of sung) expect(screen.getByTestId(`tonight-song-status-r${s.request.id}`)).toHaveTextContent('✓ Sung tonight');
+  for (const s of sung) expect(screen.getByTestId(`tonight-song-status-r${s.request.id}`)).toHaveTextContent('Sung tonight');
   expect(screen.queryByText(/quick version/)).toBeNull();
   expect(screen.queryByText("You're up. Head to the stage!")).toBeNull();
 });

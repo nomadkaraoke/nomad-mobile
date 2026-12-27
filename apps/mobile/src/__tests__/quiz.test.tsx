@@ -146,7 +146,7 @@ describe('quiz', () => {
     open();
     expect(await screen.findByTestId('quiz-artist-search')).toBeTruthy();
     // The picked artist shows (loved), and suggestions load for the resumed step.
-    expect(within(screen.getByTestId('quiz-picked-artist-0')).getByText('♥ Love')).toBeTruthy();
+    expect(within(screen.getByTestId('quiz-picked-artist-0')).getByText('Love')).toBeTruthy();
     expect(await screen.findByTestId('quiz-artist-suggestion-0')).toBeTruthy();
     expect(smart).toHaveBeenCalledWith(
       expect.objectContaining({ genres: ['rock'], decades: ['1990s'], manual_artists: ['Saved Artist'] }),
@@ -194,12 +194,12 @@ describe('quiz', () => {
     smart.mockResolvedValue({ artists: [artist('Delta Band')], has_more: true });
     fireEvent.press(tile());
     expect(tile()).toBeSelected();
-    expect(within(tile()).getByText('✓ Like')).toBeTruthy();
+    expect(within(tile()).getByText('Like')).toBeTruthy();
     fireEvent.press(tile());
-    expect(within(tile()).getByText('♥ Love')).toBeTruthy();
+    expect(within(tile()).getByText('Love')).toBeTruthy();
     fireEvent.press(tile());
     expect(tile()).not.toBeSelected();
-    expect(within(tile()).queryByText('♥ Love')).toBeNull();
+    expect(within(tile()).queryByText('Love')).toBeNull();
 
     // A new pick asks for more: shown names are excluded and nothing already shown goes away.
     expect(await screen.findByText('Delta Band')).toBeTruthy();

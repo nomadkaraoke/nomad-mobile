@@ -5,7 +5,7 @@ import { Button, colors, Text } from '@nomad/ui';
 import { useQueryClient } from '@tanstack/react-query';
 import { router, useFocusEffect, useLocalSearchParams, type Href } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, BackHandler, ScrollView, View } from 'react-native';
+import { BackHandler, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { openSignIn } from '../../auth/signInUi';
@@ -18,6 +18,7 @@ import { useQuizDraft } from '../../discover/quizStore';
 import { PROFILE_KEY } from '../../discover/profile/useMusicProfile';
 import { RECS_KEY } from '../../discover/useRecommendations';
 import { useKeyboardHeight } from '../../ui/useKeyboardHeight';
+import { Loading } from '../../ui/Loading';
 
 const STEPS = 4;
 type Step = QuizDraft['step'];
@@ -137,7 +138,7 @@ function Quiz({ owner }: { owner: string }) {
   if (!loaded) {
     return (
       <View testID="quiz-loading" className="flex-1 items-center justify-center bg-bg">
-        <ActivityIndicator color={colors.primary} />
+        <Loading testID="quiz-loading-loader" />
       </View>
     );
   }

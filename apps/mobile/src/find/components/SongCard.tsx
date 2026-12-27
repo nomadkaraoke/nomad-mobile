@@ -15,7 +15,7 @@ export type SongCardProps = {
   onNotIt?: () => void;
 };
 
-/** "🎵 The song you mean": the identified song, with gen's "Tidied to … · Keep what I typed" / "Corrected to … · Undo". */
+/** "The song you mean": the identified song, with gen's "Tidied to … · Keep what I typed" / "Corrected to … · Undo". */
 export function SongCard({ song, announce, onOpen, onUndo, onNotIt }: SongCardProps) {
   const t = useTranslations('discover');
   const value = isolate(t('songValue', { title: song.title, artist: song.artist }));

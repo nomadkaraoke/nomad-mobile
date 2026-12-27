@@ -22,8 +22,7 @@ tags:
 - assertVisible:
     id: "me-credits"
     text: "0 credits"
-- tapOn:
-    id: "me-buy"
+- runFlow: ../common/me-open-buy.yaml
 - extendedWaitUntil:
     visible:
       id: "credits-pkg-3_credits"

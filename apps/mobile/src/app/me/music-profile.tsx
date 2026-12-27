@@ -15,6 +15,7 @@ import { useVoiceStore } from '../../voice/voiceStore';
 import { RecordingsSection } from '../../voiceSession/RecordingsSection';
 import { useVoiceFlags } from '../../voiceSession/debug/useVoiceDebug';
 import { AnalyseMyMusicCard } from '../../voiceSession/personal/AnalyseMyMusicCard';
+import { Loading } from '../../ui/Loading';
 
 /** decide's genre ids to their message keys (`classic-rock` is `classicRock`). */
 const genreKey = (id: string) => id.replace(/-(\w)/g, (_, c: string) => c.toUpperCase());
@@ -62,7 +63,7 @@ export default function MusicProfileScreen() {
   return (
     <Screen testID="profile-screen" underHeader scroll>
       <Text variant="muted">{t('musicProfileIntro')}</Text>
-      {loading ? <ActivityIndicator testID="profile-loading" /> : null}
+      {loading ? <Loading testID="profile-loading" /> : null}
       {p.failed ? (
         <Text testID="profile-error" variant="error">
           {t('musicProfileEditFailed')}
@@ -111,7 +112,7 @@ export default function MusicProfileScreen() {
             <BrandIcon brand="apple_music" size={22} testID="profile-apple-mark" />
             <Text className="flex-1 font-semibold">{t('appleMusic')}</Text>
           </View>
-          {apple.loading ? <ActivityIndicator testID="profile-apple-loading" /> : null}
+          {apple.loading ? <Loading testID="profile-apple-loading" /> : null}
           {!apple.loading && apple.status === 'notConnected' ? (
             <>
               <Text variant="muted">{t('appleMusicPitch')}</Text>

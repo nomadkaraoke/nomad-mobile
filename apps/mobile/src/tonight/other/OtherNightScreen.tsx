@@ -45,7 +45,7 @@ export function OtherNightScreen({ night }: { night: OtherNight }) {
     // A tab screen with no header: clear the status bar (UX review: the title sat under the clock).
     <SafeAreaView testID="other-night-screen" className="flex-1 bg-bg" edges={['top', 'left', 'right']}>
       <ScrollView contentContainerClassName="gap-4 p-4 pb-24" keyboardShouldPersistTaps="handled">
-        <Text variant="title">{t('title')}</Text>
+        <Text variant="screenTitle">{t('title')}</Text>
         <TextField
           testID="other-venue"
           label={t('venueLabel')}

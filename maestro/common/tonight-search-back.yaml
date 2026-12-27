@@ -1,0 +1,18 @@
+# Leaves a pushed Tonight screen whose keyboard may be up (the request search opens with its field focused) through
+# the native header's back button. Not common/header-back.yaml: its Android step is the system back, which only
+# closes the keyboard when one is up and would leave the flow on the search screen. English flows only ("Navigate
+# up" is Android's own label for the button and follows the app language; the button is top LEFT, clear of the dev
+# menu's floating Tools button). iOS: by id, since the chevron's label is the previous screen's title.
+appId: com.nomadkaraoke.mobile
+---
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: "Navigate up"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          id: "BackButton"

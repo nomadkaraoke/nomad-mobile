@@ -1,25 +1,42 @@
-# Brings one of Discover's filter chips on screen: the row scrolls sideways and the later chips start off screen.
+# Brings one of Discover's filter chips fully on screen: the row scrolls sideways and the later chips start off
+# screen. A chip that is only partly on screen counts as visible to Maestro, and tapOn then taps its centre, which
+# can be past the screen edge (Genre on the iOS tour: the tap did nothing and no sheet opened). So this scrolls until
+# the NEXT chip in the row shows (then this one is wholly on screen), and for the last chip (more) to the row's end.
+# Forward only: start from the row's start (discover-reset-filters.yaml puts it back) or ask for chips in row order.
 # Env: CHIP (sort, genre, decade, mood, energy, more), LOCALE.
 appId: com.nomadkaraoke.mobile
 ---
 - runFlow:
     when:
       notVisible:
-        id: "filter-chip-${CHIP}"
+        id: "filter-chip-${['genre','decade','mood','energy','more','more'][['sort','genre','decade','mood','energy','more'].indexOf(CHIP)]}"
     file: filter-bar-scroll.yaml
     env:
       LOCALE: ${LOCALE}
 - runFlow:
     when:
       notVisible:
-        id: "filter-chip-${CHIP}"
+        id: "filter-chip-${['genre','decade','mood','energy','more','more'][['sort','genre','decade','mood','energy','more'].indexOf(CHIP)]}"
     file: filter-bar-scroll.yaml
     env:
       LOCALE: ${LOCALE}
 - runFlow:
     when:
       notVisible:
-        id: "filter-chip-${CHIP}"
+        id: "filter-chip-${['genre','decade','mood','energy','more','more'][['sort','genre','decade','mood','energy','more'].indexOf(CHIP)]}"
+    file: filter-bar-scroll.yaml
+    env:
+      LOCALE: ${LOCALE}
+- runFlow:
+    when:
+      notVisible:
+        id: "filter-chip-${['genre','decade','mood','energy','more','more'][['sort','genre','decade','mood','energy','more'].indexOf(CHIP)]}"
+    file: filter-bar-scroll.yaml
+    env:
+      LOCALE: ${LOCALE}
+- runFlow:
+    when:
+      true: ${CHIP == 'more'}
     file: filter-bar-scroll.yaml
     env:
       LOCALE: ${LOCALE}

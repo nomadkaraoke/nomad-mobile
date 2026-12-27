@@ -35,6 +35,15 @@ onFlowComplete:
     file: ../common/google-signin.yaml
     env:
       EMAIL: ${output.email}
+# iOS keeps the app's data between runs, and filters left on by an earlier flow or tour change the picks (the store
+# tour found "Library: KaraFun" and a decade still on: two rows). The chip row's own chips show once the picks do;
+# then put every filter back before the first shot.
+- extendedWaitUntil:
+    visible:
+      id: "filter-chip-sort"
+    timeout: 15000
+    optional: true
+- runFlow: ../common/discover-reset-filters.yaml
 - extendedWaitUntil:
     visible:
       id: "rec-row-.*-0"
@@ -79,17 +88,55 @@ onFlowComplete:
       id: "no-results-describe"
     timeout: 20000
 - takeScreenshot: ${TOUR_SHOTS}/tour-03c-no-results
-- tapOn:
-    id: "discover-search-input-clear"
+# Clearing the search. iOS: Enter above took the focus off the field, and the clear button doesn't give it back.
+# Android: Enter only hides the keyboard, the field keeps the focus (its border stays pink in tour-03b), and an empty
+# focused field shows the "describe it" link under it, which pushes the chip row down by a row. The chip steps below
+# drag along a fixed line (common/filter-bar-scroll.yaml, 18% down), so they then dragged over the link instead of the
+# row: the row never moved, the Describe panel opened, and Decade was never on screen. So on Android: erase the text
+# (a tap on the field's centre puts the cursor after this short text), Enter to put the keyboard away, then leave
+# Discover and come back: Discover takes the focus off its field whenever it comes back into view.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          id: "discover-search-input-clear"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn:
+          id: "discover-search-input"
+      - eraseText: 12
+      - pressKey: Enter
+      - waitForAnimationToEnd:
+          timeout: 3000
+      - tapOn:
+          id: "tab-me"
+      - waitForAnimationToEnd:
+          timeout: 3000
+      - tapOn:
+          id: "tab-discover"
 - extendedWaitUntil:
     visible:
       id: "rec-row-.*-0"
     timeout: 30000
+# The chip row is back in its place only when neither the link nor the Describe panel is under the field.
+- extendedWaitUntil:
+    notVisible:
+      id: "describe-link|describe-input"
+    timeout: 10000
 - runFlow:
     file: ../common/library-filter-set.yaml
     env:
       VALUE: any
-# Every filter sheet (closed with its X). The later chips start past the edge of the row.
+# Every filter sheet (closed with its X). The later chips start past the edge of the row, or half over it (Genre in
+# English), so each is brought fully on screen first.
+- runFlow:
+    file: ../common/filter-chip-show.yaml
+    env:
+      CHIP: sort
+      LOCALE: ${LOCALE}
 - tapOn:
     id: "filter-chip-sort"
 - extendedWaitUntil:
@@ -99,6 +146,11 @@ onFlowComplete:
 - takeScreenshot: ${TOUR_SHOTS}/tour-04-sheet-sort
 - tapOn:
     id: "filter-sheet-sort-close"
+- runFlow:
+    file: ../common/filter-chip-show.yaml
+    env:
+      CHIP: genre
+      LOCALE: ${LOCALE}
 - tapOn:
     id: "filter-chip-genre"
 - extendedWaitUntil:

@@ -21,7 +21,10 @@ export type ChipProps = {
   caret?: boolean;
 };
 
-/** A selectable pill (filters, segmented choices). Selected = the primary pink, as gen web's active filter. */
+/**
+ * A selectable pill (filters, segmented choices). Selected = the primary pink, as gen web's active filter; at rest
+ * its edge is `border-strong` (3:1), since the edge is what says it can be pressed.
+ */
 export function Chip({ label, selected, onPress, testID, accessibilityHint, accessibilityLabel, leading, role = 'button', caret }: ChipProps) {
   return (
     <Tappable
@@ -32,7 +35,7 @@ export function Chip({ label, selected, onPress, testID, accessibilityHint, acce
       accessibilityState={role === 'radio' ? { selected, checked: selected } : { selected }}
       onPress={onPress}
       className={`min-h-11 flex-row items-center justify-center gap-1.5 rounded-full border px-4 py-2 ${
-        selected ? 'border-primary bg-primary' : 'border-border bg-card'
+        selected ? 'border-primary bg-primary' : 'border-border-strong bg-card'
       }`}
     >
       {leading ? (

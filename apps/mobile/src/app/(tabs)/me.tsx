@@ -47,7 +47,7 @@ export default function MeScreen() {
   return (
     <Screen testID="me-screen" scroll>
       <View className="flex-row items-center justify-between gap-2">
-        <Text variant="title" className="flex-1">
+        <Text variant="screenTitle" className="flex-1">
           {t('title')}
         </Text>
         <Tappable

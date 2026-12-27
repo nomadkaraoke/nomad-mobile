@@ -5,11 +5,12 @@ import { useQueryClient } from '@tanstack/react-query';
 import { router, type Href } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
-import { ActivityIndicator, Alert, View } from 'react-native';
+import { Alert, View } from 'react-native';
 
 import { useOffline } from '../../net/useOffline';
 import { SERVICES_KEY } from '../profile/useAppleMusic';
 import { useInvalidateAfterImport, useServicesSummary } from './queries';
+import { Loading } from '../../ui/Loading';
 
 /** decide's source ids to their message keys under `connect.source`. */
 const SOURCE_NAME = {
@@ -111,7 +112,7 @@ export function ConnectedSources({ onReconnectApple }: { onReconnectApple?: () =
         {t('offline')}
       </Text>
     ) : (
-      <ActivityIndicator testID="connected-loading" />
+      <Loading testID="connected-loading" />
     );
   }
   if (summary.isError && !summary.data) {

@@ -54,11 +54,24 @@ tags:
     timeout: 10000
 - assertVisible: ".*lose 2 credits.*"
 - takeScreenshot: ${PHASE6_SHOTS}/account-1-confirm-alert
-# The alert's destructive button (Android may show it upper-case). Anchored below the alert's title: the screen's own
-# button under the alert has the same label.
-- tapOn:
-    text: "Delete my account|DELETE MY ACCOUNT"
-    below: "Delete your account\\?"
+# The alert's destructive button (Android may show it upper-case). The screen's own button under the alert has the
+# same label. iOS lists both, and "below the alert title" picked the screen's (it is lower still), so the alert
+# stayed up: there the alert's button is the one above the screen's. Android only lists the dialog.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          text: "Delete my account"
+          above:
+            id: "delete-account-confirm"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn:
+          text: "Delete my account|DELETE MY ACCOUNT"
+          below: "Delete your account\\?"
 - extendedWaitUntil:
     visible: "Your account was deleted"
     timeout: 60000

@@ -2,10 +2,11 @@ import { isolate, useTranslations } from '@nomad/i18n';
 import { Button, Tappable, Text } from '@nomad/ui';
 import { router, type Href } from 'expo-router';
 import { useState } from 'react';
-import { ActivityIndicator, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 
 import { SetlistNameSheet } from '../../../me/SetlistNameSheet';
 import { useSetlists } from '../../../me/useSetlists';
+import { Loading } from '../../../ui/Loading';
 
 /** Me -> Setlists: your setlists, newest changes applied at once (optimistic, synced in the background). */
 export default function SetlistsScreen() {
@@ -16,7 +17,7 @@ export default function SetlistsScreen() {
     <View testID="setlists" className="flex-1 bg-bg">
       <ScrollView contentContainerClassName="gap-3 p-4">
         <Button testID="setlists-new" label={t('new')} onPress={() => setNaming(true)} />
-        {loading && setlists.length === 0 ? <ActivityIndicator testID="setlists-loading" /> : null}
+        {loading && setlists.length === 0 ? <Loading testID="setlists-loading" /> : null}
         {!loading && setlists.length === 0 ? (
           <Text testID="setlists-empty" variant="muted">
             {t('empty')}

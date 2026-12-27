@@ -55,8 +55,14 @@ tags:
     file: ../common/tonight-name.yaml
     env:
       SINGER_NAME: "Lina"
-- assertVisible: "Singing as Lina.*|.*Lina.*"
 - takeScreenshot: ${TONIGHT_SHOTS}/tonight-1-night
+# "Singing as Lina" is in the Your night options, the end of the list (under the rotation), so never centred. The
+# row is one button whose label starts with it; isolate() wraps the name in invisible marks.
+- scrollUntilVisible:
+    element:
+      id: "tonight-edit-name"
+    direction: DOWN
+- assertVisible: ".*Singing as .*Lina.*"
 # The home-screen icon brings a joined, still-open night straight back (spec §4.2).
 - runFlow: ../common/relaunch-keep-data-tonight.yaml
 - extendedWaitUntil:

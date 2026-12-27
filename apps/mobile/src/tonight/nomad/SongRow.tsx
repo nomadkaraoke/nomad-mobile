@@ -1,6 +1,6 @@
 import type { Song } from '@nomad/api-kjbox';
 import { isolate, useTranslations } from '@nomad/i18n';
-import { Tappable, Text } from '@nomad/ui';
+import { Icon, Tappable, Text } from '@nomad/ui';
 import { View } from 'react-native';
 
 import { ConsentToggle } from '../manage/ConsentToggle';
@@ -134,9 +134,12 @@ export function SongRow({ song, readOnly, onDismiss, someoneOnStage, hideStatus,
       ) : null}
       {withLine ? <Text variant="muted">{withLine}</Text> : null}
       {hideStatus ? null : (
-        <Text testID={`tonight-song-status-${key}`} className={onStage ? 'font-bold text-success' : ''}>
-          {status}
-        </Text>
+        <View className="flex-row items-center gap-1.5">
+          {song.performed ? <Icon name="checkmark-circle" size={16} tone="success" /> : null}
+          <Text testID={`tonight-song-status-${key}`} className={`flex-1 ${onStage ? 'font-bold text-success' : ''}`}>
+            {status}
+          </Text>
+        </View>
       )}
       {quick && live && !song.performed ? <Text variant="muted">{quick}</Text> : null}
       <ConsentToggle song={song} />

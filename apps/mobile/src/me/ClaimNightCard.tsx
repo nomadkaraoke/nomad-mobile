@@ -1,12 +1,10 @@
 import type { HistoryNight } from '@nomad/api-kjbox';
 import { isolate, useFormatter, useTranslations } from '@nomad/i18n';
-import { Button, Tappable, Text } from '@nomad/ui';
+import { Button, Icon, Tappable, Text } from '@nomad/ui';
 import { View } from 'react-native';
 
 import { artistLabel } from '../tonight/log/logStore';
 import type { ClaimCardStatus, ClaimSaved } from './useClaimNightsView';
-
-const CHECK_MARK = '✓';
 
 export type ClaimNightCardProps = {
   /** testID prefix: `me-claim` on Me, `me-past` on /me/past-nights. */
@@ -82,9 +80,7 @@ export function ClaimNightCard({ prefix, index: i, night, unticked, status, offl
                 onPress={() => onToggle(s.entry_id)}
                 className={`min-h-11 flex-row items-center gap-3 rounded-lg border p-2 ${checked ? 'border-primary bg-primary/15' : 'border-border'}`}
               >
-                <Text importantForAccessibility="no" accessibilityElementsHidden className="w-5 text-primary">
-                  {checked ? CHECK_MARK : ''}
-                </Text>
+                <View className="w-5">{checked ? <Icon name="checkmark" tone="primary" /> : null}</View>
                 <View className="flex-1">
                   <Text numberOfLines={2}>
                     {t('songValue', { title: isolate(s.title), artist: isolate(artistLabel(s.artist, tOther('unknownArtist'))) })}

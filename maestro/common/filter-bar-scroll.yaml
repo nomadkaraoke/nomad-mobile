@@ -1,4 +1,7 @@
-# Scrolls Discover's filter chip row one swipe towards its end (towards the start edge under RTL). Env: LOCALE.
+# Scrolls Discover's filter chip row a little under half a screen towards its end (towards the start edge under RTL).
+# A slow drag between fixed points on the row (it sits right under the search field, 18% down on both platforms), not
+# `swipe: from: id, direction`: that one flicks from the row's centre to the screen edge, and the fling can carry
+# the chip that was wanted off the other side. Env: LOCALE.
 appId: com.nomadkaraoke.mobile
 ---
 - runFlow:
@@ -6,16 +9,16 @@ appId: com.nomadkaraoke.mobile
       true: ${LOCALE != 'ar' && LOCALE != 'he'}
     commands:
       - swipe:
-          from:
-            id: "filter-bar"
-          direction: LEFT
+          start: 80%, 18%
+          end: 40%, 18%
+          duration: 1500
 - runFlow:
     when:
       true: ${LOCALE == 'ar' || LOCALE == 'he'}
     commands:
       - swipe:
-          from:
-            id: "filter-bar"
-          direction: RIGHT
+          start: 20%, 18%
+          end: 60%, 18%
+          duration: 1500
 - waitForAnimationToEnd:
     timeout: 3000

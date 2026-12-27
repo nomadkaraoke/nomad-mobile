@@ -14,11 +14,23 @@ appId: com.nomadkaraoke.mobile
           commands:
             - runFlow: relaunch-keep-data-tonight.yaml
       # Not centred: the "Your night" options are the end of the list (under the rotation), and the last rows of a
-      # list can't be centred. Nothing overlaps them there: Request a song is pinned below the list, not over it.
+      # list can't be centred. Request a song is pinned below the list, not over it.
       - scrollUntilVisible:
           element:
             id: ${OPENER}
           direction: DOWN
+      # Then on to the very end of the list. iOS reports a row's frame even where the list clips it, so the scroll
+      # above can stop with the row "visible" behind the pinned Request button or the tab bar, and the tap would
+      # land on those (main centred the row for this; the tour's consent Done tap opened the Make tab this way).
+      # At the end of the list the options are inside it: only the short venue block comes after them.
+      - swipe:
+          start: 50%, 60%
+          end: 50%, 25%
+      - swipe:
+          start: 50%, 60%
+          end: 50%, 25%
+      - waitForAnimationToEnd:
+          timeout: 3000
       # A "Sent" toast (15 s) lies over the bottom of the list, where the scroll just stopped: let it go first.
       - extendedWaitUntil:
           notVisible:

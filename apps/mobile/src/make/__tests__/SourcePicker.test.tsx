@@ -156,7 +156,7 @@ describe('pick card', () => {
     expect(screen.queryByTestId('make-pick-details-body')).toBeNull();
     expect(screen.getByTestId('source-wrong-track-0')).toBeTruthy();
     expect(screen.getByTestId('make-pick-warning-0')).toHaveTextContent(
-      '⚠ The filename suggests a different track: \u2068Take a Bow\u2069',
+      'The filename suggests a different track: \u2068Take a Bow\u2069',
     );
     expect(screen.getByTestId('make-pick-warning-1')).toHaveTextContent(/Low availability/);
     // Open, the badge is still there once (not repeated among the details).

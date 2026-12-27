@@ -1,6 +1,6 @@
 import { claimTip, getTips, KjboxError, type SongRequest, type TipMethod } from '@nomad/api-kjbox';
 import { useTranslations } from '@nomad/i18n';
-import { Button, colors, Tappable, Text, TextField } from '@nomad/ui';
+import { Button, colors, Icon, Tappable, Text, TextField } from '@nomad/ui';
 import { useQuery } from '@tanstack/react-query';
 import * as Clipboard from 'expo-clipboard';
 import { router } from 'expo-router';
@@ -261,9 +261,12 @@ export function TipsScreen({ night, userKey }: { night: NomadNight; userKey: str
                 <Text className="font-semibold">
                   {c.method ? t('via', { amount: fmtAmount(c.amount), method: c.method }) : t('plain', { amount: fmtAmount(c.amount) })}
                 </Text>
-                <Text testID={`tonight-tips-claim-status-${c.clientRequestId}`} variant="muted">
-                  {c.status === 'approved' ? t('approved') : c.status === 'rejected' ? t('rejected') : t('pending')}
-                </Text>
+                <View className="flex-row items-center gap-1.5">
+                  {c.status === 'approved' ? <Icon name="checkmark-circle" size={16} tone="success" /> : null}
+                  <Text testID={`tonight-tips-claim-status-${c.clientRequestId}`} variant="muted" className="flex-1">
+                    {c.status === 'approved' ? t('approved') : c.status === 'rejected' ? t('rejected') : t('pending')}
+                  </Text>
+                </View>
               </View>
             ))}
           </View>

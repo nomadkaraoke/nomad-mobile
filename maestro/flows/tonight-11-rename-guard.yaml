@@ -56,10 +56,8 @@ tags:
       visible:
         id: "tonight-search-input"
     commands:
-      - runFlow:
-          file: ../common/header-back.yaml
-          env:
-            LOCALE: en
+      # The search field has focus (keyboard up): Android's system back would only close the keyboard.
+      - runFlow: ../common/tonight-search-back.yaml
 - extendedWaitUntil:
     visible: ".*Singing as .*Wren B.*"
     timeout: 15000

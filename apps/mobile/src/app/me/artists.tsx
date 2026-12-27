@@ -1,11 +1,12 @@
 import { isolate, useTranslations } from '@nomad/i18n';
 import { List, Text, type ListHandle, Tappable } from '@nomad/ui';
 import { useMemo, useRef } from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 
 import { useAuth } from '../../auth/store';
 import { groupArtists, type ArtistRow } from '../../discover/profile/artistGroups';
 import { useMusicProfile } from '../../discover/profile/useMusicProfile';
+import { Loading } from '../../ui/Loading';
 
 /** Me -> music profile -> All artists: every artist A-Z with a letter jump bar. */
 export default function ArtistsAllScreen() {
@@ -32,7 +33,7 @@ export default function ArtistsAllScreen() {
   if (p.artists.isPending) {
     return (
       <View testID="artists-screen" className="flex-1 bg-bg p-4">
-        <ActivityIndicator testID="artists-loading" />
+        <Loading testID="artists-loading" />
       </View>
     );
   }

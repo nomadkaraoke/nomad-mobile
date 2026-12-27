@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { formatClock } from '@nomad/core';
 import { isolateLtr, useTranslations } from '@nomad/i18n';
 import { recommendInstrumental, type InstrumentalChoice, type InstrumentalOption } from '@nomad/review-core';
-import { colors, NomadLoader, StartText, Tappable } from '@nomad/ui';
+import { colors, Icon, NomadLoader, StartText, Tappable } from '@nomad/ui';
 import { useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 
@@ -79,6 +79,7 @@ export function InstrumentalChooser({ jobId, stems, locked = false }: Props) {
   if (!showCards) {
     return (
       <View className="flex-row items-center gap-2 rounded-xl border border-border bg-card ps-4">
+        <Icon name="checkmark-circle" tone="success" />
         <StartText testID="review-choice-summary" className="flex-1 text-base text-text">
           {t('summaryConfident', { choice: t(LABEL[choice.chosen]) })}
         </StartText>
@@ -169,9 +170,12 @@ function ChoiceCard({ choice, selected, recommended, playing, loading, locked, o
         <View className="flex-row flex-wrap items-center gap-2">
           <StartText className="text-base font-bold text-text">{name}</StartText>
           {recommended ? (
-            <StartText testID={`review-choice-${choice}-recommended`} className="overflow-hidden rounded-full bg-success/15 px-2 py-0.5 text-xs font-bold text-success">
-              {t('recommended')}
-            </StartText>
+            <View className="flex-row items-center gap-1 rounded-full bg-success/15 px-2 py-0.5">
+              <Icon name="checkmark" size={16} tone="success" />
+              <StartText testID={`review-choice-${choice}-recommended`} className="text-xs font-bold text-success">
+                {t('recommended')}
+              </StartText>
+            </View>
           ) : null}
         </View>
         <StartText className="text-sm text-muted">{t(`${LABEL[choice]}Body`)}</StartText>

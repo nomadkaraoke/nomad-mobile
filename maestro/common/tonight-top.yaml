@@ -1,0 +1,14 @@
+# The night list to its very top, for a screenshot. "Scroll until the title is visible" stops as soon as part of the
+# title shows, which left it cut off under the status bar in tour shots. Two drags down reach the top from anywhere
+# the tour leaves the list (the second also pulls to refresh, which is harmless).
+appId: com.nomadkaraoke.mobile
+---
+- repeat:
+    times: 2
+    commands:
+      - swipe:
+          start: 50%, 35%
+          end: 50%, 75%
+          duration: 300
+- waitForAnimationToEnd:
+    timeout: 4000

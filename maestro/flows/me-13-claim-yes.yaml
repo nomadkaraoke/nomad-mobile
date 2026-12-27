@@ -73,11 +73,12 @@ tags:
 - assertNotVisible: ".*Uprising.*"
 - assertNotVisible: ".*Madness.*"
 - takeScreenshot: ${ME_SHOTS}/me-13-card
+# Not centred: with Save already on screen, the centring swipe carried it up under the status bar (y 58) and the
+# tap there did nothing (iOS, run 51900521637).
 - scrollUntilVisible:
     element:
       id: "me-claim-save-0"
     direction: DOWN
-    centerElement: true
     timeout: 10000
 - tapOn:
     id: "me-claim-save-0"

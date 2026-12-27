@@ -64,7 +64,7 @@ it('the row toggle waits for the night question: no chip beside the unanswered c
 it('unknown consent reads as no (A.91)', async () => {
   api.getMe.mockResolvedValue(me({ me: ANSWERED, songs: [song({ request: { id: 1, media_consent: null }, estimate: at(3) })] }));
   showNight(night);
-  expect(await screen.findByTestId('tonight-song-consent-r1')).toHaveTextContent("📷 Don't post");
+  expect(await screen.findByTestId('tonight-song-consent-r1')).toHaveTextContent("Don't post");
 });
 
 it('consent debounced and skips unchanged (A.95, ruling E6-R4)', async () => {
@@ -73,7 +73,7 @@ it('consent debounced and skips unchanged (A.95, ruling E6-R4)', async () => {
   const toggle = await screen.findByTestId('tonight-song-consent-r1');
   // Five fast taps end on "yes": one PUT, after the debounce.
   for (let i = 0; i < 5; i++) fireEvent.press(toggle);
-  expect(toggle).toHaveTextContent('📷 OK to post');
+  expect(toggle).toHaveTextContent('OK to post');
   expect(api.setSongConsent).not.toHaveBeenCalled();
   await waitFor(() => expect(api.setSongConsent).toHaveBeenCalledTimes(1));
   // The night choice is unknown, so "yes" is pinned on the song.
@@ -93,7 +93,7 @@ it('a failed save puts the toggle back and says so', async () => {
   const toggle = await screen.findByTestId('tonight-song-consent-r1');
   fireEvent.press(toggle);
   expect(await screen.findByText("Couldn't save that. Try again in a moment.")).toBeTruthy();
-  expect(toggle).toHaveTextContent("📷 Don't post");
+  expect(toggle).toHaveTextContent("Don't post");
 });
 
 describe('yes→no after singing asks "Just this song" / "Nothing from tonight" (A.94)', () => {

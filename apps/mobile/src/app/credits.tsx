@@ -6,7 +6,7 @@ import { useQuery } from '@tanstack/react-query';
 import { router, Stack, useLocalSearchParams, type Href } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
-import { ActivityIndicator, Platform, View } from 'react-native';
+import { Platform, View } from 'react-native';
 
 import { isInAppPath, openSignIn } from '../auth/signInUi';
 import { useAuth } from '../auth/store';
@@ -20,6 +20,7 @@ import { useStorePurchase, type StorePurchasePhase } from '../credits/useStorePu
 import { currentLocale } from '../locale';
 import { isFreshIntent, useMakeIntent } from '../make/intentStore';
 import { FooterScreen } from '../ui/FooterScreen';
+import { Loading } from '../ui/Loading';
 
 const DEFAULT_PACKAGE = '3_credits';
 const POPULAR = '3_credits';
@@ -350,7 +351,7 @@ function PackageList({
 }) {
   const t = useTranslations('credits');
   const tc = useTranslations('common');
-  if (catalog.isPending) return <ActivityIndicator testID="credits-loading" />;
+  if (catalog.isPending) return <Loading testID="credits-loading" />;
   if (catalog.isError || !items) {
     return (
       <View className="items-start gap-2">
