@@ -24,9 +24,12 @@ appId: com.nomadkaraoke.mobile
       id: "signin-sheet"
     timeout: 5000
     optional: true
+# Keyed on the sheet's testID, not its English button label: locale-he flows (review-9-rtl) never matched the text,
+# so a lost tap was never repeated (nightly 2026-12-26).
 - runFlow:
     when:
-      visible: "Continue with Google"
+      visible:
+        id: "signin-sheet"
     commands:
       - waitForAnimationToEnd:
           timeout: 5000
